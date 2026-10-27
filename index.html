@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#254f83">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Jornada do Saber">
+  <meta name="description" content="Uma aventura bíblica educativa com desafios próprios para crianças de 4, 5 e 6 anos, pelos sete dias da criação, com caminhada, descobertas e animações.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>A Grande Jornada do Saber · Os dias da Criação</title>
+</head>
+<body>
+ <div id="app" class="app">
+   <header class="topbar">
+     <button class="logo" id="homeBtn" type="button" aria-label="Voltar ao mapa ou início"><span class="logo-symbol">✦</span><span class="logo-text">Jornada do Saber<small>Os dias da Criação</small></span></button>
+     <div class="top-actions"><span id="score" class="score" aria-label="Estrelas conquistadas">⭐ <strong>0</strong><span class="score-suffix">/ 7</span></span><button class="icon-button" id="soundBtn" title="Ligar ou desligar narração e sons" aria-label="Desligar som" type="button">🔊</button><button class="icon-button" id="settingsBtn" title="Opções para responsáveis" aria-label="Opções" type="button">⚙️</button></div>
+   </header>
+   <main id="screen" role="main" tabindex="-1"></main>
+   <footer class="footer"><span>Uma aventura inspirada em Gênesis 1 e 2:1–3</span><span>Sem anúncios · Gratuito · Progresso neste aparelho</span></footer>
+ </div>
+ <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+   <form method="dialog" class="settings-body">
+    <div class="modal-header"><h2 id="settingsTitle">Opções para responsáveis</h2><button value="close" class="modal-x" aria-label="Fechar">✕</button></div>
+    <p>Este jogo não pede nomes, não envia dados e salva o progresso somente neste aparelho e neste navegador.</p>
+    <p><strong id="currentProfileLabel">Explorador 1</strong> · configure a idade para ajustar todas as atividades.</p>
+    <label class="setting-label" for="ageSelect">Idade e dificuldade deste explorador</label>
+    <select id="ageSelect" class="native-select"><option value="4">4 anos · duas escolhas, sons e contagem</option><option value="5">5 anos · sílabas e contagens com imagens</option><option value="6">6 anos · sílabas, contas simples e missão especial</option></select>
+    <div class="summary-parent"><h3>Progresso dos exploradores</h3><div id="parentSummary"></div><p class="tiny">As estatísticas começam a ser registradas nesta versão. As estrelas antigas são preservadas.</p></div>
+    <button id="testVoice" class="quiet-button" type="button">🔊 Testar narração</button>
+    <p class="tiny">A narração tenta usar a voz em português do dispositivo e, se não estiver disponível, utiliza gravações sintéticas incluídas no jogo. Em alguns aparelhos é necessário tocar em um botão antes de ouvir.</p>
+    <button id="resetBtn" class="danger-outline" type="button">Apagar progresso deste explorador</button>
+    <button class="main-button" type="submit" value="close">Pronto</button>
+   </form>
+ </dialog>
+ <script src="./content.js"></script>
+ <script src="./scenes.js"></script>
+ <script src="./adventure.js"></script>
+ <script src="./app.js"></script>
+</body>
+</html>

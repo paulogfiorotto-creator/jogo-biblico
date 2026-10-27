@@ -1,0 +1,49 @@
+A GRANDE JORNADA DO SABER — VERSÃO 4.0
+OS DIAS DA CRIAÇÃO | JOGO BÍBLICO PARA 4, 5 E 6 ANOS | PWA GRATUITA
+
+NOVIDADES DA VERSÃO 4.0
+- Cada um dos três exploradores ganhou um personagem ilustrado diferente.
+- Toque em um ponto da paisagem para o personagem caminhar até ele.
+- Toque nos próprios desenhos (sem mãos ou círculos) para caminhar, interagir e conhecer a criação.
+- A cada dia há dois objetos obrigatórios e uma descoberta especial opcional.
+- As sete descobertas especiais têm explicações bíblicas e narração em português.
+- Os acontecimentos descobertos produzem pequenos efeitos visuais animados.
+- Na água, o personagem caminha sobre uma passarela; os peixes continuam dentro da água.
+- O primeiro dia não contém sol, lua ou estrelas; o quarto dia apresenta os luminares,
+  conforme a sequência descrita em Gênesis 1.
+- Progresso das estrelas e descobertas separado entre os três exploradores.
+- Fases, perguntas por idade, áudio, contagens animadas e palavras separadas
+  em sílabas por hífen foram mantidos.
+
+COMO INSTALAR NO COMPUTADOR PARA TESTAR
+1. Baixe e extraia TODOS os arquivos do ZIP em uma pasta.
+2. Abra index.html com Chrome, Edge ou outro navegador atualizado.
+3. Escolha um explorador. Toque/click em Começar minha aventura.
+4. Escolha um dia disponível e toque nos desenhos ou em outras partes do cenário.
+5. Encontre os dois objetos, descubra a surpresa se quiser e prossiga para letras.
+
+COMO ATUALIZAR O JOGO PUBLICADO NO GITHUB PAGES
+1. Abra o mesmo repositório onde está publicada a versão anterior.
+2. Substitua os arquivos index.html, app.js, content.js, scenes.js, style.css,
+   service-worker.js, manifest.webmanifest e LEIA_PRIMEIRO.txt.
+3. ENVIE O ARQUIVO NOVO adventure.js PARA A RAIZ DO REPOSITÓRIO.
+4. Na pasta audio, inclua os arquivos secret_1.mp3 a secret_7.mp3 e mantenha os outros.
+5. Mantenha os ícones na pasta icons.
+6. Clique em Commit changes. Acesse o mesmo link de antes e atualize a página.
+7. Se abrir a versão antiga, feche o aplicativo e reabra conectado à internet.
+   Se necessário, atualize a página no navegador e depois abra o ícone instalado.
+
+OBSERVAÇÕES
+- Os dados anteriores foram mantidos sob a mesma chave de armazenamento.
+  Para preservar suas estrelas, use o MESMO endereço, dispositivo e navegador,
+  sem apagar os dados do site.
+- Cada criança pode reencontrar as descobertas, sem perder pontos.
+- A descoberta secreta é OPCIONAL: não impede concluir a fase.
+- O funcionamento offline como PWA exige uma primeira abertura pela internet,
+  em conexão HTTPS (como o GitHub Pages) e instalação/cache compatível.
+- Sem propagandas, compras, contas infantis ou envio de dados pelo jogo.
+  A hospedagem pública pode guardar registros técnicos de acesso.
+- A voz em português do aparelho é preferida; o pacote inclui narrações
+  sintéticas de reserva. O primeiro toque pode ser necessário para liberar som.
+- A apresentação e os efeitos foram testados em navegador automatizado,
+  mas ainda devem ser conferidos em um tablet ou celular físico.
