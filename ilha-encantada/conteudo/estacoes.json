@@ -1,7 +1,7 @@
 {
  "id": "estacoes",
  "versao": 1,
- "observacao": "Uma estação por matéria. A cada visita, a criança faz o próximo grupo de 10 atividades (rodízio 1→5→1). O texto bíblico só aparece se aprovado na Oficina dos Responsáveis.",
+ "observacao": "Uma estação por matéria. A cada visita, a criança faz o próximo grupo de 10 atividades (rodízio 1→7→1). O texto bíblico só aparece se aprovado na Oficina dos Responsáveis.",
  "estacoes": {
   "matematica": {
    "materia": "matematica",
@@ -27,7 +27,12 @@
     "conversa": "Com quem você gostaria de repartir um lanche hoje?",
     "convite": {
      "historia": "historia.jo6",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.jo6",
+      "historia.noe",
+      "historia.pragas"
+     ]
     }
    }
   },
@@ -55,7 +60,12 @@
     "conversa": "Qual é a palavra que você mais gosta de falar?",
     "convite": {
      "historia": "historia.criancas",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.criancas",
+      "historia.pentecostes",
+      "historia.abraao"
+     ]
     }
    }
   },
@@ -83,7 +93,12 @@
     "conversa": "Qual é a parte do dia de que você mais gosta? Por quê?",
     "convite": {
      "historia": "historia.aves",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.aves",
+      "historia.criacao",
+      "historia.noe"
+     ]
     }
    }
   },
@@ -111,7 +126,12 @@
     "conversa": "Se você fosse construir uma casa, que formas usaria?",
     "convite": {
      "historia": "historia.casas",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.casas",
+      "historia.noe",
+      "historia.natal"
+     ]
     }
    }
   },
@@ -139,7 +159,12 @@
     "conversa": "Quando você vê alguém precisando de ajuda, o que pode fazer?",
     "convite": {
      "historia": "historia.samaritano",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.samaritano",
+      "historia.marvermelho",
+      "historia.abraao"
+     ]
     }
    }
   },
@@ -167,7 +192,12 @@
     "conversa": "Que lugar do mundo você gostaria de conhecer?",
     "convite": {
      "historia": "historia.aves",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.aves",
+      "historia.abraao",
+      "historia.pentecostes"
+     ]
     }
    }
   },
@@ -195,7 +225,12 @@
     "conversa": "Como podemos ser gentis com uma pessoa que veio de outro país?",
     "convite": {
      "historia": "historia.samaritano",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.samaritano",
+      "historia.pentecostes",
+      "historia.pragas"
+     ]
     }
    }
   },
@@ -223,7 +258,12 @@
     "conversa": "Que bicho ou planta você viu hoje? Como podemos cuidar dele?",
     "convite": {
      "historia": "historia.aves",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.aves",
+      "historia.criacao",
+      "historia.noe"
+     ]
     }
    }
   },
@@ -251,7 +291,12 @@
     "conversa": "Se você guardasse algumas moedas, o que gostaria de fazer com elas?",
     "convite": {
      "historia": "historia.jo6",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.jo6",
+      "historia.elias",
+      "historia.natal"
+     ]
     }
    }
   },
@@ -279,7 +324,12 @@
     "conversa": "Qual música faz você ficar alegre?",
     "convite": {
      "historia": "historia.criancas",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.criancas",
+      "historia.davi",
+      "historia.marvermelho"
+     ]
     }
    }
   },
@@ -307,7 +357,46 @@
     "conversa": "Para quem você gostaria de dar um desenho de presente?",
     "convite": {
      "historia": "historia.casas",
-     "fala": "Quer ouvir uma história da Bíblia?"
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.casas",
+      "historia.criacao",
+      "historia.natal"
+     ]
+    }
+   }
+  },
+  "fisica": {
+   "materia": "fisica",
+   "ilha": "descobertas",
+   "nome": "Física",
+   "personagem": "professor-leo",
+   "barraca": 11,
+   "saudacao": "Olá! Eu sou o Professor Léo. Vamos descobrir como as coisas rolam, caem, brilham e fazem som?",
+   "convite": "Olá! Eu sou o Professor Léo. Vamos descobrir como as coisas se movem? Toque em Brincar quando quiser.",
+   "falas": [
+    "Muito bem! Você completou o grupo um de física.",
+    "Muito bem! Você completou o grupo dois de física.",
+    "Muito bem! Você completou o grupo três de física.",
+    "Muito bem! Você completou o grupo quatro de física.",
+    "Muito bem! Você completou o grupo cinco de física."
+   ],
+   "praticar": {
+    "versiculo": "sl24.1",
+    "falaVersiculo": "Do Senhor é a terra e a sua plenitude, o mundo e aqueles que nele habitam. Salmos, capítulo vinte e quatro, versículo um.",
+    "ligacao": "A luz, o vento e a chuva fazem parte da criação. Em Gênesis 1, Deus fez a luz, o céu, as águas e a terra. A física é o jeito de observar e entender como a criação funciona.",
+    "introducao": "A Bíblia diz:",
+    "explicacao": "Quando observamos com cuidado como as coisas funcionam, aprendemos sobre o mundo que Deus criou.",
+    "conversa": "Hoje, o que você viu rolar, cair, brilhar ou fazer barulho?",
+    "convite": {
+     "historia": "historia.criacao",
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.criacao",
+      "historia.marvermelho",
+      "historia.elias",
+      "historia.davi"
+     ]
     }
    }
   }

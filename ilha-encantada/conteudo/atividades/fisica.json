@@ -1,0 +1,8342 @@
+{
+ "materia": "fisica",
+ "versao": 1,
+ "atividades": [
+  {
+   "id": "fis.1.01",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Luz do dia",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sol"
+     },
+     {
+      "t": "fig",
+      "k": "nuvem"
+     },
+     {
+      "t": "fig",
+      "k": "chuva"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sol",
+     "nuvem",
+     "chuva"
+    ]
+   },
+   "instrucao": "De dia, quem ilumina o céu?",
+   "acerto": "Isso! O Sol nos dá luz de dia.",
+   "pistas": [
+    "Ele é amarelo e brilhante.",
+    "Aparece de manhã."
+   ]
+  },
+  {
+   "id": "fis.1.02",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Puxar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "bola"
+     },
+     {
+      "t": "fig",
+      "k": "pipa"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "bola",
+     "pipa",
+     "livro"
+    ]
+   },
+   "instrucao": "O que a gente puxa pela linha?",
+   "acerto": "Isso! Puxamos a pipa pela linha.",
+   "pistas": [
+    "Pense no que voa.",
+    "Ela fica presa na linha."
+   ]
+  },
+  {
+   "id": "fis.1.03",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "O que rola?",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pacote"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "caixa",
+     "bola",
+     "livro"
+    ]
+   },
+   "instrucao": "Qual destes rola no chão?",
+   "acerto": "Isso! A bola é redonda e rola.",
+   "pistas": [
+    "Coisas redondas rolam.",
+    "Procure a coisa redondinha."
+   ]
+  },
+  {
+   "id": "fis.1.04",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Descer devagar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "paraquedas"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "pedra"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "paraquedas",
+     "tijolo",
+     "pedra"
+    ]
+   },
+   "instrucao": "O que ajuda a pessoa a descer devagar lá do céu?",
+   "acerto": "Isso! O paraquedas segura o ar e desce devagar.",
+   "pistas": [
+    "É um pano bem grande.",
+    "Ele abre no céu."
+   ]
+  },
+  {
+   "id": "fis.1.05",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Pesado",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "uva"
+     },
+     {
+      "t": "fig",
+      "k": "melancia"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "uva",
+     "melancia"
+    ]
+   },
+   "instrucao": "Qual é mais pesado: a melancia ou a uva?",
+   "acerto": "Isso! A melancia é bem mais pesada.",
+   "pistas": [
+    "Qual é maior?",
+    "A fruta grande e verde."
+   ]
+  },
+  {
+   "id": "fis.1.06",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Para ouvir",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "olhos"
+     },
+     {
+      "t": "fig",
+      "k": "nariz"
+     },
+     {
+      "t": "fig",
+      "k": "orelha"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "olhos",
+     "nariz",
+     "orelha"
+    ]
+   },
+   "instrucao": "Com o que ouvimos os sons?",
+   "acerto": "Isso! Ouvimos com as orelhas.",
+   "pistas": [
+    "Pense numa parte da cabeça.",
+    "Fica dos dois lados."
+   ]
+  },
+  {
+   "id": "fis.1.07",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "classificar",
+   "titulo": "Quente ou frio?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "fogo",
+       "rotulo": "QUENTE"
+      },
+      "nome": "quente"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "floco_neve",
+       "rotulo": "FRIO"
+      },
+      "nome": "frio"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "sorvete"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "bebida_quente"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "cubo_gelo"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "sol_quente"
+      },
+      "g": 0
+     }
+    ]
+   },
+   "instrucao": "Separe: o que é quente e o que é frio.",
+   "acerto": "Isso! Você separou o quente do frio.",
+   "pistas": [
+    "O que esquenta? O que gela?",
+    "Sorvete e gelo são frios."
+   ]
+  },
+  {
+   "id": "fis.1.08",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Calor",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "deserto"
+     },
+     {
+      "t": "fig",
+      "k": "montanha_neve"
+     },
+     {
+      "t": "fig",
+      "k": "neve"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "deserto",
+     "montanha com neve",
+     "floco de neve"
+    ]
+   },
+   "instrucao": "Em qual lugar faz muito calor de dia?",
+   "acerto": "Isso! No deserto faz muito calor de dia.",
+   "pistas": [
+    "Pense num lugar com muita areia.",
+    "Lá quase não chove."
+   ]
+  },
+  {
+   "id": "fis.1.09",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Vento",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sino_vento"
+     },
+     {
+      "t": "fig",
+      "k": "tambor"
+     },
+     {
+      "t": "fig",
+      "k": "violao"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sino de vento",
+     "tambor",
+     "violão"
+    ]
+   },
+   "instrucao": "O que toca quando o vento sopra?",
+   "acerto": "Isso! O vento balança o sino de vento.",
+   "pistas": [
+    "Pense no que fica pendurado.",
+    "Ele toca sozinho com o vento."
+   ]
+  },
+  {
+   "id": "fis.1.10",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Deslizar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "treno"
+     },
+     {
+      "t": "fig",
+      "k": "bicicleta"
+     },
+     {
+      "t": "fig",
+      "k": "carro"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "trenó",
+     "bicicleta",
+     "carro"
+    ]
+   },
+   "instrucao": "O que desliza na neve?",
+   "acerto": "Isso! O trenó desliza na neve.",
+   "pistas": [
+    "Pense em lugar bem frio.",
+    "Ele não tem rodas."
+   ]
+  },
+  {
+   "id": "fis.1.11",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Devagar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "cavalo"
+     },
+     {
+      "t": "fig",
+      "k": "caracol"
+     },
+     {
+      "t": "fig",
+      "k": "carro"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "cavalo",
+     "caracol",
+     "carro"
+    ]
+   },
+   "instrucao": "Quem anda bem devagar?",
+   "acerto": "Isso! O caracol é bem lento.",
+   "pistas": [
+    "Pense num bichinho com casinha nas costas.",
+    "Ele deixa um rastro."
+   ]
+  },
+  {
+   "id": "fis.1.12",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Escorregar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "escorregador"
+     },
+     {
+      "t": "fig",
+      "k": "cama"
+     },
+     {
+      "t": "fig",
+      "k": "cadeira"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "escorregador",
+     "cama",
+     "cadeira"
+    ]
+   },
+   "instrucao": "Onde a gente desce escorregando?",
+   "acerto": "Isso! No escorregador a gente desce rapidinho.",
+   "pistas": [
+    "Pense num brinquedo do parque.",
+    "Ele é inclinado."
+   ]
+  },
+  {
+   "id": "fis.1.13",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "ordenar",
+   "titulo": "Do mais leve ao mais pesado",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "maca"
+     },
+     {
+      "t": "fig",
+      "k": "melancia"
+     }
+    ],
+    "falas": [
+     "pena",
+     "maçã",
+     "melancia"
+    ],
+    "ordem": [
+     1,
+     2,
+     0
+    ]
+   },
+   "instrucao": "Coloque em ordem: do mais leve ao mais pesado.",
+   "acerto": "Isso! Pena, maçã e melancia.",
+   "pistas": [
+    "Comece pelo mais levinho.",
+    "Comece pela pena."
+   ]
+  },
+  {
+   "id": "fis.1.14",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "O que rola?",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "cadeira"
+     },
+     {
+      "t": "fig",
+      "k": "tangerina"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "tijolo",
+     "cadeira",
+     "tangerina"
+    ]
+   },
+   "instrucao": "Qual destes rola ladeira abaixo?",
+   "acerto": "Isso! A tangerina é redonda e rola.",
+   "pistas": [
+    "Coisas redondas rolam.",
+    "Procure a fruta redondinha."
+   ]
+  },
+  {
+   "id": "fis.1.15",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rolar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "patins"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     },
+     {
+      "t": "fig",
+      "k": "bolo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "patins",
+     "livro",
+     "bolo"
+    ]
+   },
+   "instrucao": "O que tem rodinhas para deslizar no chão?",
+   "acerto": "Isso! Os patins têm rodinhas.",
+   "pistas": [
+    "Pense no que calçamos para brincar.",
+    "Tem rodinhas embaixo."
+   ]
+  },
+  {
+   "id": "fis.1.16",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Macio",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "urso_pelucia"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "rocha"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "ursinho de pelúcia",
+     "tijolo",
+     "pedra grande"
+    ]
+   },
+   "instrucao": "O que é macio e fofinho?",
+   "acerto": "Isso! O ursinho de pelúcia é macio.",
+   "pistas": [
+    "Pense num brinquedo para abraçar.",
+    "Ele é fofinho."
+   ]
+  },
+  {
+   "id": "fis.1.17",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Derrete",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pedra"
+     },
+     {
+      "t": "fig",
+      "k": "sorvete"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pedra",
+     "sorvete",
+     "livro"
+    ]
+   },
+   "instrucao": "O que derrete no sol quente?",
+   "acerto": "Isso! O sorvete derrete no calor.",
+   "pistas": [
+    "Pense no que fica molhado no calor.",
+    "Ele é gelado e doce."
+   ]
+  },
+  {
+   "id": "fis.1.18",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Tudo cai",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "maca"
+     },
+     {
+      "t": "fig",
+      "k": "nuvem"
+     },
+     {
+      "t": "fig",
+      "k": "sol"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "maçã",
+     "nuvem",
+     "sol"
+    ]
+   },
+   "instrucao": "O que cai da árvore quando fica madura?",
+   "acerto": "Isso! A maçã cai para o chão. Tudo que soltamos cai.",
+   "pistas": [
+    "Pense numa fruta.",
+    "Ela é vermelha."
+   ]
+  },
+  {
+   "id": "fis.1.19",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "O que ilumina?",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "lampada"
+     },
+     {
+      "t": "fig",
+      "k": "cadeira"
+     },
+     {
+      "t": "fig",
+      "k": "tenis"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "lâmpada",
+     "cadeira",
+     "tênis"
+    ]
+   },
+   "instrucao": "O que acende e ilumina o quarto?",
+   "acerto": "Isso! A lâmpada acesa ilumina.",
+   "pistas": [
+    "Procure o que acende.",
+    "Fica no teto."
+   ]
+  },
+  {
+   "id": "fis.1.20",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Frio",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "montanha_neve"
+     },
+     {
+      "t": "fig",
+      "k": "deserto"
+     },
+     {
+      "t": "fig",
+      "k": "praia"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "montanha com neve",
+     "deserto",
+     "praia"
+    ]
+   },
+   "instrucao": "Onde faz muito frio?",
+   "acerto": "Isso! Na montanha com neve faz muito frio.",
+   "pistas": [
+    "Pense na neve.",
+    "É lá no alto."
+   ]
+  },
+  {
+   "id": "fis.1.21",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Derrete",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "madeira"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "gelo",
+     "madeira",
+     "tijolo"
+    ]
+   },
+   "instrucao": "O que vira água quando esquenta?",
+   "acerto": "Isso! O gelo derrete e vira água.",
+   "pistas": [
+    "Pense no que é gelado.",
+    "Ele fica no congelador."
+   ]
+  },
+  {
+   "id": "fis.1.22",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "A roda",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "roda"
+     },
+     {
+      "t": "fig",
+      "k": "janela"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "roda",
+     "janela",
+     "pena"
+    ]
+   },
+   "instrucao": "O que faz o carrinho rolar?",
+   "acerto": "Isso! A roda gira e o carrinho anda.",
+   "pistas": [
+    "O carrinho tem uma parte redonda embaixo.",
+    "Ela gira e gira."
+   ]
+  },
+  {
+   "id": "fis.1.23",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Chama",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "vela"
+     },
+     {
+      "t": "fig",
+      "k": "pedra"
+     },
+     {
+      "t": "fig",
+      "k": "copo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "vela",
+     "pedra",
+     "copo"
+    ]
+   },
+   "instrucao": "O que tem uma chama que ilumina?",
+   "acerto": "Isso! A vela acesa dá luz. Só adultos acendem velas.",
+   "pistas": [
+    "Procure o que tem fogo.",
+    "Ela fica em cima do bolo."
+   ]
+  },
+  {
+   "id": "fis.1.24",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ímã",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "prego"
+     },
+     {
+      "t": "fig",
+      "k": "papel"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pena",
+     "tachinha",
+     "papel"
+    ]
+   },
+   "instrucao": "O que o ímã puxa?",
+   "acerto": "Isso! O ímã puxa o prego de ferro.",
+   "pistas": [
+    "O ímã gosta de ferro.",
+    "É pontudo e de metal."
+   ]
+  },
+  {
+   "id": "fis.1.25",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rápido",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tartaruga"
+     },
+     {
+      "t": "fig",
+      "k": "caracol"
+     },
+     {
+      "t": "fig",
+      "k": "foguete"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "tartaruga",
+     "caracol",
+     "foguete"
+    ]
+   },
+   "instrucao": "Quem é o mais rápido?",
+   "acerto": "Isso! O foguete é rapidíssimo.",
+   "pistas": [
+    "Pense no que vai até o espaço.",
+    "Ele solta fogo embaixo."
+   ]
+  },
+  {
+   "id": "fis.1.26",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Duro",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "rocha"
+     },
+     {
+      "t": "fig",
+      "k": "urso_pelucia"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "pedra grande",
+     "ursinho de pelúcia",
+     "pena"
+    ]
+   },
+   "instrucao": "O que é bem duro?",
+   "acerto": "Isso! A pedra é dura.",
+   "pistas": [
+    "Pense no que não amassa.",
+    "Fica no chão do jardim."
+   ]
+  },
+  {
+   "id": "fis.1.27",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "O vento",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pipa"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "cadeira"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "pipa",
+     "tijolo",
+     "cadeira"
+    ]
+   },
+   "instrucao": "O que o vento faz voar lá no alto?",
+   "acerto": "Isso! O vento empurra a pipa para cima.",
+   "pistas": [
+    "Pense num brinquedo de linha.",
+    "Ela voa no céu."
+   ]
+  },
+  {
+   "id": "fis.1.28",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Energia",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "lanterna"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pilha"
+     },
+     {
+      "t": "fig",
+      "k": "folha"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "pilha",
+     "folha",
+     "pena"
+    ]
+   },
+   "instrucao": "O que faz a lanterna acender?",
+   "acerto": "Isso! A pilha dá energia para a lanterna.",
+   "pistas": [
+    "Pense no que vai dentro do brinquedo.",
+    "Ela é comprida e tem um lado + e outro -."
+   ]
+  },
+  {
+   "id": "fis.1.29",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Chutar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "bola"
+     },
+     {
+      "t": "fig",
+      "k": "cama"
+     },
+     {
+      "t": "fig",
+      "k": "pacote"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "bola",
+     "cama",
+     "caixa"
+    ]
+   },
+   "instrucao": "O que a gente chuta para fazer andar?",
+   "acerto": "Isso! O chute empurra a bola e ela anda.",
+   "pistas": [
+    "Pense no futebol.",
+    "Ela é redonda."
+   ]
+  },
+  {
+   "id": "fis.1.30",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Pesado",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "bicicleta"
+     },
+     {
+      "t": "fig",
+      "k": "caminhao"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "bicicleta",
+     "caminhão"
+    ]
+   },
+   "instrucao": "Qual é mais pesado: o caminhão ou a bicicleta?",
+   "acerto": "Isso! O caminhão é bem pesado.",
+   "pistas": [
+    "Qual é maior?",
+    "Ele carrega muitas coisas."
+   ]
+  },
+  {
+   "id": "fis.1.31",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Derrete",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "chocolate"
+     },
+     {
+      "t": "fig",
+      "k": "colher"
+     },
+     {
+      "t": "fig",
+      "k": "pedra"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "chocolate",
+     "colher",
+     "pedra"
+    ]
+   },
+   "instrucao": "O que derrete na mão quente?",
+   "acerto": "Isso! O chocolate derrete no calor.",
+   "pistas": [
+    "Pense num doce.",
+    "Ele é marrom."
+   ]
+  },
+  {
+   "id": "fis.1.32",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "classificar",
+   "titulo": "Dá luz?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "lanterna",
+       "rotulo": "DÁ LUZ"
+      },
+      "nome": "dá luz"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "pedra",
+       "rotulo": "NÃO DÁ"
+      },
+      "nome": "não dá luz"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "sol"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "livro"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "lampada"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "cadeira"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que dá luz e o que não dá.",
+   "acerto": "Isso! O Sol e a lâmpada dão luz.",
+   "pistas": [
+    "O que acende ou brilha?",
+    "Livro e cadeira não brilham."
+   ]
+  },
+  {
+   "id": "fis.1.33",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rápido",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tartaruga"
+     },
+     {
+      "t": "fig",
+      "k": "aviao"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "tartaruga",
+     "avião"
+    ]
+   },
+   "instrucao": "Quem chega primeiro: a tartaruga ou o avião?",
+   "acerto": "Isso! O avião é muito mais rápido.",
+   "pistas": [
+    "Um deles voa com motor.",
+    "O outro anda devagarinho."
+   ]
+  },
+  {
+   "id": "fis.1.34",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "O espelho",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "espelho"
+     },
+     {
+      "t": "fig",
+      "k": "madeira"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "tijolo",
+     "espelho",
+     "madeira"
+    ]
+   },
+   "instrucao": "Onde você pode ver o seu rosto?",
+   "acerto": "Isso! O espelho mostra a nossa imagem.",
+   "pistas": [
+    "Pense no banheiro.",
+    "Ele brilha e reflete."
+   ]
+  },
+  {
+   "id": "fis.1.35",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "O vento",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "trem"
+     },
+     {
+      "t": "fig",
+      "k": "veleiro"
+     },
+     {
+      "t": "fig",
+      "k": "carro"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "trem",
+     "barco a vela",
+     "carro"
+    ]
+   },
+   "instrucao": "O que o vento empurra no mar?",
+   "acerto": "Isso! O vento sopra na vela e o barco anda.",
+   "pistas": [
+    "Pense no que anda na água.",
+    "Ele tem um pano grande."
+   ]
+  },
+  {
+   "id": "fis.1.36",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Leve",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "balao"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "tijolo",
+     "balão"
+    ]
+   },
+   "instrucao": "Qual é mais leve: o balão ou o tijolo?",
+   "acerto": "Isso! O balão de festa é levinho.",
+   "pistas": [
+    "Qual voa com um sopro?",
+    "Ele é cheio de ar."
+   ]
+  },
+  {
+   "id": "fis.1.37",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Cuidado!",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tomada"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "tomada",
+     "livro",
+     "bola"
+    ]
+   },
+   "instrucao": "Onde nunca devemos colocar o dedo?",
+   "acerto": "Isso! A tomada tem eletricidade. Só adultos mexem nela.",
+   "pistas": [
+    "Pense no que fica na parede.",
+    "Tem eletricidade dentro."
+   ]
+  },
+  {
+   "id": "fis.1.38",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "O que rola?",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "bola_basquete"
+     },
+     {
+      "t": "fig",
+      "k": "caixa"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "bola de basquete",
+     "caixa",
+     "livro"
+    ]
+   },
+   "instrucao": "Qual destes rola na quadra?",
+   "acerto": "Isso! A bola de basquete rola.",
+   "pistas": [
+    "Coisas redondas rolam.",
+    "Procure a bola."
+   ]
+  },
+  {
+   "id": "fis.1.39",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ímã",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "clipe"
+     },
+     {
+      "t": "fig",
+      "k": "folha"
+     },
+     {
+      "t": "fig",
+      "k": "madeira"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "clipe",
+     "folha",
+     "madeira"
+    ]
+   },
+   "instrucao": "O que o ímã puxa?",
+   "acerto": "Isso! O ímã puxa o clipe de metal.",
+   "pistas": [
+    "O ímã gosta de ferro.",
+    "É pequeno e prende papéis."
+   ]
+  },
+  {
+   "id": "fis.1.40",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Lento ou rápido",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "caracol"
+     },
+     {
+      "t": "fig",
+      "k": "cavalo"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "caracol",
+     "cavalo"
+    ]
+   },
+   "instrucao": "Quem corre mais: o cavalo ou o caracol?",
+   "acerto": "Isso! O cavalo corre muito.",
+   "pistas": [
+    "Um deles galopa.",
+    "O outro é bem devagar."
+   ]
+  },
+  {
+   "id": "fis.1.41",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ímã",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "lapis"
+     },
+     {
+      "t": "fig",
+      "k": "parafuso"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "lápis",
+     "parafuso",
+     "pena"
+    ]
+   },
+   "instrucao": "O que o ímã puxa?",
+   "acerto": "Isso! O ímã puxa o parafuso.",
+   "pistas": [
+    "O ímã gosta de ferro.",
+    "Ele é de metal e tem rosca."
+   ]
+  },
+  {
+   "id": "fis.1.42",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "ordenar",
+   "titulo": "Do mais devagar ao mais rápido",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "caracol"
+     },
+     {
+      "t": "fig",
+      "k": "bicicleta"
+     },
+     {
+      "t": "fig",
+      "k": "aviao"
+     }
+    ],
+    "falas": [
+     "caracol",
+     "bicicleta",
+     "avião"
+    ],
+    "ordem": [
+     2,
+     0,
+     1
+    ]
+   },
+   "instrucao": "Coloque em ordem: do mais devagar ao mais rápido.",
+   "acerto": "Isso! Caracol, bicicleta e avião.",
+   "pistas": [
+    "Comece pelo mais lento.",
+    "Comece pelo caracol."
+   ]
+  },
+  {
+   "id": "fis.1.43",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Olhar de perto",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "lupa"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "lupa",
+     "pena",
+     "bola"
+    ]
+   },
+   "instrucao": "O que deixa as coisas parecerem maiores?",
+   "acerto": "Isso! A lupa aumenta o que olhamos.",
+   "pistas": [
+    "Pense no que os cientistas usam.",
+    "Ela tem um vidro redondo."
+   ]
+  },
+  {
+   "id": "fis.1.44",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "classificar",
+   "titulo": "Rola ou não rola?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "bola",
+       "rotulo": "ROLA"
+      },
+      "nome": "rola"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "pacote",
+       "rotulo": "NÃO ROLA"
+      },
+      "nome": "não rola"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "tangerina"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "livro"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "roda"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "tijolo"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que rola de um lado, o que não rola do outro.",
+   "acerto": "Isso! As coisas redondas rolam.",
+   "pistas": [
+    "Coisas redondas rolam.",
+    "Coisas com cantos ficam paradas."
+   ]
+  },
+  {
+   "id": "fis.1.45",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rápido",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "caracol"
+     },
+     {
+      "t": "fig",
+      "k": "trem"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "caracol",
+     "trem"
+    ]
+   },
+   "instrucao": "Quem é mais rápido: o trem ou o caracol?",
+   "acerto": "Isso! O trem corre nos trilhos.",
+   "pistas": [
+    "Um deles tem motor.",
+    "O outro é bem lentinho."
+   ]
+  },
+  {
+   "id": "fis.1.46",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Gelado",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "fogo"
+     },
+     {
+      "t": "fig",
+      "k": "sorvete"
+     },
+     {
+      "t": "fig",
+      "k": "bebida_quente"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "fogo",
+     "sorvete",
+     "bebida quente"
+    ]
+   },
+   "instrucao": "O que é gelado?",
+   "acerto": "Isso! O sorvete é gelado.",
+   "pistas": [
+    "Pense no que a gente toma no calor.",
+    "Ele fica no congelador."
+   ]
+  },
+  {
+   "id": "fis.1.47",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "No ar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "bolhas"
+     },
+     {
+      "t": "fig",
+      "k": "pedra"
+     },
+     {
+      "t": "fig",
+      "k": "martelo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "bolhas de sabão",
+     "pedra",
+     "martelo"
+    ]
+   },
+   "instrucao": "O que flutua no ar quando sopramos?",
+   "acerto": "Isso! As bolhas de sabão flutuam.",
+   "pistas": [
+    "Pense em algo bem levinho.",
+    "A gente faz com água e sabão."
+   ]
+  },
+  {
+   "id": "fis.1.48",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Barulhinho",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "folha_seca"
+     },
+     {
+      "t": "fig",
+      "k": "trem"
+     },
+     {
+      "t": "fig",
+      "k": "tambor"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "folha seca",
+     "trem",
+     "tambor"
+    ]
+   },
+   "instrucao": "O que faz um som bem baixinho?",
+   "acerto": "Isso! A folha seca faz um barulhinho bem fraco.",
+   "pistas": [
+    "Pense no que é pequeno e leve.",
+    "Ela cai das árvores."
+   ]
+  },
+  {
+   "id": "fis.1.49",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Faz som",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "tambor"
+     },
+     {
+      "t": "fig",
+      "k": "folha"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pena",
+     "tambor",
+     "folha"
+    ]
+   },
+   "instrucao": "O que faz som quando batemos?",
+   "acerto": "Isso! O tambor faz tum, tum!",
+   "pistas": [
+    "Pense num instrumento.",
+    "A gente bate nele com as mãos."
+   ]
+  },
+  {
+   "id": "fis.1.50",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Quente",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "chaleira"
+     },
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "floco_neve"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "chaleira",
+     "gelo",
+     "floco de neve"
+    ]
+   },
+   "instrucao": "O que esquenta a água para o chá?",
+   "acerto": "Isso! A chaleira esquenta a água. Só adultos usam.",
+   "pistas": [
+    "Pense no que vai ao fogão.",
+    "Ela apita quando a água ferve."
+   ]
+  },
+  {
+   "id": "fis.1.51",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Faz som",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sino"
+     },
+     {
+      "t": "fig",
+      "k": "pedra"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sino",
+     "pedra",
+     "livro"
+    ]
+   },
+   "instrucao": "O que faz plim, plim quando balança?",
+   "acerto": "Isso! O sino toca quando balança.",
+   "pistas": [
+    "Pense no que tem badalo.",
+    "Ele toca na igreja e no Natal."
+   ]
+  },
+  {
+   "id": "fis.1.52",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "classificar",
+   "titulo": "O ímã puxa?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "ima",
+       "rotulo": "PUXA"
+      },
+      "nome": "puxa"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "pena",
+       "rotulo": "NÃO PUXA"
+      },
+      "nome": "não puxa"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "prego"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "folha"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "clipe"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "madeira"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que o ímã puxa e o que ele não puxa.",
+   "acerto": "Isso! O ímã puxa coisas de ferro.",
+   "pistas": [
+    "O ímã gosta de ferro.",
+    "Madeira e folha ele não puxa."
+   ]
+  },
+  {
+   "id": "fis.1.53",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "O vento",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "rocha"
+     },
+     {
+      "t": "fig",
+      "k": "folha_vento"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pedra grande",
+     "folha voando",
+     "tijolo"
+    ]
+   },
+   "instrucao": "O que o vento leva voando do chão?",
+   "acerto": "Isso! O vento leva as folhas.",
+   "pistas": [
+    "Pense no que é levinho.",
+    "Caem das árvores."
+   ]
+  },
+  {
+   "id": "fis.1.54",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Soprar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "flauta"
+     },
+     {
+      "t": "fig",
+      "k": "tambor"
+     },
+     {
+      "t": "fig",
+      "k": "violao"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "flauta",
+     "tambor",
+     "violão"
+    ]
+   },
+   "instrucao": "Qual instrumento a gente sopra para fazer som?",
+   "acerto": "Isso! Soprando a flauta, o ar faz som.",
+   "pistas": [
+    "Pense no ar saindo da boca.",
+    "Ela tem furinhos."
+   ]
+  },
+  {
+   "id": "fis.1.55",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Quente",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "neve"
+     },
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "floco de neve",
+     "gelo",
+     "fogo"
+    ]
+   },
+   "instrucao": "O que é bem quente? Não podemos tocar!",
+   "acerto": "Isso! O fogo é quente. Fique longe dele.",
+   "pistas": [
+    "Pense no que queima.",
+    "Ele tem chamas."
+   ]
+  },
+  {
+   "id": "fis.1.56",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Cai devagar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pedra"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "martelo"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pedra",
+     "pena",
+     "martelo"
+    ]
+   },
+   "instrucao": "O que cai devagarinho, balançando no ar?",
+   "acerto": "Isso! A pena é levinha e cai devagar.",
+   "pistas": [
+    "Pense na coisa mais levinha.",
+    "Os passarinhos têm muitas."
+   ]
+  },
+  {
+   "id": "fis.1.57",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "O que rola?",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "roda"
+     },
+     {
+      "t": "fig",
+      "k": "cadeira"
+     },
+     {
+      "t": "fig",
+      "k": "pacote"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "roda",
+     "cadeira",
+     "caixa"
+    ]
+   },
+   "instrucao": "Qual destes rola?",
+   "acerto": "Isso! A roda é redonda e rola.",
+   "pistas": [
+    "Coisas redondas rolam.",
+    "Procure a coisa redondinha."
+   ]
+  },
+  {
+   "id": "fis.1.58",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rodar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "roda_gigante"
+     },
+     {
+      "t": "fig",
+      "k": "escorregador"
+     },
+     {
+      "t": "fig",
+      "k": "treno"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "roda-gigante",
+     "escorregador",
+     "trenó"
+    ]
+   },
+   "instrucao": "Qual brinquedo gira e gira bem alto?",
+   "acerto": "Isso! A roda-gigante gira em círculo.",
+   "pistas": [
+    "Pense no parque de diversões.",
+    "Ela é uma roda bem grande."
+   ]
+  },
+  {
+   "id": "fis.1.59",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Leve",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "melancia"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "tijolo",
+     "pena",
+     "melancia"
+    ]
+   },
+   "instrucao": "Qual é o mais leve?",
+   "acerto": "Isso! A pena é levinha.",
+   "pistas": [
+    "Pense no que voa com o vento.",
+    "Os passarinhos têm muitas."
+   ]
+  },
+  {
+   "id": "fis.1.60",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Frio",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "vela"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "gelo",
+     "vela",
+     "fogo"
+    ]
+   },
+   "instrucao": "O que esfria o suco?",
+   "acerto": "Isso! O gelo deixa o suco geladinho.",
+   "pistas": [
+    "Pense no que é gelado.",
+    "É um cubinho transparente."
+   ]
+  },
+  {
+   "id": "fis.1.61",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sombra",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sol"
+     },
+     {
+      "t": "fig",
+      "k": "nuvem_chuva"
+     },
+     {
+      "t": "fig",
+      "k": "noite"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sol",
+     "nuvem de chuva",
+     "noite estrelada"
+    ]
+   },
+   "instrucao": "Em qual dia você vê bem a sua sombra no quintal?",
+   "acerto": "Isso! Com sol forte a sombra aparece bem.",
+   "pistas": [
+    "A sombra precisa de luz.",
+    "Pense no dia ensolarado."
+   ]
+  },
+  {
+   "id": "fis.1.62",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Pesado",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "formiga"
+     },
+     {
+      "t": "fig",
+      "k": "passarinho"
+     },
+     {
+      "t": "fig",
+      "k": "elefante"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "formiga",
+     "passarinho",
+     "elefante"
+    ]
+   },
+   "instrucao": "Qual é o mais pesado?",
+   "acerto": "Isso! O elefante é pesadão.",
+   "pistas": [
+    "Pense no maior bicho.",
+    "Ele tem uma tromba."
+   ]
+  },
+  {
+   "id": "fis.1.63",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Empurrar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pipa"
+     },
+     {
+      "t": "fig",
+      "k": "carrinho_compras"
+     },
+     {
+      "t": "fig",
+      "k": "ioio"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pipa",
+     "carrinho de compras",
+     "ioiô"
+    ]
+   },
+   "instrucao": "O que a gente empurra no mercado?",
+   "acerto": "Isso! Empurramos o carrinho de compras.",
+   "pistas": [
+    "Pense no que leva as compras.",
+    "Ele tem rodinhas."
+   ]
+  },
+  {
+   "id": "fis.1.64",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sobe e desce",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "ioio"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     },
+     {
+      "t": "fig",
+      "k": "pipa"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "ioiô",
+     "bola",
+     "pipa"
+    ]
+   },
+   "instrucao": "Qual brinquedo sobe e desce na linha?",
+   "acerto": "Isso! O ioiô sobe e desce.",
+   "pistas": [
+    "Ele é pequeno e redondo.",
+    "Fica preso no dedo."
+   ]
+  },
+  {
+   "id": "fis.1.65",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Frio",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "floco_neve"
+     },
+     {
+      "t": "fig",
+      "k": "sol_quente"
+     },
+     {
+      "t": "fig",
+      "k": "vela"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "floco de neve",
+     "sol",
+     "vela"
+    ]
+   },
+   "instrucao": "O que é frio?",
+   "acerto": "Isso! A neve é bem fria.",
+   "pistas": [
+    "Pense no inverno.",
+    "Ele cai do céu branquinho."
+   ]
+  },
+  {
+   "id": "fis.1.66",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ímã",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "ima"
+     },
+     {
+      "t": "fig",
+      "k": "prego"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "ímã",
+     "tachinha",
+     "pena"
+    ]
+   },
+   "instrucao": "Qual destes é o ímã?",
+   "acerto": "Isso! O ímã puxa as coisas de ferro.",
+   "pistas": [
+    "Ele tem forma de U.",
+    "É vermelho com pontas cinza."
+   ]
+  },
+  {
+   "id": "fis.1.67",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Barulho alto",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "borboleta"
+     },
+     {
+      "t": "fig",
+      "k": "aviao"
+     },
+     {
+      "t": "fig",
+      "k": "folha_seca"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "borboleta",
+     "avião",
+     "folha seca"
+    ]
+   },
+   "instrucao": "O que faz um barulho bem alto?",
+   "acerto": "Isso! O avião faz um barulhão.",
+   "pistas": [
+    "Pense em algo bem grande.",
+    "Ele voa com motor."
+   ]
+  },
+  {
+   "id": "fis.1.68",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Brilho da noite",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "estrela"
+     },
+     {
+      "t": "fig",
+      "k": "sol"
+     },
+     {
+      "t": "fig",
+      "k": "arco_iris"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "estrela",
+     "sol",
+     "arco-íris"
+    ]
+   },
+   "instrucao": "O que brilha no céu à noite?",
+   "acerto": "Isso! As estrelas brilham à noite.",
+   "pistas": [
+    "Pense na noite.",
+    "São muitas e pequeninas."
+   ]
+  },
+  {
+   "id": "fis.1.69",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Luz no escuro",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "livro"
+     },
+     {
+      "t": "fig",
+      "k": "lanterna"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "livro",
+     "lanterna",
+     "bola"
+    ]
+   },
+   "instrucao": "O que dá luz no escuro?",
+   "acerto": "Isso! A lanterna acende e ilumina.",
+   "pistas": [
+    "Procure o que acende.",
+    "Ele tem uma lâmpada na ponta."
+   ]
+  },
+  {
+   "id": "fis.1.70",
+   "materia": "fisica",
+   "nivel": 1,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Cai depressa",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "pedra"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pena",
+     "pedra"
+    ]
+   },
+   "instrucao": "O que cai mais depressa: a pena ou a pedra?",
+   "acerto": "Isso! A pedra cai depressa.",
+   "pistas": [
+    "Uma delas é bem levinha.",
+    "A outra é dura e pesada."
+   ]
+  },
+  {
+   "id": "fis.2.01",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "ordenar",
+   "titulo": "Do mais frio ao mais quente",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "copo_leite"
+     },
+     {
+      "t": "fig",
+      "k": "bebida_quente"
+     }
+    ],
+    "falas": [
+     "gelo",
+     "copo de leite",
+     "bebida quente"
+    ],
+    "ordem": [
+     1,
+     2,
+     0
+    ]
+   },
+   "instrucao": "Coloque em ordem: do mais frio ao mais quente.",
+   "acerto": "Isso! Gelo, leite e bebida quente.",
+   "pistas": [
+    "Comece pelo mais gelado.",
+    "Comece pelo gelo."
+   ]
+  },
+  {
+   "id": "fis.2.02",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "classificar",
+   "titulo": "Empurrar ou puxar?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "carrinho_compras",
+       "rotulo": "EMPURRA"
+      },
+      "nome": "empurra"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "pipa",
+       "rotulo": "PUXA"
+      },
+      "nome": "puxa"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "boliche"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "carretel"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "bola"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "ioio"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que a gente empurra e o que a gente puxa.",
+   "acerto": "Isso! Empurramos a bola e puxamos a linha.",
+   "pistas": [
+    "A bola a gente empurra com o pé ou a mão.",
+    "A linha a gente puxa."
+   ]
+  },
+  {
+   "id": "fis.2.03",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "classificar",
+   "titulo": "Tem rodas?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "roda",
+       "rotulo": "COM RODAS"
+      },
+      "nome": "com rodas"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "treno",
+       "rotulo": "SEM RODAS"
+      },
+      "nome": "sem rodas"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "carro"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "bicicleta"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "patins"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "barco"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "canoa"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "patins_gelo"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que anda com rodas e o que anda sem rodas.",
+   "acerto": "Isso! Carro, bicicleta e patins têm rodas.",
+   "pistas": [
+    "Olhe embaixo de cada um.",
+    "Barcos andam na água sem rodas."
+   ]
+  },
+  {
+   "id": "fis.2.04",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Energia do sol",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sol"
+     },
+     {
+      "t": "fig",
+      "k": "lua"
+     },
+     {
+      "t": "fig",
+      "k": "nuvem"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sol",
+     "lua",
+     "nuvem"
+    ]
+   },
+   "instrucao": "O que nos dá luz e calor todos os dias?",
+   "acerto": "Isso! O Sol nos dá luz e calor.",
+   "pistas": [
+    "Ele aparece de dia.",
+    "É uma estrela."
+   ]
+  },
+  {
+   "id": "fis.2.05",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "A balança",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "balanca"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pedra"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pedra",
+     "pena"
+    ]
+   },
+   "instrucao": "Qual lado da balança sobe: pena ou pedra?",
+   "acerto": "Isso! A pena é leve e o lado dela sobe.",
+   "pistas": [
+    "O mais leve sobe.",
+    "Pense no que voa com o vento."
+   ]
+  },
+  {
+   "id": "fis.2.06",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Quente",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "gelo",
+     "fogo"
+    ]
+   },
+   "instrucao": "O que é mais quente: o fogo ou o gelo?",
+   "acerto": "Isso! O fogo é quente. Cuidado!",
+   "pistas": [
+    "Um deles queima.",
+    "O outro é gelado."
+   ]
+  },
+  {
+   "id": "fis.2.07",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "classificar",
+   "titulo": "Faz barulho?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "som_alto",
+       "rotulo": "BARULHO"
+      },
+      "nome": "barulho"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "som_fraco",
+       "rotulo": "SILÊNCIO"
+      },
+      "nome": "silêncio"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "aviao"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "trem"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "tambor"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "pena"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "borboleta"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "folha"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que faz barulho alto e o que é silencioso.",
+   "acerto": "Isso! Avião, trem e tambor fazem barulho.",
+   "pistas": [
+    "Pense no barulho de cada um.",
+    "Pena, borboleta e folha são quietinhas."
+   ]
+  },
+  {
+   "id": "fis.2.08",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Medir o peso",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "regua"
+     },
+     {
+      "t": "fig",
+      "k": "balanca"
+     },
+     {
+      "t": "fig",
+      "k": "relogio_pulso"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "régua",
+     "balança",
+     "relógio"
+    ]
+   },
+   "instrucao": "O que usamos para medir o peso?",
+   "acerto": "Isso! A balança mede o peso.",
+   "pistas": [
+    "Pense no mercado.",
+    "Ela tem dois pratinhos."
+   ]
+  },
+  {
+   "id": "fis.2.09",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Proteger os olhos",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "oculos_sol"
+     },
+     {
+      "t": "fig",
+      "k": "lupa"
+     },
+     {
+      "t": "fig",
+      "k": "lanterna"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "óculos de sol",
+     "lupa",
+     "lanterna"
+    ]
+   },
+   "instrucao": "O que protege os olhos da luz forte do sol?",
+   "acerto": "Isso! Os óculos de sol protegem os olhos.",
+   "pistas": [
+    "Pense no que usamos na praia.",
+    "Tem lentes escuras."
+   ]
+  },
+  {
+   "id": "fis.2.10",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Escorregar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "gelo"
+     },
+     {
+      "t": "fig",
+      "k": "praia"
+     },
+     {
+      "t": "fig",
+      "k": "parque"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "gelo",
+     "praia",
+     "parque"
+    ]
+   },
+   "instrucao": "Onde é mais fácil escorregar?",
+   "acerto": "Isso! O gelo é liso e escorregadio.",
+   "pistas": [
+    "Pense no que é liso e gelado.",
+    "Os patins de gelo andam nele."
+   ]
+  },
+  {
+   "id": "fis.2.11",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Devagar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pedra"
+     },
+     {
+      "t": "fig",
+      "k": "folha_vento"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pedra",
+     "folha voando"
+    ]
+   },
+   "instrucao": "Qual cai mais devagar: a folha ou a pedra?",
+   "acerto": "Isso! O ar segura a folha e ela cai devagar.",
+   "pistas": [
+    "Pense no que balança no ar.",
+    "Ela cai da árvore."
+   ]
+  },
+  {
+   "id": "fis.2.12",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sobe e desce",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ioio"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "A TERRA PUXA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "O VENTO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "a terra puxa",
+     "o vento"
+    ]
+   },
+   "instrucao": "O que faz o ioiô descer?",
+   "acerto": "Isso! A Terra puxa tudo para baixo.",
+   "pistas": [
+    "Tudo cai para baixo.",
+    "É a força que puxa para o chão."
+   ]
+  },
+  {
+   "id": "fis.2.13",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "O vento",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "veleiro"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "vento"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     },
+     {
+      "t": "fig",
+      "k": "gelo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "vento",
+     "fogo",
+     "gelo"
+    ]
+   },
+   "instrucao": "O que faz o barco a vela andar?",
+   "acerto": "Isso! O vento empurra a vela.",
+   "pistas": [
+    "Pense no que sopra.",
+    "Não dá para ver, mas dá para sentir."
+   ]
+  },
+  {
+   "id": "fis.2.14",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sem vento",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "pipa"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "NÃO SOBE",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "SOBE MAIS",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "não sobe",
+     "sobe mais"
+    ]
+   },
+   "instrucao": "Num dia sem vento, a pipa…",
+   "acerto": "Isso! A pipa precisa do vento para subir.",
+   "pistas": [
+    "O que empurra a pipa?",
+    "Sem vento, sem empurrão."
+   ]
+  },
+  {
+   "id": "fis.2.15",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Liga e desliga",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "lanterna"
+     },
+     {
+      "t": "fig",
+      "k": "tambor"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "lanterna",
+     "tambor",
+     "livro"
+    ]
+   },
+   "instrucao": "O que precisa de pilha para funcionar?",
+   "acerto": "Isso! A lanterna usa pilha.",
+   "pistas": [
+    "Pense no que acende.",
+    "Ela ilumina no escuro."
+   ]
+  },
+  {
+   "id": "fis.2.16",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Para o gelo",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "patins_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "guarda_chuva"
+     },
+     {
+      "t": "fig",
+      "k": "oculos_sol"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "patins de gelo",
+     "guarda-chuva",
+     "óculos de sol"
+    ]
+   },
+   "instrucao": "O que usamos para deslizar no gelo?",
+   "acerto": "Isso! Os patins de gelo deslizam.",
+   "pistas": [
+    "Pense num calçado especial.",
+    "Tem uma lâmina embaixo."
+   ]
+  },
+  {
+   "id": "fis.2.17",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Medir o tamanho",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "regua"
+     },
+     {
+      "t": "fig",
+      "k": "termometro"
+     },
+     {
+      "t": "fig",
+      "k": "balanca"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "régua",
+     "termômetro",
+     "balança"
+    ]
+   },
+   "instrucao": "O que usamos para medir o tamanho do lápis?",
+   "acerto": "Isso! A régua mede o comprimento.",
+   "pistas": [
+    "Pense no estojo da escola.",
+    "Ela tem números e risquinhos."
+   ]
+  },
+  {
+   "id": "fis.2.18",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "ordenar",
+   "titulo": "Gelo, água e vapor",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "gota"
+     },
+     {
+      "t": "fig",
+      "k": "chaleira"
+     }
+    ],
+    "falas": [
+     "gelo",
+     "gota de água",
+     "chaleira"
+    ],
+    "ordem": [
+     2,
+     0,
+     1
+    ]
+   },
+   "instrucao": "Coloque em ordem: o gelo esquenta, vira água e depois vapor.",
+   "acerto": "Isso! Gelo, água e vapor da chaleira.",
+   "pistas": [
+    "Comece pelo mais gelado.",
+    "Comece pelo gelo."
+   ]
+  },
+  {
+   "id": "fis.2.19",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Refletir",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "espelho"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "espelho",
+     "tijolo",
+     "livro"
+    ]
+   },
+   "instrucao": "O que reflete a sua imagem?",
+   "acerto": "Isso! O espelho reflete a luz e mostra você.",
+   "pistas": [
+    "Pense no banheiro.",
+    "Ele é lisinho e brilhante."
+   ]
+  },
+  {
+   "id": "fis.2.20",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 2,
+   "mecanica": "classificar",
+   "titulo": "Pesado ou leve?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "tijolo",
+       "rotulo": "PESADO"
+      },
+      "nome": "pesado"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "pena",
+       "rotulo": "LEVE"
+      },
+      "nome": "leve"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "elefante"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "folha"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "melancia"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "papel"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "rocha"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "bolhas"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que é pesado e o que é leve.",
+   "acerto": "Isso! Você separou o pesado do leve.",
+   "pistas": [
+    "Pense se dá para levantar com um dedo.",
+    "Folha, papel e bolhas são leves."
+   ]
+  },
+  {
+   "id": "fis.2.21",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Mais longe",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bola"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "FORTE",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "FRACO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "forte",
+     "fraco"
+    ]
+   },
+   "instrucao": "Para a bola ir bem longe, o chute deve ser…",
+   "acerto": "Isso! Um empurrão forte leva a bola longe.",
+   "pistas": [
+    "Quanto mais força, mais longe.",
+    "Pense num chute bem dado."
+   ]
+  },
+  {
+   "id": "fis.2.22",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Paraquedas",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "paraquedas"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "SEGURA O AR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "É PESADO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "segura o ar",
+     "é pesado"
+    ]
+   },
+   "instrucao": "Por que o paraquedas desce devagar?",
+   "acerto": "Isso! O pano grande segura o ar.",
+   "pistas": [
+    "Pense no pano bem aberto.",
+    "O ar empurra o pano para cima."
+   ]
+  },
+  {
+   "id": "fis.2.23",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Ver de longe",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "lanterna"
+     },
+     {
+      "t": "fig",
+      "k": "oculos_sol"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "lanterna",
+     "óculos de sol",
+     "livro"
+    ]
+   },
+   "instrucao": "Na sala escura, o que ajuda a enxergar?",
+   "acerto": "Isso! A lanterna ilumina o escuro.",
+   "pistas": [
+    "Precisa de luz.",
+    "Procure o que acende."
+   ]
+  },
+  {
+   "id": "fis.2.24",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Olhar de perto",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "lupa"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "MAIOR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "MENOR",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "maior",
+     "menor"
+    ]
+   },
+   "instrucao": "A lupa deixa a formiga parecer…",
+   "acerto": "Isso! A lupa aumenta o que olhamos.",
+   "pistas": [
+    "Para que serve a lupa?",
+    "Ela ajuda a ver detalhes."
+   ]
+  },
+  {
+   "id": "fis.2.25",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "ordenar",
+   "titulo": "Do mais leve ao mais pesado",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "maca"
+     },
+     {
+      "t": "fig",
+      "k": "melancia"
+     },
+     {
+      "t": "fig",
+      "k": "elefante"
+     }
+    ],
+    "falas": [
+     "pena",
+     "maçã",
+     "melancia",
+     "elefante"
+    ],
+    "ordem": [
+     3,
+     1,
+     0,
+     2
+    ]
+   },
+   "instrucao": "Coloque em ordem: do mais leve ao mais pesado.",
+   "acerto": "Isso! Pena, maçã, melancia e elefante.",
+   "pistas": [
+    "Comece pelo mais levinho.",
+    "Comece pela pena."
+   ]
+  },
+  {
+   "id": "fis.2.26",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "classificar",
+   "titulo": "Dá luz?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "lampada",
+       "rotulo": "DÁ LUZ"
+      },
+      "nome": "dá luz"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "livro",
+       "rotulo": "NÃO DÁ"
+      },
+      "nome": "não dá luz"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "sol"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "vela"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "lanterna"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "pedra"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "cadeira"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "bola"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que dá luz e o que não dá.",
+   "acerto": "Isso! Sol, vela e lanterna dão luz.",
+   "pistas": [
+    "O que acende ou brilha?",
+    "Pedra, cadeira e bola não brilham."
+   ]
+  },
+  {
+   "id": "fis.2.27",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Na neve",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "treno"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "neve"
+     },
+     {
+      "t": "fig",
+      "k": "deserto"
+     },
+     {
+      "t": "fig",
+      "k": "rocha"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "floco de neve",
+     "deserto",
+     "pedra grande"
+    ]
+   },
+   "instrucao": "O trenó desliza bem na…",
+   "acerto": "Isso! A neve é lisinha e o trenó desliza.",
+   "pistas": [
+    "Pense em lugar bem frio.",
+    "É branquinha."
+   ]
+  },
+  {
+   "id": "fis.2.28",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "No congelador",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     },
+     {
+      "t": "fig",
+      "k": "chaleira"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "gelo",
+     "fogo",
+     "chaleira"
+    ]
+   },
+   "instrucao": "A água no congelador vira…",
+   "acerto": "Isso! A água congela e vira gelo.",
+   "pistas": [
+    "O congelador é bem frio.",
+    "Fica duro e gelado."
+   ]
+  },
+  {
+   "id": "fis.2.29",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Eco",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "montanha"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ECO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "VENTO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "eco",
+     "vento"
+    ]
+   },
+   "instrucao": "Na montanha, gritamos e o som volta. Isso é o…",
+   "acerto": "Isso! O som bate na montanha e volta: é o eco.",
+   "pistas": [
+    "O som volta para nós.",
+    "Começa com a letra E."
+   ]
+  },
+  {
+   "id": "fis.2.30",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Medir a febre",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "relogio_pulso"
+     },
+     {
+      "t": "fig",
+      "k": "termometro"
+     },
+     {
+      "t": "fig",
+      "k": "regua"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "relógio",
+     "termômetro",
+     "régua"
+    ]
+   },
+   "instrucao": "O que usamos para saber se temos febre?",
+   "acerto": "Isso! O termômetro mede se está quente.",
+   "pistas": [
+    "Pense no que fica debaixo do braço.",
+    "Ele mede a temperatura."
+   ]
+  },
+  {
+   "id": "fis.2.31",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Medir o tempo",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "relogio_pulso"
+     },
+     {
+      "t": "fig",
+      "k": "balanca"
+     },
+     {
+      "t": "fig",
+      "k": "regua"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "relógio",
+     "balança",
+     "régua"
+    ]
+   },
+   "instrucao": "O que usamos para ver as horas?",
+   "acerto": "Isso! O relógio mede o tempo.",
+   "pistas": [
+    "Pense no que fica no pulso.",
+    "Ele tem ponteiros."
+   ]
+  },
+  {
+   "id": "fis.2.32",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Gira",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pipa"
+     },
+     {
+      "t": "fig",
+      "k": "roda_gigante"
+     },
+     {
+      "t": "fig",
+      "k": "folha_vento"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "pipa",
+     "roda-gigante",
+     "folha voando"
+    ]
+   },
+   "instrucao": "O que gira com o vento?",
+   "acerto": "Isso! O vento faz a folha girar e voar.",
+   "pistas": [
+    "Pense no que o vento leva.",
+    "É levinha e vem da árvore."
+   ]
+  },
+  {
+   "id": "fis.2.33",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Ver de perto",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "lupa"
+     },
+     {
+      "t": "fig",
+      "k": "espelho"
+     },
+     {
+      "t": "fig",
+      "k": "lanterna"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "lupa",
+     "espelho",
+     "lanterna"
+    ]
+   },
+   "instrucao": "Para ver os detalhes da joaninha, usamos a…",
+   "acerto": "Isso! A lupa aumenta a joaninha.",
+   "pistas": [
+    "Pense no que aumenta.",
+    "Ela tem uma lente redonda."
+   ]
+  },
+  {
+   "id": "fis.2.34",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Para cima",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bola"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "VOLTA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "FICA LÁ",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "volta",
+     "fica lá"
+    ]
+   },
+   "instrucao": "Quando você joga a bola para cima, ela…",
+   "acerto": "Isso! A bola sempre volta para baixo.",
+   "pistas": [
+    "Tudo que sobe…",
+    "…desce de novo."
+   ]
+  },
+  {
+   "id": "fis.2.35",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rodas",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "roda"
+     },
+     {
+      "t": "fig",
+      "k": "pacote"
+     },
+     {
+      "t": "fig",
+      "k": "escada"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "roda",
+     "caixa",
+     "escada"
+    ]
+   },
+   "instrucao": "Qual invenção ajuda as coisas a rolarem?",
+   "acerto": "Isso! A roda ajuda a carregar coisas.",
+   "pistas": [
+    "Ela é redonda.",
+    "Carros e bicicletas têm."
+   ]
+  },
+  {
+   "id": "fis.2.36",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sombra",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "LUZ",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "ÁGUA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "luz",
+     "água"
+    ]
+   },
+   "instrucao": "A sombra aparece quando algo tapa a…",
+   "acerto": "Isso! A sombra é onde a luz não chega.",
+   "pistas": [
+    "Pense no sol.",
+    "A sombra é escurinha."
+   ]
+  },
+  {
+   "id": "fis.2.37",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "classificar",
+   "titulo": "O ímã puxa?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "ima",
+       "rotulo": "PUXA"
+      },
+      "nome": "puxa"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "papel",
+       "rotulo": "NÃO PUXA"
+      },
+      "nome": "não puxa"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "prego"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "pena"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "clipe"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "madeira"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "parafuso"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "lapis"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que o ímã puxa e o que ele não puxa.",
+   "acerto": "Isso! O ímã puxa coisas de ferro.",
+   "pistas": [
+    "O ímã gosta de ferro.",
+    "Madeira, pena e lápis ele não puxa."
+   ]
+  },
+  {
+   "id": "fis.2.38",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Derreteu",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "sorvete"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sol_quente"
+     },
+     {
+      "t": "fig",
+      "k": "floco_neve"
+     },
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sol",
+     "floco de neve",
+     "gelo"
+    ]
+   },
+   "instrucao": "O sorvete derreteu porque estava no…",
+   "acerto": "Isso! O calor do sol derrete o sorvete.",
+   "pistas": [
+    "O que esquenta?",
+    "Pense no dia quente."
+   ]
+  },
+  {
+   "id": "fis.2.39",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sombra grande",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "elefante"
+     },
+     {
+      "t": "fig",
+      "k": "formiga"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "elefante",
+     "formiga"
+    ]
+   },
+   "instrucao": "Qual faz a sombra maior?",
+   "acerto": "Isso! Coisas maiores fazem sombras maiores.",
+   "pistas": [
+    "Qual é maior?",
+    "A sombra tem a forma da coisa."
+   ]
+  },
+  {
+   "id": "fis.2.40",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Derrubar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "boliche"
+     },
+     {
+      "t": "fig",
+      "k": "pipa"
+     },
+     {
+      "t": "fig",
+      "k": "treno"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "boliche",
+     "pipa",
+     "trenó"
+    ]
+   },
+   "instrucao": "Em qual jogo a bola rola para derrubar os pinos?",
+   "acerto": "Isso! No boliche a bola empurra os pinos.",
+   "pistas": [
+    "Pense nos pinos brancos.",
+    "A bola rola no chão."
+   ]
+  },
+  {
+   "id": "fis.2.41",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rebater",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bola_tenis"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "VOLTA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "SOME",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "volta",
+     "some"
+    ]
+   },
+   "instrucao": "A raquete bate na bola e ela…",
+   "acerto": "Isso! A raquete empurra a bola de volta.",
+   "pistas": [
+    "A bola muda de caminho.",
+    "Ela vai para o outro lado."
+   ]
+  },
+  {
+   "id": "fis.2.42",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Esfriar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "vela"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "gelo",
+     "vela",
+     "fogo"
+    ]
+   },
+   "instrucao": "Para o leite quente esfriar mais rápido, colocamos…",
+   "acerto": "Isso! O gelo tira o calor do leite.",
+   "pistas": [
+    "O que é gelado?",
+    "Um cubinho bem frio."
+   ]
+  },
+  {
+   "id": "fis.2.43",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Que material?",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "FERRO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "MADEIRA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "PAPEL",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "ferro",
+     "madeira",
+     "papel"
+    ]
+   },
+   "instrucao": "O ímã puxa coisas feitas de…",
+   "acerto": "Isso! O ímã puxa o ferro.",
+   "pistas": [
+    "Pense no prego.",
+    "É um metal."
+   ]
+  },
+  {
+   "id": "fis.2.44",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Mais alto",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "som_alto"
+     },
+     {
+      "t": "fig",
+      "k": "som_fraco"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "som alto",
+     "som baixinho"
+    ]
+   },
+   "instrucao": "Qual faz um som mais alto?",
+   "acerto": "Isso! Esse alto-falante está com som alto.",
+   "pistas": [
+    "Olhe as ondinhas de som.",
+    "O que tem mais ondinhas?"
+   ]
+  },
+  {
+   "id": "fis.2.45",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rolar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pacote"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "caixa",
+     "bola"
+    ]
+   },
+   "instrucao": "Qual rola mais fácil: a bola ou a caixa?",
+   "acerto": "Isso! A bola é redonda e rola fácil.",
+   "pistas": [
+    "Pense na forma.",
+    "O que é redondo?"
+   ]
+  },
+  {
+   "id": "fis.2.46",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "classificar",
+   "titulo": "Derrete no calor?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "sol_quente",
+       "rotulo": "DERRETE"
+      },
+      "nome": "derrete"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "rocha",
+       "rotulo": "NÃO DERRETE"
+      },
+      "nome": "não derrete"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "sorvete"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "cubo_gelo"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "manteiga"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "tijolo"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "livro"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "colher"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que derrete no calor e o que não derrete.",
+   "acerto": "Isso! Sorvete, gelo e manteiga derretem.",
+   "pistas": [
+    "Pense no que fica mole no calor.",
+    "Tijolo, livro e colher não derretem no sol."
+   ]
+  },
+  {
+   "id": "fis.2.47",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Girar",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bicicleta"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "GIRAM",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "DERRETEM",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "giram",
+     "derretem"
+    ]
+   },
+   "instrucao": "Quando pedalamos, as rodas da bicicleta…",
+   "acerto": "Isso! As rodas giram e a bicicleta anda.",
+   "pistas": [
+    "Pense em pedalar.",
+    "As rodas rodam."
+   ]
+  },
+  {
+   "id": "fis.2.48",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Areia que cai",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "ampulheta"
+     },
+     {
+      "t": "fig",
+      "k": "termometro"
+     },
+     {
+      "t": "fig",
+      "k": "balanca"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "ampulheta",
+     "termômetro",
+     "balança"
+    ]
+   },
+   "instrucao": "O que mede o tempo com areia caindo?",
+   "acerto": "Isso! Na ampulheta a areia cai devagar.",
+   "pistas": [
+    "A areia cai de cima para baixo.",
+    "Ela parece dois potes juntos."
+   ]
+  },
+  {
+   "id": "fis.2.49",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "No ar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "bolhas"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "rocha"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "bolhas de sabão",
+     "tijolo",
+     "pedra grande"
+    ]
+   },
+   "instrucao": "O que fica voando no ar por um tempinho?",
+   "acerto": "Isso! As bolhas flutuam e depois estouram.",
+   "pistas": [
+    "Pense em algo bem leve.",
+    "A gente faz soprando."
+   ]
+  },
+  {
+   "id": "fis.2.50",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Mais fácil",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "carrinho_compras"
+     },
+     {
+      "t": "fig",
+      "k": "pipa"
+     },
+     {
+      "t": "fig",
+      "k": "bolhas"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "carrinho de compras",
+     "pipa",
+     "bolhas de sabão"
+    ]
+   },
+   "instrucao": "Para levar uma caixa pesada, é mais fácil usar…",
+   "acerto": "Isso! As rodinhas do carrinho ajudam.",
+   "pistas": [
+    "Pense no que tem rodinhas.",
+    "Ele leva as compras."
+   ]
+  },
+  {
+   "id": "fis.2.51",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Barulhinho",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "trem"
+     },
+     {
+      "t": "fig",
+      "k": "tambor"
+     },
+     {
+      "t": "fig",
+      "k": "folha_seca"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "trem",
+     "tambor",
+     "folha seca"
+    ]
+   },
+   "instrucao": "Qual faz o som mais baixinho?",
+   "acerto": "Isso! A folha seca faz um barulhinho fraco.",
+   "pistas": [
+    "Pense no que é pequeno e leve.",
+    "Ela cai das árvores."
+   ]
+  },
+  {
+   "id": "fis.2.52",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "A balança",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "balanca"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "melancia"
+     },
+     {
+      "t": "fig",
+      "k": "uva"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "melancia",
+     "uva"
+    ]
+   },
+   "instrucao": "Na balança, o lado mais pesado desce. Qual lado desce: melancia ou uva?",
+   "acerto": "Isso! A melancia é mais pesada e desce.",
+   "pistas": [
+    "Qual é maior e mais pesada?",
+    "A fruta grande e verde."
+   ]
+  },
+  {
+   "id": "fis.2.53",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rápido",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "veleiro"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "vento"
+     },
+     {
+      "t": "fig",
+      "k": "sol"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "vento",
+     "sol"
+    ]
+   },
+   "instrucao": "Em qual dia o barco a vela anda mais rápido?",
+   "acerto": "Isso! Com mais vento, o barco anda mais rápido.",
+   "pistas": [
+    "O que empurra a vela?",
+    "Pense no vento."
+   ]
+  },
+  {
+   "id": "fis.2.54",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Mãos quentes",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "luva"
+     },
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "sorvete"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "luva",
+     "gelo",
+     "sorvete"
+    ]
+   },
+   "instrucao": "O que ajuda a manter as mãos quentinhas no frio?",
+   "acerto": "Isso! A luva guarda o calor das mãos.",
+   "pistas": [
+    "Pense no que vestimos nas mãos.",
+    "Tem cinco dedinhos."
+   ]
+  },
+  {
+   "id": "fis.2.55",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "A luz passa",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "janela"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "madeira"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "janela",
+     "tijolo",
+     "madeira"
+    ]
+   },
+   "instrucao": "Por onde a luz do sol entra na casa?",
+   "acerto": "Isso! A luz passa pelo vidro da janela.",
+   "pistas": [
+    "Pense em algo de vidro.",
+    "Dá para ver lá fora."
+   ]
+  },
+  {
+   "id": "fis.2.56",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ímã",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "prego"
+     },
+     {
+      "t": "fig",
+      "k": "clipe"
+     },
+     {
+      "t": "fig",
+      "k": "folha"
+     }
+    ],
+    "resposta": 2,
+    "falas": [
+     "tachinha",
+     "clipe",
+     "folha"
+    ]
+   },
+   "instrucao": "O que o ímã NÃO puxa?",
+   "acerto": "Isso! O ímã não puxa a folha.",
+   "pistas": [
+    "Ele só puxa ferro.",
+    "Procure o que vem da árvore."
+   ]
+  },
+  {
+   "id": "fis.2.57",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Subir",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "elevador"
+     },
+     {
+      "t": "fig",
+      "k": "escada"
+     },
+     {
+      "t": "fig",
+      "k": "escorregador"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "elevador",
+     "escada",
+     "escorregador"
+    ]
+   },
+   "instrucao": "O que leva a gente para cima no prédio sem subir degraus?",
+   "acerto": "Isso! O elevador é uma máquina que levanta.",
+   "pistas": [
+    "Pense numa caixinha com porta.",
+    "Tem botões com números."
+   ]
+  },
+  {
+   "id": "fis.2.58",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Neve",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "boneco_neve"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ESQUENTA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "ESFRIA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "esquenta",
+     "esfria"
+    ]
+   },
+   "instrucao": "O boneco de neve derrete quando…",
+   "acerto": "Isso! Com calor a neve vira água.",
+   "pistas": [
+    "Pense no sol forte.",
+    "O calor derrete."
+   ]
+  },
+  {
+   "id": "fis.2.59",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Energia",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pilha"
+     },
+     {
+      "t": "fig",
+      "k": "folha"
+     },
+     {
+      "t": "fig",
+      "k": "agua_garrafa"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "pilha",
+     "folha",
+     "água"
+    ]
+   },
+   "instrucao": "O que dá energia para o carrinho de controle remoto?",
+   "acerto": "Isso! A pilha guarda energia.",
+   "pistas": [
+    "Pense no que vai dentro do brinquedo.",
+    "Tem um lado + e outro -."
+   ]
+  },
+  {
+   "id": "fis.2.60",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Secar",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "sol"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ESQUENTA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "ESFRIA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "esquenta",
+     "esfria"
+    ]
+   },
+   "instrucao": "O sol seca a roupa no varal porque…",
+   "acerto": "Isso! O calor do sol seca a água da roupa.",
+   "pistas": [
+    "O sol é quente.",
+    "O calor seca."
+   ]
+  },
+  {
+   "id": "fis.2.61",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ímã",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "parafuso"
+     },
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "prego"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "parafuso",
+     "pena",
+     "tachinha"
+    ]
+   },
+   "instrucao": "O que o ímã NÃO puxa?",
+   "acerto": "Isso! A pena não é de ferro.",
+   "pistas": [
+    "Ele só puxa ferro.",
+    "Procure o que vem do passarinho."
+   ]
+  },
+  {
+   "id": "fis.2.62",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Ver através",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "xicara"
+     },
+     {
+      "t": "fig",
+      "k": "copo_vidro"
+     },
+     {
+      "t": "fig",
+      "k": "madeira"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "xícara",
+     "copo de vidro",
+     "madeira"
+    ]
+   },
+   "instrucao": "Através de qual destes dá para ver?",
+   "acerto": "Isso! O copo de vidro é transparente.",
+   "pistas": [
+    "Pense no que é transparente.",
+    "É de vidro."
+   ]
+  },
+  {
+   "id": "fis.2.63",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "A balança",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "balanca"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pena",
+     "tijolo"
+    ]
+   },
+   "instrucao": "Qual lado da balança desce: tijolo ou pena?",
+   "acerto": "Isso! O tijolo é pesado e desce.",
+   "pistas": [
+    "O mais pesado desce.",
+    "A pena é levinha."
+   ]
+  },
+  {
+   "id": "fis.2.64",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Faz som",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "violao"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "som_alto"
+     },
+     {
+      "t": "fig",
+      "k": "lampada"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "som alto",
+     "lâmpada",
+     "fogo"
+    ]
+   },
+   "instrucao": "Quando a corda do violão vibra, ela faz…",
+   "acerto": "Isso! A corda vibra e faz som.",
+   "pistas": [
+    "O violão é um instrumento.",
+    "Procure o alto-falante."
+   ]
+  },
+  {
+   "id": "fis.2.65",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Mais leve",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "melancia"
+     },
+     {
+      "t": "fig",
+      "k": "maca"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "melancia",
+     "maçã"
+    ]
+   },
+   "instrucao": "Qual é mais leve: a maçã ou a melancia?",
+   "acerto": "Isso! A maçã é bem mais leve.",
+   "pistas": [
+    "Qual é menor?",
+    "Cabe na mão."
+   ]
+  },
+  {
+   "id": "fis.2.66",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Subir",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "escada"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     },
+     {
+      "t": "fig",
+      "k": "roda"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "escada",
+     "bola",
+     "roda"
+    ]
+   },
+   "instrucao": "O que usamos para subir bem alto, degrau por degrau?",
+   "acerto": "Isso! A escada ajuda a subir.",
+   "pistas": [
+    "Ela tem degraus.",
+    "É comprida e fica encostada."
+   ]
+  },
+  {
+   "id": "fis.2.67",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Duro e macio",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "cama"
+     },
+     {
+      "t": "fig",
+      "k": "rocha"
+     },
+     {
+      "t": "fig",
+      "k": "tijolo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "cama",
+     "pedra grande",
+     "tijolo"
+    ]
+   },
+   "instrucao": "Onde é mais macio para cair?",
+   "acerto": "Isso! A cama é fofinha.",
+   "pistas": [
+    "Pense no que é fofinho.",
+    "A gente dorme nela."
+   ]
+  },
+  {
+   "id": "fis.2.68",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Cuidado!",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tomada"
+     },
+     {
+      "t": "fig",
+      "k": "urso_pelucia"
+     },
+     {
+      "t": "fig",
+      "k": "livro"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "tomada",
+     "ursinho de pelúcia",
+     "livro"
+    ]
+   },
+   "instrucao": "Qual destes é perigoso tocar?",
+   "acerto": "Isso! Nunca mexa na tomada. Chame um adulto.",
+   "pistas": [
+    "Pense na eletricidade.",
+    "Fica na parede."
+   ]
+  },
+  {
+   "id": "fis.2.69",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rola mais",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "tijolo"
+     },
+     {
+      "t": "fig",
+      "k": "bola"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "tijolo",
+     "bola"
+    ]
+   },
+   "instrucao": "Qual rola mais longe na grama: a bola ou o tijolo?",
+   "acerto": "Isso! A bola rola; o tijolo fica parado.",
+   "pistas": [
+    "Redondo rola.",
+    "Pense no futebol."
+   ]
+  },
+  {
+   "id": "fis.2.70",
+   "materia": "fisica",
+   "nivel": 2,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Esquentar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "roupa"
+     },
+     {
+      "t": "fig",
+      "k": "sorvete"
+     },
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "roupa",
+     "sorvete",
+     "gelo"
+    ]
+   },
+   "instrucao": "O que esquenta o corpo num dia frio?",
+   "acerto": "Isso! A roupa de frio guarda o calor.",
+   "pistas": [
+    "Pense no que vestimos.",
+    "É de lã ou de pano grosso."
+   ]
+  },
+  {
+   "id": "fis.3.01",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "classificar",
+   "titulo": "Qual instrumento?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "relogio_pulso",
+       "rotulo": "TEMPO"
+      },
+      "nome": "tempo"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "balanca",
+       "rotulo": "PESO"
+      },
+      "nome": "peso"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "ampulheta"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "despertador"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "melancia"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "pacote"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que mede o tempo e o que mede o peso.",
+   "acerto": "Isso! Relógios medem o tempo; a balança pesa.",
+   "pistas": [
+    "O que tem ponteiros ou areia?",
+    "O que a gente coloca na balança?"
+   ]
+  },
+  {
+   "id": "fis.3.02",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Força",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bicicleta"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "EMPURRAM OS PEDAIS",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "FICAM PARADOS",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "empurram os pedais",
+     "ficam parados"
+    ]
+   },
+   "instrucao": "Para a bicicleta andar, os pés…",
+   "acerto": "Isso! Os pés empurram os pedais e as rodas giram.",
+   "pistas": [
+    "Pense em pedalar.",
+    "Sem empurrar, ela para."
+   ]
+  },
+  {
+   "id": "fis.3.03",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Vibrar",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "tambor"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "VIBRA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "DORME",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "vibra",
+     "dorme"
+    ]
+   },
+   "instrucao": "O som acontece quando alguma coisa…",
+   "acerto": "Isso! Tudo que faz som está vibrando, tremendo bem rápido.",
+   "pistas": [
+    "Encoste a mão na garganta e fale.",
+    "Sentiu tremer?"
+   ]
+  },
+  {
+   "id": "fis.3.04",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "ordenar",
+   "titulo": "Gelo, água e vapor",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     },
+     {
+      "t": "fig",
+      "k": "gota"
+     },
+     {
+      "t": "fig",
+      "k": "chaleira"
+     }
+    ],
+    "falas": [
+     "gelo",
+     "gota de água",
+     "chaleira"
+    ],
+    "ordem": [
+     1,
+     2,
+     0
+    ]
+   },
+   "instrucao": "Coloque em ordem o que acontece quando esquentamos o gelo.",
+   "acerto": "Isso! O gelo derrete em água e a água ferve e vira vapor.",
+   "pistas": [
+    "O gelo é sólido. Ele derrete primeiro.",
+    "Comece pelo gelo."
+   ]
+  },
+  {
+   "id": "fis.3.05",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ioiô",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ioio"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "A TERRA PUXA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "O AR PUXA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "a terra puxa",
+     "o ar puxa"
+    ]
+   },
+   "instrucao": "Quando você solta o ioiô, ele desce porque…",
+   "acerto": "Isso! A gravidade puxa o ioiô para baixo.",
+   "pistas": [
+    "É a mesma força que faz a maçã cair.",
+    "Gravidade."
+   ]
+  },
+  {
+   "id": "fis.3.06",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "A Terra gira",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "terra"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "DIA E NOITE",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "CHUVA E VENTO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "dia e noite",
+     "chuva e vento"
+    ]
+   },
+   "instrucao": "A Terra gira sem parar. Por isso temos…",
+   "acerto": "Isso! A Terra gira e cada lado recebe a luz do Sol de cada vez.",
+   "pistas": [
+    "Um lado fica claro…",
+    "…e o outro fica escuro."
+   ]
+  },
+  {
+   "id": "fis.3.07",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "classificar",
+   "titulo": "Precisa de energia elétrica?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "pilha",
+       "rotulo": "PRECISA"
+      },
+      "nome": "precisa"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "livro",
+       "rotulo": "NÃO PRECISA"
+      },
+      "nome": "não precisa"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "lanterna"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "radio"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "tambor"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "bola"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "telefone"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "violao"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que precisa de pilha ou tomada e o que não precisa.",
+   "acerto": "Isso! Lanterna, rádio e telefone usam eletricidade.",
+   "pistas": [
+    "O que liga e desliga?",
+    "Tambor, bola e violão não precisam."
+   ]
+  },
+  {
+   "id": "fis.3.08",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Congelar",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "sorvete"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "CONGELADOR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "FORNO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "congelador",
+     "forno"
+    ]
+   },
+   "instrucao": "Para fazer picolé, colocamos o suco no…",
+   "acerto": "Isso! No frio o suco congela e fica sólido.",
+   "pistas": [
+    "Picolé é gelado.",
+    "Precisa de frio."
+   ]
+  },
+  {
+   "id": "fis.3.09",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "Na sombra",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "A LUZ NÃO CHEGA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "TEM VENTO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "a luz não chega",
+     "tem vento"
+    ]
+   },
+   "instrucao": "Por que a sombra fica mais fresquinha?",
+   "acerto": "Isso! Na sombra o sol não esquenta o chão.",
+   "pistas": [
+    "A sombra é onde a luz não chega.",
+    "O sol é o que esquenta."
+   ]
+  },
+  {
+   "id": "fis.3.10",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 1,
+   "mecanica": "escolher-cartao",
+   "titulo": "A poça",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "sol_quente"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "VIRA VAPOR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "VIRA PEDRA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "vira vapor",
+     "vira pedra"
+    ]
+   },
+   "instrucao": "A poça de água some no sol porque a água…",
+   "acerto": "Isso! Com o calor, a água vira vapor e sobe para o ar.",
+   "pistas": [
+    "O calor faz a água subir…",
+    "…invisível, como vapor."
+   ]
+  },
+  {
+   "id": "fis.3.11",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Força",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "carrinho"
+     },
+     {
+      "t": "fig",
+      "k": "caminhao"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "carrinho de compras",
+     "caminhão"
+    ]
+   },
+   "instrucao": "Quem precisa de mais força para empurrar?",
+   "acerto": "Isso! Coisas mais pesadas precisam de mais força.",
+   "pistas": [
+    "Qual é mais pesado?",
+    "O maior precisa de mais força."
+   ]
+  },
+  {
+   "id": "fis.3.12",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Calor do atrito",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "mao"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "QUENTES",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "GELADAS",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "quentes",
+     "geladas"
+    ]
+   },
+   "instrucao": "Esfregue as mãos rapidinho. Elas ficam…",
+   "acerto": "Isso! Esfregar faz calor. Isso se chama atrito.",
+   "pistas": [
+    "Experimente agora!",
+    "Esfregar esquenta."
+   ]
+  },
+  {
+   "id": "fis.3.13",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "ordenar",
+   "titulo": "Do som mais baixo ao mais alto",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "folha_seca"
+     },
+     {
+      "t": "fig",
+      "k": "violao"
+     },
+     {
+      "t": "fig",
+      "k": "aviao"
+     }
+    ],
+    "falas": [
+     "folha seca",
+     "violão",
+     "avião"
+    ],
+    "ordem": [
+     2,
+     0,
+     1
+    ]
+   },
+   "instrucao": "Coloque em ordem: do som mais baixinho ao mais alto.",
+   "acerto": "Isso! Folha, violão e avião.",
+   "pistas": [
+    "Comece pelo mais quietinho.",
+    "A folha seca é a mais quieta."
+   ]
+  },
+  {
+   "id": "fis.3.14",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Segurança",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "tomada"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "CHAMAR UM ADULTO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "PEGAR NO FIO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "chamar um adulto",
+     "pegar no fio"
+    ]
+   },
+   "instrucao": "Se um fio estiver solto, o certo é…",
+   "acerto": "Isso! Eletricidade é perigosa. Sempre chame um adulto.",
+   "pistas": [
+    "Nunca toque em fios.",
+    "Quem pode ajudar?"
+   ]
+  },
+  {
+   "id": "fis.3.15",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Medir",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "termometro"
+     },
+     {
+      "t": "fig",
+      "k": "regua"
+     },
+     {
+      "t": "fig",
+      "k": "relogio_pulso"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "termômetro",
+     "régua",
+     "relógio"
+    ]
+   },
+   "instrucao": "Para saber se a água do banho está quente demais, usamos o…",
+   "acerto": "Isso! O termômetro mede a temperatura.",
+   "pistas": [
+    "Temperatura é quente ou frio.",
+    "Ele também mede febre."
+   ]
+  },
+  {
+   "id": "fis.3.16",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Longe e perto",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "sino"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "PERTO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "LONGE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "perto",
+     "longe"
+    ]
+   },
+   "instrucao": "Quem escuta o sino mais alto: quem está perto ou longe?",
+   "acerto": "Isso! Perto da coisa, o som é mais forte.",
+   "pistas": [
+    "O som enfraquece com a distância.",
+    "Pense em alguém chamando de longe."
+   ]
+  },
+  {
+   "id": "fis.3.17",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Espelho",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "espelho"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ESQUERDA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "DIREITA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "esquerda",
+     "direita"
+    ]
+   },
+   "instrucao": "Quando você levanta a mão direita no espelho, a imagem levanta a…",
+   "acerto": "Isso! No espelho os lados aparecem trocados.",
+   "pistas": [
+    "O espelho troca os lados.",
+    "Experimente em casa!"
+   ]
+  },
+  {
+   "id": "fis.3.18",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "A chuva",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "nuvem_chuva"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "PUXA AS GOTAS",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "EMPURRA AS GOTAS",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "puxa as gotas",
+     "empurra as gotas"
+    ]
+   },
+   "instrucao": "A chuva cai da nuvem porque a Terra…",
+   "acerto": "Isso! A gravidade puxa as gotas para o chão.",
+   "pistas": [
+    "É a mesma força que faz a maçã cair.",
+    "Gravidade puxa."
+   ]
+  },
+  {
+   "id": "fis.3.19",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "Elevador",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "elevador"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "CABO E MOTOR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "BALÃO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "cabo e motor",
+     "balão"
+    ]
+   },
+   "instrucao": "O elevador sobe puxado por um…",
+   "acerto": "Isso! Um motor puxa o elevador com um cabo bem forte.",
+   "pistas": [
+    "Ele é uma máquina.",
+    "Precisa de força para subir."
+   ]
+  },
+  {
+   "id": "fis.3.20",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 2,
+   "mecanica": "escolher-cartao",
+   "titulo": "A lente",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "lupa"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "AUMENTA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "APAGA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "aumenta",
+     "apaga"
+    ]
+   },
+   "instrucao": "A lupa tem uma lente que…",
+   "acerto": "Isso! A lente da lupa deixa tudo maior.",
+   "pistas": [
+    "Para que serve a lupa?",
+    "Para ver detalhes."
+   ]
+  },
+  {
+   "id": "fis.3.21",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Energia",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "lampada"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "LUZ",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "FRIO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "luz",
+     "frio"
+    ]
+   },
+   "instrucao": "O que a lâmpada faz com a eletricidade?",
+   "acerto": "Isso! A lâmpada transforma eletricidade em luz.",
+   "pistas": [
+    "Para que serve a lâmpada?",
+    "Ela ilumina."
+   ]
+  },
+  {
+   "id": "fis.3.22",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Som na água",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "baleia"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "SIM",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "NÃO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sim",
+     "não"
+    ]
+   },
+   "instrucao": "A baleia consegue ouvir sons debaixo da água?",
+   "acerto": "Isso! O som também viaja dentro da água.",
+   "pistas": [
+    "Mergulhe e escute na piscina.",
+    "O som atravessa a água."
+   ]
+  },
+  {
+   "id": "fis.3.23",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "classificar",
+   "titulo": "Luz da natureza ou feita pelas pessoas?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "sol",
+       "rotulo": "NATUREZA"
+      },
+      "nome": "natureza"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "lampada",
+       "rotulo": "PESSOAS"
+      },
+      "nome": "feita pelas pessoas"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "estrela"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "lanterna"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "vela"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "lampada"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: luz da natureza e luz feita pelas pessoas.",
+   "acerto": "Isso! Sol e estrelas são da natureza; lâmpada, lanterna e vela foram feitas por pessoas.",
+   "pistas": [
+    "Quem fez a lanterna?",
+    "O Sol e as estrelas ninguém fabricou."
+   ]
+  },
+  {
+   "id": "fis.3.24",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Esquenta mais",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "panela"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "METAL",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "MADEIRA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "metal",
+     "madeira"
+    ]
+   },
+   "instrucao": "Numa sopa quente, qual colher esquenta mais rápido?",
+   "acerto": "Isso! O metal leva o calor muito rápido. Cuidado ao pegar!",
+   "pistas": [
+    "Um material leva o calor depressa.",
+    "É o mesmo material da panela."
+   ]
+  },
+  {
+   "id": "fis.3.25",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "A Terra puxa",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "maca"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "A TERRA PUXA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "O VENTO EMPURRA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "a terra puxa",
+     "o vento empurra"
+    ]
+   },
+   "instrucao": "Por que a maçã cai da árvore?",
+   "acerto": "Isso! A Terra puxa tudo para baixo. Isso se chama gravidade.",
+   "pistas": [
+    "Tudo cai para o chão, até sem vento.",
+    "É a força da Terra."
+   ]
+  },
+  {
+   "id": "fis.3.26",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Força",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "carrinho"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ALGUÉM EMPURRA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "ESPERAMOS",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "alguém empurra",
+     "esperamos"
+    ]
+   },
+   "instrucao": "Um carrinho parado começa a andar quando…",
+   "acerto": "Isso! As coisas paradas só andam se alguém empurra ou puxa.",
+   "pistas": [
+    "Coisas paradas ficam paradas…",
+    "…até uma força agir."
+   ]
+  },
+  {
+   "id": "fis.3.27",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Tapar",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "orelha"
+     },
+     {
+      "t": "fig",
+      "k": "olhos"
+     },
+     {
+      "t": "fig",
+      "k": "nariz"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "orelha",
+     "olhos",
+     "nariz"
+    ]
+   },
+   "instrucao": "Para ouvir menos barulho, tapamos as…",
+   "acerto": "Isso! As orelhas recebem o som.",
+   "pistas": [
+    "Ouvimos com elas.",
+    "Fica dos lados da cabeça."
+   ]
+  },
+  {
+   "id": "fis.3.28",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Medir",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "regua"
+     },
+     {
+      "t": "fig",
+      "k": "balanca"
+     },
+     {
+      "t": "fig",
+      "k": "ampulheta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "régua",
+     "balança",
+     "ampulheta"
+    ]
+   },
+   "instrucao": "Para saber quanto você cresceu, usamos a…",
+   "acerto": "Isso! A régua (ou a fita) mede a altura.",
+   "pistas": [
+    "Altura é tamanho.",
+    "Ela tem números em fila."
+   ]
+  },
+  {
+   "id": "fis.3.29",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Paraquedas",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "paraquedas"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ABERTO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "FECHADO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "aberto",
+     "fechado"
+    ]
+   },
+   "instrucao": "O paraquedas fechado ou aberto: qual desce mais devagar?",
+   "acerto": "Isso! Aberto, ele segura muito mais ar.",
+   "pistas": [
+    "Quanto mais pano aberto…",
+    "…mais ar segura."
+   ]
+  },
+  {
+   "id": "fis.3.30",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 3,
+   "mecanica": "escolher-cartao",
+   "titulo": "Dois ímãs",
+   "dados": {
+    "alvo": [
+     {
+      "t": "fig",
+      "k": "ima"
+     },
+     {
+      "t": "fig",
+      "k": "ima"
+     }
+    ],
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "EMPURRAM",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "MOLHAM",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "empurram",
+     "molham"
+    ]
+   },
+   "instrucao": "Dois ímãs às vezes se grudam e às vezes se…",
+   "acerto": "Isso! Virados de um jeito, os ímãs se empurram.",
+   "pistas": [
+    "Ímãs puxam ou…",
+    "…empurram."
+   ]
+  },
+  {
+   "id": "fis.3.31",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Cai devagar",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "pena"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "O AR SEGURA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "ELA É FORTE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "o ar segura",
+     "ela é forte"
+    ]
+   },
+   "instrucao": "A pena e a pedra caem juntas. Por que a pena chega depois?",
+   "acerto": "Isso! O ar segura a pena e ela cai devagar.",
+   "pistas": [
+    "A pena é larga e leve.",
+    "O ar freia a pena."
+   ]
+  },
+  {
+   "id": "fis.3.32",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Óculos escuros",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "oculos_sol"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "MENOS LUZ",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "MAIS LUZ",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "menos luz",
+     "mais luz"
+    ]
+   },
+   "instrucao": "Os óculos de sol deixam passar…",
+   "acerto": "Isso! As lentes escuras deixam passar menos luz.",
+   "pistas": [
+    "Por que eles são escuros?",
+    "Protegem da luz forte."
+   ]
+  },
+  {
+   "id": "fis.3.33",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "classificar",
+   "titulo": "Desliza ou rola?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "bola",
+       "rotulo": "ROLA"
+      },
+      "nome": "rola"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "treno",
+       "rotulo": "DESLIZA"
+      },
+      "nome": "desliza"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "roda"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "patins_gelo"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "tangerina"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "bola_basquete"
+      },
+      "g": 0
+     }
+    ]
+   },
+   "instrucao": "Separe: o que rola e o que desliza.",
+   "acerto": "Isso! O que é redondo rola; o trenó e os patins de gelo deslizam.",
+   "pistas": [
+    "Redondo rola.",
+    "Lâmina e esqui deslizam."
+   ]
+  },
+  {
+   "id": "fis.3.34",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Movimento",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "roda_gigante"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "UM MOTOR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "A CHUVA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "um motor",
+     "a chuva"
+    ]
+   },
+   "instrucao": "O que faz a roda-gigante girar?",
+   "acerto": "Isso! Um motor elétrico gira a roda-gigante.",
+   "pistas": [
+    "Ela é muito pesada.",
+    "Precisa de uma máquina."
+   ]
+  },
+  {
+   "id": "fis.3.35",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Gangorra",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "parque"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "DESCE",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "SOBE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "desce",
+     "sobe"
+    ]
+   },
+   "instrucao": "Na gangorra, a criança mais pesada…",
+   "acerto": "Isso! O lado mais pesado desce, como na balança.",
+   "pistas": [
+    "Pense na balança.",
+    "O pesado desce."
+   ]
+  },
+  {
+   "id": "fis.3.36",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Mais alto",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "tambor"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "MAIS FORTE",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "MAIS FRACO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "mais forte",
+     "mais fraco"
+    ]
+   },
+   "instrucao": "Para o tambor tocar mais alto, batemos…",
+   "acerto": "Isso! Batida forte faz o tambor vibrar mais e soar mais alto.",
+   "pistas": [
+    "Mais força, mais som.",
+    "Experimente bater de leve e forte."
+   ]
+  },
+  {
+   "id": "fis.3.37",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Guardar o calor",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "roupa"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "GUARDA O CALOR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "DÁ FRIO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "guarda o calor",
+     "dá frio"
+    ]
+   },
+   "instrucao": "Por que usamos casaco no frio?",
+   "acerto": "Isso! O casaco guarda o calor do nosso corpo.",
+   "pistas": [
+    "O corpo é quentinho.",
+    "O casaco não deixa o calor sair."
+   ]
+  },
+  {
+   "id": "fis.3.38",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Na trovoada",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "nuvem_chuva"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "MAIS RÁPIDA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "MAIS LENTA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "mais rápida",
+     "mais lenta"
+    ]
+   },
+   "instrucao": "Primeiro vemos o raio e só depois ouvimos o trovão. A luz é…",
+   "acerto": "Isso! A luz viaja muito mais rápido que o som.",
+   "pistas": [
+    "O que chega primeiro?",
+    "O clarão chega antes do barulho."
+   ]
+  },
+  {
+   "id": "fis.3.39",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "escolher-cartao",
+   "titulo": "Medir",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "regua"
+     },
+     {
+      "t": "fig",
+      "k": "balanca"
+     },
+     {
+      "t": "fig",
+      "k": "termometro"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "régua",
+     "balança",
+     "termômetro"
+    ]
+   },
+   "instrucao": "Para saber quantos quilos você pesa, usamos a…",
+   "acerto": "Isso! A balança mede o peso.",
+   "pistas": [
+    "Peso é quanto pesa.",
+    "A gente sobe nela."
+   ]
+  },
+  {
+   "id": "fis.3.40",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 4,
+   "mecanica": "classificar",
+   "titulo": "A luz atravessa?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "janela",
+       "rotulo": "PASSA"
+      },
+      "nome": "passa"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "tijolo",
+       "rotulo": "NÃO PASSA"
+      },
+      "nome": "não passa"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "copo_vidro"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "pote_vidro"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "madeira"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "livro"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "porta"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: por onde a luz passa e por onde não passa.",
+   "acerto": "Isso! A luz passa pelo vidro; madeira e livro bloqueiam a luz.",
+   "pistas": [
+    "O vidro é transparente.",
+    "Madeira, livro e porta fazem sombra."
+   ]
+  },
+  {
+   "id": "fis.3.41",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "O ar existe",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "folha_vento"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "O VENTO MEXE AS FOLHAS",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "ELE É AZUL",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "o vento mexe as folhas",
+     "ele é azul"
+    ]
+   },
+   "instrucao": "Não vemos o ar. Como sabemos que ele existe?",
+   "acerto": "Isso! O vento é ar em movimento, e ele mexe as coisas.",
+   "pistas": [
+    "Pense no vento.",
+    "O que se mexe quando venta?"
+   ]
+  },
+  {
+   "id": "fis.3.42",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "A Lua",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "lua_cheia"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sol"
+     },
+     {
+      "t": "fig",
+      "k": "lampada"
+     },
+     {
+      "t": "fig",
+      "k": "vela"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sol",
+     "lâmpada",
+     "vela"
+    ]
+   },
+   "instrucao": "A Lua brilha porque reflete a luz do…",
+   "acerto": "Isso! A Lua não tem luz própria: ela reflete a luz do Sol.",
+   "pistas": [
+    "A Lua é como um espelho no céu.",
+    "Pense na maior luz do dia."
+   ]
+  },
+  {
+   "id": "fis.3.43",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Energia",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "carro"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ENERGIA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "SOMBRA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "energia",
+     "sombra"
+    ]
+   },
+   "instrucao": "O que o carro precisa para andar?",
+   "acerto": "Isso! O carro usa energia do combustível ou da eletricidade.",
+   "pistas": [
+    "O motor precisa de algo.",
+    "Sem energia, nada se move."
+   ]
+  },
+  {
+   "id": "fis.3.44",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Lado da sombra",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "lanterna"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "CONTRÁRIO DA LUZ",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "DA LUZ",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "contrário da luz",
+     "da luz"
+    ]
+   },
+   "instrucao": "A sombra sempre fica do lado…",
+   "acerto": "Isso! A luz vem de um lado e a sombra vai para o outro.",
+   "pistas": [
+    "A sombra é onde a luz não chega.",
+    "Experimente com a lanterna."
+   ]
+  },
+  {
+   "id": "fis.3.45",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Barco pesado",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "navio"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "EMPURRA PARA CIMA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "PUXA PARA BAIXO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "empurra para cima",
+     "puxa para baixo"
+    ]
+   },
+   "instrucao": "O navio é pesado e mesmo assim boia. A água…",
+   "acerto": "Isso! A água empurra o navio para cima.",
+   "pistas": [
+    "Entre na piscina e sinta.",
+    "A água ajuda a boiar."
+   ]
+  },
+  {
+   "id": "fis.3.46",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "ordenar",
+   "titulo": "Do mais devagar ao mais rápido",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "caracol"
+     },
+     {
+      "t": "fig",
+      "k": "tartaruga"
+     },
+     {
+      "t": "fig",
+      "k": "bicicleta"
+     },
+     {
+      "t": "fig",
+      "k": "aviao"
+     }
+    ],
+    "falas": [
+     "caracol",
+     "tartaruga",
+     "bicicleta",
+     "avião"
+    ],
+    "ordem": [
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "instrucao": "Coloque em ordem: do mais devagar ao mais rápido.",
+   "acerto": "Isso! Caracol, tartaruga, bicicleta e avião.",
+   "pistas": [
+    "Comece pelo mais lento de todos.",
+    "O caracol é o mais lento."
+   ]
+  },
+  {
+   "id": "fis.3.47",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Derreter",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "sol_quente"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "rocha"
+     },
+     {
+      "t": "fig",
+      "k": "cubo_gelo"
+     }
+    ],
+    "resposta": 1,
+    "falas": [
+     "pedra grande",
+     "gelo"
+    ]
+   },
+   "instrucao": "O que derrete mais rápido no sol: gelo ou pedra?",
+   "acerto": "Isso! O gelo derrete com o calor; a pedra não.",
+   "pistas": [
+    "Qual vira água?",
+    "Pense no que é gelado."
+   ]
+  },
+  {
+   "id": "fis.3.48",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Através do papel",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "SIM",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "NÃO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sim",
+     "não"
+    ]
+   },
+   "instrucao": "O ímã consegue puxar um clipe por baixo de uma folha de papel?",
+   "acerto": "Isso! A força do ímã atravessa o papel fino.",
+   "pistas": [
+    "A força do ímã é invisível.",
+    "Papel fininho não atrapalha."
+   ]
+  },
+  {
+   "id": "fis.3.49",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rampa",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "carrinho"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "RAMPA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "PAREDE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "rampa",
+     "parede"
+    ]
+   },
+   "instrucao": "Para subir com o carrinho de mão, é mais fácil usar uma…",
+   "acerto": "Isso! A rampa ajuda a subir com menos força.",
+   "pistas": [
+    "Pense num caminho inclinado.",
+    "Degrau a degrau é mais difícil."
+   ]
+  },
+  {
+   "id": "fis.3.50",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 5,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rampa",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "escorregador"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "O MAIS INCLINADO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "O MAIS DEITADO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "o mais inclinado",
+     "o mais deitado"
+    ]
+   },
+   "instrucao": "Em qual escorregador você desce mais rápido?",
+   "acerto": "Isso! Quanto mais inclinado, mais rápido descemos.",
+   "pistas": [
+    "Pense num escorregador bem em pé.",
+    "Inclinado é mais em pé."
+   ]
+  },
+  {
+   "id": "fis.3.51",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sombra comprida",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "nascer_sol"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "COMPRIDAS",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "SUMIDAS",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "compridas",
+     "sumidas"
+    ]
+   },
+   "instrucao": "De manhã cedinho, as sombras ficam…",
+   "acerto": "Isso! Com o sol baixinho, as sombras ficam compridas.",
+   "pistas": [
+    "O sol ainda está baixo.",
+    "Olhe sua sombra de manhã."
+   ]
+  },
+  {
+   "id": "fis.3.52",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Bolha",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bolhas"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "AR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "PEDRA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "ar",
+     "pedra"
+    ]
+   },
+   "instrucao": "O que tem dentro de uma bolha de sabão?",
+   "acerto": "Isso! A bolha guarda o ar que sopramos.",
+   "pistas": [
+    "A bolha é bem leve.",
+    "A gente enche soprando."
+   ]
+  },
+  {
+   "id": "fis.3.53",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Atrito",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "patins_gelo"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "É LISO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "É QUENTE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "é liso",
+     "é quente"
+    ]
+   },
+   "instrucao": "Por que é difícil parar no gelo?",
+   "acerto": "Isso! O gelo é liso e quase não segura os pés.",
+   "pistas": [
+    "Pense no chão lisinho.",
+    "O gelo escorrega."
+   ]
+  },
+  {
+   "id": "fis.3.54",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "classificar",
+   "titulo": "Vento ou motor?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "vento",
+       "rotulo": "VENTO"
+      },
+      "nome": "vento"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "carro",
+       "rotulo": "MOTOR"
+      },
+      "nome": "motor"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "veleiro"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "pipa"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "folha_vento"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "aviao"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "trem"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "moto"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que o vento move e o que anda com motor.",
+   "acerto": "Isso! Barco a vela, pipa e folha vão com o vento; avião, trem e moto usam motor.",
+   "pistas": [
+    "Quem tem motor?",
+    "A pipa não tem motor."
+   ]
+  },
+  {
+   "id": "fis.3.55",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Perto ou longe",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "ima"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "PERTO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "LONGE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "perto",
+     "longe"
+    ]
+   },
+   "instrucao": "O ímã puxa mais forte quando está…",
+   "acerto": "Isso! Quanto mais perto, mais forte o ímã puxa.",
+   "pistas": [
+    "Experimente aproximar devagar.",
+    "Longe, ele quase não puxa."
+   ]
+  },
+  {
+   "id": "fis.3.56",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "A vela",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "vela"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "O FOGO ESQUENTA A CERA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "O VENTO SOPRA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "o fogo esquenta a cera",
+     "o vento sopra"
+    ]
+   },
+   "instrucao": "Por que a vela derrete?",
+   "acerto": "Isso! O calor da chama derrete a cera.",
+   "pistas": [
+    "A cera fica mole no calor.",
+    "O fogo é quente."
+   ]
+  },
+  {
+   "id": "fis.3.57",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "ordenar",
+   "titulo": "Do mais frio ao mais quente",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "floco_neve"
+     },
+     {
+      "t": "fig",
+      "k": "copo_leite"
+     },
+     {
+      "t": "fig",
+      "k": "bebida_quente"
+     },
+     {
+      "t": "fig",
+      "k": "fogo"
+     }
+    ],
+    "falas": [
+     "floco de neve",
+     "copo de leite",
+     "bebida quente",
+     "fogo"
+    ],
+    "ordem": [
+     3,
+     1,
+     0,
+     2
+    ]
+   },
+   "instrucao": "Coloque em ordem: do mais frio ao mais quente.",
+   "acerto": "Isso! Neve, leite, bebida quente e fogo.",
+   "pistas": [
+    "Comece pelo mais gelado.",
+    "A neve é a mais fria."
+   ]
+  },
+  {
+   "id": "fis.3.58",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Arco-íris",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "arco_iris"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "gota"
+     },
+     {
+      "t": "fig",
+      "k": "folha"
+     },
+     {
+      "t": "fig",
+      "k": "pedra"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "gota de água",
+     "folha",
+     "pedra"
+    ]
+   },
+   "instrucao": "O arco-íris aparece quando a luz do sol passa pelas…",
+   "acerto": "Isso! As gotinhas de chuva separam as cores da luz.",
+   "pistas": [
+    "Pense no dia de sol com chuva.",
+    "É algo bem molhado."
+   ]
+  },
+  {
+   "id": "fis.3.59",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "classificar",
+   "titulo": "Sólido ou líquido?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "cubo_gelo",
+       "rotulo": "SÓLIDO"
+      },
+      "nome": "sólido"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "gota",
+       "rotulo": "LÍQUIDO"
+      },
+      "nome": "líquido"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "pedra"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "copo_leite"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "madeira"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "suco"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "agua_garrafa"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "tijolo"
+      },
+      "g": 0
+     }
+    ]
+   },
+   "instrucao": "Separe: o que é duro (sólido) e o que escorre (líquido).",
+   "acerto": "Isso! Pedra, madeira e tijolo são sólidos; leite, suco e água são líquidos.",
+   "pistas": [
+    "Líquido escorre e toma a forma do copo.",
+    "Sólido tem forma firme."
+   ]
+  },
+  {
+   "id": "fis.3.60",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 6,
+   "mecanica": "escolher-cartao",
+   "titulo": "Sobe e desce",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "foguete"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "BAIXO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "CIMA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "baixo",
+     "cima"
+    ]
+   },
+   "instrucao": "O foguete sobe porque solta fogo e gás para…",
+   "acerto": "Isso! O foguete empurra o gás para baixo e vai para cima.",
+   "pistas": [
+    "Ele empurra uma coisa para um lado…",
+    "…e vai para o outro."
+   ]
+  },
+  {
+   "id": "fis.3.61",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "classificar",
+   "titulo": "O ímã puxa?",
+   "dados": {
+    "grupos": [
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "ima",
+       "rotulo": "PUXA"
+      },
+      "nome": "puxa"
+     },
+     {
+      "rotulo": {
+       "t": "fig",
+       "k": "madeira",
+       "rotulo": "NÃO PUXA"
+      },
+      "nome": "não puxa"
+     }
+    ],
+    "itens": [
+     {
+      "s": {
+       "t": "fig",
+       "k": "prego"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "parafuso"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "clipe"
+      },
+      "g": 0
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "copo_vidro"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "folha"
+      },
+      "g": 1
+     },
+     {
+      "s": {
+       "t": "fig",
+       "k": "urso_pelucia"
+      },
+      "g": 1
+     }
+    ]
+   },
+   "instrucao": "Separe: o que o ímã puxa e o que ele não puxa.",
+   "acerto": "Isso! O ímã só puxa ferro.",
+   "pistas": [
+    "Prego, parafuso e clipe são de ferro.",
+    "Vidro, folha e pelúcia não."
+   ]
+  },
+  {
+   "id": "fis.3.62",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Dia",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "terra"
+    },
+    "opcoes": [
+     {
+      "t": "fig",
+      "k": "sol"
+     },
+     {
+      "t": "fig",
+      "k": "lua"
+     },
+     {
+      "t": "fig",
+      "k": "estrela"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sol",
+     "lua",
+     "estrela"
+    ]
+   },
+   "instrucao": "É dia quando o nosso lado da Terra está virado para o…",
+   "acerto": "Isso! O lado virado para o Sol fica claro.",
+   "pistas": [
+    "Quem ilumina o dia?",
+    "Ele é amarelo e brilhante."
+   ]
+  },
+  {
+   "id": "fis.3.63",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Cor e calor",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "camiseta"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "PRETA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "BRANCA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "preta",
+     "branca"
+    ]
+   },
+   "instrucao": "No sol, qual camiseta esquenta mais?",
+   "acerto": "Isso! Cores escuras guardam mais o calor do sol.",
+   "pistas": [
+    "Cor escura esquenta mais.",
+    "Por isso usamos roupa clara no verão."
+   ]
+  },
+  {
+   "id": "fis.3.64",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Vapor",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "chaleira"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "VAPOR",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "GELO",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "vapor",
+     "gelo"
+    ]
+   },
+   "instrucao": "Quando a água ferve na chaleira, ela vira…",
+   "acerto": "Isso! A água quente vira vapor e sobe.",
+   "pistas": [
+    "O vapor parece fumacinha branca.",
+    "Gelo é quando esfria."
+   ]
+  },
+  {
+   "id": "fis.3.65",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Atrito",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bola"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "CHÃO LISO",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "GRAMA ALTA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "chão liso",
+     "grama alta"
+    ]
+   },
+   "instrucao": "Onde a bola rola mais longe?",
+   "acerto": "Isso! No chão liso a bola quase não é freada.",
+   "pistas": [
+    "A grama alta segura a bola.",
+    "Liso deixa rolar."
+   ]
+  },
+  {
+   "id": "fis.3.66",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Rolar",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "roda"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "ELA GIRA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "ELA É PESADA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "ela gira",
+     "ela é pesada"
+    ]
+   },
+   "instrucao": "Por que a roda ajuda a carregar coisas?",
+   "acerto": "Isso! A roda gira e as coisas andam com menos força.",
+   "pistas": [
+    "Pense no carrinho.",
+    "Redondo gira fácil."
+   ]
+  },
+  {
+   "id": "fis.3.67",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "ordenar",
+   "titulo": "Do mais leve ao mais pesado",
+   "dados": {
+    "itens": [
+     {
+      "t": "fig",
+      "k": "pena"
+     },
+     {
+      "t": "fig",
+      "k": "lapis"
+     },
+     {
+      "t": "fig",
+      "k": "melancia"
+     },
+     {
+      "t": "fig",
+      "k": "elefante"
+     }
+    ],
+    "falas": [
+     "pena",
+     "lápis",
+     "melancia",
+     "elefante"
+    ],
+    "ordem": [
+     2,
+     3,
+     0,
+     1
+    ]
+   },
+   "instrucao": "Coloque em ordem: do mais leve ao mais pesado.",
+   "acerto": "Isso! Pena, lápis, melancia e elefante.",
+   "pistas": [
+    "Comece pelo mais levinho.",
+    "A pena é a mais leve."
+   ]
+  },
+  {
+   "id": "fis.3.68",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Pipa",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "pipa"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "VENTA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "CHOVE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "venta",
+     "chove"
+    ]
+   },
+   "instrucao": "A pipa sobe quando…",
+   "acerto": "Isso! O vento empurra a pipa para o alto.",
+   "pistas": [
+    "O que empurra a pipa?",
+    "Pense num dia de vento."
+   ]
+  },
+  {
+   "id": "fis.3.69",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "Ar quente",
+   "dados": {
+    "alvo": {
+     "t": "fig",
+     "k": "bebida_quente"
+    },
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "SOBE",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "DESCE",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "sobe",
+     "desce"
+    ]
+   },
+   "instrucao": "A fumacinha da bebida quente sobe porque o ar quente…",
+   "acerto": "Isso! O ar quente é mais leve e sobe.",
+   "pistas": [
+    "Olhe para onde vai a fumacinha.",
+    "Ela vai para cima."
+   ]
+  },
+  {
+   "id": "fis.3.70",
+   "materia": "fisica",
+   "nivel": 3,
+   "grupo": 7,
+   "mecanica": "escolher-cartao",
+   "titulo": "A sombra",
+   "dados": {
+    "opcoes": [
+     {
+      "t": "txt",
+      "v": "BEM ESCURA",
+      "c": "curta"
+     },
+     {
+      "t": "txt",
+      "v": "SUMIDA",
+      "c": "curta"
+     }
+    ],
+    "resposta": 0,
+    "falas": [
+     "bem escura",
+     "sumida"
+    ]
+   },
+   "instrucao": "Ao meio-dia, com sol forte, a sombra fica…",
+   "acerto": "Isso! Com luz forte, a sombra fica bem marcada.",
+   "pistas": [
+    "Luz forte, sombra forte.",
+    "Pense no sol do meio-dia."
+   ]
+  }
+ ]
+}

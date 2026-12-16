@@ -584,7 +584,7 @@ const DESENHOS = {
 
 // Barracas (variante = índice): cor do toldo e símbolo da matéria
 export const BARRACAS = [['#e2504a', 'numeros'], ['#3f7fd0', 'letras'], ['#8a5cc4', 'relogio'], ['#f08a2e', 'formas'], ['#2f8a8a', 'setas'], ['#4fa65a', 'globo'],
-  ['#e56a8a', 'bandeira'], ['#5f9e6e', 'lupa'], ['#d9a42a', 'moeda'], ['#4a8fc1', 'nota'], ['#ef8a6f', 'pincel']];
+  ['#e56a8a', 'bandeira'], ['#5f9e6e', 'lupa'], ['#d9a42a', 'moeda'], ['#4a8fc1', 'nota'], ['#ef8a6f', 'pincel'], ['#3d5a99', 'ima']];
 function desenharSimbolo(ctx, s, cor) {
   ctx.fillStyle = cor; ctx.strokeStyle = cor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -596,6 +596,9 @@ function desenharSimbolo(ctx, s, cor) {
     case 'setas': ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(12, 0); ctx.moveTo(0, -12); ctx.lineTo(0, 12); ctx.moveTo(8, -4); ctx.lineTo(12, 0); ctx.lineTo(8, 4); ctx.moveTo(-4, -8); ctx.lineTo(0, -12); ctx.lineTo(4, -8); ctx.stroke(); break;
     case 'globo': ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, 0, 6, 13, 0, 0, Math.PI * 2); ctx.moveTo(-13, 0); ctx.lineTo(13, 0); ctx.stroke(); break;
     case 'bandeira': ctx.fillRect(-10, -13, 3, 27); ctx.beginPath(); ctx.moveTo(-7, -13); ctx.lineTo(13, -7); ctx.lineTo(-7, 0); ctx.closePath(); ctx.fill(); break;
+    case 'ima': // ímã em forma de U, de cabeça para baixo, com as pontas claras
+      ctx.lineWidth = 7; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.arc(0, -3, 8, Math.PI, 0, false); ctx.lineTo(8, 11); ctx.moveTo(-8, -3); ctx.lineTo(-8, 11); ctx.stroke();
+      ctx.fillStyle = '#d9dde3'; ctx.fillRect(-11.5, 6, 7, 6); ctx.fillRect(4.5, 6, 7, 6); break;
     case 'lupa': ctx.beginPath(); ctx.arc(-3, -3, 9, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(4, 4); ctx.lineTo(12, 12); ctx.stroke(); break;
     case 'moeda': ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.stroke(); ctx.font = '700 15px Fredoka, sans-serif'; ctx.fillText('1', 0, 1); break;
     case 'nota': ctx.beginPath(); ctx.ellipse(-6, 8, 6, 4.5, -0.4, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(-1.5, -13, 3, 21); ctx.beginPath(); ctx.moveTo(1, -13); ctx.quadraticCurveTo(12, -8, 9, 0); ctx.stroke(); break;

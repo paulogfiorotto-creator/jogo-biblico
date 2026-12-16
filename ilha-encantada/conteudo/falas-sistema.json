@@ -27,7 +27,7 @@
   "marDeNovo": "Para qual ilha vamos agora?",
   "regiao.ilha-escola": "Bem-vindo à Ilha da Escola! Aqui moram a Matemática, a Leitura, o Tempo e as Formas.",
   "regiao.ilha-horizontes": "Bem-vindo à Ilha dos Horizontes! Aqui exploramos o espaço, os mapas e as bandeiras do mundo.",
-  "regiao.ilha-descobertas": "Bem-vindo à Ilha das Descobertas! Aqui tem ciências e a vendinha das moedas.",
+  "regiao.ilha-descobertas": "Bem-vindo à Ilha das Descobertas! Aqui tem ciências, física e a vendinha das moedas.",
   "regiao.ilha-artes": "Bem-vindo à Ilha das Artes! Aqui tem música e desenho.",
   "porto.pomar": "Ilha do Pomar.",
   "porto.escola": "Ilha da Escola.",
@@ -59,6 +59,19 @@
   "ativ.errou": "Não foi dessa vez. Olhe a resposta certa. Essa atividade volta na próxima visita.",
   "ativ.refazer": "Vamos começar tentando de novo as atividades que ficaram da última vez.",
   "ativ.voltam": "Algumas atividades vão voltar na próxima visita para você tentar de novo.",
-  "mapaIlhas": "Este é o mapa das ilhas. O pontinho vermelho mostra onde você está."
+  "mapaIlhas": "Este é o mapa das ilhas. O pontinho vermelho mostra onde você está.",
+  "equilibrio.aviso": "Você já avançou bastante aqui! Agora vamos ajudar outra matéria a alcançar esta. Depois você volta.",
+  "equilibrio.ir.matematica": "Vamos para Matemática! Eu levo você até lá.",
+  "equilibrio.ir.leitura": "Vamos para Leitura! Eu levo você até lá.",
+  "equilibrio.ir.tempo": "Vamos para Tempo e calendário! Eu levo você até lá.",
+  "equilibrio.ir.formas": "Vamos para Formas e padrões! Eu levo você até lá.",
+  "equilibrio.ir.espaco": "Vamos para Espaço e posição! Eu levo você até lá.",
+  "equilibrio.ir.geografia": "Vamos para Mapas e geografia! Eu levo você até lá.",
+  "equilibrio.ir.bandeiras": "Vamos para Bandeiras! Eu levo você até lá.",
+  "equilibrio.ir.ciencias": "Vamos para Ciências! Eu levo você até lá.",
+  "equilibrio.ir.financas": "Vamos para Finanças! Eu levo você até lá.",
+  "equilibrio.ir.musica": "Vamos para Música! Eu levo você até lá.",
+  "equilibrio.ir.desenho": "Vamos para Desenho e cores! Eu levo você até lá.",
+  "equilibrio.ir.fisica": "Vamos para Física! Eu levo você até lá."
  }
 }

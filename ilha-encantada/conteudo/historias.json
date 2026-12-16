@@ -1,6 +1,6 @@
 {
  "id": "historias-pomar",
- "versao": 1,
+ "versao": 2,
  "historias": {
   "historia.jo6": {
    "id": "historia.jo6",
@@ -517,6 +517,1030 @@
     "gratidao": "Se quiser, peça a Deus ajuda para praticar o que você aprendeu."
    },
    "ilustracaoFinal": "mt7-chuva"
+  },
+  "historia.criacao": {
+   "id": "historia.criacao",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "A criação do mundo",
+   "referencia": "Gênesis 1:1 – 2:3",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável"
+   },
+   "abertura": "História da Bíblia: a criação do mundo. Esta história está no livro de Gênesis.",
+   "quadros": [
+    {
+     "ilustracao": "gn1-luz",
+     "base": "Gênesis 1:1-5",
+     "explicacao": "No princípio, Deus criou o céu e a terra. No primeiro dia, Deus criou a luz e separou a luz das trevas: o dia e a noite."
+    },
+    {
+     "ilustracao": "gn1-terra",
+     "base": "Gênesis 1:6-13",
+     "explicacao": "No segundo dia, Deus fez o céu. No terceiro dia, juntou as águas nos mares, fez aparecer a terra seca e fez nascer as plantas e as árvores com frutos."
+    },
+    {
+     "ilustracao": "gn1-ceu",
+     "base": "Gênesis 1:14-19",
+     "explicacao": "No quarto dia, Deus colocou no céu o sol para o dia, a lua para a noite, e também as estrelas."
+    },
+    {
+     "ilustracao": "gn1-animais",
+     "base": "Gênesis 1:20-25",
+     "explicacao": "No quinto dia, Deus criou os peixes do mar e as aves do céu. No sexto dia, criou os animais da terra."
+    },
+    {
+     "ilustracao": "gn2-descanso",
+     "base": "Gênesis 1:26-31; 2:2-3",
+     "explicacao": "Também no sexto dia, Deus criou o homem e a mulher. Deus viu tudo o que tinha feito, e era muito bom. No sétimo dia, Deus descansou."
+    },
+    {
+     "ilustracao": "gn1-terra",
+     "base": "Gênesis 1:10, 12, 31",
+     "explicacao": "Depois de cada coisa que criava, a Bíblia conta que Deus viu que era bom.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "gn2-descanso",
+     "base": "Gênesis 1:28-29; 2:3",
+     "explicacao": "Deus abençoou as pessoas e deu a elas as plantas e os frutos como alimento. Ele também abençoou o sétimo dia.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantos sóis Deus colocou no céu?",
+      "opcoes": [
+       1,
+       3
+      ],
+      "resposta": 1,
+      "acerto": "Isso! Um sol para iluminar o dia.",
+      "pista": "Olhe o desenho do céu e conte os sóis.",
+      "quadro": 2
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantos peixes estão nadando no mar?",
+      "opcoes": [
+       3,
+       4,
+       6
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro peixes.",
+      "pista": "Olhe a água e conte os peixes.",
+      "quadro": 3
+     },
+     {
+      "pergunta": "Quantas aves voam no céu?",
+      "opcoes": [
+       2,
+       3,
+       5
+      ],
+      "resposta": 3,
+      "acerto": "Isso! São três aves.",
+      "pista": "Olhe lá em cima e conte as aves.",
+      "quadro": 3
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantos peixes estão nadando no mar?",
+      "opcoes": [
+       3,
+       4,
+       6
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro peixes.",
+      "pista": "Olhe a água e conte os peixes.",
+      "quadro": 3
+     },
+     {
+      "pergunta": "Em que dia Deus descansou?",
+      "opcoes": [
+       1,
+       6,
+       7
+      ],
+      "resposta": 7,
+      "acerto": "Isso! No sétimo dia Deus descansou.",
+      "pista": "Foram seis dias criando. O descanso veio depois.",
+      "quadro": 4
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Deus criou o céu, a terra, as plantas, os animais e as pessoas. Tudo o que Deus fez era bom.",
+    "conversa": "Converse com sua família: qual parte da criação você mais gosta de ver? Como podemos cuidar dela?",
+    "gratidao": "Se quiser, agradeça a Deus com as suas palavras por uma coisa bonita que Ele criou."
+   },
+   "ilustracaoFinal": "gn2-descanso"
+  },
+  "historia.noe": {
+   "id": "historia.noe",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Noé e a arca",
+   "referencia": "Gênesis 6:9 – 9:17",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável"
+   },
+   "abertura": "História da Bíblia: noé e a arca. Esta história está no livro de Gênesis.",
+   "quadros": [
+    {
+     "ilustracao": "gn6-arca",
+     "base": "Gênesis 6:9, 14, 22",
+     "explicacao": "Noé era um homem justo, que andava com Deus. Deus mandou Noé construir uma arca, um barco muito grande, e Noé fez tudo como Deus mandou."
+    },
+    {
+     "ilustracao": "gn7-animais",
+     "base": "Gênesis 7:7-9",
+     "explicacao": "Noé entrou na arca com a sua família. Os animais entraram de dois em dois, macho e fêmea, como Deus tinha ordenado."
+    },
+    {
+     "ilustracao": "gn7-chuva",
+     "base": "Gênesis 7:12, 17",
+     "explicacao": "Choveu sobre a terra quarenta dias e quarenta noites. As águas subiram, e a arca boiava em cima delas."
+    },
+    {
+     "ilustracao": "gn8-pomba",
+     "base": "Gênesis 8:8-11",
+     "explicacao": "Depois de muitos dias, Noé soltou uma pomba. Na segunda vez, ela voltou com uma folha de oliveira no bico. Era sinal de que as águas estavam baixando."
+    },
+    {
+     "ilustracao": "gn9-arcoiris",
+     "base": "Gênesis 8:18; 9:12-16",
+     "explicacao": "Noé e a família saíram da arca com os animais. Deus pôs o arco-íris nas nuvens como sinal da sua promessa."
+    },
+    {
+     "ilustracao": "gn7-animais",
+     "base": "Gênesis 7:13",
+     "explicacao": "Entraram na arca Noé, a sua mulher, os seus três filhos, Sem, Cão e Jafé, e as mulheres dos filhos.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "gn8-pomba",
+     "base": "Gênesis 8:7, 12",
+     "explicacao": "Antes da pomba, Noé tinha soltado um corvo. Na terceira vez que soltou a pomba, ela não voltou mais, porque já tinha onde pousar.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas girafas estão entrando na arca?",
+      "opcoes": [
+       2,
+       4
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas girafas, de dois em dois.",
+      "pista": "Olhe o desenho e conte as girafas.",
+      "quadro": 1
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas girafas estão entrando na arca?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas girafas, de dois em dois.",
+      "pista": "Olhe o desenho e conte as girafas.",
+      "quadro": 1
+     },
+     {
+      "pergunta": "Quantas folhas a pomba trouxe no bico?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 1,
+      "acerto": "Isso! Uma folha de oliveira.",
+      "pista": "Olhe o bico da pomba.",
+      "quadro": 3
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas folhas a pomba trouxe no bico?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 1,
+      "acerto": "Isso! Uma folha de oliveira.",
+      "pista": "Olhe o bico da pomba.",
+      "quadro": 3
+     },
+     {
+      "pergunta": "Quantos dias choveu sobre a terra?",
+      "opcoes": [
+       7,
+       40,
+       100
+      ],
+      "resposta": 40,
+      "acerto": "Isso! Quarenta dias e quarenta noites.",
+      "pista": "A história diz: quarenta dias e quarenta noites.",
+      "quadro": 2
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Noé confiou em Deus e fez o que Deus mandou. Deus cuidou de Noé, da família e dos animais.",
+    "conversa": "Converse com sua família: quando você vê um arco-íris, do que pode se lembrar?",
+    "gratidao": "Se quiser, agradeça a Deus porque Ele cuida de nós e cumpre o que promete."
+   },
+   "ilustracaoFinal": "gn9-arcoiris"
+  },
+  "historia.abraao": {
+   "id": "historia.abraao",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "A promessa a Abraão",
+   "referencia": "Gênesis 12:1-5; 15:5-6; 21:1-7",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável"
+   },
+   "abertura": "História da Bíblia: a promessa a Abraão. Esta história está no livro de Gênesis.",
+   "quadros": [
+    {
+     "ilustracao": "gn12-viagem",
+     "base": "Gênesis 12:1-5",
+     "explicacao": "Deus chamou Abrão para sair da sua terra e ir para um lugar que Deus ia mostrar. Abrão partiu como Deus tinha dito, com a sua mulher Sarai, o sobrinho Ló e tudo o que tinham."
+    },
+    {
+     "ilustracao": "gn15-estrelas",
+     "base": "Gênesis 15:5-6",
+     "explicacao": "Numa noite, Deus levou Abrão para fora e pediu que ele olhasse o céu e contasse as estrelas, se pudesse. A família dele seria assim, muito grande. Abrão creu em Deus."
+    },
+    {
+     "ilustracao": "gn21-isaque",
+     "base": "Gênesis 21:1-3",
+     "explicacao": "Abraão e Sara já eram bem velhinhos. Deus cumpriu a promessa: nasceu o filho deles, e Abraão deu a ele o nome de Isaque."
+    },
+    {
+     "ilustracao": "gn12-viagem",
+     "base": "Gênesis 12:4",
+     "explicacao": "Quando saiu de Harã, Abrão tinha setenta e cinco anos.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "gn21-isaque",
+     "base": "Gênesis 17:5; 21:5",
+     "explicacao": "Deus mudou o nome de Abrão para Abraão, que lembra \"pai de muitas nações\". Quando Isaque nasceu, Abraão tinha cem anos.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas ovelhas estão viajando com Abrão?",
+      "opcoes": [
+       2,
+       4
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro ovelhas.",
+      "pista": "Olhe o caminho e conte as ovelhas.",
+      "quadro": 0
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas ovelhas estão viajando com Abrão?",
+      "opcoes": [
+       3,
+       4,
+       5
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro ovelhas.",
+      "pista": "Olhe o caminho e conte as ovelhas.",
+      "quadro": 0
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas ovelhas estão viajando com Abrão?",
+      "opcoes": [
+       3,
+       4,
+       5
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro ovelhas.",
+      "pista": "Olhe o caminho e conte as ovelhas.",
+      "quadro": 0
+     },
+     {
+      "pergunta": "Quantos anos Abraão tinha quando Isaque nasceu?",
+      "opcoes": [
+       10,
+       50,
+       100
+      ],
+      "resposta": 100,
+      "acerto": "Isso! Ele tinha cem anos.",
+      "pista": "Ele era bem velhinho: cem anos.",
+      "quadro": 2
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Abraão confiou em Deus mesmo sem saber para onde ia. Deus cumpriu o que tinha prometido.",
+    "conversa": "Converse com sua família: o que quer dizer confiar em alguém?",
+    "gratidao": "Se quiser, agradeça a Deus porque Ele cumpre as suas promessas."
+   },
+   "ilustracaoFinal": "gn15-estrelas"
+  },
+  "historia.pragas": {
+   "id": "historia.pragas",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "As dez pragas do Egito",
+   "referencia": "Êxodo 7 – 12",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "conteudoSensivel": "A décima praga (morte dos primogênitos, Êxodo 12:29) só aparece a partir do nível de leitura 2. Decisão pendente com o responsável."
+   },
+   "abertura": "História da Bíblia: as dez pragas do Egito. Esta história está no livro de Êxodo.",
+   "quadros": [
+    {
+     "ilustracao": "ex7-farao",
+     "base": "Êxodo 5:1; 7:10",
+     "explicacao": "O povo de Israel era escravo no Egito. Moisés e o seu irmão Arão foram até o faraó, o rei do Egito, e pediram, em nome de Deus, que deixasse o povo sair. O faraó não quis."
+    },
+    {
+     "ilustracao": "ex8-pragas",
+     "base": "Êxodo 7 – 10",
+     "explicacao": "Então vieram as pragas: a água virou sangue, depois vieram rãs, piolhos, moscas, doença no gado, feridas nas pessoas, saraiva, que é chuva de pedras de gelo, gafanhotos e três dias de escuridão. Mesmo assim, o faraó não deixava o povo ir."
+    },
+    {
+     "ilustracao": "ex8-pragas",
+     "base": "Êxodo 11:5; 12:13, 29",
+     "explicacao": "A décima praga foi a mais triste: morreram os filhos mais velhos das famílias do Egito. As famílias de Israel marcaram as portas, como Deus tinha mandado, e foram protegidas.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "ex12-saida",
+     "base": "Êxodo 12:31, 37-38",
+     "explicacao": "Depois da décima praga, o faraó chamou Moisés e Arão de noite e mandou que saíssem. O povo de Israel deixou o Egito, com os seus animais."
+    },
+    {
+     "ilustracao": "ex12-saida",
+     "base": "Êxodo 10:23",
+     "explicacao": "Durante a escuridão, as casas do povo de Israel tinham luz.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas pragas aparecem nos quadrinhos?",
+      "opcoes": [
+       5,
+       10
+      ],
+      "resposta": 10,
+      "acerto": "Isso! Foram dez pragas.",
+      "pista": "Conte os quadrinhos: cinco em cima e cinco embaixo.",
+      "quadro": 1
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas pragas aparecem nos quadrinhos?",
+      "opcoes": [
+       5,
+       9,
+       10
+      ],
+      "resposta": 10,
+      "acerto": "Isso! Foram dez pragas.",
+      "pista": "Conte os quadrinhos: cinco em cima e cinco embaixo.",
+      "quadro": 1
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas pragas aparecem nos quadrinhos?",
+      "opcoes": [
+       5,
+       9,
+       10
+      ],
+      "resposta": 10,
+      "acerto": "Isso! Foram dez pragas.",
+      "pista": "Conte os quadrinhos: cinco em cima e cinco embaixo.",
+      "quadro": 1
+     },
+     {
+      "pergunta": "Quantos dias durou a escuridão?",
+      "opcoes": [
+       1,
+       3,
+       7
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Foram três dias de escuridão.",
+      "pista": "A história diz: três dias de escuridão.",
+      "quadro": 1
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Deus viu o sofrimento do seu povo e o libertou da escravidão no Egito.",
+    "conversa": "Converse com sua família: o que é ser livre? Por que é importante tratar todas as pessoas com justiça?",
+    "gratidao": "Se quiser, agradeça a Deus porque Ele se importa com quem sofre."
+   },
+   "ilustracaoFinal": "ex12-saida"
+  },
+  "historia.marvermelho": {
+   "id": "historia.marvermelho",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Deus abre o mar Vermelho",
+   "referencia": "Êxodo 14:10 – 15:21",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável"
+   },
+   "abertura": "História da Bíblia: deus abre o mar Vermelho. Esta história está no livro de Êxodo.",
+   "quadros": [
+    {
+     "ilustracao": "ex14-margem",
+     "base": "Êxodo 14:9-10",
+     "explicacao": "Depois que o povo de Israel saiu do Egito, o faraó mudou de ideia e foi atrás deles com o seu exército. O povo chegou à beira do mar e ficou com muito medo."
+    },
+    {
+     "ilustracao": "ex14-mar-aberto",
+     "base": "Êxodo 14:21-22",
+     "explicacao": "Moisés estendeu a mão sobre o mar, e Deus fez soprar um vento forte a noite inteira. As águas se abriram, e o povo passou pelo meio do mar em chão seco. A água ficou como um muro à direita e outro à esquerda."
+    },
+    {
+     "ilustracao": "ex15-celebrar",
+     "base": "Êxodo 14:29-31; 15:20",
+     "explicacao": "O povo chegou ao outro lado. Depois, as águas voltaram, e os egípcios não puderam mais alcançá-los. Miriã, irmã de Arão, pegou o tamboril, e as mulheres cantaram e dançaram para agradecer a Deus."
+    },
+    {
+     "ilustracao": "ex14-margem",
+     "base": "Êxodo 14:13-14",
+     "explicacao": "Moisés disse ao povo que não tivesse medo, porque o Senhor ia lutar por eles.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "ex15-celebrar",
+     "base": "Êxodo 14:31",
+     "explicacao": "O povo viu o que Deus tinha feito e confiou no Senhor e em Moisés.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantos muros de água aparecem no desenho?",
+      "opcoes": [
+       1,
+       2
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Um à direita e outro à esquerda.",
+      "pista": "Olhe os dois lados do caminho.",
+      "quadro": 1
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantos muros de água aparecem no desenho?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Um à direita e outro à esquerda.",
+      "pista": "Olhe os dois lados do caminho.",
+      "quadro": 1
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantos muros de água aparecem no desenho?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Um à direita e outro à esquerda.",
+      "pista": "Olhe os dois lados do caminho.",
+      "quadro": 1
+     },
+     {
+      "pergunta": "Quantas mulheres estão de braços para cima no desenho da festa?",
+      "opcoes": [
+       2,
+       3,
+       4
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Três mulheres agradecendo a Deus.",
+      "pista": "Olhe as pessoas grandes na frente.",
+      "quadro": 2
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "O povo estava com medo, mas Deus abriu um caminho onde parecia não ter caminho.",
+    "conversa": "Converse com sua família: o que podemos fazer quando sentimos medo?",
+    "gratidao": "Se quiser, cante ou agradeça a Deus, como Miriã fez."
+   },
+   "ilustracaoFinal": "ex15-celebrar"
+  },
+  "historia.elias": {
+   "id": "historia.elias",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Deus cuida de Elias",
+   "referencia": "1 Reis 17:1-16",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável"
+   },
+   "abertura": "História da Bíblia: deus cuida de Elias. Esta história está no primeiro livro dos Reis.",
+   "quadros": [
+    {
+     "ilustracao": "rs17-corvos",
+     "base": "1 Reis 17:1-6",
+     "explicacao": "Elias era um profeta de Deus. Houve um tempo em que não chovia. Deus mandou Elias ficar perto do ribeiro de Querite. Os corvos traziam pão e carne de manhã e à noite, e Elias bebia água do ribeiro."
+    },
+    {
+     "ilustracao": "rs17-viuva",
+     "base": "1 Reis 17:9-12",
+     "explicacao": "Depois, Deus mandou Elias para a cidade de Sarepta. Lá ele encontrou uma viúva apanhando lenha. Ela só tinha um punhado de farinha numa panela e um pouco de azeite numa botija."
+    },
+    {
+     "ilustracao": "rs17-farinha",
+     "base": "1 Reis 17:13-16",
+     "explicacao": "A mulher fez como Elias pediu e preparou primeiro um bolo para ele. E, como Deus tinha dito, a farinha da panela não acabou e o azeite da botija não faltou. Ela, o filho e Elias comeram por muitos dias."
+    },
+    {
+     "ilustracao": "rs17-viuva",
+     "base": "1 Reis 17:12",
+     "explicacao": "A viúva morava com o seu filho e achava que a comida ia acabar.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "rs17-farinha",
+     "base": "1 Reis 17:14",
+     "explicacao": "Deus prometeu que a farinha e o azeite durariam até o dia em que Ele mandasse chuva de novo.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantos corvos estão trazendo comida?",
+      "opcoes": [
+       2,
+       4
+      ],
+      "resposta": 2,
+      "acerto": "Isso! São dois corvos.",
+      "pista": "Olhe o céu e conte os corvos.",
+      "quadro": 0
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantos corvos estão trazendo comida?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! São dois corvos.",
+      "pista": "Olhe o céu e conte os corvos.",
+      "quadro": 0
+     },
+     {
+      "pergunta": "Quantas vasilhas a viúva tinha: a de farinha e a de azeite?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! A panela de farinha e a botija de azeite.",
+      "pista": "Olhe a mesa e conte as vasilhas.",
+      "quadro": 2
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantos corvos estão trazendo comida?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! São dois corvos.",
+      "pista": "Olhe o céu e conte os corvos.",
+      "quadro": 0
+     },
+     {
+      "pergunta": "Quantas vasilhas a viúva tinha: a de farinha e a de azeite?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! A panela de farinha e a botija de azeite.",
+      "pista": "Olhe a mesa e conte as vasilhas.",
+      "quadro": 2
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Deus cuidou de Elias e também da viúva e do filho dela. A viúva repartiu o pouco que tinha.",
+    "conversa": "Converse com sua família: como podemos repartir o que temos com quem precisa?",
+    "gratidao": "Se quiser, agradeça a Deus pela comida de hoje."
+   },
+   "ilustracaoFinal": "rs17-farinha"
+  },
+  "historia.davi": {
+   "id": "historia.davi",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Davi e Golias",
+   "referencia": "1 Samuel 17",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável"
+   },
+   "abertura": "História da Bíblia: davi e Golias. Esta história está no primeiro livro de Samuel.",
+   "quadros": [
+    {
+     "ilustracao": "sm17-pastor",
+     "base": "1 Samuel 17:14-15, 34-35",
+     "explicacao": "Davi era o filho mais novo da sua família. Ele cuidava das ovelhas do pai e protegia o rebanho."
+    },
+    {
+     "ilustracao": "sm17-golias",
+     "base": "1 Samuel 17:4-11",
+     "explicacao": "O exército dos filisteus tinha um guerreiro gigante chamado Golias. Ele desafiava o povo de Israel, e todos tinham medo dele."
+    },
+    {
+     "ilustracao": "sm17-pedras",
+     "base": "1 Samuel 17:38-40",
+     "explicacao": "O rei Saul deu a sua armadura para Davi, mas Davi não conseguia andar com ela e a tirou. Davi pegou o seu cajado, escolheu cinco pedras lisas do ribeiro e levou a sua funda."
+    },
+    {
+     "ilustracao": "sm17-vitoria",
+     "base": "1 Samuel 17:45, 49-50",
+     "explicacao": "Davi disse que ia em nome do Senhor. Ele atirou uma pedra com a funda, a pedra acertou a testa de Golias, e o gigante caiu no chão. Deus deu a vitória a Davi."
+    },
+    {
+     "ilustracao": "sm17-golias",
+     "base": "1 Samuel 17:17-18",
+     "explicacao": "Davi tinha ido ao acampamento levar comida para os seus irmãos, que eram soldados.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "sm17-vitoria",
+     "base": "1 Samuel 17:47",
+     "explicacao": "Davi ensinou que a vitória não vem da espada nem da lança, mas do Senhor.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas pedras Davi escolheu no ribeiro?",
+      "opcoes": [
+       2,
+       5
+      ],
+      "resposta": 5,
+      "acerto": "Isso! Cinco pedras lisas.",
+      "pista": "Olhe perto da água e conte as pedras.",
+      "quadro": 2
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas pedras Davi escolheu no ribeiro?",
+      "opcoes": [
+       3,
+       5,
+       7
+      ],
+      "resposta": 5,
+      "acerto": "Isso! Cinco pedras lisas.",
+      "pista": "Olhe perto da água e conte as pedras.",
+      "quadro": 2
+     },
+     {
+      "pergunta": "Quantas ovelhas estão com Davi no campo?",
+      "opcoes": [
+       2,
+       4,
+       6
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro ovelhas.",
+      "pista": "Olhe o campo e conte as ovelhas.",
+      "quadro": 0
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas pedras Davi escolheu no ribeiro?",
+      "opcoes": [
+       3,
+       5,
+       7
+      ],
+      "resposta": 5,
+      "acerto": "Isso! Cinco pedras lisas.",
+      "pista": "Olhe perto da água e conte as pedras.",
+      "quadro": 2
+     },
+     {
+      "pergunta": "Quantas pedras Davi precisou atirar?",
+      "opcoes": [
+       1,
+       3,
+       5
+      ],
+      "resposta": 1,
+      "acerto": "Isso! Uma pedra só.",
+      "pista": "A história conta que Davi atirou uma pedra.",
+      "quadro": 3
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Davi era jovem, mas confiou em Deus diante de um problema muito grande.",
+    "conversa": "Converse com sua família: qual é um problema que parece grande para você? Quem pode ajudar?",
+    "gratidao": "Se quiser, peça a Deus coragem com as suas palavras."
+   },
+   "ilustracaoFinal": "sm17-vitoria"
+  },
+  "historia.natal": {
+   "id": "historia.natal",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "O nascimento de Jesus",
+   "referencia": "Lucas 2:1-20; Mateus 2:1-11",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "imagemDeJesus": "Jesus bebê aparece pequeno, enrolado em panos, sem rosto detalhado (mesma decisão das outras histórias).",
+    "observacaoMagos": "A Bíblia não diz quantos magos eram; o desenho mostra só os três presentes (Mateus 2:11)."
+   },
+   "abertura": "História da Bíblia: o nascimento de Jesus. Esta história está nos livros de Lucas e de Mateus.",
+   "quadros": [
+    {
+     "ilustracao": "lc2-viagem",
+     "base": "Lucas 2:1-5",
+     "explicacao": "José e Maria moravam em Nazaré. Eles viajaram até Belém, a cidade de Davi, para se registrar, como o imperador tinha mandado. Maria esperava um bebê."
+    },
+    {
+     "ilustracao": "lc2-manjedoura",
+     "base": "Lucas 2:6-7",
+     "explicacao": "Em Belém, nasceu o bebê Jesus. Maria o envolveu em panos e o deitou numa manjedoura, porque não havia lugar para eles na estalagem."
+    },
+    {
+     "ilustracao": "lc2-pastores",
+     "base": "Lucas 2:8-14",
+     "explicacao": "Perto dali, pastores cuidavam das ovelhas à noite. Um anjo do Senhor apareceu e anunciou uma notícia de grande alegria: tinha nascido o Salvador. Depois, muitos anjos louvaram a Deus."
+    },
+    {
+     "ilustracao": "lc2-manjedoura",
+     "base": "Lucas 2:15-20",
+     "explicacao": "Os pastores foram depressa a Belém e encontraram Maria, José e o bebê deitado na manjedoura. Eles voltaram louvando a Deus."
+    },
+    {
+     "ilustracao": "mt2-magos",
+     "base": "Mateus 2:1-2, 9-11",
+     "explicacao": "Mais tarde, magos vieram do oriente seguindo uma estrela. Eles encontraram o menino com Maria, o adoraram e deram presentes: ouro, incenso e mirra.",
+     "minNivel": 2
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantos pastores aparecem no desenho?",
+      "opcoes": [
+       3,
+       5
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Três pastores no desenho.",
+      "pista": "Olhe as pessoas no campo e conte.",
+      "quadro": 2
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantos pastores aparecem no desenho?",
+      "opcoes": [
+       2,
+       3,
+       4
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Três pastores no desenho.",
+      "pista": "Olhe as pessoas no campo e conte.",
+      "quadro": 2
+     },
+     {
+      "pergunta": "Quantos presentes os magos deram?",
+      "opcoes": [
+       2,
+       3,
+       4
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Ouro, incenso e mirra.",
+      "pista": "Olhe o desenho dos presentes: ouro, incenso e mirra.",
+      "quadro": 4
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantos pastores aparecem no desenho?",
+      "opcoes": [
+       2,
+       3,
+       4
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Três pastores no desenho.",
+      "pista": "Olhe as pessoas no campo e conte.",
+      "quadro": 2
+     },
+     {
+      "pergunta": "Quantos presentes os magos deram?",
+      "opcoes": [
+       2,
+       3,
+       4
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Ouro, incenso e mirra.",
+      "pista": "Olhe o desenho dos presentes: ouro, incenso e mirra.",
+      "quadro": 4
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "O nascimento de Jesus foi uma notícia de grande alegria. Os pastores contaram a todos o que tinham visto.",
+    "conversa": "Converse com sua família: como podemos compartilhar uma alegria com outras pessoas?",
+    "gratidao": "Se quiser, agradeça a Deus pelo nascimento de Jesus."
+   },
+   "ilustracaoFinal": "lc2-manjedoura"
+  },
+  "historia.pentecostes": {
+   "id": "historia.pentecostes",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "O dia de Pentecostes",
+   "referencia": "Atos 2:1-41",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 16/12/2026 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "observacaoDesenho": "O desenho mostra doze pessoas (Pedro e os onze, Atos 2:14). Atos 1:15 fala em cerca de cento e vinte pessoas reunidas naqueles dias; a pergunta de contar se refere só ao desenho."
+   },
+   "abertura": "História da Bíblia: o dia de Pentecostes. Esta história está no livro de Atos.",
+   "quadros": [
+    {
+     "ilustracao": "at2-reunidos",
+     "base": "Atos 2:1-2",
+     "explicacao": "Depois que Jesus subiu ao céu, os seus discípulos estavam todos juntos num mesmo lugar. De repente, veio do céu um som, como de um vento forte, que encheu a casa."
+    },
+    {
+     "ilustracao": "at2-fogo",
+     "base": "Atos 2:3-4",
+     "explicacao": "Eles viram algo como línguas de fogo, que pousaram sobre cada um deles. Todos ficaram cheios do Espírito Santo e começaram a falar outras línguas."
+    },
+    {
+     "ilustracao": "at2-povos",
+     "base": "Atos 2:5-8",
+     "explicacao": "Em Jerusalém havia pessoas de muitas nações. Elas se ajuntaram e ficaram admiradas, porque cada uma ouvia os discípulos falando na sua própria língua."
+    },
+    {
+     "ilustracao": "at2-povos",
+     "base": "Atos 2:14, 41",
+     "explicacao": "Pedro ficou de pé com os outros onze e falou ao povo sobre Jesus. Naquele dia, quase três mil pessoas foram batizadas.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "at2-reunidos",
+     "base": "Atos 1:8; 2:4",
+     "explicacao": "Jesus tinha prometido que os discípulos receberiam o Espírito Santo e falariam dele em muitos lugares.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas chamas aparecem no desenho?",
+      "opcoes": [
+       6,
+       12
+      ],
+      "resposta": 12,
+      "acerto": "Isso! Doze chamas, uma sobre cada pessoa.",
+      "pista": "Conte uma chama em cima de cada pessoa.",
+      "quadro": 1
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas chamas aparecem no desenho?",
+      "opcoes": [
+       10,
+       12,
+       14
+      ],
+      "resposta": 12,
+      "acerto": "Isso! Doze chamas, uma sobre cada pessoa.",
+      "pista": "Conte uma chama em cima de cada pessoa.",
+      "quadro": 1
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas chamas aparecem no desenho?",
+      "opcoes": [
+       10,
+       12,
+       14
+      ],
+      "resposta": 12,
+      "acerto": "Isso! Doze chamas, uma sobre cada pessoa.",
+      "pista": "Conte uma chama em cima de cada pessoa.",
+      "quadro": 1
+     },
+     {
+      "pergunta": "Quantos amigos estavam com Pedro quando ele ficou de pé?",
+      "opcoes": [
+       3,
+       11,
+       20
+      ],
+      "resposta": 11,
+      "acerto": "Isso! Pedro estava com os onze.",
+      "pista": "A história diz: Pedro ficou de pé com os outros onze.",
+      "quadro": 2
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "No Pentecostes, pessoas de muitas nações ouviram falar de Deus na sua própria língua.",
+    "conversa": "Converse com sua família: você conhece alguém que fala outra língua? Como podemos acolher essa pessoa?",
+    "gratidao": "Se quiser, agradeça a Deus porque Ele ama pessoas de todas as nações."
+   },
+   "ilustracaoFinal": "at2-fogo"
   }
  }
 }

@@ -62,6 +62,7 @@ async function iniciar() {
     carregarJSON('./conteudo/estacoes.json'),
   ]);
   pacote.acervo = acervo;
+  pacote.historias = historias.historias;   // para o rodízio de histórias nas estações
   app.mapas.pomar = mapa;
   app.conteudo = { mapa, pacote, historias: historias.historias, acervo, estacoes: estacoes.estacoes };
   app.falasSistema = falas.falas;
@@ -78,6 +79,7 @@ async function iniciar() {
   ligarMundo();
   $('carregando').style.opacity = '0';
   setTimeout(() => $('carregando').remove(), 500);
+  if (window.__testeSemVoz) window.__app = Object.assign(app, { estado, entrarNoMundo, interagir, abrirHistoria });   // só nos testes automáticos
   window.__pronto = true;
   irParaInicio();
 }
@@ -330,7 +332,15 @@ function atualizarEstadoMundo() {
 function proximoObjetivo() {
   const pend = app.cena.estadoMundo.pendencias;
   const ordem = [['dona-amora', 'irDonaAmora'], ['seu-lino', 'irSeuLino'], ['banco-historias', 'irHistoria']];
-  if (app.ilhaAtual !== 'pomar') return null;
+  if (app.ilhaAtual !== 'pomar') {
+    // Nas outras ilhas e no mar, a seta aponta para a matéria mais atrasada (sem fala nova)
+    const m = estado.materiaMaisAtrasada(app.perfil, ilhaDaMateria, app.ilhaAtual);
+    const ilha = ilhaDaMateria(m), pts = app.cena.mapa.pontos;
+    const poi = app.ilhaAtual === ilha ? pts.find(p => p.estacao === m)
+      : app.ilhaAtual === 'mar' ? pts.find(p => p.tipo === 'porto' && p.ilha === ilha)
+      : pts.find(p => p.tipo === 'barco');
+    return poi ? { poi, fala: 'explorar' } : null;
+  }
   for (const [id, fala] of ordem) if (pend[id] === 'pendente') return { poi: app.conteudo.mapa.pontos.find(p => p.id === id), fala };
   // Tudo feito no pomar: o barco leva às outras ilhas
   return { poi: app.conteudo.mapa.pontos.find(p => p.id === 'barco'), fala: 'irBarco' };
@@ -442,6 +452,7 @@ async function interagir(poi) {
     const missao = app.conteudo.pacote.missoes.find(m => m.id === poi.missao);
     abrirSobreposicao(() => abrirMissao(missao));
   } else if (poi.estacao) {
+    if (await encaminharSeAdiantada(poi)) return;
     abrirSobreposicao(() => abrirEstacao(poi.estacao));
   } else if (poi.tipo === 'barco') {
     trocarIlha('mar');
@@ -504,7 +515,7 @@ async function abrirEstacao(materia) {
   await executor.abrirEstacao(estacao, app.atividades[materia], { aoConcluir: () => { concluiu = true; }, aoAbrirHistoria: id => { historia = id; } });
   atualizarEstadoMundo();
   if (historia && app.conteudo.historias[historia]) { await abrirHistoria(historia); return; }
-  if (concluiu) { app.cena.celebrar(); audio.efeito('celebrar'); }
+  if (concluiu) { app.cena.celebrar(); audio.efeito('celebrar'); orientar(false); }
 }
 
 async function abrirHistoria(id) {
@@ -513,6 +524,119 @@ async function abrirHistoria(id) {
   atualizarEstadoMundo();
   if (r === 'concluida') orientar(false);
 }
+
+// ---------- Equilíbrio entre as matérias ----------
+// Se a matéria está 2 grupos à frente da mais atrasada, o personagem explica e o jogo
+// leva a criança sozinho (andando e, se preciso, de barco) até a matéria mais atrasada.
+const ilhaDaMateria = m => (app.conteudo.estacoes[m] || {}).ilha;
+
+async function encaminharSeAdiantada(poi) {
+  const { travas } = estado.equilibrio(app.perfil);
+  estado.salvar();
+  if (!travas[poi.estacao]) return false;
+  const destino = estado.materiaMaisAtrasada(app.perfil, ilhaDaMateria, app.ilhaAtual);
+  if (!destino || destino === poi.estacao) return false;
+  app.entrada.ativar(false);
+  const quem = PERSONAGENS[poi.personagem] ? PERSONAGENS[poi.personagem].nome : null;
+  app.cena.acaoNpc(poi.id, 'interagir', 0.9);
+  await falarNoBalao(app.falasSistema['equilibrio.aviso'], quem);
+  await falarNoBalao(app.falasSistema[`equilibrio.ir.${destino}`], quem);
+  $('balao-fala').hidden = true;
+  levarAteMateria(destino);
+  return true;
+}
+
+/** Pontos das trilhas (caminhos de terra) entre o jogador e o destino: menor caminho no grafo das trilhas. */
+function trilhaAte(cena, x, y) {
+  const caminhos = cena.mapa.caminhos || [];
+  const nos = [], arestas = [];
+  const no = ([px, py]) => {
+    let i = nos.findIndex(([qx, qy]) => Math.hypot(qx - px, qy - py) < 30);
+    if (i < 0) { nos.push([px, py]); arestas.push([]); i = nos.length - 1; }
+    return i;
+  };
+  for (const c of caminhos) {
+    const ids = c.pontos.map(no);
+    for (let k = 1; k < ids.length; k++) {
+      const [a, b] = [ids[k - 1], ids[k]];
+      const d = Math.hypot(nos[a][0] - nos[b][0], nos[a][1] - nos[b][1]);
+      arestas[a].push([b, d]); arestas[b].push([a, d]);
+    }
+  }
+  if (nos.length < 2) return [];
+  const j = cena.jogador;
+  const perto = (px, py) => nos.reduce((m, p, i) => (Math.hypot(p[0] - px, p[1] - py) < Math.hypot(nos[m][0] - px, nos[m][1] - py) ? i : m), 0);
+  const ini = perto(j.x, j.y), fim = perto(x, y);
+  const dist = nos.map(() => Infinity), ant = nos.map(() => -1), feito = nos.map(() => false);
+  dist[ini] = 0;
+  for (;;) {
+    let u = -1;
+    for (let i = 0; i < nos.length; i++) if (!feito[i] && (u < 0 || dist[i] < dist[u])) u = i;
+    if (u < 0 || dist[u] === Infinity || u === fim) break;
+    feito[u] = true;
+    for (const [v, d] of arestas[u]) if (dist[u] + d < dist[v]) { dist[v] = dist[u] + d; ant[v] = u; }
+  }
+  if (dist[fim] === Infinity) return [];
+  const rota = [];
+  for (let u = fim; u >= 0; u = ant[u]) rota.unshift(nos[u]);
+  return rota;
+}
+
+/** Viagem automática até a estação: anda até o barco, navega até o porto certo e anda até a barraca. */
+async function levarAteMateria(materia) {
+  app.viagemPara = materia;
+  const ilha = ilhaDaMateria(materia);
+  const cena = app.cena;
+  // Anda até o ponto pelas trilhas do mapa (sem cortar pelas árvores). Se um morador travar o caminho,
+  // espera e tenta de novo; se não der, segue a viagem assim mesmo.
+  const andar = (poi, dy, aoChegar) => {
+    app.entrada.ativar(false);
+    const pontos = [...trilhaAte(cena, poi.x, poi.y + dy), [poi.x, poi.y + dy]];
+    let tentativas = 0;
+    const proximo = () => {
+      if (app.viagemPara !== materia || app.cena !== cena) return;
+      if (!pontos.length) { aoChegar(); return; }
+      tentativas = 0;
+      tentar();
+    };
+    const fimDoTrecho = () => { pontos.shift(); proximo(); };
+    const tentar = () => {
+      if (app.viagemPara !== materia || app.cena !== cena) return;
+      const [x, y] = pontos[0];
+      if (tentativas++ >= 5 || !cena.andarAte(x, y, fimDoTrecho)) { fimDoTrecho(); return; }
+      vigiar();
+    };
+    const vigiar = () => setTimeout(() => {
+      if (app.viagemPara !== materia || app.cena !== cena) return;
+      const j = cena.jogador;
+      if (j.aoChegar !== fimDoTrecho) return;                // trecho concluído
+      if (!j.rota) setTimeout(tentar, 400); else vigiar();   // travou: espera e tenta de novo
+    }, 600);
+    proximo();
+  };
+  if (app.viagemPara !== materia) return;
+  if (app.ilhaAtual === ilha) {
+    const poi = cena.mapa.pontos.find(p => p.estacao === materia);
+    if (!poi) { app.viagemPara = null; app.entrada.ativar(true); return; }
+    andar(poi, 46, () => {
+      if (app.viagemPara !== materia) return;
+      app.viagemPara = null;
+      app.entrada.ativar(true);
+      if (!app.emSobreposicao) interagir(poi);
+    });
+    return;
+  }
+  if (app.ilhaAtual === 'mar') {
+    const porto = cena.mapa.pontos.find(p => p.tipo === 'porto' && p.ilha === ilha);
+    const seguir = async () => { if (app.viagemPara !== materia) return; await trocarIlha(ilha); levarAteMateria(materia); };
+    if (porto) andar(porto, 0, seguir); else seguir();
+    return;
+  }
+  const barco = cena.mapa.pontos.find(p => p.tipo === 'barco');
+  const seguir = async () => { if (app.viagemPara !== materia) return; await trocarIlha('mar'); levarAteMateria(materia); };
+  if (barco) andar(barco, 46, seguir); else seguir();
+}
+app.levarAteMateria = levarAteMateria;
 
 function aoEntrarRegiao(regiao) {
   const pr = app.perfil.progresso;

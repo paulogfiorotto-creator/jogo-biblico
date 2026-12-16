@@ -356,10 +356,23 @@ export class ExecutorMissao {
     if (aoConcluir) aoConcluir(estacao);
     await this.telaGrupoConcluido(estacao, feito, novo.grupo, { certas, total, voltam });
     if (this.fechado) return 'concluida';
-    const destino = await this.telaPraticar(estacao.praticar, this.pacote.acervo);
+    const praticar = this.praticarComRodizio(estacao.praticar);
+    const destino = await this.telaPraticar(praticar, this.pacote.acervo);
     this.fechar();
-    if (destino === 'historia' && aoAbrirHistoria) aoAbrirHistoria(estacao.praticar.convite.historia);
+    if (destino === 'historia' && aoAbrirHistoria) aoAbrirHistoria(praticar.convite.historia);
     return 'concluida';
+  }
+
+  // Rodízio: cada estação tem uma lista de histórias; o convite oferece a que a criança ouviu menos vezes.
+  praticarComRodizio(praticar) {
+    const convite = praticar && praticar.convite;
+    const todas = this.pacote.historias || {};
+    const lista = (convite && convite.historias || []).filter(id => todas[id]);
+    if (!lista.length) return praticar;
+    const ouvidas = this.perfil.progresso.historias || {};
+    const vezes = id => (ouvidas[id] && ouvidas[id].vezes) || 0;
+    const escolhida = lista.reduce((melhor, id) => (vezes(id) < vezes(melhor) ? id : melhor), lista[0]);
+    return { ...praticar, convite: { historia: escolhida, fala: `Quer ouvir a história: ${todas[escolhida].titulo}?` } };
   }
 
   telaGrupoConcluido(estacao, feito, proximo, { certas = 0, total = 10, voltam = 0 } = {}) {

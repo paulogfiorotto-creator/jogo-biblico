@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Visão do mapa</title>
+<style>body{margin:0;background:#123}canvas{width:1000px;height:820px;display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Visão de cima de uma ilha inteira (apoio ao desenvolvimento): testes/mapa.html?ilha=descobertas
+import { Cena } from '../js/cena.js';
+const ilha = new URLSearchParams(location.search).get('ilha') || 'descobertas';
+const mapa = await (await fetch(`../conteudo/mapa-${ilha}.json?${Date.now()}`)).json();
+const cv = document.getElementById('c');
+const cena = new Cena(cv, mapa);
+cena.redimensionar(); await cena.preparar(() => {});
+cena.camera.x = mapa.largura / 2; cena.camera.y = mapa.altura / 2;
+cena.zoomAtual = () => 0.5;
+Object.defineProperty(cena, 'zoom', { get: () => 0.5 });
+cena.desenhar();
+window.__pronto = true;
+</script>

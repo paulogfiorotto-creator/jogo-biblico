@@ -16,6 +16,7 @@ export class LeitorHistoria {
   abrir(historia) {
     // Detalhes extras aparecem conforme o nível de leitura (4 anos: só o essencial)
     const nivelLeitura = this.perfil.ajustes.dificuldade.leitura || 1;
+    this.quadrosTodos = historia.quadros;   // as perguntas apontam para o índice da lista completa
     historia = { ...historia, quadros: historia.quadros.filter(q => (q.minNivel || 1) <= nivelLeitura) };
     this.h = historia;
     this.pagina = 0;
@@ -111,7 +112,7 @@ export class LeitorHistoria {
     this.btnAntes.hidden = true; this.btnDepois.hidden = true;
     for (const q of lista) {
       if (this.fechado) return;
-      this.ilustracao.replaceChildren(cenaSVG(h.quadros[q.quadro].ilustracao));
+      this.ilustracao.replaceChildren(cenaSVG((this.quadrosTodos[q.quadro] || h.quadros[0]).ilustracao));
       const opcoes = el('div', { class: 'opcoes' });
       this.texto.replaceChildren(el('p', { class: 'explicacao' }, [el('span', { class: 'rotulo', texto: 'Vamos lembrar?' }), q.pergunta]), opcoes);
       await new Promise(resolve => {

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;display:grid;grid-template-columns:repeat(4,400px);gap:4px;background:#ddd;font:12px sans-serif}figure{margin:0;background:#fff}svg{width:400px;height:250px;display:block}</style>
+<script type="module">
+import { CENAS, cenaSVG } from '../js/arte/cenas-biblicas.js';
+const filtro = new URLSearchParams(location.search).get('de') || 'gn1-luz';
+const ids = Object.keys(CENAS); const ini = ids.indexOf(filtro);
+for (const id of ids.slice(ini)) { const f = document.createElement('figure'); f.append(cenaSVG(id)); const c = document.createElement('figcaption'); c.textContent = id; f.append(c); document.body.append(f); }
+window.__pronto = true;
+</script>

@@ -17,7 +17,10 @@ export const AREAS = {
   financas: 'Finanças',
   musica: 'Música',
   desenho: 'Desenho e cores',
+  fisica: 'Física',
 };
+// Matérias que existiam antes da Física: servem de base para nivelar matérias novas em perfis antigos.
+const MATERIAS_ORIGINAIS = ['matematica', 'leitura', 'tempo', 'formas', 'espaco', 'geografia', 'bandeiras', 'ciencias', 'financas', 'musica', 'desenho'];
 export const GALERIA_MAX = 20;
 
 export const NIVEIS = {
@@ -89,12 +92,14 @@ function migrar(dados) {
 
 function normalizarPerfil(p) {
   const ajustesBase = ajustesPorIdade(p.idadeInicial || 5);
-  return {
+  const perfil = {
     ...p,
     aparencia: { ...APARENCIA_PADRAO, ...(p.aparencia || {}) },
     ajustes: { ...ajustesBase, ...(p.ajustes || {}), dificuldade: { ...ajustesBase.dificuldade, ...((p.ajustes || {}).dificuldade || {}) } },
     progresso: progressoNormalizado(p.progresso),
   };
+  nivelarMateriasNovas(perfil);
+  return perfil;
 }
 
 function progressoNormalizado(pr = {}) {
@@ -111,6 +116,8 @@ function progressoNormalizado(pr = {}) {
     galeria: pr.galeria || [],
     ilha: pr.ilha || 'pomar',
     posicoes: pr.posicoes || {},
+    avancoInicial: pr.avancoInicial || null,   // { materia: grupos } — ponto de partida de matérias criadas depois
+    travas: pr.travas || {},                    // { materia: true } — matéria esperando as outras alcançarem
   };
 }
 
@@ -127,6 +134,51 @@ export function progressoEstacao(perfil, materia, nivel) {
   if (typeof p.certas !== 'number') p.certas = 0;
   return p;
 }
+// ---------- Equilíbrio entre as matérias ----------
+// Nenhuma matéria pode ficar 2 grupos à frente da mais atrasada. Quando chega a 2 grupos de
+// diferença, ela fica fechada até a mais atrasada alcançá-la (todas avançarem esses 2 grupos).
+export const DIFERENCA_MAXIMA = 2;
+
+/** Total de grupos concluídos na matéria, somando todos os níveis e as voltas completas. */
+export function gruposConcluidos(perfil, materia) {
+  let total = (perfil.progresso.avancoInicial || {})[materia] || 0;
+  for (const [chave, p] of Object.entries(perfil.progresso.estacoes)) {
+    if (chave.split(':')[0] !== materia) continue;
+    total += (p.rodadas || 0) * GRUPOS_POR_NIVEL + ((p.grupo || 1) - 1);
+  }
+  return total;
+}
+
+/** Matéria criada depois (ex.: Física) começa no ponto da matéria mais atrasada, para não travar as outras. */
+function nivelarMateriasNovas(perfil) {
+  const pr = perfil.progresso;
+  if (!pr.avancoInicial) pr.avancoInicial = Object.fromEntries(MATERIAS_ORIGINAIS.map(m => [m, 0]));
+  const conhecidas = Object.keys(pr.avancoInicial).filter(m => AREAS[m]);
+  const novas = Object.keys(AREAS).filter(m => !(m in pr.avancoInicial));
+  if (!novas.length) return;
+  const base = conhecidas.length ? Math.min(...conhecidas.map(m => gruposConcluidos(perfil, m))) : 0;
+  for (const m of novas) pr.avancoInicial[m] = base;
+}
+
+/** Avanço de cada matéria e a situação de bloqueio. Atualiza as travas salvas no perfil. */
+export function equilibrio(perfil) {
+  const avanco = Object.fromEntries(Object.keys(AREAS).map(m => [m, gruposConcluidos(perfil, m)]));
+  const minimo = Math.min(...Object.values(avanco));
+  const travas = perfil.progresso.travas;
+  for (const m of Object.keys(AREAS)) {
+    if (avanco[m] - minimo >= DIFERENCA_MAXIMA) travas[m] = true;
+    else if (travas[m] && minimo >= avanco[m]) delete travas[m];
+  }
+  return { avanco, minimo, travas: { ...travas } };
+}
+
+/** Matéria mais atrasada; em empate, prefere uma da ilha indicada e depois a ordem das matérias. */
+export function materiaMaisAtrasada(perfil, ilhaDe = () => null, ilhaPreferida = null) {
+  const { avanco, minimo } = equilibrio(perfil);
+  const candidatas = Object.keys(AREAS).filter(m => avanco[m] === minimo);
+  return candidatas.find(m => ilhaDe(m) === ilhaPreferida) || candidatas[0];
+}
+
 /** Fecha o grupo atual e passa para o próximo (depois do 5º, volta ao 1º). */
 export function concluirGrupo(perfil, materia, nivel) {
   const p = progressoEstacao(perfil, materia, nivel);

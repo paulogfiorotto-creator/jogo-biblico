@@ -1,6 +1,6 @@
 // Service worker da Ilha Encantada: funcionamento offline e atualizações seguras.
 // O progresso fica no localStorage e NÃO é afetado por atualizações do aplicativo.
-const VERSAO = 'v0.2.0';
+const VERSAO = 'v0.3.0';
 const CACHE_APP = `ilha-app-${VERSAO}`;
 const CACHE_AUDIO = 'ilha-audio-v1';        // áudios: guardados ao ouvir ou ao baixar o pacote
 
@@ -19,7 +19,7 @@ const NUCLEO = [
   './conteudo/mapa-pomar.json', './conteudo/missoes-pomar.json', './conteudo/historias.json', './conteudo/biblia-acervo.json', './conteudo/falas-sistema.json', './conteudo/recursos-visuais.json',
   './conteudo/estacoes.json', './conteudo/figuras.json', './conteudo/mapas.json', './conteudo/mapa-mar.json',
   './conteudo/mapa-escola.json', './conteudo/mapa-horizontes.json', './conteudo/mapa-descobertas.json', './conteudo/mapa-artes.json',
-  ...['matematica', 'leitura', 'tempo', 'formas', 'espaco', 'geografia', 'bandeiras', 'ciencias', 'financas', 'musica', 'desenho'].map(m => `./conteudo/atividades/${m}.json`),
+  ...['matematica', 'leitura', 'tempo', 'formas', 'espaco', 'geografia', 'bandeiras', 'ciencias', 'financas', 'musica', 'desenho', 'fisica'].map(m => `./conteudo/atividades/${m}.json`),
   ...['br', 'ar', 'uy', 'cl', 'py', 'bo', 'pe', 'co', 'ec', 've', 'sr', 'pt', 'jp', 'fr', 'it', 'de', 'es', 'gb', 'se', 'no', 'fi', 'dk', 'ch', 'nl', 'be', 'ie', 'gr', 'at', 'pl', 'ua',
     'us', 'ca', 'mx', 'cn', 'in', 'kr', 'bd', 'vn', 'th', 'au', 'nz', 'eg', 'ng', 'za', 'ma', 'gh', 'cv'].map(c => `./conteudo/bandeiras/${c}.svg`),
   './audio/pf_dora/manifesto.json', './audio/pm_alex/manifesto.json',

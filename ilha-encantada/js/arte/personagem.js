@@ -371,6 +371,7 @@ export const PERSONAGENS = {
   'lia': { nome: 'Lia', aparencia: { proporcao: 'adulto', pele: '#d39b6f', cabelo: 'trancas', corCabelo: '#2b211c', roupa: 'vestido', corRoupa: '#9b7fc4', corCalca: '#9b7fc4', acessorio: 'nenhum', sapato: '#7e5232' } },
   'doutora-ana': { nome: 'Doutora Ana', aparencia: { proporcao: 'adulto', pele: '#ebbd97', cabelo: 'cacheado', corCabelo: '#4a2e1f', roupa: 'camiseta', corRoupa: '#f2efe6', corCalca: '#4a6fa5', acessorio: 'nenhum', oculos: true, avental: '#ffffff', sapato: '#3b3a4a' } },
   'seu-chico': { nome: 'Seu Chico', aparencia: { proporcao: 'adulto', pele: '#e8b48f', cabelo: 'curto', corCabelo: '#7a4b2a', roupa: 'camiseta', corRoupa: '#ef8a6f', corCalca: '#3b3a4a', acessorio: 'nenhum', avental: '#4f9d69', sapato: '#4a3a2e' } },
+  'professor-leo': { nome: 'Professor Léo', aparencia: { proporcao: 'adulto', pele: '#a8714f', cabelo: 'curto', corCabelo: '#1f1a17', roupa: 'camiseta', corRoupa: '#3d5a99', corCalca: '#4a3a2e', acessorio: 'nenhum', oculos: true, avental: '#f2efe6', sapato: '#3b3a4a' } },
   'maestra-julia': { nome: 'Maestra Júlia', aparencia: { proporcao: 'adulto', pele: '#87532f', cabelo: 'cacheado', corCabelo: '#2b211c', roupa: 'vestido', corRoupa: '#4a8fc1', corCalca: '#4a8fc1', acessorio: 'nenhum', sapato: '#7e5232' } },
   'tia-bia': { nome: 'Tia Bia', aparencia: { proporcao: 'adulto', pele: '#f6d3b3', cabelo: 'longo', corCabelo: '#d9ae5f', roupa: 'camiseta', corRoupa: '#f5b841', corCalca: '#c07a5a', acessorio: 'nenhum', avental: '#e56a8a', sapato: '#7e5232' } },
 };
