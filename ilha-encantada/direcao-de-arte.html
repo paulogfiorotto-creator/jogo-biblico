@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direção de arte</title>
+<link rel="stylesheet" href="./estilos/jogo.css">
+<style>
+  html, body { overflow: auto; height: auto; min-height: 100%; background: var(--papel); }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 50px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-user-select: text; user-select: text; }
+  h1, h2 { font-family: var(--fonte-titulo); color: var(--folha-escura); }
+  h2 { margin-top: 30px; }
+  .paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .cor { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--papel-borda); font-size: 12px; }
+  .cor div { height: 54px; }
+  .cor p { margin: 6px 8px; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ficha figure { margin: 0; background: radial-gradient(circle at 50% 85%, #dff0cf, #fff8ec 70%); border-radius: 14px; border: 1px solid var(--papel-borda); text-align: center; font-size: 12px; padding-bottom: 6px; }
+  canvas.cena { width: 100%; height: auto; border-radius: 18px; display: block; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid var(--papel-borda); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .nota { color: var(--tinta-suave); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A Ilha Encantada — direção de arte (Entrega 1)</h1>
+  <p>Livro ilustrado em 2,5D (vista de cima em três-quartos), com aparência de guache digital: formas simples, manchas suaves, pinceladas pequenas, grão de papel e luz vinda do alto à esquerda. Cores alegres, mas pouco saturadas. Tudo nesta página é desenhado pelo mesmo código do jogo: o que aparece aqui é exatamente o que a criança vê.</p>
+
+  <h2>1. Cena representativa</h2>
+  <canvas id="cena" class="cena" width="1600" height="760"></canvas>
+  <p class="nota">Pomar da Partilha com Dona Amora, o explorador, as laranjeiras e mangueiras, a casa e o caminho de terra. Sombras e profundidade (quem está mais embaixo é desenhado na frente) seguem a mesma regra para cenário, personagens e objetos.</p>
+
+  <h2>2. Ficha visual dos personagens</h2>
+  <h3>Explorador: vistas e animações</h3>
+  <div class="ficha" id="vistas"></div>
+  <h3>Personalização (pele, cabelo, roupas, acessórios)</h3>
+  <div class="ficha" id="variacoes"></div>
+  <h3>Moradores</h3>
+  <div class="ficha" id="moradores"></div>
+  <p class="nota">Proporções infantis: cabeça ≈ 1/3 da altura (criança, 78 px no mundo) e ≈ 1/4 (adultos, 100 px). Rostos simples (olhos ovais com brilho, bochecha rosada, sorriso pequeno), contorno suave em tom escuro da própria cor — nunca preto.</p>
+
+  <h2>3. Paleta</h2>
+  <div class="paleta" id="paleta"></div>
+
+  <h2>4. Regras de coerência</h2>
+  <table>
+    <tr><th>Tema</th><th>Regra</th></tr>
+    <tr><td>Luz e sombra</td><td>Luz no alto à esquerda; sombras ovais suaves para a direita e para baixo; nada de sombra preta.</td></tr>
+    <tr><td>Perspectiva</td><td>Chão visto de cima; objetos em pé com base no chão; ordem de desenho pela base (y).</td></tr>
+    <tr><td>Colisão</td><td>As mesmas formas que pintam terra, água, rio, lago e mata geram a grade de colisão: só se anda onde a imagem mostra chão.</td></tr>
+    <tr><td>Texto</td><td>Nenhum texto dentro das imagens. Placas, títulos e botões usam a fonte do sistema (Andika para leitura, Fredoka para títulos).</td></tr>
+    <tr><td>Informação exata</td><td>Quantidades (frutas, pães, peixes, cestos), letras e números são desenhados por código, nunca por imagem gerada.</td></tr>
+    <tr><td>Interface</td><td>Cartões cor de papel, cantos arredondados, botões grandes (mínimo 56–64 px), ícone + palavra, nunca só cor.</td></tr>
+    <tr><td>Categorias</td><td>Aventura da ilha (verde, ícone de ilha) · História da Bíblia (vinho e dourado, ícone de livro) · Vamos praticar (azul, ícone de coração).</td></tr>
+    <tr><td>Cenas bíblicas</td><td>Roupas e paisagem da Galileia do século I, tons terrosos; Jesus apenas de longe ou de costas, sem rosto detalhado (decisão pendente).</td></tr>
+  </table>
+
+  <h2>5. Referências (inspiração, não cópia)</h2>
+  <ul>
+    <li>Livros ilustrados em guache/aquarela digital: manchas largas, textura de papel, poucas linhas.</li>
+    <li><em>Alba: A Wildlife Adventure</em> (ustwo games, 2020): ilha para explorar, cuidado com a natureza, luz mediterrânea suave.</li>
+    <li><em>A Short Hike</em> (adamgryu, 2019): ilha pequena com caminhos e pontos de referência fáceis de lembrar.</li>
+    <li>Série <em>Animal Crossing</em> (Nintendo): leitura clara da vista de cima e áreas de toque generosas.</li>
+  </ul>
+  <p><a href="./">Abrir o jogo</a></p>
+</main>
+<script type="module">
+import './js/compatibilidade.js';
+import { Cena } from './js/cena.js';
+import { desenharPersonagem, PERSONAGENS } from './js/arte/personagem.js';
+import { PALETA, PELES, CABELOS, ROUPAS } from './js/arte/paleta.js';
+
+function figura(destino, legenda, desenhar, l = 120, a = 165) {
+  const c = document.createElement('canvas');
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  c.width = l * dpr; c.height = a * dpr; c.style.width = l + 'px'; c.style.height = a + 'px';
+  const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+  ctx.translate(l / 2, a - 12);
+  ctx.fillStyle = 'rgba(40,52,36,.22)'; ctx.beginPath(); ctx.ellipse(2, 0, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.scale(1.25, 1.25);
+  desenhar(ctx);
+  const f = document.createElement('figure'); f.append(c);
+  const cap = document.createElement('figcaption'); cap.textContent = legenda; f.append(cap);
+  document.getElementById(destino).append(f);
+}
+const ap = { pele: 2, cabelo: 'cacheado', corCabelo: 1, roupa: 'camiseta', corRoupa: 0, corCalca: 1, acessorio: 'nenhum', mochila: '#d9784a' };
+const poses = [
+  ['Frente (espera)', { vista: 'frente' }], ['Costas (mochila)', { vista: 'costas' }], ['Lado (andar)', { vista: 'lado', andando: 1, fase: 1.2 }],
+  ['Lado (andar 2)', { vista: 'lado', andando: 1, fase: 4.3 }], ['Interagir', { vista: 'lado', acao: 'interagir', progressoAcao: 0.5 }],
+  ['Embarcar (pulo)', { vista: 'lado', acao: 'embarcar', progressoAcao: 0.6 }], ['Celebrar', { vista: 'frente', acao: 'celebrar', progressoAcao: 0.25 }], ['Piscar', { vista: 'frente', piscar: true }],
+];
+for (const [nome, pose] of poses) figura('vistas', nome, ctx => desenharPersonagem(ctx, ap, { t: 0, ...pose }));
+const variacoes = [
+  { pele: 0, cabelo: 'liso', cabelo: 'longo', corCabelo: 4, roupa: 'vestido', corRoupa: 5, acessorio: 'laco' },
+  { pele: 5, cabelo: 'crespo', corCabelo: 0, roupa: 'macacao', corRoupa: 2, corCalca: 0 },
+  { pele: 3, cabelo: 'trancas', corCabelo: 0, roupa: 'vestido', corRoupa: 1, acessorio: 'nenhum' },
+  { pele: 1, cabelo: 'curto', corCabelo: 3, roupa: 'camiseta', corRoupa: 3, corCalca: 0, acessorio: 'bone' },
+  { pele: 4, cabelo: 'rabo', corCabelo: 1, roupa: 'camiseta', corRoupa: 4, corCalca: 2, acessorio: 'chapeu' },
+  { pele: 2, cabelo: 'cacheado', corCabelo: 2, roupa: 'macacao', corRoupa: 6, corCalca: 1, acessorio: 'oculos' },
+];
+variacoes.forEach((v, i) => figura('variacoes', `Variação ${i + 1}`, ctx => desenharPersonagem(ctx, { ...ap, ...v }, { vista: 'frente', t: 0 })));
+for (const [id, p] of Object.entries(PERSONAGENS)) figura('moradores', p.nome, ctx => { ctx.scale(0.85, 0.85); desenharPersonagem(ctx, p.aparencia, { vista: 'frente', t: 0 }); }, 120, 160);
+
+const paleta = document.getElementById('paleta');
+for (const [nome, cor] of Object.entries(PALETA)) {
+  if (!cor.startsWith('#')) continue;
+  const d = document.createElement('div'); d.className = 'cor';
+  d.innerHTML = `<div style="background:${cor}"></div><p><strong>${nome}</strong><br>${cor}</p>`;
+  paleta.append(d);
+}
+for (const [grupo, lista] of [['pele', PELES], ['cabelo', CABELOS], ['roupa', ROUPAS]]) lista.forEach((cor, i) => {
+  const d = document.createElement('div'); d.className = 'cor';
+  d.innerHTML = `<div style="background:${cor}"></div><p><strong>${grupo} ${i + 1}</strong><br>${cor}</p>`;
+  paleta.append(d);
+});
+
+// Cena representativa desenhada pelo motor do jogo
+const tela = document.getElementById('cena');
+const mapa = await (await fetch('./conteudo/mapa-pomar.json')).json();
+await document.fonts.load('700 20px Andika');
+const cena = new Cena(tela, mapa);
+await cena.preparar();
+cena.definirAparencia(ap);
+cena.posicionarJogador(812, 790, 'lado');
+cena.jogador.espelhar = true;
+cena.estadoMundo = { placasFeitas: true, partilhaFeita: false, pendencias: { 'dona-amora': 'pendente' } };
+cena.camera.zoomFator = cena.camera.zoomAlvo = 1;
+cena.redimensionar();
+for (let i = 0; i < 90; i++) cena.atualizar(1 / 30, { vetor: () => ({ x: 0, y: 0, origem: null }) });
+cena.desenhar();
+window.__pronto = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+{
+ "id": "acervo-biblico",
+ "versao": 1,
+ "observacao": "Somente textos deste acervo podem aparecer como 'Texto bíblico'. Cada texto precisa de aprovação do responsável (Oficina dos Responsáveis) antes de aparecer para a criança. Nunca alterar um versículo; explicações para a criança ficam em campos separados.",
+ "traducoes": {
+  "ACF": {
+   "nome": "Almeida Corrigida Fiel",
+   "detentor": "Sociedade Bíblica Trinitariana do Brasil (SBTB)",
+   "credito": "Citações bíblicas extraídas de A Bíblia Sagrada – Almeida Corrigida Fiel (ACF), © 1994, 1995, 2007, 2011 Sociedade Bíblica Trinitariana do Brasil.",
+   "condicoes": "Segundo a página de direitos autorais da SBTB (resultado de busca consultado em 29/10/2026; leitura direta da página pendente), é permitida a citação de até 1.100 versículos sem autorização prévia, desde que não formem um livro completo nem metade da obra que os cita, com a linha de crédito. Acima disso, autorização escrita. Conferir a página oficial antes de publicar."
+  }
+ },
+ "versiculos": {
+  "jo6.9": {
+   "referencia": "João 6:9",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Está aqui um rapaz que tem cinco pães de cevada e dois peixinhos; mas que é isto para tantos?",
+   "contexto": "André, irmão de Simão Pedro, fala a Jesus diante da multidão (João 6:8-9).",
+   "fonte": "https://www.bibliaonline.com.br/acf/jo/6",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/jo/6"
+   },
+   "indicadoPeloResponsavel": true
+  },
+  "jo6.11": {
+   "referencia": "João 6:11",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "E Jesus tomou os pães e, havendo dado graças, repartiu-os pelos discípulos, e os discípulos pelos que estavam assentados; e igualmente também dos peixes, quanto eles queriam.",
+   "contexto": "Jesus dá graças e manda repartir os pães e os peixes à multidão sentada (João 6:10-11).",
+   "fonte": "https://www.bibliaonline.com.br/acf/jo/6/11",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/jo/6/11"
+   },
+   "indicadoPeloResponsavel": false
+  },
+  "mt22.39-trecho": {
+   "referencia": "Mateus 22:39 (trecho)",
+   "traducao": "ACF",
+   "abrangencia": "trecho — o versículo começa com “E o segundo, semelhante a este, é:”",
+   "texto": "Amarás o teu próximo como a ti mesmo.",
+   "contexto": "Jesus responde qual é o grande mandamento; o segundo é amar o próximo (Mateus 22:36-40).",
+   "fonte": "https://www.bibliaonline.com.br/acf/mt/22/39",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/mt/22/39"
+   },
+   "indicadoPeloResponsavel": false
+  },
+  "sl119.105": {
+   "referencia": "Salmos 119:105",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.",
+   "contexto": "Salmo de louvor à Palavra de Deus.",
+   "fonte": "https://www.bibliaonline.com.br/acf/sl/119/105",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/sl/119/105"
+   },
+   "indicadoPeloResponsavel": true,
+   "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  },
+  "1ts5.17": {
+   "referencia": "1 Tessalonicenses 5:17",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Orai sem cessar.",
+   "contexto": "Exortações finais de Paulo (1 Tessalonicenses 5:16-18).",
+   "fonte": "https://www.bibliaonline.com.br/acf/1ts/5/17",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/1ts/5/17"
+   },
+   "indicadoPeloResponsavel": true
+  },
+  "1jo4.8-trecho": {
+   "referencia": "1 João 4:8 (trecho)",
+   "traducao": "ACF",
+   "abrangencia": "trecho — parte final do versículo",
+   "texto": "Deus é amor.",
+   "contexto": "“Aquele que não ama não conhece a Deus”: o trecho é a parte final do versículo.",
+   "fonte": "https://www.bibliaonline.com.br/acf/1jo/4/8",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/1jo/4/8"
+   },
+   "indicadoPeloResponsavel": true,
+   "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  },
+  "sl23.1": {
+   "referencia": "Salmos 23:1",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "O Senhor é o meu pastor, nada me faltará.",
+   "contexto": "Início do Salmo 23.",
+   "fonte": "https://www.bibliaonline.com.br/acf/sl/23/1",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/sl/23/1"
+   },
+   "alerta": "O texto enviado pelo responsável (“O Senhor é o meu pastor e nada me falta”) não coincide com a ACF encontrada. Não usar a forma enviada como citação bíblica sem identificar a tradução de origem.",
+   "indicadoPeloResponsavel": true,
+   "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  },
+  "gl5.22-23": {
+   "referencia": "Gálatas 5:22-23",
+   "traducao": "ACF",
+   "abrangencia": "versículos 22 e 23",
+   "texto": "Mas o fruto do Espírito é: amor, gozo, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança. Contra estas coisas não há lei.",
+   "contexto": "Contraste entre as obras da carne e o fruto do Espírito (Gálatas 5:16-26). Palavras como “longanimidade” e “temperança” exigem explicação para a criança.",
+   "fonte": "https://www.bibliaonline.com.br/acf/gl/5/22,23",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/gl/5/22,23"
+   },
+   "indicadoPeloResponsavel": true
+  },
+  "ec3.1": {
+   "referencia": "Eclesiastes 3:1",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Tudo tem o seu tempo determinado, e há tempo para todo o propósito debaixo do céu.",
+   "contexto": "Tema da Praça do Tempo.",
+   "fonte": "https://www.bibliaonline.com.br/acf/ec/3",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/ec/3/1"
+   },
+   "indicadoPeloResponsavel": true,
+   "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  },
+  "mt6.26": {
+   "referencia": "Mateus 6:26",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Olhai para as aves do céu, que nem semeiam, nem segam, nem ajuntam em celeiros; e vosso Pai celestial as alimenta. Não tendes vós muito mais valor do que elas?",
+   "contexto": "Sermão do Monte: Deus cuida das aves do céu (Mateus 6:25-34). Tema do Jardim da Criação.",
+   "fonte": "https://www.bibliaonline.com.br/acf/mt/6",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/mt/6/26"
+   },
+   "indicadoPeloResponsavel": true,
+   "origem": ""
+  },
+  "1ts5.11": {
+   "referencia": "1 Tessalonicenses 5:11",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Por isso exortai-vos uns aos outros, e edificai-vos uns aos outros, como também o fazeis.",
+   "contexto": "Paulo encoraja a igreja de Tessalônica a se fortalecer mutuamente.",
+   "fonte": "https://www.bibliaonline.com.br/acf/1ts/5",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/1ts/5"
+   },
+   "indicadoPeloResponsavel": true,
+   "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  },
+  "sl24.1": {
+   "referencia": "Salmos 24:1",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Do Senhor é a terra e a sua plenitude, o mundo e aqueles que nele habitam.",
+   "contexto": "Salmo de Davi sobre o Senhor como dono e Rei de toda a terra.",
+   "fonte": "https://www.bibliaonline.com.br/acf/sl/24",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/sl/24"
+   },
+   "indicadoPeloResponsavel": true,
+   "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  },
+  "sl150.6": {
+   "referencia": "Salmos 150:6",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Tudo quanto tem fôlego louve ao Senhor. Louvai ao Senhor.",
+   "contexto": "Último versículo do livro dos Salmos: um convite ao louvor.",
+   "fonte": "https://www.bibliaonline.com.br/acf/sl/150",
+   "conferencia": {
+    "data": "2026-11-08",
+    "metodo": "leitura direta da página da Bíblia Online (ACF)",
+    "fonte": "https://www.bibliaonline.com.br/acf/sl/150"
+   },
+   "indicadoPeloResponsavel": true,
+   "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  }
+ }
+}

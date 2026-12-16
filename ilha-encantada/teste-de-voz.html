@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6fb6c9">
+<title>Teste de voz</title>
+<link rel="stylesheet" href="./estilos/jogo.css">
+<style>
+  html, body { overflow: auto; height: auto; min-height: 100%; background: var(--papel); }
+  main { max-width: 980px; margin: 0 auto; padding: 18px 16px 40px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); -webkit-user-select: text; user-select: text; }
+  h1 { font-family: var(--fonte-titulo); color: var(--folha-escura); margin: 6px 0 4px; }
+  .frase { background: #fff; border: 1px solid var(--papel-borda); border-radius: 16px; padding: 12px 14px; margin: 14px 0; }
+  .frase h2 { font-size: 16px; margin: 0 0 4px; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .05em; }
+  .frase p.texto { font-family: var(--fonte-leitura); font-size: 19px; margin: 4px 0 10px; }
+  .vozes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vozes button { min-height: 48px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--papel-borda); background: var(--papel-2); font-weight: 600; font-size: 15px; }
+  .vozes button.gravar { background: #fde3dd; }
+  .vozes button.tocando { background: var(--sol); }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid var(--papel-borda); padding: 6px 8px; text-align: left; }
+  select { min-height: 40px; font-size: 15px; }
+  .nota { font-size: 14px; color: var(--tinta-suave); }
+  .aviso { padding: 10px 14px; border-radius: 12px; background: #fff3d6; border: 1px solid #f0d58e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Teste de voz da Ilha Encantada</h1>
+  <p>Ouça as cinco frases em cada voz, <strong>no celular ou tablet que as crianças vão usar</strong>, com o volume que elas costumam usar. Depois, dê uma nota e copie o resumo.</p>
+  <p class="aviso">As vozes “Dora”, “Alex” e “Santa” são sintéticas neurais (modelo Kokoro-82M, licença Apache-2.0), geradas uma única vez e guardadas no jogo — sem custo por uso. A “voz do aparelho” é a alternativa de emergência e muda de aparelho para aparelho. A gravação própria fica só neste aparelho e não é enviada a lugar nenhum.</p>
+  <p id="aviso-voz" class="aviso" hidden></p>
+  <div id="frases"></div>
+
+  <h2 style="font-family:var(--fonte-titulo)">Sua avaliação</h2>
+  <p class="nota">Critérios: naturalidade, pronúncia brasileira, ritmo (nem arrastado nem corrido), entonação de pergunta, clareza das sílabas isoladas (BO, LA) e respeito no trecho bíblico.</p>
+  <table id="avaliacao"><tr><th>Voz</th><th>Nota (1 a 5)</th><th>Observação</th></tr></table>
+  <p><button class="btn-grande" id="copiar" style="min-height:52px;font-size:1rem">Copiar resumo</button> <span id="copiado" class="nota"></span></p>
+  <textarea id="resumo" rows="6" hidden style="width:100%"></textarea>
+  <p class="nota">Exemplo de observação útil: “a Dora fala ‘márca’ com um som a mais em ‘marca’” ou “o Alex está rápido demais na pergunta”. Essas observações orientam a próxima geração de áudios ou a decisão por uma voz paga.</p>
+  <p><a href="./">Voltar ao jogo</a></p>
+</main>
+<script type="module">
+const FRASES = [
+  ['instrucao', 'Instrução', 'Toque em cada laranja para colocar na cesta.'],
+  ['matematica', 'Pergunta de matemática', 'A cesta tem três mangas. Se colocarmos mais duas, quantas mangas vão ficar?'],
+  ['silabas', 'Palavra com sílabas', 'Bola. Bó. Lá. Bola!'],
+  ['horario', 'Horário', 'O relógio marca três horas e meia.'],
+  ['biblia', 'Trecho bíblico (ACF)', 'Lâmpada para os meus pés é tua palavra, e luz para o meu caminho. Salmos, capítulo cento e dezenove, versículo cento e cinco.'],
+];
+const VOZES = [['pf_dora', 'Dora (feminina)'], ['pm_alex', 'Alex (masculina)'], ['pm_santa', 'Santa (masculina grave)']];
+const gravacoes = {};
+function avisar(texto) { const a = document.getElementById('aviso-voz'); a.textContent = texto; a.hidden = false; a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+let audioAtual = null;
+const caixa = document.getElementById('frases');
+
+function tocar(botao, src) {
+  if (audioAtual) { audioAtual.pause(); document.querySelectorAll('.tocando').forEach(b => b.classList.remove('tocando')); }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  audioAtual = new Audio(src);
+  botao.classList.add('tocando');
+  audioAtual.onended = () => botao.classList.remove('tocando');
+  audioAtual.play().catch(() => botao.classList.remove('tocando'));
+}
+
+function falarAparelho(botao, texto) {
+  if (!window.speechSynthesis) { avisar('Este navegador não tem voz do aparelho.'); return; }
+  if (audioAtual) audioAtual.pause();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto.replace('Bó.', 'Bó.').replace('Lá.', 'Lá.'));
+  u.lang = 'pt-BR'; u.rate = 0.95;
+  const v = speechSynthesis.getVoices().find(v => v.lang === 'pt-BR');
+  if (v) u.voice = v;
+  botao.classList.add('tocando');
+  u.onend = () => botao.classList.remove('tocando');
+  speechSynthesis.speak(u);
+}
+
+async function gravar(botao, id) {
+  if (botao.dataset.gravando) { botao._rec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const rec = new MediaRecorder(stream);
+    const partes = [];
+    rec.ondataavailable = e => partes.push(e.data);
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      gravacoes[id] = URL.createObjectURL(new Blob(partes, { type: rec.mimeType }));
+      botao.textContent = 'Regravar minha voz'; delete botao.dataset.gravando; botao.classList.remove('tocando');
+      botao.parentElement.querySelector('.ouvir-minha').hidden = false;
+    };
+    rec.start(); botao._rec = rec; botao.dataset.gravando = '1';
+    botao.textContent = 'Parar gravação'; botao.classList.add('tocando');
+  } catch { avisar('Não foi possível usar o microfone aqui. Abra esta página pelo endereço publicado do jogo (GitHub Pages) no navegador do aparelho.'); }
+}
+
+for (const [id, titulo, texto] of FRASES) {
+  const vozes = document.createElement('div'); vozes.className = 'vozes';
+  for (const [voz, nome] of VOZES) {
+    const b = document.createElement('button'); b.textContent = `▶ ${nome}`;
+    b.onclick = () => tocar(b, `./audio/teste-voz/${voz}_${id}.mp3`);
+    vozes.append(b);
+  }
+  const ap = document.createElement('button'); ap.textContent = '▶ Voz do aparelho'; ap.onclick = () => falarAparelho(ap, texto); vozes.append(ap);
+  const gr = document.createElement('button'); gr.className = 'gravar'; gr.textContent = '● Gravar minha voz'; gr.onclick = () => gravar(gr, id); vozes.append(gr);
+  const ouvir = document.createElement('button'); ouvir.className = 'ouvir-minha'; ouvir.hidden = true; ouvir.textContent = '▶ Minha gravação'; ouvir.onclick = () => tocar(ouvir, gravacoes[id]); vozes.append(ouvir);
+  const f = document.createElement('section'); f.className = 'frase';
+  f.innerHTML = `<h2>${titulo}</h2><p class="texto"></p>`;
+  f.querySelector('.texto').textContent = texto;
+  f.append(vozes);
+  caixa.append(f);
+}
+
+const tabela = document.getElementById('avaliacao');
+const salvo = (() => { try { return JSON.parse(localStorage.getItem('ilha-teste-voz') || '{}'); } catch { return {}; } })();
+for (const [voz, nome] of [...VOZES, ['aparelho', 'Voz do aparelho'], ['propria', 'Minha voz gravada']]) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${nome}</td><td><select><option value="">—</option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td><td><input type="text" style="width:100%;min-height:36px"></td>`;
+  const [sel, obs] = [tr.querySelector('select'), tr.querySelector('input')];
+  if (salvo[voz]) { sel.value = salvo[voz].nota || ''; obs.value = salvo[voz].obs || ''; }
+  const guardar = () => { salvo[voz] = { nome, nota: sel.value, obs: obs.value }; try { localStorage.setItem('ilha-teste-voz', JSON.stringify(salvo)); } catch {} };
+  sel.onchange = guardar; obs.oninput = guardar;
+  tabela.append(tr);
+}
+document.getElementById('copiar').onclick = async () => {
+  const linhas = Object.values(salvo).filter(v => v.nota || v.obs).map(v => `${v.nome}: nota ${v.nota || '-'}${v.obs ? ` — ${v.obs}` : ''}`);
+  const texto = `Teste de voz (${navigator.userAgent.includes('iPhone') ? 'iPhone' : navigator.userAgent.includes('Android') ? 'Android' : 'computador'}):\n${linhas.join('\n') || '(sem notas)'}`;
+  try { await navigator.clipboard.writeText(texto); document.getElementById('copiado').textContent = 'Copiado!'; }
+  catch { const t = document.getElementById('resumo'); t.value = texto; t.hidden = false; t.select(); document.getElementById('copiado').textContent = 'Selecione e copie o texto abaixo.'; }
+};
+</script>
+</body>
+</html>

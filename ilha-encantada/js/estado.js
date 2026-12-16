@@ -1,0 +1,284 @@
+// Estado salvo no aparelho: perfis, progresso, preferências e revisões.
+// Fica no localStorage deste navegador; nada é enviado para a internet.
+
+const CHAVE = 'ilha-encantada:v1';
+const VERSAO = 1;
+const LIMITE_REGISTRO = 400;
+
+export const AREAS = {
+  matematica: 'Matemática',
+  leitura: 'Leitura',
+  tempo: 'Tempo e calendário',
+  formas: 'Formas e padrões',
+  espaco: 'Espaço e posição',
+  geografia: 'Mapas e geografia',
+  bandeiras: 'Bandeiras',
+  ciencias: 'Ciências',
+  financas: 'Finanças',
+  musica: 'Música',
+  desenho: 'Desenho e cores',
+};
+export const GALERIA_MAX = 20;
+
+export const NIVEIS = {
+  1: 'Nível 1 — começando (ponto de partida sugerido aos 4 anos)',
+  2: 'Nível 2 — avançando (sugerido aos 5 anos)',
+  3: 'Nível 3 — desafio (sugerido aos 6 anos)',
+};
+
+export function ajustesPorIdade(idade) {
+  const nivel = idade <= 4 ? 1 : idade === 5 ? 2 : 3;
+  return {
+    // Joystick como padrão aos 6; tocar para andar aos 4 e 5 (ajustável).
+    controle: idade >= 6 ? 'joystick' : 'tocar',
+    ladoJoystick: 'esquerda',
+    reduzirMovimento: false,
+    silabasSegmentadas: true,
+    dificuldade: Object.fromEntries(Object.keys(AREAS).map(a => [a, nivel])),
+  };
+}
+
+export const APARENCIA_PADRAO = {
+  pele: 2, cabelo: 'cacheado', corCabelo: 1, roupa: 'camiseta', corRoupa: 0, corCalca: 1, acessorio: 'nenhum',
+};
+
+function estadoPadrao() {
+  return {
+    versao: VERSAO,
+    perfis: [],
+    perfilAtivoId: null,
+    preferencias: {
+      volumeVoz: 1, volumeMusica: 0.35, volumeEfeitos: 0.7,
+      narrador: 'pf_dora', legendas: false, musicaLigada: true,
+    },
+    revisaoBiblica: {},           // { versiculoId: { aprovado: bool, quando } }
+    revisaoConteudo: { primeiraRevisaoFeita: false },
+    avisos: { vozReserva: 0, ultimaVozReserva: null },
+    criadoEm: new Date().toISOString(),
+    atualizadoEm: new Date().toISOString(),
+  };
+}
+
+let estado = null;
+let temporizador = null;
+let armazenamentoDisponivel = true;
+
+export function carregar() {
+  try {
+    const bruto = localStorage.getItem(CHAVE);
+    estado = bruto ? migrar(JSON.parse(bruto)) : estadoPadrao();
+  } catch (erro) {
+    console.warn('Não foi possível ler o progresso salvo.', erro);
+    armazenamentoDisponivel = false;
+    estado = estadoPadrao();
+  }
+  pedirArmazenamentoPersistente();
+  return estado;
+}
+
+function migrar(dados) {
+  const base = estadoPadrao();
+  const resultado = { ...base, ...dados };
+  resultado.preferencias = { ...base.preferencias, ...(dados.preferencias || {}) };
+  resultado.avisos = { ...base.avisos, ...(dados.avisos || {}) };
+  resultado.revisaoConteudo = { ...base.revisaoConteudo, ...(dados.revisaoConteudo || {}) };
+  resultado.perfis = (dados.perfis || []).map(normalizarPerfil);
+  resultado.versao = VERSAO;
+  return resultado;
+}
+
+function normalizarPerfil(p) {
+  const ajustesBase = ajustesPorIdade(p.idadeInicial || 5);
+  return {
+    ...p,
+    aparencia: { ...APARENCIA_PADRAO, ...(p.aparencia || {}) },
+    ajustes: { ...ajustesBase, ...(p.ajustes || {}), dificuldade: { ...ajustesBase.dificuldade, ...((p.ajustes || {}).dificuldade || {}) } },
+    progresso: progressoNormalizado(p.progresso),
+  };
+}
+
+function progressoNormalizado(pr = {}) {
+  return {
+    missoes: pr.missoes || {},
+    historias: pr.historias || {},
+    caderno: pr.caderno || [],
+    posicao: pr.posicao || null,
+    introVista: !!pr.introVista,
+    descobertos: pr.descobertos || [],
+    regioesVistas: pr.regioesVistas || [],
+    registro: pr.registro || [],
+    estacoes: pr.estacoes || {},      // { 'materia:nivel': { grupo, indice, parcial, rodadas } }
+    galeria: pr.galeria || [],
+    ilha: pr.ilha || 'pomar',
+    posicoes: pr.posicoes || {},
+  };
+}
+
+// ---------- Estações (rodízio de grupos de 10 atividades) ----------
+export const GRUPOS_POR_NIVEL = 7;   // 7 grupos de 10 por nível (Entrega 3: grupos 6 e 7)
+export function progressoEstacao(perfil, materia, nivel) {
+  const chave = `${materia}:${nivel}`;
+  const e = perfil.progresso.estacoes;
+  if (!e[chave]) e[chave] = { grupo: 1, indice: 0, parcial: {}, rodadas: 0, gruposFeitos: [] };
+  const p = e[chave];
+  // sessao: ids das atividades da visita em andamento; refazer: erradas que voltam na próxima visita
+  if (!Array.isArray(p.refazer)) p.refazer = [];
+  if (p.sessao === undefined) p.sessao = null;
+  if (typeof p.certas !== 'number') p.certas = 0;
+  return p;
+}
+/** Fecha o grupo atual e passa para o próximo (depois do 5º, volta ao 1º). */
+export function concluirGrupo(perfil, materia, nivel) {
+  const p = progressoEstacao(perfil, materia, nivel);
+  if (!p.gruposFeitos.includes(p.grupo)) p.gruposFeitos.push(p.grupo);
+  if (p.grupo === GRUPOS_POR_NIVEL) p.rodadas++;
+  p.grupo = p.grupo % GRUPOS_POR_NIVEL + 1;
+  p.indice = 0; p.parcial = {}; p.sessao = null; p.certas = 0;
+  salvar(true);
+  return p;
+}
+
+export function guardarDesenho(tema, imagem) {
+  const perfil = perfilAtivo();
+  if (!perfil) return;
+  const g = perfil.progresso.galeria;
+  g.unshift({ tema, imagem, quando: new Date().toISOString() });
+  g.length = Math.min(g.length, GALERIA_MAX);
+  salvar(true);
+}
+
+// Grava com um pequeno atraso para juntar várias mudanças seguidas.
+export function salvar(imediato = false) {
+  if (!estado) return;
+  estado.atualizadoEm = new Date().toISOString();
+  clearTimeout(temporizador);
+  const gravar = () => {
+    try {
+      for (let tentativa = 0; ; tentativa++) {
+        try { localStorage.setItem(CHAVE, JSON.stringify(estado)); break; } catch (e) {
+          // Sem espaço: os desenhos mais antigos da galeria saem primeiro (o progresso nunca)
+          const comDesenhos = estado.perfis.filter(p => p.progresso.galeria && p.progresso.galeria.length);
+          if (!comDesenhos.length || tentativa > 40) throw e;
+          comDesenhos.sort((a, b) => b.progresso.galeria.length - a.progresso.galeria.length)[0].progresso.galeria.pop();
+        }
+      }
+      armazenamentoDisponivel = true;
+    } catch (erro) {
+      armazenamentoDisponivel = false;
+      console.warn('Não foi possível salvar o progresso.', erro);
+    }
+  };
+  if (imediato) gravar(); else temporizador = setTimeout(gravar, 400);
+}
+
+export const obter = () => estado;
+export const armazenamentoOk = () => armazenamentoDisponivel;
+
+async function pedirArmazenamentoPersistente() {
+  try {
+    if (navigator.storage && navigator.storage.persist) await navigator.storage.persist();
+  } catch { /* opcional */ }
+}
+
+// ---------- Perfis ----------
+export function criarPerfil({ apelido, idadeInicial, aparencia }) {
+  const perfil = normalizarPerfil({
+    id: `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+    apelido: apelido.trim().slice(0, 20),
+    idadeInicial,
+    aparencia,
+    ajustes: ajustesPorIdade(idadeInicial),
+    criadoEm: new Date().toISOString(),
+  });
+  estado.perfis.push(perfil);
+  salvar(true);
+  return perfil;
+}
+
+export function removerPerfil(id) {
+  estado.perfis = estado.perfis.filter(p => p.id !== id);
+  if (estado.perfilAtivoId === id) estado.perfilAtivoId = null;
+  salvar(true);
+}
+
+export function perfilAtivo() {
+  return estado.perfis.find(p => p.id === estado.perfilAtivoId) || null;
+}
+
+export function ativarPerfil(id) {
+  estado.perfilAtivoId = id;
+  salvar();
+  return perfilAtivo();
+}
+
+// ---------- Progresso de missões ----------
+export function progressoMissao(perfil, missaoId) {
+  if (!perfil.progresso.missoes[missaoId]) {
+    perfil.progresso.missoes[missaoId] = { etapa: 1, indiceAtividade: 0, concluidas: [], parcial: {}, concluida: false, vezesConcluida: 0 };
+  }
+  return perfil.progresso.missoes[missaoId];
+}
+
+export function reiniciarMissao(perfil, missaoId) {
+  const anterior = perfil.progresso.missoes[missaoId];
+  perfil.progresso.missoes[missaoId] = {
+    etapa: 1, indiceAtividade: 0, concluidas: [], parcial: {}, concluida: false,
+    vezesConcluida: anterior ? anterior.vezesConcluida : 0,
+    refazer: anterior && Array.isArray(anterior.refazer) ? anterior.refazer : [], sessao: null,
+  };
+  salvar(true);
+}
+
+export function registrarPratica(perfil, entrada) {
+  perfil.progresso.registro.push({ quando: new Date().toISOString(), ...entrada });
+  if (perfil.progresso.registro.length > LIMITE_REGISTRO) {
+    perfil.progresso.registro.splice(0, perfil.progresso.registro.length - LIMITE_REGISTRO);
+  }
+  salvar();
+}
+
+export function adicionarAoCaderno(perfil, figurinhaId) {
+  if (!perfil.progresso.caderno.includes(figurinhaId)) {
+    perfil.progresso.caderno.push(figurinhaId);
+    salvar();
+    return true;
+  }
+  return false;
+}
+
+// ---------- Revisão bíblica ----------
+export function versiculoAprovado(id) {
+  return !!(estado.revisaoBiblica[id] && estado.revisaoBiblica[id].aprovado);
+}
+
+export function definirAprovacao(id, aprovado) {
+  estado.revisaoBiblica[id] = { aprovado, quando: new Date().toISOString() };
+  salvar(true);
+}
+
+export function registrarVozReserva() {
+  estado.avisos.vozReserva += 1;
+  estado.avisos.ultimaVozReserva = new Date().toISOString();
+  salvar();
+}
+
+// ---------- Cópia de segurança ----------
+export function exportarJSON() {
+  return JSON.stringify({ tipo: 'ilha-encantada-progresso', exportadoEm: new Date().toISOString(), estado }, null, 2);
+}
+
+export function importarJSON(texto) {
+  const dados = JSON.parse(texto);
+  if (!dados || dados.tipo !== 'ilha-encantada-progresso' || !dados.estado) {
+    throw new Error('Este arquivo não é uma cópia de progresso da Ilha Encantada.');
+  }
+  estado = migrar(dados.estado);
+  salvar(true);
+  return estado;
+}
+
+export function apagarTudo() {
+  estado = estadoPadrao();
+  salvar(true);
+  return estado;
+}

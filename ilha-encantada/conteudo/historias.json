@@ -1,0 +1,522 @@
+{
+ "id": "historias-pomar",
+ "versao": 1,
+ "historias": {
+  "historia.jo6": {
+   "id": "historia.jo6",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Cinco pães e dois peixinhos",
+   "referencia": "João 6:1-14",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Os quadros contam a passagem com palavras simples (explicação para a criança). Só o que está em 'versiculo' é texto bíblico, citado sem alteração. Não há falas inventadas de Jesus. A quantidade de cinco pães e dois peixes vem de João 6:9.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "imagemDeJesus": "Jesus aparece pequeno, de costas ou de longe, sem rosto detalhado (decisão pendente com o responsável)."
+   },
+   "abertura": "História da Bíblia: cinco pães e dois peixinhos. Esta história está no livro de João.",
+   "quadros": [
+    {
+     "ilustracao": "jo6-multidao",
+     "base": "João 6:1-2",
+     "explicacao": "Uma grande multidão seguia Jesus, porque tinha visto Jesus curar os doentes. Eles foram atrás dele até o outro lado do mar da Galileia."
+    },
+    {
+     "ilustracao": "jo6-monte",
+     "base": "João 6:3-7",
+     "explicacao": "Jesus subiu a um monte e sentou-se com os seus discípulos. Quando viu tanta gente chegando, perguntou a Filipe onde poderiam comprar pão para todos. Filipe respondeu que nem com muito dinheiro daria para cada um comer um pouquinho."
+    },
+    {
+     "ilustracao": "jo6-menino",
+     "base": "João 6:8-9",
+     "explicacao": "Então André, outro discípulo, disse a Jesus:",
+     "versiculo": "jo6.9",
+     "falaVersiculo": "Está aqui um rapaz que tem cinco pães de cevada e dois peixinhos; mas que é isto para tantos? João, capítulo seis, versículo nove."
+    },
+    {
+     "ilustracao": "jo6-gracas",
+     "base": "João 6:10-11",
+     "explicacao": "Jesus mandou que todos se sentassem na grama. Era muita gente: só os homens eram quase cinco mil! A Bíblia conta:",
+     "versiculo": "jo6.11",
+     "falaVersiculo": "E Jesus tomou os pães e, havendo dado graças, repartiu-os pelos discípulos, e os discípulos pelos que estavam assentados; e igualmente também dos peixes, quanto eles queriam. João, capítulo seis, versículo onze.",
+     "explicacaoDepois": "Dar graças quer dizer agradecer a Deus."
+    },
+    {
+     "ilustracao": "jo6-cestos",
+     "base": "João 6:12-13",
+     "explicacao": "Quando todos ficaram satisfeitos, Jesus mandou recolher os pedaços que sobraram, para que nada se perdesse. Os discípulos encheram doze cestos com os pedaços dos cinco pães! Jesus fez um milagre: alimentou uma multidão com cinco pães e dois peixinhos."
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantos peixinhos o rapaz tinha?",
+      "opcoes": [
+       2,
+       5
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Eram dois peixinhos.",
+      "pista": "Olhe o desenho e conte os peixinhos.",
+      "quadro": 2
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantos pães o rapaz tinha?",
+      "opcoes": [
+       2,
+       5,
+       12
+      ],
+      "resposta": 5,
+      "acerto": "Isso! Eram cinco pães.",
+      "pista": "Olhe o desenho e conte os pães.",
+      "quadro": 2
+     },
+     {
+      "pergunta": "Quantos peixinhos o rapaz tinha?",
+      "opcoes": [
+       2,
+       5,
+       12
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Eram dois peixinhos.",
+      "pista": "Olhe o desenho e conte os peixinhos.",
+      "quadro": 2
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantos pães o rapaz tinha?",
+      "opcoes": [
+       2,
+       5,
+       12
+      ],
+      "resposta": 5,
+      "acerto": "Isso! Eram cinco pães.",
+      "pista": "Olhe o desenho e conte os pães.",
+      "quadro": 2
+     },
+     {
+      "pergunta": "Quantos cestos ficaram cheios de pedaços?",
+      "opcoes": [
+       5,
+       10,
+       12
+      ],
+      "resposta": 12,
+      "acerto": "Isso! Foram doze cestos.",
+      "pista": "Olhe o desenho e conte os cestos.",
+      "quadro": 4
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Jesus agradeceu a Deus antes de repartir o alimento. Antes de comer, você também pode agradecer a Deus.",
+    "conversa": "Converse com sua família: pelo que vocês querem agradecer a Deus hoje?",
+    "gratidao": "Se quiser, faça uma oração com as suas palavras. Você pode agradecer pela comida, pela família e pelos amigos."
+   },
+   "figurinha": "paes-peixes"
+  },
+  "historia.criancas": {
+   "id": "historia.criancas",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Jesus acolhe as crianças",
+   "referencia": "Marcos 10:13-16",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, adaptada do jogo de referência e conferida com a ACF (bibliaonline.com.br, 08/11/2026). Não é citação literal; não há falas inventadas de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "imagemDeJesus": "Jesus aparece de costas, de lado ou de longe, sem rosto detalhado (mesma decisão da primeira história)."
+   },
+   "abertura": "História da Bíblia: Jesus acolhe as crianças. Esta história está no livro de Marcos.",
+   "quadros": [
+    {
+     "ilustracao": "mc10-chegada",
+     "base": "Marcos 10:13",
+     "explicacao": "Algumas pessoas levaram crianças até Jesus. Queriam que ele as tocasse."
+    },
+    {
+     "ilustracao": "mc10-discipulos",
+     "base": "Marcos 10:13-14",
+     "explicacao": "Os discípulos tentaram impedir que elas chegassem perto. Jesus não concordou e mostrou que as crianças podiam vir até ele."
+    },
+    {
+     "ilustracao": "mc10-bencao",
+     "base": "Marcos 10:16",
+     "explicacao": "Jesus tomou as crianças nos braços, colocou as mãos sobre elas e as abençoou."
+    },
+    {
+     "ilustracao": "mc10-bencao",
+     "base": "Marcos 10:15",
+     "explicacao": "Jesus ensinou que é preciso receber o reino de Deus como uma criança. As crianças tinham lugar junto dele.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "mc10-chegada",
+     "base": "Marcos 10:13-16",
+     "explicacao": "O relato de Marcos mostra a atenção de Jesus às crianças. Elas não precisavam conquistar nenhum prêmio para serem recebidas.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas crianças estão perto de Jesus?",
+      "opcoes": [
+       2,
+       4
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro crianças.",
+      "pista": "Olhe o desenho e conte as crianças.",
+      "quadro": 2
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas crianças estão perto de Jesus?",
+      "opcoes": [
+       3,
+       4,
+       5
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro crianças.",
+      "pista": "Olhe o desenho e conte as crianças.",
+      "quadro": 2
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas crianças estão perto de Jesus?",
+      "opcoes": [
+       3,
+       4,
+       6
+      ],
+      "resposta": 4,
+      "acerto": "Isso! São quatro crianças.",
+      "pista": "Olhe o desenho e conte as crianças.",
+      "quadro": 2
+     },
+     {
+      "pergunta": "Quantas crianças a família da primeira página levou?",
+      "opcoes": [
+       2,
+       3,
+       5
+      ],
+      "resposta": 3,
+      "acerto": "Isso! Eram três crianças.",
+      "pista": "Volte ao primeiro desenho e conte as crianças.",
+      "quadro": 0
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Jesus recebeu as crianças com carinho. Você também é importante para Deus.",
+    "conversa": "Converse com sua família: como podemos receber bem uma criança nova que chega na turma?",
+    "gratidao": "Se quiser, agradeça a Deus com as suas palavras pelas pessoas que cuidam de você."
+   },
+   "ilustracaoFinal": "mc10-bencao"
+  },
+  "historia.aves": {
+   "id": "historia.aves",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "O cuidado de Deus",
+   "referencia": "Mateus 6:25-34",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, adaptada do jogo de referência e conferida com a ACF (bibliaonline.com.br, 08/11/2026). Não é citação literal; não há falas inventadas de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "imagemDeJesus": "Jesus aparece de costas, de lado ou de longe, sem rosto detalhado (mesma decisão da primeira história)."
+   },
+   "abertura": "História da Bíblia: Jesus ensina sobre o cuidado de Deus. Este ensino está no livro de Mateus.",
+   "quadros": [
+    {
+     "ilustracao": "mt6-aves",
+     "base": "Mateus 6:26",
+     "explicacao": "Jesus ensinou as pessoas a observar as aves do céu. O Pai celestial cuida delas."
+    },
+    {
+     "ilustracao": "mt6-lirios",
+     "base": "Mateus 6:28-30",
+     "explicacao": "Ele também falou dos lírios que crescem no campo. Deus cuida da criação."
+    },
+    {
+     "ilustracao": "mt6-cuidado",
+     "base": "Mateus 6:26, 32",
+     "explicacao": "Jesus ensinou que as pessoas têm muito valor para Deus. O Pai conhece as nossas necessidades."
+    },
+    {
+     "ilustracao": "mt6-aves",
+     "base": "Mateus 6:33",
+     "explicacao": "Jesus ensinou a buscar primeiro o reino de Deus e a sua justiça.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "mt6-cuidado",
+     "base": "Mateus 6:34",
+     "explicacao": "Ele também ensinou a não viver preocupado com o amanhã. Isso não quer dizer deixar de cuidar, trabalhar ou pedir ajuda.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas aves voam no céu?",
+      "opcoes": [
+       3,
+       5
+      ],
+      "resposta": 5,
+      "acerto": "Isso! São cinco aves.",
+      "pista": "Olhe o céu e conte as aves.",
+      "quadro": 0
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas aves voam no céu?",
+      "opcoes": [
+       4,
+       5,
+       6
+      ],
+      "resposta": 5,
+      "acerto": "Isso! São cinco aves.",
+      "pista": "Olhe o céu e conte as aves.",
+      "quadro": 0
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas aves voam no céu?",
+      "opcoes": [
+       4,
+       5,
+       7
+      ],
+      "resposta": 5,
+      "acerto": "Isso! São cinco aves.",
+      "pista": "Olhe o céu e conte as aves.",
+      "quadro": 0
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Deus cuida das aves e das flores, e cuida de nós também.",
+    "conversa": "Converse com sua família: de que jeitos Deus cuida da nossa família?",
+    "gratidao": "Se quiser, agradeça a Deus por um cuidado que você recebeu hoje."
+   },
+   "ilustracaoFinal": "mt6-cuidado"
+  },
+  "historia.samaritano": {
+   "id": "historia.samaritano",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "O bom samaritano",
+   "referencia": "Lucas 10:25-37",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, adaptada do jogo de referência e conferida com a ACF (bibliaonline.com.br, 08/11/2026). Não é citação literal; não há falas inventadas de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "imagemDeJesus": "Jesus aparece de costas, de lado ou de longe, sem rosto detalhado (mesma decisão da primeira história)."
+   },
+   "abertura": "História da Bíblia: o bom samaritano. É uma história que Jesus contou, no livro de Lucas.",
+   "quadros": [
+    {
+     "ilustracao": "lc10-estrada",
+     "base": "Lucas 10:30-32",
+     "explicacao": "Jesus contou uma história: um homem viajava de Jerusalém para Jericó. Ele foi atacado e ficou ferido no caminho. Um sacerdote e um levita passaram e não ajudaram."
+    },
+    {
+     "ilustracao": "lc10-samaritano",
+     "base": "Lucas 10:33-34",
+     "explicacao": "Um samaritano viu o homem, teve compaixão e cuidou das suas feridas."
+    },
+    {
+     "ilustracao": "lc10-hospedaria",
+     "base": "Lucas 10:34-35",
+     "explicacao": "O samaritano levou o homem para uma hospedaria e pagou para que continuassem cuidando dele. Jesus ensinou a agir com misericórdia."
+    },
+    {
+     "ilustracao": "lc10-estrada",
+     "base": "Lucas 10:25-29",
+     "explicacao": "Essa história surgiu numa conversa sobre amar a Deus e ao próximo.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "lc10-samaritano",
+     "base": "Lucas 10:36-37",
+     "explicacao": "O samaritano chegou perto e ofereceu ajuda de verdade. A misericórdia apareceu nas suas atitudes.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas pessoas passaram sem ajudar?",
+      "opcoes": [
+       2,
+       4
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas pessoas passaram sem ajudar.",
+      "pista": "Olhe o primeiro desenho: quem vai embora pela estrada?",
+      "quadro": 0
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas pessoas passaram sem ajudar?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas pessoas: um sacerdote e um levita.",
+      "pista": "Olhe o primeiro desenho: quem vai embora pela estrada?",
+      "quadro": 0
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas pessoas passaram sem ajudar?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas pessoas: um sacerdote e um levita.",
+      "pista": "Olhe o primeiro desenho: quem vai embora pela estrada?",
+      "quadro": 0
+     },
+     {
+      "pergunta": "Quantas moedas o samaritano entregou no desenho da hospedaria?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas moedas.",
+      "pista": "Olhe as mãos do samaritano no último desenho.",
+      "quadro": 2
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Jesus nos ensina a ajudar quem precisa, mesmo quem não conhecemos bem.",
+    "conversa": "Converse com sua família: quem precisa de ajuda perto de nós? O que podemos fazer?",
+    "gratidao": "Se quiser, peça a Deus um coração que ajuda os outros."
+   },
+   "ilustracaoFinal": "lc10-hospedaria"
+  },
+  "historia.casas": {
+   "id": "historia.casas",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "A casa sobre a rocha",
+   "referencia": "Mateus 7:24-27",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, adaptada do jogo de referência e conferida com a ACF (bibliaonline.com.br, 08/11/2026). Não é citação literal; não há falas inventadas de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura.",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "imagemDeJesus": "Jesus aparece de costas, de lado ou de longe, sem rosto detalhado (mesma decisão da primeira história)."
+   },
+   "abertura": "História da Bíblia: a casa sobre a rocha. É uma comparação que Jesus fez, no livro de Mateus.",
+   "quadros": [
+    {
+     "ilustracao": "mt7-rocha",
+     "base": "Mateus 7:24",
+     "explicacao": "Jesus comparou quem ouve e pratica os seus ensinamentos a uma pessoa prudente, que construiu a casa sobre a rocha."
+    },
+    {
+     "ilustracao": "mt7-chuva",
+     "base": "Mateus 7:25",
+     "explicacao": "Vieram chuva, rios e ventos. A casa ficou firme, porque estava sobre a rocha."
+    },
+    {
+     "ilustracao": "mt7-areia",
+     "base": "Mateus 7:26-27",
+     "explicacao": "Jesus também falou de uma casa construída sobre a areia. Ela caiu na tempestade. Ele ensinava como é importante ouvir e praticar a sua palavra."
+    },
+    {
+     "ilustracao": "mt7-rocha",
+     "base": "Mateus 7:24-27",
+     "explicacao": "Jesus usou casas e alicerces para explicar como viver. Montar um brinquedo no jogo não é o mesmo que obedecer aos seus ensinamentos.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "mt7-chuva",
+     "base": "Mateus 7:24",
+     "explicacao": "Os ensinamentos de Jesus incluem amar, perdoar e cuidar do próximo. Podemos aprender a praticá-los nas nossas atitudes.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": {
+    "1": [
+     {
+      "pergunta": "Quantas casas Jesus comparou nessa história?",
+      "opcoes": [
+       1,
+       2
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas casas: uma na rocha e outra na areia.",
+      "pista": "Uma casa ficou firme e a outra caiu.",
+      "quadro": 0
+     }
+    ],
+    "2": [
+     {
+      "pergunta": "Quantas casas Jesus comparou nessa história?",
+      "opcoes": [
+       1,
+       2,
+       3
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas casas: uma na rocha e outra na areia.",
+      "pista": "Uma casa ficou firme e a outra caiu.",
+      "quadro": 0
+     }
+    ],
+    "3": [
+     {
+      "pergunta": "Quantas casas Jesus comparou nessa história?",
+      "opcoes": [
+       1,
+       2,
+       4
+      ],
+      "resposta": 2,
+      "acerto": "Isso! Duas casas: uma na rocha e outra na areia.",
+      "pista": "Uma casa ficou firme e a outra caiu.",
+      "quadro": 0
+     }
+    ]
+   },
+   "praticar": {
+    "explicacao": "Ouvir os ensinamentos de Jesus e colocá-los em prática é como construir sobre a rocha.",
+    "conversa": "Converse com sua família: que ensinamento de Jesus podemos praticar hoje?",
+    "gratidao": "Se quiser, peça a Deus ajuda para praticar o que você aprendeu."
+   },
+   "ilustracaoFinal": "mt7-chuva"
+  }
+ }
+}

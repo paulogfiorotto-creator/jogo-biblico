@@ -1,0 +1,251 @@
+{
+  "id": "pacote-pomar",
+  "versao": 1,
+  "regiao": "pomar",
+  "nome": "Pomar da Partilha",
+  "observacao": "Textos em 'fala…', 'instrucao', 'pergunta', 'acerto', 'pistas' etc. são narrados exatamente como escritos; a grafia de sílabas isoladas (pá, tô, bó) orienta a pronúncia escolar. Campos 'texto…' são só para a tela.",
+  "missoes": [
+    {
+      "id": "pomar.cesta",
+      "versao": 1,
+      "categoria": "aventura",
+      "personagem": "dona-amora",
+      "titulo": "A cesta da partilha",
+      "botao": "Ajudar a Dona Amora",
+      "area": "matematica",
+      "convite": "Olá! Eu sou a Dona Amora. Hoje tem piquenique de partilha! Você me ajuda a preparar a cesta?",
+      "convite-repetir": "Que bom ver você de novo! Quer preparar a cesta outra vez?",
+      "etapas": [
+        { "numero": 1, "nome": "Descobrir com demonstração", "estado": "pronta", "atividades": ["pomar.cesta.contar", "pomar.cesta.colocar", "pomar.cesta.repartir"] },
+        { "numero": 2, "nome": "Reconhecer e associar", "estado": "planejada", "atividades": [], "ideia": "Associar quantidades a numerais e comparar cestas (mais, menos, igual)." },
+        { "numero": 3, "nome": "Praticar com apoio", "estado": "planejada", "atividades": [], "ideia": "Juntar e separar frutas com apoio de quadros de dez." },
+        { "numero": 4, "nome": "Aplicar em situação nova", "estado": "planejada", "atividades": [], "ideia": "Preparar pratos para visitantes conforme pedidos falados." },
+        { "numero": 5, "nome": "Revisar e combinar", "estado": "planejada", "atividades": [], "ideia": "Feira da partilha: contar, juntar e repartir na mesma atividade." }
+      ],
+      "conclusao": {
+        "fala": "Muito obrigada! A cesta da partilha está pronta. Vamos levar para o piquenique!",
+        "figurinha": "cesta",
+        "consequencia": "partilha"
+      },
+      "praticar": {
+        "versiculo": "mt22.39-trecho",
+        "introducao": "Jesus ensinou:",
+        "falaVersiculo": "Jesus ensinou: Amarás o teu próximo como a ti mesmo. Está em Mateus, capítulo vinte e dois.",
+        "explicacao": "Repartir é um jeito de amar e cuidar das pessoas.",
+        "conversa": "Converse com sua família: com quem você pode repartir alguma coisa hoje?",
+        "convite": { "fala": "Quer ouvir uma história da Bíblia em que Jesus alimentou uma multidão?", "historia": "historia.jo6" }
+      }
+    },
+    {
+      "id": "pomar.placas",
+      "versao": 1,
+      "categoria": "aventura",
+      "personagem": "seu-lino",
+      "titulo": "As placas do pomar",
+      "botao": "Ajudar o Seu Lino",
+      "area": "leitura",
+      "convite": "Olá! Eu sou o Seu Lino, o carpinteiro. O vento derrubou as placas do pomar. Você me ajuda a montar as palavras de novo?",
+      "convite-repetir": "Olá de novo! Vamos brincar com as placas outra vez?",
+      "etapas": [
+        { "numero": 1, "nome": "Descobrir com demonstração", "estado": "pronta", "atividades": ["pomar.placas.palmas", "pomar.placas.montar", "pomar.placas.escolher"] },
+        { "numero": 2, "nome": "Reconhecer e associar", "estado": "planejada", "atividades": [], "ideia": "Ligar placas às figuras do pomar; reconhecer sílabas iniciais." },
+        { "numero": 3, "nome": "Praticar com apoio", "estado": "planejada", "atividades": [], "ideia": "Trocar uma sílaba e descobrir palavras novas (BOLA → BOTA)." },
+        { "numero": 4, "nome": "Aplicar em situação nova", "estado": "planejada", "atividades": [], "ideia": "Escrever etiquetas para a cesta da partilha." },
+        { "numero": 5, "nome": "Revisar e combinar", "estado": "planejada", "atividades": [], "ideia": "Caça às placas pelo pomar com leitura de palavras simples." }
+      ],
+      "conclusao": {
+        "fala": "Obrigado! As placas estão prontas. Vou colocar cada uma no seu lugar. Depois, passeie pelo pomar para ver!",
+        "figurinha": "placa",
+        "consequencia": "placas"
+      },
+      "praticar": {
+        "versiculo": "sl119.105",
+        "introducao": "As placas ajudam a encontrar o caminho. A Bíblia diz:",
+        "falaVersiculo": "As placas ajudam a encontrar o caminho. A Bíblia diz: Lâmpada para os meus pés é tua palavra, e luz para o meu caminho. Está em Salmos, capítulo cento e dezenove.",
+        "explicacao": "A Palavra de Deus ajuda a gente a saber como viver, como uma luz que mostra o caminho.",
+        "conversa": "Converse com sua família: qual história da Bíblia vocês gostam de ler juntos?"
+      }
+    }
+  ],
+  "atividades": {
+    "pomar.cesta.contar": {
+      "id": "pomar.cesta.contar", "versao": 1, "titulo": "Contar as laranjas", "area": "matematica",
+      "mecanica": "contar-tocando",
+      "objetivo": "Contar objetos tocando um de cada vez (correspondência um a um) e reconhecer quantos há ao todo (cardinalidade).",
+      "criterio": "Tocar todas as laranjas e escolher a quantidade correta.",
+      "imagens": ["laranja", "cesta", "copa"],
+      "biblia": null,
+      "revisao": { "estado": "rascunho-tecnico", "pedagogica": "pendente — aguarda observação de uso real" },
+      "niveis": {
+        "1": { "dados": { "fruta": "laranja", "quantidade": 4, "opcoes": [3, 4, 5] },
+          "instrucao": "Toque em cada laranja para colocar na cesta.", "demo": "Veja: é só tocar na laranja.",
+          "pergunta": "Quantas laranjas estão na cesta?", "acerto": "Isso! Quatro laranjas estão na cesta.",
+          "pistas": ["Vamos contar de novo?", "Procure o número que tem quatro bolinhas."] },
+        "2": { "dados": { "fruta": "laranja", "quantidade": 7, "opcoes": [6, 7, 8] },
+          "instrucao": "Toque em cada laranja para colocar na cesta.", "demo": "Veja: é só tocar na laranja.",
+          "pergunta": "Quantas laranjas estão na cesta?", "acerto": "Isso! Sete laranjas estão na cesta.",
+          "pistas": ["Vamos contar de novo?", "Procure o número que tem sete bolinhas."] },
+        "3": { "dados": { "fruta": "laranja", "quantidade": 12, "opcoes": [11, 12, 13] },
+          "instrucao": "Toque em cada laranja para colocar na cesta.", "demo": "Veja: é só tocar na laranja.",
+          "pergunta": "Quantas laranjas estão na cesta?", "acerto": "Isso! Doze laranjas estão na cesta.",
+          "pistas": ["Vamos contar de novo?", "Procure o número que tem doze bolinhas: dez e mais duas."] }
+      }
+    },
+    "pomar.cesta.colocar": {
+      "id": "pomar.cesta.colocar", "versao": 1, "titulo": "Separar as mangas", "area": "matematica",
+      "mecanica": "colocar-quantidade",
+      "objetivo": "Formar uma coleção com a quantidade pedida; nos níveis 2 e 3, juntar quantidades (adição) e completar até um total.",
+      "criterio": "A cesta fica com a quantidade pedida e, quando houver pergunta, a criança escolhe o resultado correto.",
+      "imagens": ["manga", "cesta", "caixote"],
+      "biblia": null,
+      "revisao": { "estado": "rascunho-tecnico", "pedagogica": "pendente — aguarda observação de uso real" },
+      "niveis": {
+        "1": { "dados": { "fruta": "manga", "inicio": 0, "alvo": 3, "disponiveis": 6, "tipoPergunta": null, "opcoes": [] },
+          "instrucao": "A Dona Amora precisa de três mangas. Leve três mangas para a cesta.",
+          "demo": "Veja: arraste a manga até a cesta. Você também pode tocar na manga e depois na cesta.",
+          "pronto": "Quando terminar, toque no botão de pronto.",
+          "acerto": "Isso! Três mangas na cesta.",
+          "excesso": "Opa, tem manga a mais. Toque em uma manga da cesta para tirar.",
+          "falta": "Ainda faltam mangas. Vamos contar?",
+          "pistas": ["Vamos contar as mangas da cesta.", "Coloque uma manga de cada vez e conte junto."] },
+        "2": { "dados": { "fruta": "manga", "inicio": 3, "alvo": 5, "disponiveis": 5, "tipoPergunta": "total", "opcoes": [4, 5, 6] },
+          "instrucao": "A cesta tem três mangas. Coloque mais duas mangas na cesta.",
+          "demo": "Veja: arraste a manga até a cesta. Você também pode tocar na manga e depois na cesta.",
+          "pronto": "Quando terminar, toque no botão de pronto.",
+          "pergunta": "Agora, quantas mangas estão na cesta?",
+          "acerto": "Isso! Três mangas mais duas mangas: cinco mangas.",
+          "excesso": "Opa, tem manga a mais. Toque em uma manga da cesta para tirar.",
+          "falta": "Ainda falta colocar manga. Vamos contar?",
+          "pistas": ["Vamos contar todas as mangas da cesta.", "Procure o número que tem cinco bolinhas."] },
+        "3": { "dados": { "fruta": "manga", "inicio": 6, "alvo": 10, "disponiveis": 7, "tipoPergunta": "colocadas", "opcoes": [3, 4, 5] },
+          "instrucao": "A cesta tem seis mangas. Coloque mais mangas até ficar com dez.",
+          "demo": "Veja: arraste a manga até a cesta. Você também pode tocar na manga e depois na cesta.",
+          "pronto": "Quando terminar, toque no botão de pronto.",
+          "pergunta": "Quantas mangas você colocou?",
+          "acerto": "Isso! Seis mais quatro é igual a dez. Você colocou quatro mangas.",
+          "excesso": "Opa, passou de dez. Toque em uma manga da cesta para tirar.",
+          "falta": "Ainda não chegou a dez. Vamos contar?",
+          "pistas": ["Conte só as mangas que você colocou: as que têm estrelinha.", "Procure o número que tem quatro bolinhas."] }
+      }
+    },
+    "pomar.cesta.repartir": {
+      "id": "pomar.cesta.repartir", "versao": 1, "titulo": "Repartir com os amigos", "area": "matematica",
+      "mecanica": "repartir",
+      "objetivo": "Distribuir quantidades iguais entre pessoas (correspondência e partilha justa); no nível 3, contar o total repartido.",
+      "criterio": "Cada prato recebe a mesma quantidade pedida; quando houver pergunta, escolher o total correto.",
+      "imagens": ["prato", "amigos", "banana", "laranja", "manga"],
+      "biblia": null,
+      "revisao": { "estado": "rascunho-tecnico", "pedagogica": "pendente — aguarda observação de uso real" },
+      "niveis": {
+        "1": { "dados": { "fruta": "banana", "pratos": 3, "porPrato": 1, "total": 3, "tipoPergunta": null, "opcoes": [] },
+          "instrucao": "Dê uma banana para cada amigo.",
+          "demo": "Veja: leve a banana até o prato.",
+          "acerto": "Isso! Cada amigo ganhou uma banana.",
+          "pratoDemais": "Este prato tem banana a mais.", "pratoFalta": "Este prato ainda está vazio.",
+          "pistas": ["Cada prato precisa de uma banana.", "Olhe os pratos: todos precisam ficar iguais."] },
+        "2": { "dados": { "fruta": "laranja", "pratos": 3, "porPrato": 2, "total": 6, "tipoPergunta": null, "opcoes": [] },
+          "instrucao": "Reparta as laranjas: cada amigo vai ganhar duas.",
+          "demo": "Veja: leve a laranja até o prato.",
+          "acerto": "Isso! Três amigos, e duas laranjas para cada um.",
+          "pratoDemais": "Este prato tem laranja a mais.", "pratoFalta": "Este prato ainda precisa de laranja.",
+          "pistas": ["Cada prato precisa de duas laranjas.", "Conte as laranjas de cada prato: uma, duas."] },
+        "3": { "dados": { "fruta": "manga", "pratos": 4, "porPrato": 2, "total": 8, "tipoPergunta": "total", "opcoes": [6, 8, 10] },
+          "instrucao": "Dê duas mangas para cada um dos quatro amigos.",
+          "demo": "Veja: leve a manga até o prato.",
+          "pergunta": "Quantas mangas você repartiu ao todo?",
+          "acerto": "Isso! Duas mangas para cada um dos quatro amigos: oito mangas.",
+          "pratoDemais": "Este prato tem manga a mais.", "pratoFalta": "Este prato ainda precisa de manga.",
+          "pistas": ["Conte as mangas de todos os pratos.", "Procure o número que tem oito bolinhas."] }
+      }
+    },
+    "pomar.placas.palmas": {
+      "id": "pomar.placas.palmas", "versao": 1, "titulo": "Palmas para as sílabas", "area": "leitura",
+      "mecanica": "palmas-silabas",
+      "objetivo": "Perceber que as palavras se dividem em sílabas, batendo uma palma para cada uma (consciência silábica). Não exige leitura.",
+      "criterio": "Bater o número certo de palmas para cada palavra.",
+      "imagens": ["pato", "banana", "bola"],
+      "biblia": null,
+      "revisao": { "estado": "rascunho-tecnico", "pedagogica": "pendente — conferir pronúncia escolar das sílabas" },
+      "niveis": {
+        "1": { "instrucao": "Escute a palavra e bata uma palma para cada pedacinho.",
+          "demo": "Veja como faz: pá, tô. Duas palmas!",
+          "itens": [
+            { "palavra": "PATO", "silabas": ["PA", "TO"], "figura": "pato", "falaPalavra": "Escute: pato.", "falaDevagar": "Escute devagar: pá. tô.", "acerto": "Isso! Pato tem dois pedacinhos: pá, tô." },
+            { "palavra": "BANANA", "silabas": ["BA", "NA", "NA"], "figura": "banana", "falaPalavra": "Escute: banana.", "falaDevagar": "Escute devagar: bá. ná. ná.", "acerto": "Isso! Banana tem três pedacinhos: bá, ná, ná." }
+          ],
+          "pistas": ["Vamos ouvir de novo, bem devagar.", "Bata uma palma em cada pedacinho que você ouvir."] },
+        "2": { "instrucao": "Escute a palavra e bata uma palma para cada pedacinho.",
+          "demo": "Veja como faz: bó, lá. Duas palmas!",
+          "itens": [
+            { "palavra": "BOLA", "silabas": ["BO", "LA"], "figura": "bola", "falaPalavra": "Escute: bola.", "falaDevagar": "Escute devagar: bó. lá.", "acerto": "Isso! Bola tem dois pedacinhos: bó, lá." },
+            { "palavra": "BANANA", "silabas": ["BA", "NA", "NA"], "figura": "banana", "falaPalavra": "Escute: banana.", "falaDevagar": "Escute devagar: bá. ná. ná.", "acerto": "Isso! Banana tem três pedacinhos: bá, ná, ná." },
+            { "palavra": "PATO", "silabas": ["PA", "TO"], "figura": "pato", "falaPalavra": "Escute: pato.", "falaDevagar": "Escute devagar: pá. tô.", "acerto": "Isso! Pato tem dois pedacinhos: pá, tô." }
+          ],
+          "pistas": ["Vamos ouvir de novo, bem devagar.", "Bata uma palma em cada pedacinho que você ouvir."] },
+        "3": { "instrucao": "Escute a palavra e bata uma palma para cada pedacinho.",
+          "demo": "Veja como faz: bá, ná, ná. Três palmas!",
+          "itens": [
+            { "palavra": "BANANA", "silabas": ["BA", "NA", "NA"], "figura": "banana", "falaPalavra": "Escute: banana.", "falaDevagar": "Escute devagar: bá. ná. ná.", "acerto": "Isso! Banana tem três pedacinhos: bá, ná, ná." },
+            { "palavra": "BOLA", "silabas": ["BO", "LA"], "figura": "bola", "falaPalavra": "Escute: bola.", "falaDevagar": "Escute devagar: bó. lá.", "acerto": "Isso! Bola tem dois pedacinhos: bó, lá." },
+            { "palavra": "PATO", "silabas": ["PA", "TO"], "figura": "pato", "falaPalavra": "Escute: pato.", "falaDevagar": "Escute devagar: pá. tô.", "acerto": "Isso! Pato tem dois pedacinhos: pá, tô." }
+          ],
+          "pistas": ["Vamos ouvir de novo, bem devagar.", "Bata uma palma em cada pedacinho que você ouvir."] }
+      }
+    },
+    "pomar.placas.montar": {
+      "id": "pomar.placas.montar", "versao": 1, "titulo": "Montar a placa", "area": "leitura",
+      "mecanica": "montar-palavra",
+      "objetivo": "Montar uma palavra com sílabas na ordem certa, ouvindo cada sílaba (nível 1 com modelo apagado para comparar as formas).",
+      "criterio": "Todas as sílabas no lugar certo.",
+      "imagens": ["pato", "bola", "banana", "placa"],
+      "biblia": null,
+      "revisao": { "estado": "rascunho-tecnico", "pedagogica": "pendente — conferir pronúncia escolar das sílabas" },
+      "falasSilabas": { "PA": "Pá.", "TO": "Tô.", "BO": "Bó.", "LA": "Lá.", "BA": "Bá.", "NA": "Ná." },
+      "niveis": {
+        "1": { "dados": { "palavra": "PATO", "silabas": ["PA", "TO"], "pecas": ["TO", "PA"], "modelo": true, "figura": "pato" },
+          "instrucao": "Monte a placa do pato. Leve cada pedacinho para o seu lugar.",
+          "demo": "Veja: arraste o pedacinho até o lugar igual. Você também pode tocar no pedacinho e depois no lugar.",
+          "lugarErrado": "Esse pedacinho fica em outro lugar. Escute devagar: pá. tô.",
+          "acerto": "Isso! Pá, tô: pato! A placa do pato está pronta.",
+          "pistas": ["Toque em cada pedacinho para ouvir.", "Pato começa com pá."] },
+        "2": { "dados": { "palavra": "BOLA", "silabas": ["BO", "LA"], "pecas": ["LA", "PA", "BO"], "modelo": false, "figura": "bola" },
+          "instrucao": "Monte a palavra bola. Leve cada pedacinho para o seu lugar.",
+          "demo": "Veja: arraste o pedacinho até o lugar. Você também pode tocar no pedacinho e depois no lugar.",
+          "lugarErrado": "Esse pedacinho não é desse lugar. Escute devagar: bó. lá.",
+          "acerto": "Isso! Bó, lá: bola! A placa da bola está pronta.",
+          "pistas": ["Toque em cada pedacinho para ouvir.", "Bola começa com bó."] },
+        "3": { "dados": { "palavra": "BANANA", "silabas": ["BA", "NA", "NA"], "pecas": ["NA", "LA", "BA", "NA"], "modelo": false, "figura": "banana" },
+          "instrucao": "Monte a palavra banana. Leve cada pedacinho para o seu lugar.",
+          "demo": "Veja: arraste o pedacinho até o lugar. Você também pode tocar no pedacinho e depois no lugar.",
+          "lugarErrado": "Esse pedacinho não é desse lugar. Escute devagar: bá. ná. ná.",
+          "acerto": "Isso! Bá, ná, ná: banana! A placa da banana está pronta.",
+          "pistas": ["Toque em cada pedacinho para ouvir.", "Banana começa com bá."] }
+      }
+    },
+    "pomar.placas.escolher": {
+      "id": "pomar.placas.escolher", "versao": 1, "titulo": "Encontrar na placa", "area": "leitura",
+      "mecanica": "escolher",
+      "objetivo": "Nível 1: reconhecer a forma de uma letra pelo nome (sem ensinar o som). Nível 2: completar a sílaba que falta. Nível 3: ler e reconhecer uma palavra simples.",
+      "criterio": "Escolher a opção correta.",
+      "imagens": ["bola", "banana", "placa"],
+      "biblia": null,
+      "revisao": { "estado": "rascunho-tecnico", "pedagogica": "pendente — aguarda observação de uso real" },
+      "falasSilabas": { "PA": "Pá.", "TO": "Tô.", "BO": "Bó.", "LA": "Lá.", "BA": "Bá.", "NA": "Ná." },
+      "falasPalavras": { "BANANA": "Banana.", "CABANA": "Cabana.", "BOLA": "Bola." },
+      "niveis": {
+        "1": { "dados": { "tipo": "letra", "letra": "B", "palavra": "BOLA", "figura": "bola", "opcoes": ["M", "B"], "resposta": "B" },
+          "instrucao": "Esta é a letra bê, de bola. Toque na letra igual.",
+          "acerto": "Isso! Você achou a letra bê.",
+          "pistas": ["Olhe bem a forma da letra.", "A letra bê tem uma linha reta e duas barriguinhas."] },
+        "2": { "dados": { "tipo": "silaba-falta", "palavra": "BOLA", "silabas": ["BO", "LA"], "falta": 1, "figura": "bola", "opcoes": ["PA", "LA", "TO"], "resposta": "LA" },
+          "instrucao": "Falta um pedacinho na placa da bola. Qual é?",
+          "acerto": "Isso! Bó, lá: bola.",
+          "pistas": ["Toque em cada pedacinho para ouvir.", "Escute devagar: bó. lá."] },
+        "3": { "dados": { "tipo": "palavra", "palavra": "BANANA", "figura": "banana", "opcoes": ["CABANA", "BANANA", "BOLA"], "resposta": "BANANA" },
+          "instrucao": "Qual destas placas diz banana?",
+          "acerto": "Isso! Esta placa diz banana.",
+          "pistas": ["Banana começa com bá. Procure a palavra que começa assim.", "Toque em cada placa para ouvir."] }
+      }
+    }
+  }
+}
