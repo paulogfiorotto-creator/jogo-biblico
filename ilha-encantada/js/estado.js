@@ -136,7 +136,7 @@ export function progressoEstacao(perfil, materia, nivel) {
 }
 // ---------- Equilíbrio entre as matérias ----------
 // Nenhuma matéria pode ficar 2 grupos à frente da mais atrasada. Quando chega a 2 grupos de
-// diferença, ela fica fechada até a mais atrasada alcançá-la (todas avançarem esses 2 grupos).
+// diferença, ela fecha; reabre assim que a diferença cair para 1 grupo (regra leve).
 export const DIFERENCA_MAXIMA = 2;
 
 /** Total de grupos concluídos na matéria, somando todos os níveis e as voltas completas. */
@@ -167,7 +167,7 @@ export function equilibrio(perfil) {
   const travas = perfil.progresso.travas;
   for (const m of Object.keys(AREAS)) {
     if (avanco[m] - minimo >= DIFERENCA_MAXIMA) travas[m] = true;
-    else if (travas[m] && minimo >= avanco[m]) delete travas[m];
+    else delete travas[m];
   }
   return { avanco, minimo, travas: { ...travas } };
 }

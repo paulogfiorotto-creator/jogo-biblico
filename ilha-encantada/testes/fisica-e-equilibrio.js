@@ -126,19 +126,19 @@ async function testarEquilibrio(navegador) {
     ok(!erros.length, 'sem erros de página ' + erros.join(' | '));
     await pagina.close();
   }
-  // C) Trava só abre quando a mais atrasada alcança (todas avançam os 2 grupos)
+  // C) Regra leve: fecha com 2 grupos de diferença e reabre quando a diferença cai para 1
   {
     const { pagina } = await abrirJogo(navegador, perfilBase({ estacoes: { 'matematica:2': est(3) } }));
     const r = await pagina.evaluate(() => {
       const e = window.__app.estado, p = e.obter().perfis[0], res = [];
       res.push(e.equilibrio(p).travas.matematica);
       for (const m of Object.keys(e.AREAS)) if (m !== 'matematica') p.progresso.estacoes[`${m}:2`] = { grupo: 2, rodadas: 0 };
-      res.push(!!e.equilibrio(p).travas.matematica);   // 1 grupo de diferença: continua fechada
+      res.push(!!e.equilibrio(p).travas.matematica);   // 1 grupo de diferença: reabre
       for (const m of Object.keys(e.AREAS)) if (m !== 'matematica') p.progresso.estacoes[`${m}:2`].grupo = 3;
-      res.push(!!e.equilibrio(p).travas.matematica);   // alcançou: abre
+      res.push(!!e.equilibrio(p).travas.matematica);   // alcançou: segue aberta
       return res;
     });
-    ok(r[0] === true && r[1] === true && r[2] === false, `trava: fecha com 2 de diferença, segue fechada com 1, abre quando alcança (${r})`);
+    ok(r[0] === true && r[1] === false && r[2] === false, `trava: fecha com 2 de diferença, reabre com 1 (${r})`);
     await pagina.close();
   }
   // D) Perfil novo: todas começam em zero

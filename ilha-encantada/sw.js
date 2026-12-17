@@ -1,6 +1,6 @@
 // Service worker da Ilha Encantada: funcionamento offline e atualizações seguras.
 // O progresso fica no localStorage e NÃO é afetado por atualizações do aplicativo.
-const VERSAO = 'v0.3.0';
+const VERSAO = 'v0.3.1';
 const CACHE_APP = `ilha-app-${VERSAO}`;
 const CACHE_AUDIO = 'ilha-audio-v1';        // áudios: guardados ao ouvir ou ao baixar o pacote
 
