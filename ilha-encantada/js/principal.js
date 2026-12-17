@@ -226,6 +226,7 @@ async function entrarNoMundo(perfil) {
   const mostrarAviso = setTimeout(() => $('tela-inicio').append(aviso), 300);
   await audio.aguardarPacotes();
   clearTimeout(mostrarAviso); aviso.remove();
+  audio.prepararPacote('historias');   // histórias novas e frases gerais (Entrega 4), em segundo plano
   $('tela-inicio').hidden = true;
   $('tela-mundo').hidden = false;
   if (app.minimapa) app.minimapa.definirVisitadas(app.perfil.progresso.ilhasVisitadas);
