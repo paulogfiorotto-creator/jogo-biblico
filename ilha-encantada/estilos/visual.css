@@ -158,6 +158,7 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 /* A fruta pequena ganha uma área de toque maior que o desenho */
 .peca::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
 .cartao:has(.arte-rotulada) { height: max(108px, calc(var(--u) * 200)) !important; }
+.cartao .arte-rotulo { font-size: max(12px, calc(var(--u) * 20)); }
 .arte-rotulada { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
 .cartao-alvo.tipo-seq { height: auto !important; min-height: max(100px, calc(var(--u) * 200)); }
 .celebracao { background: radial-gradient(circle at 50% 42%, rgba(255, 252, 240, .97) 0 38%, rgba(255, 233, 170, .95) 100%); }
