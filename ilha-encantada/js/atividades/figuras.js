@@ -173,7 +173,7 @@ const desenhar = {
     return svg;
   },
   moedas(s) {
-    const caixa = el('div', { class: 'arte-moedas' });
+    const caixa = el('div', { class: 'arte-moedas' + (s.v.length > 16 ? ' muitas' : '') });   // muitas: 5 por fileira, para caber sem cortar
     for (const v of s.v) caixa.append(moeda(v));
     return caixa;
   },

@@ -158,6 +158,8 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 /* A fruta pequena ganha uma área de toque maior que o desenho */
 .peca::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
 .cartao:has(.arte-rotulada) { height: max(108px, calc(var(--u) * 200)) !important; }
+.arte-moedas.muitas { display: grid; grid-template-columns: repeat(5, max-content); }
+.arte-moedas.muitas .arte-moeda { width: max(20px, calc(var(--u) * 43)); height: max(20px, calc(var(--u) * 43)); }
 .cartao .arte-rotulo { font-size: max(12px, calc(var(--u) * 20)); }
 .arte-rotulada { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
 .cartao-alvo.tipo-seq { height: auto !important; min-height: max(100px, calc(var(--u) * 200)); }

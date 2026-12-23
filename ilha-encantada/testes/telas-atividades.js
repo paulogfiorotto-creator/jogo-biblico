@@ -3,6 +3,7 @@
 //  - o conteúdo dos cartões cabe dentro deles;
 //  - montar palavra, grade, mapa e escolher continuam podendo ser resolvidas.
 // Uso: node testes/telas-atividades.js [celular|empe|computador] [pasta-das-fotos-com-defeito] [quantas por grupo] [parte/partes, ex.: 1/3]
+// FILTRO='expressão' testa só as atividades cujo conteúdo combina com ela (ex.: FILTRO='"id":"fin.3.52"')
 // (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -16,6 +17,7 @@ if (pasta) fs.mkdirSync(pasta, { recursive: true });
 const grupos = new Map();
 for (const f of fs.readdirSync(path.join(RAIZ, 'conteudo/atividades'))) {
   for (const a of JSON.parse(fs.readFileSync(path.join(RAIZ, 'conteudo/atividades', f), 'utf8')).atividades) {
+    if (process.env.FILTRO && !new RegExp(process.env.FILTRO).test(JSON.stringify(a))) continue;
     const k = `${a.materia}|${a.mecanica}${a.dados && a.dados.modo ? ':' + a.dados.modo : ''}|${a.nivel}`;
     if (!grupos.has(k)) grupos.set(k, []);
     grupos.get(k).push(a);
