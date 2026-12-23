@@ -1,18 +1,18 @@
 // Service worker da Ilha Encantada: funcionamento offline e atualizações seguras.
 // O progresso fica no localStorage e NÃO é afetado por atualizações do aplicativo.
-const VERSAO = 'v0.3.1';
+const VERSAO = 'v0.5.0';
 const CACHE_APP = `ilha-app-${VERSAO}`;
 const CACHE_AUDIO = 'ilha-audio-v1';        // áudios: guardados ao ouvir ou ao baixar o pacote
 
 const NUCLEO = [
   './', './index.html', './manifest.webmanifest', './teste-de-voz.html',
-  './estilos/jogo.css',
+  './estilos/jogo.css', './estilos/visual.css',
   './fontes/andika-latin-400-normal.woff2', './fontes/andika-latin-700-normal.woff2',
   './fontes/fredoka-latin-500-normal.woff2', './fontes/fredoka-latin-600-normal.woff2',
   './icones/icone-192.png', './icones/icone-512.png', './icones/icone-mascara-512.png',
   './js/principal.js', './js/compatibilidade.js', './js/estado.js', './js/audio.js', './js/util.js',
-  './js/cena.js', './js/mundo.js', './js/entrada.js', './js/telas.js', './js/mochila.js', './js/minimapa.js', './js/oficina.js', './js/historia.js',
-  './js/arte/paleta.js', './js/arte/pintura.js', './js/arte/objetos.js', './js/arte/personagem.js', './js/arte/ilustracoes.js', './js/arte/cenas-biblicas.js',
+  './js/cena.js', './js/brincadeiras.js', './js/mundo.js', './js/entrada.js', './js/telas.js', './js/mochila.js', './js/minimapa.js', './js/oficina.js', './js/historia.js',
+  './js/arte/paleta.js', './js/arte/pintura.js', './js/arte/objetos.js', './js/arte/personagem.js', './js/arte/ilustracoes.js', './js/arte/cenas-biblicas.js', './js/arte/cenario-inicio.js',
   './js/atividades/motor.js', './js/atividades/comum.js', './js/atividades/pecas.js', './js/atividades/contar.js', './js/atividades/colocar.js',
   './js/atividades/repartir.js', './js/atividades/palmas.js', './js/atividades/montar.js', './js/atividades/escolher.js',
   './js/atividades/figuras.js', './js/atividades/cartoes.js', './js/atividades/grade.js', './js/atividades/loja.js', './js/atividades/atelie.js', './js/atividades/ritmo.js',

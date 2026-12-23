@@ -589,6 +589,27 @@
    "selo": "aventura",
    "titulo": "O pato do lago",
    "fala": "Olhe o pato nadando no lago! Ele mora aqui na Ilha das Descobertas."
+  },
+  {
+   "id": "brincar-amoras",
+   "tipo": "brincar",
+   "brincadeira": "amoras",
+   "x": 900,
+   "y": 960
+  },
+  {
+   "id": "brincar-poca",
+   "tipo": "brincar",
+   "brincadeira": "poca",
+   "x": 1105,
+   "y": 1040
+  },
+  {
+   "id": "brincar-galho",
+   "tipo": "brincar",
+   "brincadeira": "galho",
+   "x": 905,
+   "y": 1335
   }
  ],
  "vizinhos": [

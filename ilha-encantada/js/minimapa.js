@@ -5,7 +5,7 @@ import { caminhoMulti, caminho2D, listaDePoligonos } from './mundo.js';
 import { PALETA as P } from './arte/paleta.js';
 import { el } from './util.js';
 
-const LARGURA_PEQUENO = 150;
+const LARGURA_PEQUENO = 132;
 const caixaCache = new Map();
 
 function caixaDoMapa(mapa) {

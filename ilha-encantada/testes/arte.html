@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Galeria de arte</title>
+<style>body{margin:0;background:#86ca5f;font:11px sans-serif;display:flex;flex-wrap:wrap}figure{margin:2px;text-align:center}canvas{display:block}</style>
+<script type="module">
+// Apoio ao desenvolvimento: todos os objetos (?ver=objetos) ou os bonecos em cada pose (?ver=bonecos)
+import { sprite, definirEscalaSprites, CAIXAS } from '../js/arte/objetos.js';
+import { desenharPersonagem, PERSONAGENS } from '../js/arte/personagem.js';
+const ver = new URLSearchParams(location.search).get('ver') || 'objetos';
+await Promise.all([document.fonts.load('700 20px Andika'), document.fonts.load('600 20px Fredoka')]);
+if (ver === 'objetos') {
+  definirEscalaSprites(1);
+  for (const tipo of Object.keys(CAIXAS)) for (const v of (tipo === 'barraca' ? [0, 5, 11] : ['arvore', 'coqueiro', 'arbusto'].includes(tipo) ? [0, 1] : [0])) {
+    const f = document.createElement('figure'); f.append(sprite(tipo, v).tela); f.append(`${tipo} ${v}`); document.body.append(f);
+  }
+} else {
+  const E = 2.1, cartao = (rotulo, ap, pose) => {
+    const c = document.createElement('canvas'); c.width = 150; c.height = 250; const x = c.getContext('2d');
+    x.translate(75, 225); x.fillStyle = 'rgba(30,60,40,.22)'; x.beginPath(); x.ellipse(2, 0, 34, 11, 0, 0, 7); x.fill(); x.scale(E, E);
+    desenharPersonagem(x, ap, { vista: 'frente', t: 0.4, ...pose });
+    const f = document.createElement('figure'); f.append(c); f.append(rotulo); document.body.append(f);
+  };
+  const base = { pele: 2, cabelo: 'cacheado', corCabelo: 1, roupa: 'camiseta', corRoupa: 0, corCalca: 0, acessorio: 'nenhum', mochila: '#d9784a' };
+  for (const vista of ['frente', 'lado', 'costas']) cartao(vista, base, { vista });
+  for (const vista of ['frente', 'lado', 'costas']) for (const fase of [1.2, 4.4]) cartao(`${vista} anda`, base, { vista, fase, andando: 1 });
+  for (const [acao, vista, pr] of [['interagir', 'frente', .5], ['pular', 'lado', .5], ['celebrar', 'frente', .3], ['colher', 'lado', .35], ['colher', 'lado', .7], ['pescar', 'lado', .5], ['sentado', 'lado', .5], ['balancar', 'lado', .2], ['chutar', 'lado', .5], ['acenar', 'frente', .4], ['surpresa', 'frente', .5]]) cartao(acao, base, { vista, acao, progressoAcao: pr });
+  ['curto', 'cacheado', 'crespo', 'rabo', 'trancas', 'longo', 'coque'].forEach((cabelo, i) => { for (const vista of ['frente', 'lado', 'costas']) cartao(cabelo, { ...base, cabelo, pele: i % 6, corCabelo: i % 6, corRoupa: i, corCalca: i % 5, roupa: ['camiseta', 'vestido', 'macacao'][i % 3], acessorio: ['nenhum', 'chapeu', 'laco', 'bone', 'oculos'][i % 5] }, { vista }); });
+  for (const p of Object.values(PERSONAGENS).slice(0, 8)) cartao(p.nome, p.aparencia, {});
+}
+window.__pronto = true;
+</script>

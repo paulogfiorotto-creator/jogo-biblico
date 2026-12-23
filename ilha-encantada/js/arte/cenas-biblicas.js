@@ -9,13 +9,31 @@ const TUNICAS = ['#e9dcc3', '#d8c6a5', '#c7b08a', '#b9a57f', '#e3d3b6', '#cdbb9a
 const MANTOS = ['#9a6b4f', '#7d8a5c', '#8a6f8f', '#a8774e', '#6f7f8f', '#b08a5a', '#8c5a4a'];
 const JESUS = { tunica: '#f5f0e6', manto: '#b5563f', cabelo: '#4a2e1f', pele: '#b98256' };
 
+// Paleta viva: troca os tons apagados do rascunho por cores de livro infantil (os desenhos não mudam)
+const VIVAS = {
+  '#a7c97a': '#8ed267', '#9cc26f': '#7fc95c', '#b7c48e': '#b4dc86', '#c7c9a0': '#a9d3a4', '#c9d6a0': '#c3e394', '#86b360': '#58ac48', '#7fae58': '#58ac48', '#6faa4f': '#4fa845', '#93a86a': '#9fd070',
+  '#6fb6c9': '#3fbfe0', '#8fc8dc': '#8fe0f2', '#9fd4df': '#c4f2fa', '#3f8fb0': '#2496cf', '#5aa8c4': '#38b2dc', '#5a9bb4': '#2f9fcf', '#4f8fa8': '#2b8fc0',
+  '#d9c79a': '#f3d594', '#c9b48a': '#ecc985', '#d9c08a': '#f0cb82', '#e3cf9f': '#fbe3ab', '#a8a06a': '#d3a95c', '#c9a96a': '#e6b566', '#c9a77a': '#e0b073', '#bfa77a': '#d5a869', '#b9a37a': '#d8aa69', '#e2cfa6': '#fbdfa6', '#e8d9b0': '#fde7b4',
+  '#8c5a4a': '#c2553f', '#7d8a5c': '#5d9b57', '#8a6f8f': '#9a66b0', '#9a6b4f': '#c06f42', '#a8774e': '#d1853f', '#6f7f8f': '#4f86b5', '#b08a5a': '#d79a45', '#3f7f8a': '#1f95a0', '#b5563f': '#cf4a33', '#c2604f': '#dd5743',
+  '#e9dcc3': '#fff0d0', '#d8c6a5': '#f3d9a6', '#c7b08a': '#e9c285', '#b9a57f': '#dcb373', '#e3d3b6': '#fde6bd', '#cdbb9a': '#eccb93',
+  '#7d5535': '#8f5a30', '#8a5d35': '#a2632f', '#6f7c8b': '#5f7899', '#7c8a99': '#6780a2', '#8a96a3': '#7690ae',
+  '#1c2340': '#1d2a63', '#141a2e': '#16204e', '#2a3150': '#2b3b80', '#283055': '#2a3a82', '#3a3a3a': '#2c3560', '#5a5470': '#5a5796',
+};
+const viva = texto => texto.replace(/#[0-9a-f]{6}/g, c => VIVAS[c] || c);
+
 function ceu(id, cima, baixo) {
-  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cima}"/><stop offset="1" stop-color="${baixo}"/></linearGradient></defs><rect width="800" height="500" fill="url(#${id})"/>`;
+  // Realça o céu conforme a hora do dia; de dia ganha nuvens, no fim da tarde só um brilho quente
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(cima.slice(i, i + 2), 16));
+  const dia = b > r + 12 && b > 200, tarde = r > 225 && r > b + 30;
+  if (dia) { cima = '#6fcbf3'; baixo = '#e4f8f4'; } else if (tarde) { cima = b < 150 ? '#ffab62' : '#ffcf78'; baixo = '#fff1cd'; }
+  const nuvem = (x, y, s, o) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${o}"><ellipse cx="0" cy="12" rx="62" ry="15"/><circle cx="-24" cy="2" r="20"/><circle cx="6" cy="-8" r="27"/><circle cx="33" cy="4" r="17"/></g>`;
+  const extra = dia ? nuvem(120, 70, 0.9, 0.9) + nuvem(420, 48, 0.62, 0.75) + nuvem(676, 96, 0.8, 0.8) : (tarde ? nuvem(150, 78, 0.8, 0.5) + nuvem(500, 52, 0.6, 0.42) : '');
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cima}"/><stop offset=".62" stop-color="${baixo}"/></linearGradient></defs><rect width="800" height="500" fill="url(#${id})"/>${extra}`;
 }
 
 // Pessoa em túnica (de pé ou sentada), vista de frente, lado ou costas
 function pessoa({ x, y, h, pele, tunica, manto, cabeca = 'veu', corCabeca = '#d8c6a5', vista = 'frente', sentado = false, bracos = 'baixo', espelhar = false, rosto = true, cabelo = '#3b2a22' }) {
-  const r = h * 0.13;
+  const r = h * 0.15;   // cabeça um pouco maior: rosto legível no celular
   const topo = sentado ? y - h * 0.62 : y - h;
   const cy = topo + r;
   const ombro = cy + r * 1.05;
@@ -30,6 +48,8 @@ function pessoa({ x, y, h, pele, tunica, manto, cabeca = 'veu', corCabeca = '#d8
   g += `<path d="M${x - lo} ${ombro} Q${x - lo - 2} ${(ombro + base) / 2} ${x - lb} ${base} L${x + lb} ${base} Q${x + lo + 2} ${(ombro + base) / 2} ${x + lo} ${ombro} Q${x} ${ombro - r * 0.3} ${x - lo} ${ombro}z" fill="${tunica}"/>`;
   // manto em diagonal
   if (manto) g += `<path d="M${x - lo} ${ombro} Q${x + lo * 0.2} ${ombro + h * 0.2} ${x + lb * 0.9} ${base - h * 0.05} L${x + lb} ${base} L${x + lb * 0.3} ${base} Q${x - lo * 0.6} ${ombro + h * 0.3} ${x - lo} ${ombro + h * 0.06}z" fill="${manto}"/>`;
+  // barra bordada e sombra de um lado, para dar volume
+  g += `<path d="M${x - lb * 0.97} ${base - h * 0.045} L${x + lb * 0.97} ${base - h * 0.045}" stroke="${manto || '#c9a45e'}" stroke-width="${h * 0.02}" opacity=".7"/><path d="M${x + lo * 0.35} ${ombro} L${x + lo} ${ombro} Q${x + lo + 2} ${(ombro + base) / 2} ${x + lb} ${base} L${x + lb * 0.5} ${base}z" fill="#5a2f10" opacity=".1"/>`;
   // braços
   const braco = (lado, ang) => {
     const bx = x + lado * lo * 0.9, comp = h * 0.32;
@@ -52,9 +72,9 @@ function pessoa({ x, y, h, pele, tunica, manto, cabeca = 'veu', corCabeca = '#d8
   } else if (rosto && h > 44) {
     const dx = vista === 'lado' ? r * 0.45 : 0;
     const olhos = vista === 'lado' ? [x + r * 0.5] : [x - r * 0.38, x + r * 0.38];
-    for (const ox of olhos) g += `<ellipse cx="${ox}" cy="${cy + r * 0.05}" rx="${r * 0.11}" ry="${r * 0.15}" fill="#3b2a22"/>`;
-    g += `<path d="M${x - r * 0.22 + dx} ${cy + r * 0.45} Q${x + dx} ${cy + r * 0.62} ${x + r * 0.22 + dx} ${cy + r * 0.45}" stroke="#7a3b30" stroke-width="${Math.max(1, r * 0.08)}" fill="none" stroke-linecap="round"/>`;
-    g += `<ellipse cx="${x - r * 0.55 + dx}" cy="${cy + r * 0.35}" rx="${r * 0.18}" ry="${r * 0.11}" fill="#e98c7a" opacity=".35"/>`;
+    for (const ox of olhos) g += `<ellipse cx="${ox}" cy="${cy + r * 0.05}" rx="${r * 0.15}" ry="${r * 0.21}" fill="#33211c"/><circle cx="${ox + r * 0.05}" cy="${cy - r * 0.03}" r="${r * 0.06}" fill="#fff"/><path d="M${ox - r * 0.17} ${cy - r * 0.3} q${r * 0.17} ${-r * 0.13} ${r * 0.34} 0" stroke="#33211c" stroke-width="${Math.max(0.8, r * 0.07)}" fill="none" stroke-linecap="round"/>`;
+    g += `<path d="M${x - r * 0.22 + dx} ${cy + r * 0.45} Q${x + dx} ${cy + r * 0.7} ${x + r * 0.22 + dx} ${cy + r * 0.45}" stroke="#7a3b30" stroke-width="${Math.max(1, r * 0.08)}" fill="none" stroke-linecap="round"/>`;
+    for (const bx of vista === 'lado' ? [x + r * 0.2] : [x - r * 0.6, x + r * 0.6]) g += `<ellipse cx="${bx}" cy="${cy + r * 0.36}" rx="${r * 0.19}" ry="${r * 0.13}" fill="#f0705c" opacity=".42"/>`;
   }
   return g + '</g>';
 }
@@ -714,11 +734,15 @@ Object.assign(CENAS, {
   },
 });
 
+let contadorCenas = 0;
 export function cenaSVG(id) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 800 500');
   svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   svg.setAttribute('role', 'img');
-  svg.innerHTML = CENAS[id] ? CENAS[id]() : '';
+  // Luz suave do alto e base mais funda dão profundidade a todas as cenas
+  const luz = `<defs><linearGradient id="luz-cena" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#1f5a3a" stop-opacity="0"/><stop offset="1" stop-color="#1f4a4a" stop-opacity=".07"/></linearGradient></defs><rect width="800" height="500" fill="url(#luz-cena)" pointer-events="none"/>`;
+  const n = ++contadorCenas;   // ids únicos: várias cenas podem aparecer juntas (estante da mochila)
+  svg.innerHTML = CENAS[id] ? (viva(CENAS[id]()) + luz).replace(/id="([\w-]+)"/g, `id="$1-c${n}"`).replace(/url\(#([\w-]+)\)/g, `url(#$1-c${n})`) : '';
   return svg;
 }

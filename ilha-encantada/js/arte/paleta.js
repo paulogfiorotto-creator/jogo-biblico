@@ -1,23 +1,23 @@
 // Paleta oficial da direção de arte (docs/02-direcao-de-arte.md).
-// Cores alegres, porém pouco saturadas; luz vinda do alto à esquerda.
+// Entrega 5: cores mais vivas e luminosas; luz vinda do alto à esquerda.
 
 export const PALETA = {
-  marFundo: '#3f8fb5', marMedio: '#5fb3c9', marRaso: '#8fd3d6', espuma: '#f4fbf8',
-  areia: '#f2ddb0', areiaSombra: '#e3c690', areiaMolhada: '#d8bd8a',
-  grama: '#8dbf6a', gramaClara: '#b2d88a', gramaSombra: '#6fa75a', gramaFunda: '#55904f',
-  mata: '#5c9452', mataFunda: '#3f7444',
-  terra: '#e3c48f', terraClara: '#efd7a8', terraBorda: '#c7a06b', pedrinha: '#cdb48a',
-  agua: '#5fb3c9', aguaClara: '#86cbd8', aguaFunda: '#3d8db0', margem: '#9b8a5c',
-  madeira: '#b07a4a', madeiraClara: '#cf9a64', madeiraEscura: '#7e5232', madeiraFunda: '#5e3c25',
-  telha: '#d9785a', telhaSombra: '#b4553f', telhaClara: '#ec9a78',
-  parede: '#f6e7cc', paredeSombra: '#dcc6a2', pedra: '#b9b2a4', pedraClara: '#d9d3c5', pedraEscura: '#8f887b',
-  folha: '#6fae5c', folhaClara: '#a9d57a', folhaSombra: '#4e8f4e', folhaFunda: '#3a7246',
-  ipe: '#f3c63f', ipeClaro: '#fbe07a', ipeSombra: '#d9a12a',
-  laranja: '#f2994a', laranjaClara: '#f9bd73', laranjaSombra: '#d9772e',
-  manga: '#f6c04f', mangaRubor: '#e9774f', mangaSombra: '#d99a2a',
-  banana: '#f5d25a', bananaSombra: '#d8ae2f',
-  caju: '#e8604c', cajuClaro: '#f4a35a',
-  tinta: '#3b3a4a', sombra: 'rgba(44, 62, 40, 0.24)', sombraForte: 'rgba(40, 52, 36, 0.32)',
+  marFundo: '#1f7dab', marMedio: '#34a6c9', marRaso: '#86e3da', espuma: '#ffffff',
+  areia: '#fbe4b1', areiaSombra: '#eccb8d', areiaMolhada: '#dcb679',
+  grama: '#86ca5f', gramaClara: '#b3e27d', gramaSombra: '#62b153', gramaFunda: '#43914a',
+  mata: '#4d9a4f', mataFunda: '#317543',
+  terra: '#edcc91', terraClara: '#f8dfad', terraBorda: '#c4965d', pedrinha: '#cbb089',
+  agua: '#4cbad4', aguaClara: '#92e0e4', aguaFunda: '#2b93bb', margem: '#a8915a',
+  madeira: '#b97f4b', madeiraClara: '#daa468', madeiraEscura: '#80512f', madeiraFunda: '#5b3820',
+  telha: '#e2775a', telhaSombra: '#b9523d', telhaClara: '#f29d7a',
+  parede: '#fbecd0', paredeSombra: '#e0c9a3', pedra: '#bdb6ab', pedraClara: '#ddd7cb', pedraEscura: '#8f887d',
+  folha: '#6cb85a', folhaClara: '#aedd77', folhaSombra: '#48934c', folhaFunda: '#327045',
+  ipe: '#f7c93a', ipeClaro: '#fde67f', ipeSombra: '#dd9f26',
+  laranja: '#f7953c', laranjaClara: '#ffc67d', laranjaSombra: '#dd7025',
+  manga: '#fac244', mangaRubor: '#ee7349', mangaSombra: '#dd9a24',
+  banana: '#f8d654', bananaSombra: '#dcae2a',
+  caju: '#ee5c48', cajuClaro: '#f8a75a',
+  tinta: '#3b3a4a', sombra: 'rgba(30, 66, 48, 0.24)', sombraForte: 'rgba(28, 56, 42, 0.32)',
 };
 
 // Tons de pele (do mais claro ao mais escuro), cabelos e roupas
@@ -45,4 +45,11 @@ export function tom(hex, fator) {
 export function comAlfa(hex, alfa) {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alfa})`;
+}
+
+/** Mistura duas cores hexadecimais (t de 0 a 1). */
+export function mesclar(a, b, t) {
+  const na = parseInt(a.slice(1), 16), nb = parseInt(b.slice(1), 16);
+  const m = d => Math.round(((na >> d) & 255) * (1 - t) + ((nb >> d) & 255) * t);
+  return `rgb(${m(16)}, ${m(8)}, ${m(0)})`;
 }

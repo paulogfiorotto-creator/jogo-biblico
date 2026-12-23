@@ -1,7 +1,8 @@
 // Cena da ilha: atualiza o mundo (personagens, câmera, proximidade) e desenha.
-import { GradeColisao, caminho2D, caminhoMulti, pontoNoPoligono } from './mundo.js';
+import { GradeColisao, caminho2D, pontoNoPoligono, amostrarCurva, listaDePoligonos } from './mundo.js';
 import { prepararTerreno, pintarPedaco, TERRENO } from './arte/pintura.js';
 import { desenharSprite, fisicaDoObjeto, definirEscalaSprites, escreverPlaca, registrarImagem } from './arte/objetos.js';
+import { Brincadeiras, BRINCADEIRAS, poseBalanco } from './brincadeiras.js';
 import { desenharPersonagem, desenharPato, desenharBorboleta, PERSONAGENS } from './arte/personagem.js';
 import { PALETA as P } from './arte/paleta.js';
 import { limitar, criarAleatorio } from './util.js';
@@ -9,6 +10,8 @@ import { limitar, criarAleatorio } from './util.js';
 const TAM_PEDACO = 600;
 const VEL_MAX = 165;          // px do mundo por segundo (joystick no máximo)
 const VEL_ROTA = 138;         // tocar para andar
+// Resolução máxima da tela. principal.js diminui este valor quando o aparelho está lento.
+export const qualidade = { dpr: 2, enfeites: true };
 const BALANCAM = new Set(['laranjeira', 'mangueira', 'cajueiro', 'arvore', 'ipe', 'bananeira', 'coqueiro']);
 
 export class Cena {
@@ -30,20 +33,24 @@ export class Cena {
     this.roteiro = null;
     this.particulas = [];
     this.modoMar = mapa.modo === 'mar';
+    this.rastro = [];
+    this.gaivotas = [0, 1, 2].map(i => ({ f: i * 7.3, y: 0.2 + i * 0.27, v: 46 + i * 9 }));
+    for (const p of mapa.pontos) if (p.tipo === 'brincar') { p.raio = BRINCADEIRAS[p.brincadeira].raio; p.selo = 'brincar'; p.titulo = BRINCADEIRAS[p.brincadeira].titulo; }
+    this.brincadeiras = new Brincadeiras(this);
   }
 
   on(evento, fn) { this.ouvintes[evento] = fn; }
   emitir(evento, ...args) { if (this.ouvintes[evento]) this.ouvintes[evento](...args); }
 
   async preparar(aoProgresso = () => {}) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, qualidade.dpr);
     const memoria = navigator.deviceMemory || 4;
     this.escalaFundo = memoria <= 2 ? 1 : Math.min(dpr, 1.6);
     definirEscalaSprites(Math.min(2.5, Math.max(1.5, dpr * 1.15)));
     await this.carregarSubstitutos();
 
     // Objetos: sprites, colisões e sombras derivados do mesmo dado
-    this.objetos = this.mapa.objetos.map((o, i) => {
+    this.objetos = [...this.mapa.objetos, ...Brincadeiras.objetosDoMapa(this.mapa)].map((o, i) => {
       const fis = fisicaDoObjeto(o.tipo);
       return {
         ...o, i, variante: o.v || 0,
@@ -92,14 +99,26 @@ export class Cena {
     this.barco = b ? { obj: b, baseY: b.y, y: b.y, x: b.x } : null;
     // Borboletas perto das flores
     const rnd = criarAleatorio(77);
-    this.borboletas = Array.from({ length: 5 }, (_, i) => ({ cx: rnd.entre(450, 1300), cy: rnd.entre(500, 1250), fase: rnd.entre(0, 6), cor: ['#ffffff', '#f7d046', '#f59e7a', '#c7b3ec', '#ffffff'][i] }));
-    // Brilhos do mar (animados)
-    this.brilhos = [];
-    for (let i = 0; i < 420; i++) {
-      const x = rnd.entre(-200, this.mapa.largura + 200), y = rnd.entre(-200, this.mapa.altura + 200);
-      if (this.terreno.classe(x, y) === TERRENO.MAR && (x < 0 || y < 0 || x > this.mapa.largura || y > this.mapa.altura || true)) this.brilhos.push({ x, y, f: rnd.entre(0, 6.28), l: rnd.entre(6, 14) });
+    this.borboletas = this.modoMar ? [] : Array.from({ length: 8 }, (_, i) => ({ cx: rnd.entre(0.2, 0.8) * this.mapa.largura, cy: rnd.entre(0.25, 0.75) * this.mapa.altura, fase: rnd.entre(0, 6), cor: ['#ffffff', '#ffd93d', '#ff9671', '#c9a7ff', '#8fd3ff', '#ff9ec4', '#ffffff', '#ffd93d'][i] }));
+    // Brilhos do mar (animados), em três grupos que piscam em tempos diferentes
+    this.brilhos = [[], [], []];
+    const nBrilhos = this.modoMar ? 900 : 420;
+    for (let i = 0; i < nBrilhos; i++) {
+      const x = rnd.entre(0, this.mapa.largura), y = rnd.entre(this.mapa.topo || 0, this.mapa.altura);
+      if (this.terreno.classe(x, y) === TERRENO.MAR) this.brilhos[i % 3].push([x, y, rnd.entre(3, 7)]);
     }
-    this.costa = caminhoMulti(this.mapa.costa);
+    // Trechos da praia tapados por copa de árvore pintada no fundo ou pelo cais não recebem onda
+    const cais = this.mapa.cais ? [].concat(this.mapa.cais) : [];
+    const tapado = (x, y) => this.arvoresAssadas.some(a => Math.abs(a.x - x) < 150 && y < a.y + 40 && y > a.y - 290) || cais.some(c => x > c.x - 34 && x < c.x + c.largura + 34 && y > c.y - 70 && y < c.y + c.comprimento + 40);
+    // Contorno da praia com a direção "para fora": as ondas andam por ele
+    this.praia = listaDePoligonos(this.mapa.costa).map(pol => {
+      const pts = amostrarCurva(pol, true, 18), n = pts.length;
+      let area = 0; for (let i = 0; i < n; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % n]; area += x1 * y2 - x2 * y1; }
+      const s = area > 0 ? 1 : -1;
+      return pts.map(([x, y], i) => { const [ax, ay] = pts[(i + n - 1) % n], [bx, by] = pts[(i + 1) % n], d = Math.hypot(bx - ax, by - ay) || 1; return [x, y, s * (by - ay) / d, -s * (bx - ax) / d, tapado(x, y)]; });
+    });
+    this.nuvem = criarNuvem();
+    this.nuvens = Array.from({ length: Math.ceil(this.mapa.largura * this.mapa.altura / 1500000) + 1 }, (_, i) => ({ x: rnd.entre(0, this.mapa.largura), y: rnd.entre(0, this.mapa.altura), e: rnd.entre(1.5, 2.6), v: rnd.entre(9, 16), i }));
     this.rio = this.mapa.rio ? caminho2D(this.mapa.rio.pontos, false) : null;
     this.lago = this.mapa.lago ? caminho2D(this.mapa.lago, true) : null;
     aoProgresso(1);
@@ -139,7 +158,7 @@ export class Cena {
         c.translate(-x0, -y0);
         pintarPedaco(c, this.terreno, x0, y0, TAM_PEDACO, TAM_PEDACO);
         for (const a of this.arvoresAssadas) {
-          if (a.x + 110 < x0 || a.x - 110 > x0 + TAM_PEDACO || a.y + 20 < y0 || a.y - 240 > y0 + TAM_PEDACO) continue;
+          if (a.x + 140 < x0 || a.x - 140 > x0 + TAM_PEDACO || a.y + 30 < y0 || a.y - 280 > y0 + TAM_PEDACO) continue;
           desenharSprite(c, a.tipo, a.variante, a.x, a.y, { escala: a.escala });
         }
         this.pedacos.push({ tela, x0, y0 });
@@ -204,11 +223,13 @@ export class Cena {
   atualizar(dt, entrada) {
     this.t += dt;
     const j = this.jogador;
+    this.brincadeiras.atualizar(dt);
     if (this.roteiro) this.atualizarRoteiro(dt);
-    else this.moverJogador(dt, entrada);
+    else if (!this.brincadeiras.ocupado()) this.moverJogador(dt, entrada);
+    this.atualizarEnfeites(dt);
 
     // Ações curtas (interagir, pular, celebrar)
-    if (j.acao) { j.tAcao += dt; if (j.tAcao >= j.durAcao) { j.acao = null; } }
+    if (j.acao && j.acao !== 'balancar') { j.tAcao += dt; if (j.tAcao >= j.durAcao) { j.acao = null; } }
     // Piscar
     j.proxPiscar -= dt;
     if (j.proxPiscar <= 0) { j.piscar = true; if (j.proxPiscar < -0.13) { j.piscar = false; j.proxPiscar = 2.5 + Math.random() * 3; } }
@@ -224,7 +245,13 @@ export class Cena {
       const dx = j.x - n.x, dy = j.y - n.y;
       if (Math.hypot(dx, dy) < n.raio * 1.4) {
         if (Math.abs(dx) > Math.abs(dy) * 0.8) { n.vista = 'lado'; n.espelhar = dx < 0; } else { n.vista = dy > 0 ? 'frente' : 'costas'; }
-      } else { n.vista = 'frente'; }
+        n.acenou = 0;
+      } else {
+        n.vista = 'frente';
+        // de longe, o morador acena para a criança de vez em quando
+        n.acenou = (n.acenou || 0) + dt;
+        if (n.acenou > 5 && !n.acao && !this.reduzirMovimento && Math.hypot(dx, dy) < 420) { n.acenou = -Math.random() * 5; Object.assign(n, { acao: 'acenar', tAcao: 0, durAcao: 1.8 }); }
+      }
     }
     if (this.pato) this.atualizarPato(dt);
     const b = this.barco;
@@ -236,8 +263,45 @@ export class Cena {
     this.atualizarMoradores(dt);
     this.verificarProximidade();
     this.atualizarCamera(dt);
-    for (const p of this.particulas) { p.vida -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 30 * dt; }
-    this.particulas = this.particulas.filter(p => p.vida > 0);
+    let vivas = 0;
+    for (const p of this.particulas) {
+      p.vida -= dt; if (p.vida <= 0) continue;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 30 : p.g) * dt;
+      if (p.giro !== undefined) p.giro += dt * 2.2;
+      this.particulas[vivas++] = p;
+    }
+    this.particulas.length = vivas;
+  }
+
+  // Pequenos enfeites vivos: poeira nos pés, espuma do barco, folhas caindo e gestos de quem espera
+  atualizarEnfeites(dt) {
+    const j = this.jogador;
+    if (this.modoMar) {
+      this.tRastro = (this.tRastro || 0) - dt;
+      if (Math.hypot(j.vx, j.vy) > 30 && this.tRastro <= 0) { this.tRastro = 0.09; this.rastro.push({ x: j.x - Math.sign(j.vx || 1) * 50 * Math.min(1, Math.abs(j.vx) / 60), y: j.y + 12, t: 0 }); }
+      for (const r of this.rastro) r.t += dt;
+      while (this.rastro.length && this.rastro[0].t > 1.5) this.rastro.shift();
+    }
+    if (this.reduzirMovimento || !qualidade.enfeites) return;
+    if (!this.modoMar && j.andando > 0.6 && !this.brincadeiras.ocupado()) {
+      this.tPoeira = (this.tPoeira || 0) - dt;
+      if (this.tPoeira <= 0) { this.tPoeira = 0.24; const c = this.terreno.classe(j.x, j.y); if (c === TERRENO.CAMINHO || c === TERRENO.AREIA) this.poeira(j.x, j.y + 1, 2); }
+    }
+    this.tFolha = (this.tFolha || 0.6) - dt;
+    if (this.tFolha <= 0 && this.objetos.length) {
+      this.tFolha = 0.5;
+      const o = this.objetos[Math.floor(Math.random() * this.objetos.length)];
+      if (BALANCAM.has(o.tipo) && Math.abs(o.x - this.camera.x) < 700 && Math.abs(o.y - this.camera.y) < 560 && o.tipo !== 'coqueiro' && o.tipo !== 'bananeira') {
+        this.particulas.push({ tipo: 'folha', x: o.x + (Math.random() - 0.5) * 120, y: o.y - 90 - Math.random() * 50, vx: 10 + Math.random() * 14, vy: 16, g: 5, vida: 3.6, cor: o.tipo === 'ipe' ? '#ffd84d' : ['#8fd268', '#5fb055', '#f2b04a'][Math.floor(Math.random() * 3)], r: 4.4, giro: Math.random() * 6 });
+      }
+    }
+    // parada por um tempo, a criança acena ou dá um pulinho
+    if (!this.modoMar && !this.roteiro && !j.acao && !this.brincadeiras.ocupado() && j.parado > 7) { j.parado = -4; j.vista = 'frente'; j.espelhar = false; this.acaoJogador('acenar', 1.9); }
+  }
+
+  poeira(x, y, n) {
+    if (this.reduzirMovimento) return;
+    for (let i = 0; i < n; i++) this.particulas.push({ tipo: 'poeira', x: x + (Math.random() - 0.5) * 16, y: y + (Math.random() - 0.5) * 4, vx: (Math.random() - 0.5) * 46, vy: -8 - Math.random() * 16, g: 0, vida: 0.55, cor: 'rgba(255, 240, 205, .85)', r: 3.4 + Math.random() * 3 });
   }
 
   moverJogador(dt, entrada) {
@@ -316,17 +380,17 @@ export class Cena {
     }
   }
 
-  acaoJogador(acao, duracao) { Object.assign(this.jogador, { acao, tAcao: 0, durAcao: duracao }); }
+  acaoJogador(acao, duracao, extra = {}) { Object.assign(this.jogador, { acao, tAcao: 0, durAcao: duracao, alturaPulo: 30, ...extra }); }
   acaoNpc(id, acao, duracao) { const n = this.npcs.find(n => n.id === id); if (n) Object.assign(n, { acao, tAcao: 0, durAcao: duracao }); }
 
   celebrar() {
     this.acaoJogador('celebrar', 1.6);
     if (this.reduzirMovimento) return;
     const j = this.jogador;
-    const cores = ['#f7d046', '#ffffff', '#f2a7c3', '#a9d57a'];
-    for (let i = 0; i < 18; i++) {
+    const cores = ['#ffd93d', '#ffffff', '#ff8fb1', '#8fe08a', '#7cc8ff', '#ff9f5a'];
+    for (let i = 0; i < 34; i++) {
       const a = Math.random() * Math.PI * 2;
-      this.particulas.push({ x: j.x, y: j.y - 50, vx: Math.cos(a) * 60, vy: Math.sin(a) * 40 - 60, vida: 1.2 + Math.random() * 0.6, cor: cores[i % 4], r: 2.5 + Math.random() * 2 });
+      this.particulas.push({ tipo: i % 4 ? 'confete' : 'estrela', x: j.x, y: j.y - 50, vx: Math.cos(a) * 110, vy: Math.sin(a) * 70 - 110, g: 150, vida: 1.5 + Math.random() * 0.7, cor: cores[i % 6], r: 3.4 + Math.random() * 2.4, giro: Math.random() * 6 });
     }
   }
 
@@ -376,13 +440,16 @@ export class Cena {
   verificarProximidade() {
     const j = this.jogador;
     if (this.roteiro) { if (!j.noBarco) this.verificarRegiao(); return; }
+    if (this.brincadeiras.ocupado()) return;
     let melhor = null, melhorD = Infinity;
     for (const poi of this.mapa.pontos) {
       if (poi.tipo === 'animal' && !this.pato) continue;
       const px = poi.tipo === 'animal' ? this.pato.x : poi.x;
       const py = poi.tipo === 'animal' ? this.pato.y : poi.y;
       const d = Math.hypot(j.x - px, j.y - py);
-      if (d < poi.raio && d < melhorD) { melhor = poi; melhorD = d; }
+      // brincadeira cede a vez para moradores, barcos e atividades que estejam perto
+      const peso = poi.tipo === 'brincar' ? d + 34 : d;
+      if (d < poi.raio && peso < melhorD) { melhor = poi; melhorD = peso; }
     }
     if (melhor !== this.poiProximo) {
       const anterior = this.poiProximo;
@@ -443,6 +510,11 @@ export class Cena {
       const alto = poi.tipo === 'npc' ? 95 : poi.tipo === 'porto' ? 120 : 50;
       const largo = poi.tipo === 'porto' ? 110 : 42;
       if (poi.tipo === 'porto' && x > px - largo && x < px + largo && y > py - alto * 2 && y < py + 40) return { tipo: 'poi', poi, x, y };
+      if (poi.tipo === 'brincar') {
+        const lb = poi.brincadeira === 'pescar' ? 84 : 52, ab = poi.brincadeira === 'pescar' ? 46 : BRINCADEIRAS[poi.brincadeira].alto - 24;
+        if (Math.abs(x - px) < lb && y > py - ab && y < py + (poi.brincadeira === 'pescar' ? 46 : 26)) return { tipo: 'poi', poi, x, y };
+        continue;
+      }
       if (x > px - 42 && x < px + 42 && y > py - alto && y < py + 18) return { tipo: 'poi', poi, x, y };
     }
     return { tipo: 'chao', x, y };
@@ -463,7 +535,7 @@ export class Cena {
 
   // ---------- Desenho ----------
   redimensionar() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, qualidade.dpr);
     const l = this.canvas.clientWidth, a = this.canvas.clientHeight;
     this.dpr = dpr;
     this.canvas.width = Math.round(l * dpr); this.canvas.height = Math.round(a * dpr);
@@ -476,6 +548,7 @@ export class Cena {
     ctx.fillStyle = P.marFundo; ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     const s = z * dpr;
     ctx.setTransform(s, 0, 0, s, (-this.camera.x * z + L / 2) * dpr, (-this.camera.y * z + A / 2) * dpr);
+    this.matrizMundo = ctx.getTransform();
     const vx0 = this.camera.x - L / 2 / z, vy0 = this.camera.y - A / 2 / z, vx1 = vx0 + L / z, vy1 = vy0 + A / z;
     const visivel = (x, y, m = 120) => x > vx0 - m && x < vx1 + m && y > vy0 - m && y < vy1 + m * 2;
 
@@ -485,7 +558,8 @@ export class Cena {
       if (p.x0 > vx1 || p.x0 + TAM_PEDACO < vx0 || p.y0 > vy1 || p.y0 + TAM_PEDACO < vy0) continue;
       ctx.drawImage(p.tela, p.x0, p.y0, TAM_PEDACO + 0.5, TAM_PEDACO + 0.5);
     }
-    this.desenharAgua(ctx, visivel);
+    this.desenharAgua(ctx, vx0, vy0, vx1, vy1);
+    this.brincadeiras.desenharChao(ctx, visivel);
 
     // Marcador de destino (tocar para andar)
     if (this.marcadorDestino) {
@@ -505,6 +579,7 @@ export class Cena {
       if (o.tipo === 'barco') continue;
       lista.push({ y: o.y, d: () => this.desenharObjeto(ctx, o) });
     }
+    this.brincadeiras.entidades(lista, visivel);
     const b = this.barco;
     if (b && visivel(b.x, b.y)) lista.push({ y: b.y + 14, d: () => this.desenharBarco(ctx) });
     for (const n of this.npcs) if (visivel(n.x, n.y)) lista.push({ y: n.y, d: () => this.desenharNpc(ctx, n) });
@@ -514,7 +589,8 @@ export class Cena {
     const j = this.jogador;
     if (j.visivel && !j.noBarco) lista.push({ y: j.y, d: () => (this.modoMar ? this.desenharNavegando(ctx) : this.desenharJogador(ctx)) });
     lista.sort((a, b) => a.y - b.y);
-    for (const item of lista) item.d();
+    for (const item of lista) item.d(ctx);
+    this.brincadeiras.desenharPorCima(ctx);
 
     // Indicadores sobre quem tem algo a mostrar
     for (const poi of this.mapa.pontos) {
@@ -523,49 +599,77 @@ export class Cena {
       const alto = poi.tipo === 'npc' ? 118 : (poi.tipo === 'historia' ? 112 : 70);
       this.desenharIndicador(ctx, poi.x, poi.y - alto, est, poi.selo);
     }
-    for (const p of this.particulas) {
-      ctx.globalAlpha = Math.min(1, p.vida);
-      ctx.fillStyle = p.cor;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r, p.r * 0.6, p.vida * 3, 0, Math.PI * 2); ctx.fill();
-    }
+    for (const p of this.particulas) desenharParticula(ctx, p);
     ctx.globalAlpha = 1;
     if (!this.reduzirMovimento) {
       for (const bb of this.borboletas) {
         const x = bb.cx + Math.sin(this.t * 0.4 + bb.fase) * 90, y = bb.cy + Math.sin(this.t * 0.65 + bb.fase * 2) * 50 - 30;
         if (!visivel(x, y)) continue;
-        ctx.save(); ctx.translate(x, y); desenharBorboleta(ctx, this.t + bb.fase, bb.cor); ctx.restore();
+        ctx.save(); ctx.translate(x, y); ctx.scale(1.35, 1.35); desenharBorboleta(ctx, this.t + bb.fase, bb.cor); ctx.restore();
       }
+      if (qualidade.enfeites) this.desenharCeu(ctx, vx0, vy0, vx1, vy1);
     }
   }
 
-  desenharAgua(ctx, visivel) {
-    const t = this.reduzirMovimento ? 0 : this.t;
-    // Espuma suave na beira da praia
-    ctx.save();
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(244, 251, 248, 0.55)'; ctx.lineWidth = 9;
-    ctx.setLineDash([26, 38]); ctx.lineDashOffset = -t * 9;
-    ctx.stroke(this.costa);
-    ctx.strokeStyle = 'rgba(244, 251, 248, 0.85)'; ctx.lineWidth = 3.5;
-    ctx.setLineDash([14, 22, 6, 30]); ctx.lineDashOffset = t * 6;
-    ctx.stroke(this.costa);
-    // Correnteza do rio
-    if (this.rio) {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)'; ctx.lineWidth = 3;
-      ctx.setLineDash([18, 54]); ctx.lineDashOffset = -t * 22;
-      ctx.stroke(this.rio);
-    }
-    ctx.setLineDash([]);
-    ctx.restore();
-    // Brilhos no mar
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.lineCap = 'round';
-    for (const b of this.brilhos) {
-      if (!visivel(b.x, b.y, 20)) continue;
-      const a = 0.15 + 0.35 * Math.max(0, Math.sin(t * 1.3 + b.f));
-      ctx.globalAlpha = a;
-      ctx.beginPath(); ctx.moveTo(b.x - b.l / 2, b.y); ctx.quadraticCurveTo(b.x, b.y - 2.5, b.x + b.l / 2, b.y); ctx.stroke();
+  // Sombras de nuvem passando devagar e gaivotas voando
+  desenharCeu(ctx, vx0, vy0, vx1, vy1) {
+    const W = this.mapa.largura + 900;
+    ctx.globalAlpha = 0.13;
+    for (const n of this.nuvens) {
+      const l = 256 * n.e, a = 150 * n.e, x = ((n.x + this.t * n.v) % W) - 600;
+      if (x > vx1 || x + l < vx0 || n.y > vy1 || n.y + a < vy0) continue;
+      ctx.drawImage(this.nuvem, x, n.y, l, a);
     }
     ctx.globalAlpha = 1;
+    for (const g of this.gaivotas) {
+      const volta = this.mapa.largura + 1200, x = ((this.t * g.v + g.f * 260) % volta) - 600, y = (this.mapa.topo || 0) + this.mapa.altura * g.y + Math.sin(this.t * 0.5 + g.f) * 60;
+      if (x < vx0 - 60 || x > vx1 + 60 || y < vy0 - 60 || y > vy1 + 160) continue;
+      ctx.fillStyle = 'rgba(20, 60, 60, .16)'; ctx.beginPath(); ctx.ellipse(x + 30, y + 130, 20, 5, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(x, y); desenharGaivota(ctx, this.t * 5 + g.f); ctx.restore();
+    }
+  }
+
+  desenharAgua(ctx, vx0, vy0, vx1, vy1) {
+    const t = this.reduzirMovimento ? 0 : this.t;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Ondas que vêm do mar e quebram na areia: só os trechos visíveis são desenhados
+    const m = 60;
+    for (const pts of this.praia) {
+      const n = pts.length;
+      for (let w = 0; w < 3; w++) {
+        const f = (t * 0.13 + w / 3) % 1, longe = 58 * (1 - f) + 3;
+        ctx.beginPath();
+        let desenhando = false;
+        for (let i = 0; i <= n; i++) {
+          const [x, y, nx, ny, semOnda] = pts[i % n];
+          const falha = Math.sin(i * 0.31 + w * 2.1 + Math.floor(t * 0.13 + w / 3) * 1.7) > 0.45;
+          if (falha || semOnda || x < vx0 - m || x > vx1 + m || y < vy0 - m || y > vy1 + m) { desenhando = false; continue; }
+          const d = longe + Math.sin(i * 0.83 + t * 0.9 + w) * 4.5;
+          if (desenhando) ctx.lineTo(x + nx * d, y + ny * d); else { ctx.moveTo(x + nx * d, y + ny * d); desenhando = true; }
+        }
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(Math.sin(f * Math.PI) * 0.72).toFixed(3)})`;
+        ctx.lineWidth = 2 + f * 5; ctx.stroke();
+      }
+    }
+    // Correnteza do rio
+    if (this.rio) {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; ctx.lineWidth = 3;
+      ctx.setLineDash([18, 54]); ctx.lineDashOffset = -t * 22; ctx.stroke(this.rio); ctx.setLineDash([]);
+    }
+    // Brilhos no mar
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+    this.brilhos.forEach((grupo, g) => {
+      ctx.globalAlpha = 0.12 + 0.5 * Math.max(0, Math.sin(t * 1.3 + g * 2.1));
+      ctx.beginPath();
+      for (const [x, y, l] of grupo) { if (x < vx0 || x > vx1 || y < vy0 || y > vy1) continue; ctx.moveTo(x - l, y); ctx.lineTo(x + l, y); }
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    // Espuma que o barco deixa para trás
+    for (const r of this.rastro) {
+      const k = r.t / 1.5; ctx.fillStyle = `rgba(255, 255, 255, ${(0.55 * (1 - k)).toFixed(3)})`;
+      ctx.beginPath(); ctx.ellipse(r.x, r.y - k * 5, 8 + k * 15, 3.4 + k * 5, 0, 0, 7); ctx.ellipse(r.x, r.y + 5 + k * 7, 6 + k * 12, 3 + k * 4, 0, 0, 7); ctx.fill();
+    }
   }
 
   desenharObjeto(ctx, o) {
@@ -573,8 +677,8 @@ export class Cena {
     const balanco = arvore && !o.decorativo && !this.reduzirMovimento ? Math.sin(this.t * 0.9 + o.fase) * 0.012 : 0;
     // Se o jogador estiver atrás da copa ou do telhado, o objeto fica translúcido
     const j = this.jogador, e = o.escala || 1;
-    const encobre = (arvore || o.tipo === 'casa') && j.y < o.y - 4 && j.y > o.y - (o.tipo === 'casa' ? 250 : 215) * e
-      && Math.abs(j.x - o.x - (o.tipo === 'casa' ? 18 : 0)) < (o.tipo === 'casa' ? 130 : 88) * e;
+    const encobre = (arvore || o.tipo === 'casa') && j.y < o.y - 4 && j.y > o.y - (o.tipo === 'casa' ? 250 : 235) * e
+      && Math.abs(j.x - o.x - (o.tipo === 'casa' ? 18 : 0)) < (o.tipo === 'casa' ? 130 : 96) * e;
     if (encobre) ctx.globalAlpha = 0.45;
     desenharSprite(ctx, o.tipo, o.variante, o.x, o.y, { balanco, escala: e });
     ctx.globalAlpha = 1;
@@ -585,52 +689,62 @@ export class Cena {
 
   desenharBarco(ctx) {
     const b = this.barco, j = this.jogador;
-    desenharSprite(ctx, 'barco', 0, b.x, b.y);
+    desenharSprite(ctx, 'barco-tras', 0, b.x, b.y);
     if (j.noBarco && this.aparencia) {
-      ctx.save();
-      ctx.beginPath(); ctx.rect(b.x - 60, b.y - 140, 120, 128); ctx.clip();
-      ctx.translate(j.x, j.y);
-      desenharPersonagem(ctx, this.aparencia, { vista: 'costas', t: this.t, piscar: false });
+      ctx.save(); ctx.translate(j.x, b.y + 5);
+      desenharPersonagem(ctx, this.aparencia, { vista: 'frente', t: this.t, acao: 'acenar', progressoAcao: (this.t * 0.45) % 1, semPernas: true });
       ctx.restore();
     }
+    desenharSprite(ctx, 'barco-frente', 0, b.x, b.y);
   }
 
-  // No mapa do mar: a criança navega sentada no barco
+  // No mapa do mar: a criança navega sentada no barco (rema quando anda, pesca quando quer)
   desenharNavegando(ctx) {
     const j = this.jogador;
     if (!this.aparencia) return;
     if (Math.abs(j.vx) > 8) this.proaEsquerda = j.vx < 0;
-    const balanco = this.reduzirMovimento ? 0 : Math.sin(this.t * 1.8) * 1.5;
+    const parado = this.reduzirMovimento, vel = Math.hypot(j.vx, j.vy), pesca = this.brincadeiras.poseNoBarco();
+    this.remada = (this.remada || 0) + (vel > 20 ? 0.09 : 0);
+    const rema = Math.sin(this.remada);
     ctx.save();
-    ctx.translate(j.x, j.y + balanco);
+    ctx.translate(j.x, j.y + (parado ? 0 : Math.sin(this.t * 1.8) * 1.8));
     if (this.proaEsquerda) ctx.scale(-1, 1);
-    // rastro na água
-    if (Math.hypot(j.vx, j.vy) > 20 && !this.reduzirMovimento) {
-      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-      for (const k of [0, 1, 2]) { ctx.beginPath(); ctx.moveTo(-62 - k * 18, 6 + k * 4); ctx.lineTo(-74 - k * 18, 12 + k * 6); ctx.stroke(); }
-    }
-    desenharSprite(ctx, 'barco', 0, 0, 0);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(-60, -140, 120, 128); ctx.clip();
-    ctx.translate(-6, -4);
-    desenharPersonagem(ctx, this.aparencia, { vista: 'lado', espelhar: false, t: this.t, piscar: j.piscar });
+    if (!parado) ctx.rotate(Math.sin(this.t * 1.5) * 0.018 - Math.min(0.05, vel / 4000));
+    desenharSprite(ctx, 'barco-tras', 0, 0, 0);
+    ctx.save(); ctx.translate(-8, 5);
+    desenharPersonagem(ctx, this.aparencia, { vista: 'lado', t: parado ? 0 : this.t, piscar: j.piscar, ...(pesca || { acao: vel > 20 ? 'remar' : 'sentado', progressoAcao: rema }) });
     ctx.restore();
+    desenharSprite(ctx, 'barco-frente', 0, 0, 0);
+    if (!pesca) {
+      const px = 24 + (vel > 20 ? rema * 15 : 14), py = vel > 20 ? 20 + Math.cos(this.remada) * 4 : 8;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#7e4a28'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(5, -26); ctx.lineTo(px, py); ctx.stroke();
+      ctx.strokeStyle = '#e0a766'; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.moveTo(5, -26.5); ctx.lineTo(px, py - 0.5); ctx.stroke();
+      ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(py + 26, px - 5)); ctx.fillStyle = '#ffd257'; ctx.strokeStyle = '#b9812c'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.roundRect(-5, -5, 20, 10, 5); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
     ctx.restore();
   }
 
   sombraPes(ctx, x, y, escala = 1, alturaPulo = 0) {
-    const k = 1 - Math.min(0.5, alturaPulo / 60);
-    ctx.fillStyle = 'rgba(40, 52, 36, 0.26)';
-    ctx.beginPath(); ctx.ellipse(x + 2, y + 1, 15 * escala * k, 5.5 * escala * k, 0, 0, Math.PI * 2); ctx.fill();
+    const k = 1 - Math.min(0.5, alturaPulo / 90);
+    ctx.fillStyle = `rgba(20, 60, 50, ${0.3 * k})`;
+    ctx.beginPath(); ctx.ellipse(x + 2, y + 1, 17 * escala * k, 6 * escala * k, 0, 0, Math.PI * 2); ctx.fill();
   }
 
   desenharJogador(ctx) {
     const j = this.jogador;
     if (!this.aparencia) return;
-    const progresso = j.acao ? j.tAcao / j.durAcao : 0;
-    this.sombraPes(ctx, j.x, j.y);
+    if (j.acao === 'balancar') {   // sentada no balanço: acompanha o assento
+      const { dy, e } = poseBalanco(j.tAcao);
+      this.sombraPes(ctx, j.x, j.y, 0.9);
+      ctx.save(); ctx.translate(j.x, j.y - 14 + dy); ctx.scale(e, e);
+      desenharPersonagem(ctx, this.aparencia, { vista: 'frente', t: this.t, acao: 'balancar', progressoAcao: j.tAcao, piscar: j.piscar });
+      ctx.restore(); return;
+    }
+    const progresso = j.acao ? j.tAcao / j.durAcao : 0, altura = j.acao === 'pular' ? Math.sin(limitar((progresso - 0.18) / 0.68, 0, 1) * Math.PI) * j.alturaPulo : 0;
+    this.sombraPes(ctx, j.x, j.y, 1, altura);
     ctx.save(); ctx.translate(j.x, j.y);
-    desenharPersonagem(ctx, this.aparencia, { vista: j.vista, espelhar: j.espelhar, fase: j.fase, andando: j.andando, t: this.reduzirMovimento ? 0 : this.t, acao: j.acao, progressoAcao: progresso, piscar: j.piscar });
+    desenharPersonagem(ctx, this.aparencia, { vista: j.vista, espelhar: j.espelhar, fase: j.fase, andando: j.andando, t: this.reduzirMovimento ? 0 : this.t, acao: j.acao, progressoAcao: progresso, piscar: j.piscar, alturaPulo: j.alturaPulo });
     ctx.restore();
   }
 
@@ -655,21 +769,22 @@ export class Cena {
     ctx.restore();
   }
 
-  // Balãozinho discreto: "…" (há algo a fazer) ou coração (já feito)
+  // Balão sobre quem tem algo a mostrar: "!" (há uma atividade) ou coração (já feito)
   desenharIndicador(ctx, x, y, estado, selo) {
-    const bob = this.reduzirMovimento ? 0 : Math.sin(this.t * 2.5) * 3;
-    y += bob;
-    ctx.save();
-    ctx.fillStyle = 'rgba(40,52,36,0.18)';
-    ctx.beginPath(); ctx.ellipse(x + 2, y + 3, 17, 14, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff8ec';
-    ctx.beginPath(); ctx.ellipse(x, y, 17, 14, 0, 0, Math.PI * 2); ctx.moveTo(x - 5, y + 11); ctx.lineTo(x - 1, y + 20); ctx.lineTo(x + 5, y + 11); ctx.fill();
-    if (estado === 'pendente') {
-      ctx.fillStyle = selo === 'biblia' ? '#8e4b5a' : '#4f9d69';
-      for (const dx of [-7, 0, 7]) { ctx.beginPath(); ctx.arc(x + dx, y, 2.8, 0, Math.PI * 2); ctx.fill(); }
+    const t = this.reduzirMovimento ? 0 : this.t, pulo = Math.abs(Math.sin(t * 2.6)) * 7;
+    y -= estado === 'pendente' ? pulo : Math.sin(t * 2) * 2;
+    ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round';
+    const biblia = selo === 'biblia', cor = estado !== 'pendente' ? '#ffffff' : biblia ? '#a55a78' : '#ffc93c';
+    const balao = () => { ctx.beginPath(); ctx.arc(0, 0, 18, Math.PI * 0.68, Math.PI * 0.32); ctx.quadraticCurveTo(5, 19, 0, 27); ctx.quadraticCurveTo(-5, 19, -10.6, 14.6); ctx.closePath(); };
+    ctx.fillStyle = 'rgba(20, 50, 40, .22)'; ctx.save(); ctx.translate(2, 4); balao(); ctx.fill(); ctx.restore();
+    ctx.fillStyle = cor; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; balao(); ctx.stroke(); ctx.fill();
+    if (estado !== 'pendente') {
+      ctx.fillStyle = '#ff6f7d'; ctx.beginPath(); ctx.moveTo(0, 9); ctx.bezierCurveTo(-16, -1, -9, -13, 0, -5); ctx.bezierCurveTo(9, -13, 16, -1, 0, 9); ctx.fill();
+    } else if (biblia) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(0, -6); ctx.quadraticCurveTo(-6, -10, -12, -7); ctx.lineTo(-12, 6); ctx.quadraticCurveTo(-6, 3, 0, 7); ctx.quadraticCurveTo(6, 3, 12, 6); ctx.lineTo(12, -7); ctx.quadraticCurveTo(6, -10, 0, -6); ctx.fill();
+      ctx.strokeStyle = cor; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(0, 7); ctx.stroke();
     } else {
-      ctx.fillStyle = '#ef8a6f';
-      ctx.beginPath(); ctx.moveTo(x, y + 6); ctx.bezierCurveTo(x - 11, y - 1, x - 6, y - 10, x, y - 4); ctx.bezierCurveTo(x + 6, y - 10, x + 11, y - 1, x, y + 6); ctx.fill();
+      ctx.fillStyle = '#8a4b12'; ctx.beginPath(); ctx.roundRect(-3.2, -11, 6.4, 14, 3.2); ctx.fill(); ctx.beginPath(); ctx.arc(0, 8, 3.5, 0, 7); ctx.fill();
     }
     ctx.restore();
   }
@@ -688,4 +803,39 @@ export class Cena {
     ctx.fill(); ctx.stroke();
     ctx.restore();
   }
+}
+
+// Sombra macia de nuvem (pintada uma vez)
+function criarNuvem() {
+  const tela = document.createElement('canvas'); tela.width = 128; tela.height = 75;
+  const c = tela.getContext('2d');
+  for (const [x, y, r] of [[38, 42, 30], [66, 32, 30], [92, 44, 28], [60, 48, 26]]) {
+    const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(14, 50, 70, .8)'); g.addColorStop(0.55, 'rgba(14, 50, 70, .55)'); g.addColorStop(1, 'rgba(14, 50, 70, 0)');
+    c.fillStyle = g; c.fillRect(0, 0, 128, 75);
+  }
+  return tela;
+}
+
+function desenharGaivota(ctx, f) {
+  const a = Math.sin(f) * 9;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [cor, l] of [['rgba(60, 90, 110, .55)', 6.4], ['#ffffff', 4.4]]) { ctx.strokeStyle = cor; ctx.lineWidth = l; ctx.beginPath(); ctx.moveTo(-22, -6 - a); ctx.quadraticCurveTo(-10, -9 - a * 0.4, 0, 0); ctx.quadraticCurveTo(10, -9 - a * 0.4, 22, -6 - a); ctx.stroke(); }
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(2, 1, 9, 4.4, 0.1, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffb03a'; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(16, 2); ctx.lineTo(10, 3.6); ctx.fill();
+}
+
+function desenharParticula(ctx, p) {
+  ctx.globalAlpha = Math.min(1, p.vida * (p.tipo === 'poeira' ? 1.8 : 1.6)); ctx.fillStyle = p.cor;
+  if (p.tipo === 'folha' || p.tipo === 'confete' || p.tipo === 'estrela') {
+    ctx.save(); ctx.translate(p.x + (p.tipo === 'folha' ? Math.sin(p.giro * 1.4) * 9 : 0), p.y); ctx.rotate(Math.sin(p.giro) * 1.4);
+    ctx.beginPath();
+    if (p.tipo === 'folha') { ctx.moveTo(-p.r * 1.5, 0); ctx.quadraticCurveTo(0, -p.r, p.r * 1.5, 0); ctx.quadraticCurveTo(0, p.r, -p.r * 1.5, 0); }
+    else if (p.tipo === 'confete') ctx.rect(-p.r, -p.r * 0.55 * Math.abs(Math.cos(p.giro * 2)), p.r * 2, p.r * 1.1 * Math.abs(Math.cos(p.giro * 2)) + 0.6);
+    else for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, d = i % 2 ? p.r * 0.7 : p.r * 1.7; ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d); }
+    ctx.fill(); ctx.restore();
+  } else {
+    const r = p.tipo === 'poeira' ? p.r * (1.7 - p.vida) : p.r;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
 }

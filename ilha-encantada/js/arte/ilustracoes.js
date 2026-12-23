@@ -107,7 +107,7 @@ export function figura(id, classe = '') {
 export function copaSVG(l, a, semente = 3) {
   const rnd = criarAleatorio(semente);
   const svg = svgEl('svg', { viewBox: `0 0 ${l} ${a}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-  const cx = l / 2, cy = a / 2, rx = l / 2 * 0.9, ry = a / 2 * 0.88;
+  const cx = l / 2, cy = a / 2 - 4, rx = l / 2 * 0.86, ry = a / 2 * 0.8;
   const bolhas = [];
   for (let k = 0; k < 14; k++) { const ang = k / 14 * Math.PI * 2; bolhas.push([cx + Math.cos(ang) * rx * 0.74, cy + Math.sin(ang) * ry * 0.74, Math.min(rx, ry) * rnd.entre(0.3, 0.4)]); }
   for (let k = 0; k < 10; k++) { const ang = rnd.entre(0, 6.28), d = Math.sqrt(rnd.proximo()) * 0.5; bolhas.push([cx + Math.cos(ang) * rx * d, cy + Math.sin(ang) * ry * d, Math.min(rx, ry) * rnd.entre(0.4, 0.52)]); }
@@ -116,16 +116,16 @@ export function copaSVG(l, a, semente = 3) {
     for (const [x, y, r] of bolhas) if (!filtro || filtro(x, y)) g.append(svgEl('circle', { cx: x + dx, cy: y + dy, r: r * fr }));
     svg.append(g);
   };
-  camada('#2f6a3c', 6, 9, 1.02);
-  camada('#3f7d45', 2, 3, 0.98);
-  camada('#559452', -5, -6, 0.86, (x, y) => (x - cx) / rx + (y - cy) / ry < 0.7);
-  camada('#76b05e', -12, -14, 0.52, (x, y) => (x - cx) / rx + (y - cy) / ry < 0.05);
+  camada('#23743f', 5, 9, 1.02);
+  camada('#36974c', 2, 3, 0.98);
+  camada('#55b553', -5, -6, 0.86, (x, y) => (x - cx) / rx + (y - cy) / ry < 0.7);
+  camada('#86d468', -12, -14, 0.52, (x, y) => (x - cx) / rx + (y - cy) / ry < 0.05);
   const pinceladas = svgEl('g');
   for (let i = 0; i < 90; i++) {
     const ang = rnd.entre(0, 6.28), d = Math.sqrt(rnd.proximo()) * 0.9;
     const x = cx + Math.cos(ang) * rx * d, y = cy + Math.sin(ang) * ry * d;
     const luz = (x - cx) / rx + (y - cy) / ry;
-    pinceladas.append(svgEl('ellipse', { cx: x, cy: y, rx: rnd.entre(5, 11), ry: rnd.entre(3, 5), transform: `rotate(${rnd.entre(-40, 40)} ${x} ${y})`, fill: luz < -0.2 ? '#a6d47c' : (luz > 0.5 ? '#2f6a3c' : '#559452'), opacity: luz < -0.2 ? 0.7 : 0.45 }));
+    pinceladas.append(svgEl('ellipse', { cx: x, cy: y, rx: rnd.entre(5, 11), ry: rnd.entre(3, 5), transform: `rotate(${rnd.entre(-40, 40)} ${x} ${y})`, fill: luz < -0.2 ? '#c0f08c' : (luz > 0.5 ? '#23743f' : '#55b553'), opacity: luz < -0.2 ? 0.7 : 0.45 }));
   }
   svg.append(pinceladas);
   return svg;

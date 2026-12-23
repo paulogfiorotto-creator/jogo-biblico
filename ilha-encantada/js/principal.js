@@ -2,11 +2,13 @@
 import './compatibilidade.js';
 import * as estado from './estado.js';
 import * as audio from './audio.js';
-import { Cena } from './cena.js';
+import { Cena, qualidade } from './cena.js';
+import { BRINCADEIRAS } from './brincadeiras.js';
 import { criarEntrada } from './entrada.js';
 import { ExecutorMissao } from './atividades/motor.js';
 import { LeitorHistoria } from './historia.js';
-import { instalarSimbolos } from './arte/ilustracoes.js';
+import { instalarSimbolos, retratoAmigo } from './arte/ilustracoes.js';
+import { ceuEMar, barcoCanvas } from './arte/cenario-inicio.js';
 import { PERSONAGENS } from './arte/personagem.js';
 import { el, icone, esperar } from './util.js';
 import { mostrarInicio, fluxoPrimeiroUso } from './telas.js';
@@ -14,7 +16,7 @@ import { abrirMochila } from './mochila.js';
 import { abrirPortaoAdulto } from './oficina.js';
 import { Minimapa } from './minimapa.js';
 
-const VERSAO_APP = '0.2.0';
+const VERSAO_APP = '0.5.0';
 const $ = id => document.getElementById(id);
 
 const app = {
@@ -44,8 +46,8 @@ async function carregarJSON(caminho) {
 }
 
 function progresso(fracao) {
-  const p = document.querySelector('#carregando p');
-  if (p) p.textContent = `Preparando a ilha… ${Math.round(fracao * 100)}%`;
+  const barra = document.querySelector('#carregando .barra-carga i');
+  if (barra) barra.style.transform = `scaleX(${fracao.toFixed(3)})`;
 }
 
 async function iniciar() {
@@ -79,7 +81,7 @@ async function iniciar() {
   ligarMundo();
   $('carregando').style.opacity = '0';
   setTimeout(() => $('carregando').remove(), 500);
-  if (window.__testeSemVoz) window.__app = Object.assign(app, { estado, entrarNoMundo, interagir, abrirHistoria });   // só nos testes automáticos
+  if (window.__testeSemVoz) window.__app = Object.assign(app, { estado, entrarNoMundo, interagir, abrirHistoria, brincar, irParaAtividade });   // só nos testes automáticos
   window.__pronto = true;
   irParaInicio();
 }
@@ -116,7 +118,10 @@ function ligarMundo() {
     audio.efeito('toque');
     abrirSobreposicao(() => abrirMochila(app));
   });
-  $('btn-acao').addEventListener('click', () => { if (app.cena.poiProximo) interagir(app.cena.poiProximo); });
+  $('btn-acao').addEventListener('click', () => {
+    if (app.cena.brincadeiras.ocupado()) { app.cena.brincadeiras.puxar(); return; }
+    if (app.cena.poiProximo) interagir(app.cena.poiProximo);
+  });
   ligarBotaoAdulto();
   ligarCena(app.cena);
   app.minimapa = new Minimapa($('hud'), app.mapas.mar);
@@ -130,9 +135,10 @@ function ligarCena(cena) {
   cena.on('regiao', regiao => aoEntrarRegiao(regiao));
   cena.on('chegadaConcluida', () => aoTerminarChegada());
   cena.on('somBarco', () => audio.efeito('barco'));
+  cena.on('brincadeira', (tipo, valor, atual) => { if (app.cena === cena) aoBrincar(tipo, valor, atual); });
   cena.on('morador', m => {
-    if (app.emSobreposicao || audio.estaFalando() || app.cena !== cena) return;
-    falarNoBalao(m.fala, m.nome);
+    if (app.emSobreposicao || audio.estaFalando() || app.cena !== cena || cena.brincadeiras.ocupado()) return;
+    falarNoBalao(m.fala, m.nome, m.ap);
   });
 }
 
@@ -156,7 +162,8 @@ async function trocarIlha(destino, { chegarDe = null, retomar = false, semSalvar
   $('btn-acao').hidden = true;
   $('rotulos-mundo').querySelectorAll('.rotulo-lugar').forEach(r => r.remove());
   app.rotuloAtual = null;
-  const cortina = el('div', { class: 'cortina-viagem' }, [el('div', { class: 'onda-viagem', 'aria-hidden': 'true' }), el('p', { texto: destino === 'mar' ? 'Partindo de barco…' : 'Chegando…' })]);
+  const nomeIlha = (app.ILHAS.find(i => i.id === destino) || {}).nome;
+  const cortina = el('div', { class: 'cortina-viagem' }, [ceuEMar({ barco: barcoCanvas(app.perfil.aparencia, destino === 'mar' ? 'remar' : 'acenar') }), el('p', { texto: destino === 'mar' ? 'Vamos navegar!' : `Chegando à ${nomeIlha}…` })]);
   document.body.append(cortina);
   await esperar(30);
   cortina.classList.add('visivel');
@@ -190,7 +197,7 @@ async function trocarIlha(destino, { chegarDe = null, retomar = false, semSalvar
   estado.salvar(true);
   iniciarLaco();
   cortina.classList.remove('visivel');
-  setTimeout(() => cortina.remove(), 500);
+  setTimeout(() => cortina.remove(), 420);
   app.entrada.ativar(true);
   if (destino === 'mar') {
     await esperar(300);
@@ -360,9 +367,12 @@ function falarSistema(chave) {
   return audio.falar(texto);
 }
 
-function falarNoBalao(texto, quem) {
+const retratos = new Map();
+function falarNoBalao(texto, quem, aparencia = null) {
   const b = $('balao-fala');
-  b.replaceChildren(quem ? el('span', { class: 'quem', texto: quem }) : '', texto);
+  const ap = aparencia || (Object.values(PERSONAGENS).find(p => p.nome === quem) || {}).aparencia;
+  if (ap && !retratos.has(quem)) retratos.set(quem, retratoAmigo(ap, 68));
+  b.replaceChildren(ap ? el('span', { class: 'balao-rosto', 'aria-hidden': 'true' }, [retratos.get(quem)]) : '', el('span', { class: 'balao-texto' }, [quem ? el('span', { class: 'quem', texto: quem }) : null, texto].filter(Boolean)));
   b.hidden = false;
   return audio.falar(texto, { quem });
 }
@@ -390,20 +400,20 @@ function aoAproximar(poi) {
   rotulos.querySelectorAll('.rotulo-lugar').forEach(r => r.remove());
   const botao = $('btn-acao');
   if (!poi) { botao.hidden = true; app.rotuloAtual = null; return; }
-  const icn = poi.selo === 'biblia' ? 'i-livro' : 'i-ilha';
+  const brinca = poi.tipo === 'brincar';
+  const icn = poi.selo === 'biblia' ? 'i-livro' : brinca ? 'i-brincar' : 'i-ilha';
   const rotulo = el('div', { class: `rotulo-lugar ${poi.selo}` }, [icone(icn), tituloDoPonto(poi)]);
   rotulos.append(rotulo);
   app.rotuloAtual = { no: rotulo, poi };
   let textoBotao = 'Olhar';
-  if (poi.missao) textoBotao = app.conteudo.pacote.missoes.find(m => m.id === poi.missao).botao;
+  if (brinca) textoBotao = BRINCADEIRAS[poi.brincadeira].botao;
+  else if (poi.missao) textoBotao = app.conteudo.pacote.missoes.find(m => m.id === poi.missao).botao;
   else if (poi.estacao) textoBotao = 'Brincar';
   else if (poi.tipo === 'barco') textoBotao = 'Navegar';
   else if (poi.tipo === 'porto') textoBotao = 'Desembarcar';
   else if (poi.tipo === 'historia') textoBotao = 'Ouvir a história';
   else if (poi.tipo === 'animal') textoBotao = 'Olhar o pato';
-  botao.querySelector('.btn-acao-texto').textContent = textoBotao;
-  botao.querySelector('.btn-acao-icone').replaceChildren(icone(poi.selo === 'biblia' ? 'i-livro' : (poi.tipo === 'npc' ? 'i-coracao' : 'i-ilha')));
-  botao.querySelector('.btn-acao-icone svg').style.color = poi.selo === 'biblia' ? 'var(--biblia)' : 'var(--folha)';
+  definirBotaoAcao(textoBotao, brinca ? 'i-brincar' : poi.selo === 'biblia' ? 'i-livro' : poi.tipo === 'npc' ? 'i-estrela' : ['barco', 'porto'].includes(poi.tipo) ? 'i-barco' : 'i-ilha', brinca ? 'brincar' : poi.selo === 'biblia' ? 'biblia' : '');
   botao.hidden = false;
   // Saudação curta do morador (não repete se voltou há pouco)
   const agora = Date.now();
@@ -418,17 +428,98 @@ function aoAproximar(poi) {
       falarNoBalao(feita ? missao['convite-repetir'] : missao.convite, PERSONAGENS[poi.personagem].nome);
     }
   }
+  // Convite para brincar (uma vez por tipo em cada visita)
+  if (brinca && !audio.estaFalando() && !app.viagemPara && estado.brincadeirasRestantes(app.perfil) && !app.convitesBrincar.has(poi.brincadeira)) {
+    app.convitesBrincar.add(poi.brincadeira); falarSistema(`brincar.${poi.brincadeira}`);
+  }
   if (poi.tipo === 'porto' && !audio.estaFalando()) audio.falar(app.falasSistema[`porto.${poi.ilha}`] || '', { guardar: false });
   // Tocar para andar: ao chegar ao destino escolhido, abre direto a atividade
   if (app.interagirAoChegar === poi.id) { app.interagirAoChegar = null; interagir(poi); }
 }
 
+// Botão grande do mundo: texto, desenho e cor. Nas brincadeiras mostra quantas ainda restam.
+function definirBotaoAcao(texto, simbolo, tipo = '') {
+  const b = $('btn-acao');
+  b.querySelector('.btn-acao-texto').textContent = texto;
+  b.querySelector('.btn-acao-icone').replaceChildren(icone(simbolo));
+  b.dataset.tipo = tipo;
+  const antigas = b.querySelector('.btn-acao-restam'); if (antigas) antigas.remove();
+  if (tipo === 'brincar') {
+    const n = estado.brincadeirasRestantes(app.perfil);
+    b.append(el('span', { class: 'btn-acao-restam', 'aria-label': `Restam ${n} brincadeiras` }, Array.from({ length: estado.LIMITE_BRINCADEIRAS }, (_, i) => el('i', { class: i < n ? 'cheia' : '' }))));
+  }
+}
+
+// ---------- Brincadeiras do boneco ----------
+// Até 3, somando todas; depois disso o jogo leva a criança a uma atividade. Fazer uma atividade renova.
+app.convitesBrincar = new Set();
+
+async function brincar(poi) {
+  if (app.cena.brincadeiras.ocupado() || app.viagemPara) return;
+  if (!estado.brincadeirasRestantes(app.perfil)) { app.entrada.ativar(false); await falarSistema('brincar.bloqueado'); irParaAtividade(); return; }
+  audio.parar();
+  app.convitesBrincar.add(poi.brincadeira);
+  app.entrada.ativar(false);
+  $('btn-acao').hidden = true;
+  $('rotulos-mundo').classList.add('escondido');
+  if (app.cena.brincadeiras.colhidas >= 3) app.cena.brincadeiras.renovar();
+  app.cena.brincadeiras.comecar(poi, poi.brincadeira === 'pescar' ? { pega: estado.proximaPesca(app.perfil) } : {});
+}
+
+function aoBrincar(tipo, valor, atual) {
+  if (tipo === 'som') return audio.efeito(valor);
+  if (tipo === 'comecou' && app.falasSistema[`brincar.${atual.tipo}.ok`]) return setTimeout(() => { if (!audio.estaFalando()) falarSistema(`brincar.${atual.tipo}.ok`); }, 750);
+  if (tipo === 'contar') return falarSistema(`brincar.amoras.${Math.min(3, valor)}`);
+  if (tipo === 'esperando') return falarSistema('brincar.pescar.esperar');
+  if (tipo === 'fisgou') { definirBotaoAcao('Puxar!', 'i-peixe', 'puxar'); $('btn-acao').hidden = false; audio.parar(); return falarSistema('brincar.pescar.fisgou'); }
+  if (tipo === 'pegou' || tipo === 'escapou') {
+    $('btn-acao').hidden = true; audio.parar();
+    if (tipo === 'pegou') setTimeout(() => audio.efeito('acerto'), 650);
+    return setTimeout(() => falarSistema(`brincar.pescar.${tipo}`), 700);
+  }
+  if (tipo === 'fim') return terminarBrincadeira();
+}
+
+async function terminarBrincadeira() {
+  const restam = estado.registrarBrincadeira(app.perfil), cena = app.cena;
+  $('rotulos-mundo').classList.remove('escondido');
+  cena.poiProximo = null;                      // reavalia a proximidade e mostra o botão de novo
+  if (restam) { app.entrada.ativar(true); return; }
+  // Acabaram as 3: fala e vai para a atividade (o controle volta quando ela abre)
+  $('btn-acao').hidden = true;
+  app.viagemPara = 'fim-da-brincadeira';
+  await audio.esperarSilencio();
+  await falarSistema('brincar.fim');
+  if (app.cena !== cena || app.viagemPara !== 'fim-da-brincadeira') return;
+  app.viagemPara = null;
+  irParaAtividade();
+}
+
+/** Leva até a próxima atividade: a missão pendente do Pomar ou a matéria mais atrasada. */
+function irParaAtividade() {
+  if (app.ilhaAtual === 'pomar') {
+    const pend = app.cena.estadoMundo.pendencias;
+    const poi = app.cena.mapa.pontos.find(p => p.missao && pend[p.id] === 'pendente');
+    if (poi) { levarAtePonto(poi); return; }
+  }
+  levarAteMateria(estado.materiaMaisAtrasada(app.perfil, ilhaDaMateria, app.ilhaAtual));
+}
+
 function tocarNoMundo(x, y) {
   if (app.emSobreposicao) return;
   const cena = app.cena;
+  // Durante a pescaria, tocar em qualquer lugar também puxa a vara
+  if (cena.brincadeiras.ocupado()) { cena.brincadeiras.puxar(); return; }
   const alvo = cena.interpretarToque(x, y);
   if (alvo.tipo === 'poi') {
     if (cena.poiProximo === alvo.poi) { interagir(alvo.poi); return; }
+    if (alvo.poi.tipo === 'brincar') {
+      const p = alvo.poi, lado = cena.jogador.x < p.x ? -1 : 1, longe = p.brincadeira === 'pescar' ? 96 : p.brincadeira === 'balanco' ? 0 : 54;
+      app.interagirAoChegar = p.id;
+      cena.andarAte(p.x + lado * longe, p.y + (p.brincadeira === 'balanco' ? 30 : 4), () => { if (app.interagirAoChegar === p.id && cena.poiProximo === p) { app.interagirAoChegar = null; interagir(p); } });
+      audio.efeito('toque');
+      return;
+    }
     const destinoY = alvo.poi.tipo === 'animal' ? alvo.poi.y + 150 : alvo.poi.tipo === 'porto' ? alvo.poi.y : alvo.poi.y + 46;
     const destinoX = alvo.poi.tipo === 'animal' ? cena.pato.x - 60 : alvo.poi.x;
     app.interagirAoChegar = alvo.poi.id;
@@ -446,6 +537,8 @@ function tocarNoMundo(x, y) {
 
 async function interagir(poi) {
   const cena = app.cena;
+  if (cena.brincadeiras.ocupado()) return;
+  if (poi.tipo === 'brincar') { app.interagirAoChegar = null; brincar(poi); return; }
   cena.pararJogador();
   app.interagirAoChegar = null;
   cena.acaoJogador('interagir', 0.6);
@@ -480,6 +573,7 @@ async function abrirSobreposicao(fn) {
   app.entrada.ativar(false);
   pararLaco();
   salvarPosicao(true);
+  const semBrincar = !estado.brincadeirasRestantes(app.perfil);
   try { await fn(); } catch (erro) { console.error(erro); }
   const camada = $('camada-sobreposta');
   camada.hidden = true; camada.replaceChildren();
@@ -488,6 +582,11 @@ async function abrirSobreposicao(fn) {
     app.entrada.ativar(true);
     aplicarAjustesPerfil();
     iniciarLaco();
+    // Fez uma atividade depois de gastar as 3 brincadeiras: avisa que pode brincar de novo
+    if (semBrincar && estado.brincadeirasRestantes(app.perfil)) {
+      app.cena.brincadeiras.renovar(); app.cena.poiProximo = null;
+      setTimeout(async () => { await audio.esperarSilencio(); if (!app.emSobreposicao && !app.viagemPara) falarSistema('brincar.renovou'); }, 2600);
+    }
   }
 }
 
@@ -583,38 +682,52 @@ function trilhaAte(cena, x, y) {
   return rota;
 }
 
+// Anda até o ponto pelas trilhas do mapa (sem cortar pelas árvores). Se um morador travar o caminho,
+// espera e tenta de novo; se não der, segue a viagem assim mesmo. `viagem` identifica a viagem em curso.
+function andarPelasTrilhas(cena, poi, dy, viagem, aoChegar) {
+  app.entrada.ativar(false);
+  const pontos = [...trilhaAte(cena, poi.x, poi.y + dy), [poi.x, poi.y + dy]];
+  let tentativas = 0;
+  const proximo = () => {
+    if (app.viagemPara !== viagem || app.cena !== cena) return;
+    if (!pontos.length) { aoChegar(); return; }
+    tentativas = 0;
+    tentar();
+  };
+  const fimDoTrecho = () => { pontos.shift(); proximo(); };
+  const tentar = () => {
+    if (app.viagemPara !== viagem || app.cena !== cena) return;
+    const [x, y] = pontos[0];
+    if (tentativas++ >= 5 || !cena.andarAte(x, y, fimDoTrecho)) { fimDoTrecho(); return; }
+    vigiar();
+  };
+  const vigiar = () => setTimeout(() => {
+    if (app.viagemPara !== viagem || app.cena !== cena) return;
+    const j = cena.jogador;
+    if (j.aoChegar !== fimDoTrecho) return;                // trecho concluído
+    if (!j.rota) setTimeout(tentar, 400); else vigiar();   // travou: espera e tenta de novo
+  }, 600);
+  proximo();
+}
+
+/** Leva a criança a pé até um ponto da ilha atual e já abre a atividade dele. */
+function levarAtePonto(poi) {
+  const cena = app.cena, viagem = `ponto:${poi.id}`;
+  app.viagemPara = viagem;
+  andarPelasTrilhas(cena, poi, 46, viagem, () => {
+    if (app.viagemPara !== viagem) return;
+    app.viagemPara = null;
+    app.entrada.ativar(true);
+    if (!app.emSobreposicao) interagir(poi);
+  });
+}
+
 /** Viagem automática até a estação: anda até o barco, navega até o porto certo e anda até a barraca. */
 async function levarAteMateria(materia) {
   app.viagemPara = materia;
   const ilha = ilhaDaMateria(materia);
   const cena = app.cena;
-  // Anda até o ponto pelas trilhas do mapa (sem cortar pelas árvores). Se um morador travar o caminho,
-  // espera e tenta de novo; se não der, segue a viagem assim mesmo.
-  const andar = (poi, dy, aoChegar) => {
-    app.entrada.ativar(false);
-    const pontos = [...trilhaAte(cena, poi.x, poi.y + dy), [poi.x, poi.y + dy]];
-    let tentativas = 0;
-    const proximo = () => {
-      if (app.viagemPara !== materia || app.cena !== cena) return;
-      if (!pontos.length) { aoChegar(); return; }
-      tentativas = 0;
-      tentar();
-    };
-    const fimDoTrecho = () => { pontos.shift(); proximo(); };
-    const tentar = () => {
-      if (app.viagemPara !== materia || app.cena !== cena) return;
-      const [x, y] = pontos[0];
-      if (tentativas++ >= 5 || !cena.andarAte(x, y, fimDoTrecho)) { fimDoTrecho(); return; }
-      vigiar();
-    };
-    const vigiar = () => setTimeout(() => {
-      if (app.viagemPara !== materia || app.cena !== cena) return;
-      const j = cena.jogador;
-      if (j.aoChegar !== fimDoTrecho) return;                // trecho concluído
-      if (!j.rota) setTimeout(tentar, 400); else vigiar();   // travou: espera e tenta de novo
-    }, 600);
-    proximo();
-  };
+  const andar = (poi, dy, aoChegar) => andarPelasTrilhas(cena, poi, dy, materia, aoChegar);
   if (app.viagemPara !== materia) return;
   if (app.ilhaAtual === ilha) {
     const poi = cena.mapa.pontos.find(p => p.estacao === materia);
@@ -651,6 +764,20 @@ function aoEntrarRegiao(regiao) {
 }
 
 // ---------- Laço principal ----------
+// Aparelho lento: mede o tempo dos quadros e diminui a resolução (nunca o jogo) até ficar fluido
+const PASSOS_DPR = [2, 1.5, 1.2, 1];
+let somaQuadros = 0, contaQuadros = 0;
+function cuidarDaFluidez(ms) {
+  if (ms > 250) return;                       // aba voltou do segundo plano
+  somaQuadros += ms; contaQuadros++;
+  if (contaQuadros < 45) return;
+  const media = somaQuadros / contaQuadros;
+  somaQuadros = contaQuadros = 0;
+  if (media < 24) return;
+  const atual = Math.min(window.devicePixelRatio || 1, qualidade.dpr), menor = PASSOS_DPR.find(p => p < atual - 0.01);
+  if (menor) { qualidade.dpr = menor; app.cena.redimensionar(); } else qualidade.enfeites = false;
+}
+
 let quadro = null, ultimo = 0, ultimoSalvar = 0, ociosoDesde = 0, ultimaDicaFalada = 0;
 
 function iniciarLaco() {
@@ -658,6 +785,7 @@ function iniciarLaco() {
   ultimo = performance.now();
   const passo = agora => {
     const dt = Math.min(0.05, (agora - ultimo) / 1000);
+    cuidarDaFluidez(agora - ultimo);
     ultimo = agora;
     const cena = app.cena;
     cena.atualizar(dt, app.entrada);
@@ -667,6 +795,7 @@ function iniciarLaco() {
     // Seta de orientação aparece quando a criança fica um tempo parada
     const j = cena.jogador;
     if (j.andando > 0 || cena.roteiro) ociosoDesde = agora;
+    if (cena.brincadeiras.ocupado()) ociosoDesde = agora;
     cena.mostrarDica = agora - ociosoDesde > 5000 && !cena.poiProximo;
     if (!cena.mostrarDica) cena.dicaVisivel = false;
     if (agora - ociosoDesde > 30000 && agora - ultimaDicaFalada > 45000 && !audio.estaFalando() && app.dicaFala && app.dicaFala !== 'explorar') {
@@ -683,7 +812,7 @@ function pararLaco() { if (quadro) cancelAnimationFrame(quadro); quadro = null; 
 function atualizarRotulos() {
   const r = app.rotuloAtual;
   if (!r) return;
-  const alto = r.poi.tipo === 'npc' ? 150 : (r.poi.tipo === 'historia' ? 130 : r.poi.tipo === 'porto' ? 160 : 90);
+  const alto = r.poi.tipo === 'brincar' ? BRINCADEIRAS[r.poi.brincadeira].alto + 26 : r.poi.tipo === 'npc' ? 150 : (r.poi.tipo === 'historia' ? 130 : r.poi.tipo === 'porto' ? 160 : 90);
   const px = r.poi.tipo === 'animal' && app.cena.pato ? app.cena.pato.x : r.poi.x;
   const py = r.poi.tipo === 'animal' && app.cena.pato ? app.cena.pato.y : r.poi.y;
   const t = app.cena.paraTela(px, py - alto);

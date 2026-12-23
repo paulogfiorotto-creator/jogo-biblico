@@ -1,8 +1,8 @@
 // Pintura do terreno da ilha (camada fixa, gerada uma vez e guardada em pedaços).
 // Técnica: formas grandes + manchas suaves + "pinceladas" pequenas + grão de papel,
 // imitando ilustração em guache digital. Tudo deriva dos dados do mapa.
-import { PALETA as P, comAlfa } from './paleta.js';
-import { caminho2D, amostrarCurva, caminhoMulti, listaDePoligonos } from '../mundo.js';
+import { PALETA as P, comAlfa, mesclar } from './paleta.js';
+import { caminho2D, amostrarCurva, caminhoMulti, listaDePoligonos, distanciaACurva } from '../mundo.js';
 import { criarAleatorio } from '../util.js';
 
 const ESCALA_CLASSE = 4; // 1 pixel de classificação = 4 px do mundo
@@ -57,6 +57,53 @@ function criarGrao(tamanho = 160, semente = 3) {
   return tela;
 }
 
+// Mar: a cor depende da distância até a praia (campo de distância em baixa resolução,
+// ampliado com suavização). Fica contínuo, sem faixas marcadas.
+const ESCALA_MAR = 10;
+const TONS_MAR = [[0, [196, 246, 229]], [26, [150, 236, 222]], [70, [98, 214, 216]], [150, [62, 188, 211]], [290, [46, 164, 202]], [520, [36, 138, 184]], [900, [29, 118, 166]]];
+function corDoMar(d) {
+  for (let i = 1; i < TONS_MAR.length; i++) {
+    if (d > TONS_MAR[i][0]) continue;
+    const [d0, a] = TONS_MAR[i - 1], [d1, b] = TONS_MAR[i], t = (d - d0) / (d1 - d0);
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+  return TONS_MAR[TONS_MAR.length - 1][1];
+}
+function pintarProfundidade(mapa, formas, semente) {
+  const Y0 = mapa.topo || 0, E = ESCALA_MAR;
+  const L = Math.ceil(mapa.largura / E) + 2, A = Math.ceil((mapa.altura - Y0) / E) + 2;
+  const tela = document.createElement('canvas');
+  tela.width = L; tela.height = A;
+  const c = tela.getContext('2d', { willReadFrequently: true });
+  c.fillStyle = '#000'; c.fillRect(0, 0, L, A);
+  c.save(); c.scale(1 / E, 1 / E); c.translate(E, E - Y0); c.fillStyle = '#fff'; c.fill(formas.costa); c.restore();
+  const img = c.getImageData(0, 0, L, A), dist = new Float32Array(L * A);
+  for (let i = 0; i < dist.length; i++) dist[i] = img.data[i * 4] > 127 ? 0 : 1e6;
+  const R2 = Math.SQRT2;
+  for (let y = 0; y < A; y++) for (let x = 0; x < L; x++) {
+    const i = y * L + x; let d = dist[i];
+    if (x) d = Math.min(d, dist[i - 1] + 1);
+    if (y) { d = Math.min(d, dist[i - L] + 1); if (x) d = Math.min(d, dist[i - L - 1] + R2); if (x < L - 1) d = Math.min(d, dist[i - L + 1] + R2); }
+    dist[i] = d;
+  }
+  for (let y = A - 1; y >= 0; y--) for (let x = L - 1; x >= 0; x--) {
+    const i = y * L + x; let d = dist[i];
+    if (x < L - 1) d = Math.min(d, dist[i + 1] + 1);
+    if (y < A - 1) { d = Math.min(d, dist[i + L] + 1); if (x < L - 1) d = Math.min(d, dist[i + L + 1] + R2); if (x) d = Math.min(d, dist[i + L - 1] + R2); }
+    dist[i] = d;
+  }
+  const f = (semente % 97) * 0.13;
+  for (let y = 0; y < A; y++) for (let x = 0; x < L; x++) {
+    const i = y * L + x;
+    // ondulação lenta: o fundo do mar não acompanha a praia de forma mecânica
+    const n = Math.sin(x * 0.11 + f) * Math.cos(y * 0.13 - f) + 0.5 * Math.sin(x * 0.05 - y * 0.08 + f * 2);
+    const [r, g, b] = corDoMar(Math.max(0, dist[i] * E * (1 + n * 0.16)));
+    img.data[i * 4] = r; img.data[i * 4 + 1] = g; img.data[i * 4 + 2] = b; img.data[i * 4 + 3] = 255;
+  }
+  c.putImageData(img, 0, 0);
+  return tela;
+}
+
 /** Prepara formas e decorações (determinísticas pela semente do mapa). */
 export function prepararTerreno(mapa, objetos) {
   const formas = {
@@ -70,8 +117,11 @@ export function prepararTerreno(mapa, objetos) {
   const centroLago = mapa.lago ? mapa.lago.reduce((a, [x, y]) => [a[0] + x / mapa.lago.length, a[1] + y / mapa.lago.length], [0, 0]) : null;
   const classe = classificar(mapa, formas);
   const rnd = criarAleatorio(mapa.semente);
-  const deco = { manchas: [], pinceladas: [], tufos: [], flores: [], pedrinhas: [], graos: [], conchas: [], brilhosMar: [], vitorias: [], juncos: [], sombras: [] };
+  const deco = { manchas: [], pinceladas: [], tufos: [], flores: [], pedrinhas: [], graos: [], conchas: [], brilhosMar: [], vitorias: [], juncos: [], sombras: [], ondinhas: [], recifes: [], pedrasTrilha: [], estrelas: [], cogumelos: [], ondulas: [] };
   const W = mapa.largura, H = mapa.altura, Y0 = mapa.topo || 0;
+  // Distância até a borda da trilha mais próxima (negativa = dentro de uma trilha)
+  const linhasTrilhas = (mapa.caminhos || []).map(c => [amostrarCurva(c.pontos, false, 24), c.largura / 2]);
+  const distanciaTrilhas = (x, y) => Math.min(...linhasTrilhas.map(([l, m]) => distanciaACurva(x, y, l) - m));
 
   // Manchas grandes de luz e sombra na grama
   for (let i = 0; i < 260; i++) {
@@ -82,12 +132,12 @@ export function prepararTerreno(mapa, objetos) {
     deco.manchas.push({ x, y, r: rnd.entre(70, 190), cor: c === TERRENO.MATA ? P.mataFunda : (clara ? P.gramaClara : P.gramaSombra), alfa: rnd.entre(0.10, 0.22) });
   }
   // Pinceladas pequenas (textura de guache)
-  const coresGrama = [P.gramaClara, P.gramaSombra, P.grama, '#9fcb76', '#7fb460'];
+  const coresGrama = [P.gramaClara, P.gramaSombra, P.grama, '#9cd86c', '#74bd57'];
   for (let i = 0; i < 18500; i++) {
     const x = rnd.entre(0, W), y = rnd.entre(Y0, H);
     const c = classe(x, y);
     if (c === TERRENO.GRAMA || c === TERRENO.MATA) {
-      deco.pinceladas.push({ x, y, l: rnd.entre(3, 8), e: rnd.entre(1.4, 3), a: rnd.entre(-0.6, 0.6) - Math.PI / 2 * (rnd.proximo() < 0.3 ? 1 : 0), cor: c === TERRENO.MATA ? (rnd.proximo() < 0.5 ? P.mataFunda : P.gramaSombra) : rnd.escolher(coresGrama), alfa: rnd.entre(0.25, 0.55) });
+      deco.pinceladas.push({ x, y, l: rnd.entre(3, 8), e: rnd.entre(1.4, 3), a: rnd.entre(-0.6, 0.6) - Math.PI / 2 * (rnd.proximo() < 0.3 ? 1 : 0), cor: c === TERRENO.MATA ? (rnd.proximo() < 0.5 ? P.mataFunda : P.gramaSombra) : rnd.escolher(coresGrama), alfa: rnd.entre(0.16, 0.42) });
     } else if (c === TERRENO.AREIA && rnd.proximo() < 0.45) {
       deco.graos.push({ x, y, r: rnd.entre(0.8, 1.9), cor: rnd.proximo() < 0.6 ? P.areiaSombra : '#fff3d6', alfa: rnd.entre(0.35, 0.8) });
     }
@@ -96,6 +146,7 @@ export function prepararTerreno(mapa, objetos) {
   const bordaGrama = listaDePoligonos(mapa.grama).flatMap(g => amostrarCurva(g, true, 9));
   for (const [x, y] of bordaGrama) {
     if (x < 0 || y < Y0 || x > W || y > H || rnd.proximo() < 0.35) continue;
+    if (classe(x - 6, y) === TERRENO.AGUA || classe(x + 6, y) === TERRENO.AGUA || classe(x, y) === TERRENO.MAR) { rnd.proximo(); continue; }
     deco.tufos.push({ x: x + rnd.entre(-6, 8), y: y + rnd.entre(-4, 8), s: rnd.entre(0.7, 1.2), cor: rnd.proximo() < 0.5 ? P.gramaSombra : P.grama });
   }
   for (const cam of mapa.caminhos || []) {
@@ -105,7 +156,12 @@ export function prepararTerreno(mapa, objetos) {
         const ang = rnd.entre(0, Math.PI * 2);
         const d = cam.largura / 2 + rnd.entre(-2, 6);
         const px = x + Math.cos(ang) * d, py = y + Math.sin(ang) * d;
-        if (classe(px, py) === TERRENO.CAMINHO || classe(px, py) === TERRENO.GRAMA) deco.tufos.push({ x: px, y: py, s: rnd.entre(0.55, 0.95), cor: rnd.proximo() < 0.5 ? P.gramaSombra : P.gramaClara });
+        if ((classe(px, py) === TERRENO.CAMINHO || classe(px, py) === TERRENO.GRAMA) && distanciaTrilhas(px, py) > -3) deco.tufos.push({ x: px, y: py, s: rnd.entre(0.55, 0.95), cor: rnd.proximo() < 0.5 ? P.gramaSombra : P.gramaClara });
+      }
+      // Pedras arredondadas marcando a beira da trilha
+      if (rnd.proximo() < 0.10) {
+        const ang = rnd.entre(0, Math.PI * 2), px = x + Math.cos(ang) * (cam.largura / 2 + 5), py = y + Math.sin(ang) * (cam.largura / 2 + 5);
+        if (distanciaTrilhas(px, py) >= 2) deco.pedrasTrilha.push({ x: px, y: py, r: rnd.entre(4, 7.5), v: rnd.proximo() });
       }
       // Pedrinhas no caminho
       if (rnd.proximo() < 0.5) {
@@ -137,10 +193,27 @@ export function prepararTerreno(mapa, objetos) {
     if (classe(x, y) !== TERRENO.AREIA) continue;
     if (rnd.proximo() < 0.25) deco.conchas.push({ x, y, r: rnd.entre(3, 5), a: rnd.entre(0, Math.PI * 2), cor: rnd.escolher(['#f7e3d3', '#f2c9b5', '#fff6ea']) });
   }
-  // Brilhos suaves no mar (fixos)
-  for (let i = 0; i < 160; i++) {
-    const x = rnd.entre(-100, W + 100), y = rnd.entre(-100, H + 100);
-    if (classe(x, y) === TERRENO.MAR) deco.brilhosMar.push({ x, y, rx: rnd.entre(30, 90), ry: rnd.entre(6, 14), alfa: rnd.entre(0.05, 0.12) });
+  // Fundo do mar: manchas de recife e ondinhas pintadas (fixas)
+  const areaMar = W * (H - Y0);
+  for (let i = 0; i < areaMar / 26000; i++) {
+    const x = rnd.entre(0, W), y = rnd.entre(Y0, H);
+    if (classe(x, y) === TERRENO.MAR) deco.recifes.push({ x, y, rx: rnd.entre(26, 80), ry: rnd.entre(12, 30), clara: rnd.proximo() < 0.45 });
+  }
+  for (let i = 0; i < areaMar / 5200; i++) {
+    const x = rnd.entre(0, W), y = rnd.entre(Y0, H);
+    if (classe(x, y) === TERRENO.MAR) deco.ondinhas.push({ x, y, l: rnd.entre(12, 30), n: rnd.inteiro(1, 3), alfa: rnd.entre(0.16, 0.34) });
+  }
+  // Areia: ondulações do vento e estrelas-do-mar
+  for (let i = 0; i < 420; i++) {
+    const x = rnd.entre(0, W), y = rnd.entre(Y0, H);
+    if (classe(x, y) !== TERRENO.AREIA) continue;
+    if (rnd.proximo() < 0.75) deco.ondulas.push({ x, y, l: rnd.entre(10, 26) });
+    else if (rnd.proximo() < 0.35) deco.estrelas.push({ x, y, r: rnd.entre(5, 7.5), a: rnd.entre(0, 6.28), cor: rnd.escolher(['#f58b6c', '#f7b24a', '#ee7f9b']) });
+  }
+  // Cogumelos perto das bordas do gramado
+  for (let i = 0; i < 70; i++) {
+    const x = rnd.entre(0, W), y = rnd.entre(Y0, H);
+    if (classe(x, y) === TERRENO.GRAMA && longeDeObjetos(x, y)) deco.cogumelos.push({ x, y, s: rnd.entre(0.7, 1.15), cor: rnd.proximo() < 0.6 ? '#ee6a55' : '#f0a94b' });
   }
   // Vitórias-régias e juncos no lago
   const bordaLago = mapa.lago ? amostrarCurva(mapa.lago, true, 18) : [];
@@ -157,7 +230,7 @@ export function prepararTerreno(mapa, objetos) {
   // Sombras dos objetos (luz do alto à esquerda: sombra para a direita e para baixo)
   for (const o of objetos) if (o.sombra) deco.sombras.push(o.sombra);
 
-  return { mapa, formas, classe, deco, centroLago, grao: criarGrao(160, mapa.semente) };
+  return { mapa, formas, classe, deco, centroLago, grao: criarGrao(160, mapa.semente), profundidade: pintarProfundidade(mapa, formas, mapa.semente) };
 }
 
 /** Pinta um retângulo do mundo (x0,y0,l,a). O ctx já deve estar transformado. */
@@ -167,27 +240,41 @@ export function pintarPedaco(ctx, terreno, x0, y0, l, a) {
   ctx.save();
   ctx.beginPath(); ctx.rect(x0, y0, l, a); ctx.clip();
 
-  // 1. Mar com profundidade
-  const gMar = ctx.createRadialGradient(mapa.largura / 2, mapa.altura / 2, 300, mapa.largura / 2, mapa.altura / 2, Math.max(mapa.largura, mapa.altura) * 0.8);
-  gMar.addColorStop(0, P.marMedio); gMar.addColorStop(1, P.marFundo);
-  ctx.fillStyle = gMar; ctx.fillRect(x0, y0, l, a);
-  for (const b of deco.brilhosMar) {
-    if (!dentro(b.x, b.y, b.rx)) continue;
-    ctx.fillStyle = `rgba(255,255,255,${b.alfa})`;
-    ctx.beginPath(); ctx.ellipse(b.x, b.y, b.rx, b.ry, 0, 0, Math.PI * 2); ctx.fill();
+  // 1. Mar com profundidade contínua
+  const E = ESCALA_MAR, Y0 = mapa.topo || 0;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(terreno.profundidade, -E, Y0 - E, terreno.profundidade.width * E, terreno.profundidade.height * E);
+  for (const r of deco.recifes) {
+    if (!dentro(r.x, r.y, r.rx)) continue;
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r.rx);
+    const cor = r.clara ? '190, 250, 240' : '14, 84, 122';
+    g.addColorStop(0, `rgba(${cor}, .20)`); g.addColorStop(1, `rgba(${cor}, 0)`);
+    ctx.save(); ctx.translate(r.x, r.y); ctx.scale(1, r.ry / r.rx); ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, r.rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
-  // Água rasa ao redor da ilha
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  for (const [largura, alfa] of [[260, 0.14], [170, 0.2], [100, 0.26], [52, 0.34]]) {
-    ctx.strokeStyle = comAlfa(P.marRaso, alfa); ctx.lineWidth = largura; ctx.stroke(formas.costa);
+  ctx.lineWidth = 2.4;
+  for (const o of deco.ondinhas) {
+    if (!dentro(o.x, o.y, 70)) continue;
+    ctx.strokeStyle = `rgba(226, 252, 250, ${o.alfa})`;
+    ctx.beginPath(); ctx.moveTo(o.x, o.y);
+    for (let k = 0; k < o.n; k++) ctx.quadraticCurveTo(o.x + (k + 0.5) * o.l, o.y - 6, o.x + (k + 1) * o.l, o.y);
+    ctx.stroke();
   }
+  // Espuma parada junto à praia (a que se move é desenhada pela cena)
+  for (const [largura, alfa] of [[26, 0.22], [15, 0.4], [7, 0.85]]) { ctx.strokeStyle = `rgba(255, 255, 255, ${alfa})`; ctx.lineWidth = largura; ctx.stroke(formas.costa); }
 
-  // 2. Areia
+  // 2. Areia (molhada na beira, clara e quente no alto)
   ctx.fillStyle = P.areia; ctx.fill(formas.costa);
   ctx.save(); ctx.clip(formas.costa);
-  ctx.strokeStyle = comAlfa('#d8bd8a', 0.6); ctx.lineWidth = 40; ctx.stroke(formas.costa);
-  ctx.strokeStyle = comAlfa('#c9ab78', 0.35); ctx.lineWidth = 16; ctx.stroke(formas.costa);
+  for (const [largura, alfa] of [[74, 0.16], [54, 0.2], [36, 0.28], [18, 0.4]]) { ctx.strokeStyle = comAlfa(P.areiaMolhada, alfa); ctx.lineWidth = largura; ctx.stroke(formas.costa); }
   ctx.restore();
+  ctx.lineWidth = 2;
+  for (const o of deco.ondulas) {
+    if (!dentro(o.x, o.y, 30)) continue;
+    ctx.strokeStyle = comAlfa(P.areiaSombra, 0.6); ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.quadraticCurveTo(o.x + o.l / 2, o.y - 5, o.x + o.l, o.y); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 250, 230, .7)'; ctx.beginPath(); ctx.moveTo(o.x + 1, o.y + 2.4); ctx.quadraticCurveTo(o.x + o.l / 2, o.y - 2.6, o.x + o.l, o.y + 2.4); ctx.stroke();
+  }
   for (const g of deco.graos) {
     if (!dentro(g.x, g.y, 3)) continue;
     ctx.globalAlpha = g.alfa; ctx.fillStyle = g.cor;
@@ -198,12 +285,15 @@ export function pintarPedaco(ctx, terreno, x0, y0, l, a) {
     if (!dentro(c.x, c.y, 8)) continue;
     desenharConcha(ctx, c);
   }
+  for (const e of deco.estrelas) if (dentro(e.x, e.y, 10)) desenharEstrelaDoMar(ctx, e);
 
-  // 3. Grama
+  // 3. Grama em degrau: sombra na areia, barranco de terra e capim por cima
   ctx.save();
-  ctx.shadowColor = 'rgba(120, 100, 50, 0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
-  ctx.fillStyle = P.grama; ctx.fill(formas.grama);
+  ctx.shadowColor = 'rgba(140, 100, 40, 0.42)'; ctx.shadowBlur = 14 * ctx.getTransform().a; ctx.shadowOffsetY = 10 * ctx.getTransform().a;
+  ctx.fillStyle = '#b5844c'; ctx.translate(0, 9); ctx.fill(formas.grama);
   ctx.restore();
+  ctx.save(); ctx.translate(0, 5); ctx.fillStyle = P.gramaFunda; ctx.fill(formas.grama); ctx.restore();
+  ctx.fillStyle = P.grama; ctx.fill(formas.grama);
   ctx.save(); ctx.clip(formas.grama);
   for (const m of deco.manchas) {
     if (!dentro(m.x, m.y, m.r)) continue;
@@ -222,8 +312,9 @@ export function pintarPedaco(ctx, terreno, x0, y0, l, a) {
     ctx.beginPath(); ctx.ellipse(p.x, p.y, p.l, p.e, p.a, 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  // Borda interna mais escura dá volume ao gramado
-  ctx.strokeStyle = comAlfa(P.gramaSombra, 0.38); ctx.lineWidth = 20; ctx.stroke(formas.grama);
+  // Faixa clara na beira: a luz bate na borda do gramado
+  ctx.strokeStyle = comAlfa(P.gramaClara, 0.5); ctx.lineWidth = 9; ctx.stroke(formas.grama);
+  ctx.strokeStyle = comAlfa('#d8f3a4', 0.6); ctx.lineWidth = 3.4; ctx.stroke(formas.grama);
   ctx.restore();
 
   // 4. Rio com margens
@@ -249,29 +340,37 @@ export function pintarPedaco(ctx, terreno, x0, y0, l, a) {
   for (const v of deco.vitorias) if (dentro(v.x, v.y, 20)) desenharVitoriaRegia(ctx, v);
   }
 
-  // 6. Caminhos de terra batida
-  for (const cam of mapa.caminhos || []) {
-    const f = formas.caminhos[cam.id];
-    ctx.strokeStyle = comAlfa(P.terraBorda, 0.5); ctx.lineWidth = cam.largura + 12; ctx.stroke(f);
-    ctx.strokeStyle = P.terra; ctx.lineWidth = cam.largura; ctx.stroke(f);
-    ctx.strokeStyle = comAlfa(P.terraClara, 0.55); ctx.lineWidth = cam.largura * 0.5; ctx.stroke(f);
-  }
+  // 6. Caminhos de terra batida: uma camada de cada vez, para as trilhas se unirem sem emenda
+  const trilhas = (mapa.caminhos || []).map(cam => [formas.caminhos[cam.id], cam.largura]);
+  const camadaTrilha = (cor, largura, dy = 0) => {
+    ctx.save(); ctx.translate(0, dy); ctx.strokeStyle = cor;
+    for (const [f, l] of trilhas) { ctx.lineWidth = largura(l); ctx.stroke(f); }
+    ctx.restore();
+  };
+  camadaTrilha(mesclar(P.grama, P.gramaSombra, 0.7), l => l + 16);
+  camadaTrilha(P.terraBorda, l => l + 6, -1.5);
+  camadaTrilha(P.terra, l => l, 1.5);
+  camadaTrilha(mesclar(P.terra, P.terraClara, 0.4), l => l * 0.78, 2);
+  camadaTrilha(mesclar(P.terra, P.terraClara, 0.75), l => l * 0.5, 2);
   for (const p of deco.pedrinhas) {
     if (!dentro(p.x, p.y, 5)) continue;
     ctx.fillStyle = p.cor;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r, p.r * 0.7, 0, 0, Math.PI * 2); ctx.fill();
   }
 
+  for (const p of deco.pedrasTrilha) if (dentro(p.x, p.y, 12)) desenharPedraTrilha(ctx, p);
+
   // 7. Sombras de objetos, tufos, flores e juncos
   for (const s of deco.sombras) {
     if (!dentro(s.x, s.y, s.rx)) continue;
     const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.rx);
-    g.addColorStop(0, 'rgba(46, 70, 38, 0.30)'); g.addColorStop(0.7, 'rgba(46, 70, 38, 0.18)'); g.addColorStop(1, 'rgba(46, 70, 38, 0)');
+    g.addColorStop(0, 'rgba(24, 72, 52, 0.36)'); g.addColorStop(0.72, 'rgba(24, 72, 52, 0.24)'); g.addColorStop(1, 'rgba(24, 72, 52, 0)');
     ctx.save(); ctx.translate(s.x, s.y); ctx.scale(1, s.ry / s.rx); ctx.translate(-s.x, -s.y);
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.rx, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
   for (const t of deco.tufos) if (dentro(t.x, t.y, 8)) desenharTufo(ctx, t);
+  for (const c of deco.cogumelos) if (dentro(c.x, c.y, 14)) desenharCogumelo(ctx, c);
   for (const j of deco.juncos) if (dentro(j.x, j.y, 16)) desenharJunco(ctx, j);
   for (const fl of deco.flores) {
     if (!dentro(fl.x, fl.y, 5)) continue;
@@ -292,7 +391,7 @@ export function pintarPedaco(ctx, terreno, x0, y0, l, a) {
 
   // 10. Grão de papel (bem sutil) unifica tudo como uma ilustração
   ctx.globalCompositeOperation = 'multiply';
-  ctx.globalAlpha = 0.18;
+  ctx.globalAlpha = 0.09;
   ctx.fillStyle = ctx.createPattern(terreno.grao, 'repeat');
   ctx.fillRect(x0, y0, l, a);
   ctx.globalAlpha = 1;
@@ -300,8 +399,39 @@ export function pintarPedaco(ctx, terreno, x0, y0, l, a) {
   ctx.restore();
 }
 
+function desenharEstrelaDoMar(ctx, e) {
+  const estrela = (r, cor) => {
+    ctx.fillStyle = cor; ctx.strokeStyle = cor; ctx.lineWidth = r * 0.45; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, d = i % 2 ? r * 0.42 : r; ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  };
+  ctx.save(); ctx.translate(e.x + 1.2, e.y + 1.8); ctx.rotate(e.a); estrela(e.r, 'rgba(150, 105, 50, .32)'); ctx.restore();
+  ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.a); estrela(e.r, e.cor);
+  ctx.fillStyle = 'rgba(255,255,255,.6)';
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; ctx.beginPath(); ctx.arc(Math.cos(a) * e.r * 0.5, Math.sin(a) * e.r * 0.5, 0.9, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+function desenharCogumelo(ctx, c) {
+  ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.s, c.s);
+  ctx.fillStyle = 'rgba(24, 72, 52, .28)'; ctx.beginPath(); ctx.ellipse(3, 0.5, 8, 3, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff3de'; ctx.beginPath(); ctx.roundRect(-2.6, -8, 5.2, 9, 2.4); ctx.fill();
+  ctx.fillStyle = c.cor; ctx.beginPath(); ctx.moveTo(-8, -7); ctx.quadraticCurveTo(-7, -16, 0, -16); ctx.quadraticCurveTo(7, -16, 8, -7); ctx.quadraticCurveTo(0, -4.5, -8, -7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.9)';
+  for (const [x, y, r] of [[-3.4, -10.5, 1.5], [1.5, -12.8, 1.3], [4.4, -9, 1.2]]) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+function desenharPedraTrilha(ctx, p) {
+  const [base, luz] = p.v < 0.5 ? ['#bfb5a6', '#e4ddd0'] : ['#cbb596', '#ecdcc0'];
+  ctx.fillStyle = 'rgba(80, 70, 40, .3)'; ctx.beginPath(); ctx.ellipse(p.x + 1.6, p.y + 2, p.r * 1.05, p.r * 0.72, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = base; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r, p.r * 0.74, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = luz; ctx.beginPath(); ctx.ellipse(p.x - p.r * 0.2, p.y - p.r * 0.2, p.r * 0.62, p.r * 0.38, -0.2, 0, 7); ctx.fill();
+}
+
 function desenharTufo(ctx, t) {
-  ctx.strokeStyle = t.cor; ctx.lineWidth = 1.6 * t.s; ctx.lineCap = 'round';
+  ctx.strokeStyle = t.cor; ctx.lineWidth = 1.9 * t.s; ctx.lineCap = 'round';
   ctx.beginPath();
   for (const [dx, h] of [[-3, 6], [0, 8], [3, 6]]) {
     ctx.moveTo(t.x + dx * t.s * 0.4, t.y);

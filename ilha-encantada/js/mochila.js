@@ -6,6 +6,7 @@ import * as estado from './estado.js';
 import { painel } from './atividades/motor.js';
 import { figurinhaSVG, FIGURINHAS } from './arte/ilustracoes.js';
 import { pintarMiniMapa } from './arte/pintura.js';
+import { cenaSVG } from './arte/cenas-biblicas.js';
 
 const $ = id => document.getElementById(id);
 
@@ -17,22 +18,22 @@ export function abrirMochila(app) {
     const falas = app.falasSistema;
 
     const inicio = () => {
-      const p = painel({ titulo: 'Mochila', aoFechar: fechar, aoOuvir: () => audio.falar(falas.mochila) });
-      const cartao = (classe, ic, texto, acao) => el('button', { class: `cartao ${classe}`, onclick: () => { audio.efeito('toque'); acao(); } }, [icone(ic, 'icone'), texto]);
+      const p = painel({ titulo: 'Mochila', aoFechar: fechar, aoOuvir: () => audio.falar(falas.mochila), classe: 'mochila' });
+      const cartao = (classe, ic, texto, acao) => el('button', { class: `cartao-mochila ${classe}`, onclick: () => { audio.efeito('toque'); acao(); } }, [el('span', { class: 'cm-icone' }, [icone(ic)]), el('span', { class: 'cm-texto', texto })]);
       p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [el('div', { class: 'mochila-grade' }, [
         cartao('caderno', 'i-caderno', 'Caderno de descobertas', caderno),
         cartao('biblia', 'i-livro', 'Histórias da Bíblia', historias),
         cartao('mapa', 'i-mapa', 'Mapa da ilha', mapa),
-        cartao('', 'i-caderno', 'Meus desenhos', galeria),
-        cartao('', 'i-recomecar', 'Recomeçar uma missão', recomecar),
-        cartao('', 'i-ilha', 'Voltar à ilha', fechar),
-        cartao('', 'i-seta-esq', 'Trocar de explorador', () => { fechar(); app.salvarPosicao(true); audio.pararMusica(); app.irParaInicio(); }),
+        cartao('desenhos', 'i-pincel', 'Meus desenhos', galeria),
+        cartao('pequeno', 'i-recomecar', 'Recomeçar uma missão', recomecar),
+        cartao('pequeno voltar', 'i-ilha', 'Voltar à ilha', fechar),
+        cartao('pequeno', 'i-trocar', 'Trocar de explorador', () => { fechar(); app.salvarPosicao(true); audio.pararMusica(); app.irParaInicio(); }),
       ])]));
       camada.replaceChildren(p);
       audio.falar(falas.mochila);
     };
 
-    const voltar = titulo => painel({ titulo, aoFechar: inicio, aoOuvir: () => audio.repetirUltima() });
+    const voltar = (titulo, classe = '') => painel({ titulo, aoFechar: inicio, aoOuvir: () => audio.repetirUltima(), classe: `mochila ${classe}` });
 
     const caderno = () => {
       const p = voltar('Caderno de descobertas');
@@ -67,11 +68,11 @@ export function abrirMochila(app) {
 
     // Histórias da Bíblia: sempre disponíveis, sem exigir estrelas ou missões
     const historias = () => {
-      const p = voltar('Histórias da Bíblia');
+      const p = voltar('Histórias da Bíblia', 'historias');
       const lista = Object.values(app.conteudo.historias).map(h => el('button', {
-        class: 'cartao biblia', onclick: async () => { audio.parar(); camada.replaceChildren(); await app.abrirHistoria(h.id); resolve(); },
-      }, [icone('i-livro', 'icone'), h.titulo, el('small', { texto: h.referencia })]));
-      p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [el('div', { class: 'mochila-grade' }, lista)]));
+        class: 'cartao-historia', onclick: async () => { audio.parar(); camada.replaceChildren(); await app.abrirHistoria(h.id); resolve(); },
+      }, [el('span', { class: 'ch-cena' }, [cenaSVG(h.quadros[0].ilustracao)]), el('span', { class: 'ch-titulo', texto: h.titulo }), el('small', { texto: h.referencia })]));
+      p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [el('div', { class: 'historias-grade' }, lista)]));
       camada.replaceChildren(p);
       audio.falar(falas.historias);
     };
@@ -123,13 +124,13 @@ export function abrirMochila(app) {
     const recomecar = () => {
       const p = voltar('Recomeçar uma missão');
       const lista = app.conteudo.pacote.missoes.map(mi => el('button', {
-        class: 'cartao', onclick: ev => {
+        class: 'cartao-mochila pequeno', onclick: ev => {
           estado.reiniciarMissao(app.perfil, mi.id);
           ev.currentTarget.classList.add('bloqueado');
-          ev.currentTarget.lastChild.textContent = 'Pronto! Vá até a missão para começar de novo.';
+          ev.currentTarget.querySelector('.cm-texto').textContent = 'Pronto! Vá até a missão para começar de novo.';
           audio.efeito('encaixe');
         },
-      }, [icone('i-recomecar', 'icone'), mi.titulo, el('small', { texto: 'Toque para começar do início' })]));
+      }, [el('span', { class: 'cm-icone' }, [icone('i-recomecar')]), el('span', { class: 'cm-texto' }, [mi.titulo, el('small', { texto: 'Toque para começar do início' })])]));
       p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [el('div', { class: 'mochila-grade' }, lista)]));
       camada.replaceChildren(p);
     };

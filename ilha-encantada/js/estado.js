@@ -118,6 +118,7 @@ function progressoNormalizado(pr = {}) {
     posicoes: pr.posicoes || {},
     avancoInicial: pr.avancoInicial || null,   // { materia: grupos } — ponto de partida de matérias criadas depois
     travas: pr.travas || {},                    // { materia: true } — matéria esperando as outras alcançarem
+    brincadeiras: { feitas: 0, pesca: [], ...(pr.brincadeiras || {}) },   // brincadeiras do boneco desde a última atividade; fila de resultados da pesca
   };
 }
 
@@ -134,6 +135,20 @@ export function progressoEstacao(perfil, materia, nivel) {
   if (typeof p.certas !== 'number') p.certas = 0;
   return p;
 }
+// ---------- Brincadeiras do boneco (pular, colher, pescar…) ----------
+// Somadas todas as brincadeiras, a criança brinca até 3 vezes e depois faz uma atividade.
+export const LIMITE_BRINCADEIRAS = 3;
+export const brincadeirasRestantes = perfil => Math.max(0, LIMITE_BRINCADEIRAS - perfil.progresso.brincadeiras.feitas);
+export function registrarBrincadeira(perfil) { perfil.progresso.brincadeiras.feitas++; salvar(); return brincadeirasRestantes(perfil); }
+/** Resultado da próxima pescaria. A cada três, uma escapa e duas são pegas (ordem variada). */
+export function proximaPesca(perfil) {
+  const b = perfil.progresso.brincadeiras;
+  if (!b.pesca.length) b.pesca = [[true, false, true], [false, true, true], [true, true, false]][Math.floor(Math.random() * 3)];
+  const pegou = b.pesca.shift();
+  salvar();
+  return pegou;
+}
+
 // ---------- Equilíbrio entre as matérias ----------
 // Nenhuma matéria pode ficar 2 grupos à frente da mais atrasada. Quando chega a 2 grupos de
 // diferença, ela fecha; reabre assim que a diferença cair para 1 grupo (regra leve).
@@ -282,6 +297,7 @@ export function reiniciarMissao(perfil, missaoId) {
 }
 
 export function registrarPratica(perfil, entrada) {
+  perfil.progresso.brincadeiras.feitas = 0;   // fez uma atividade: pode brincar com o boneco de novo
   perfil.progresso.registro.push({ quando: new Date().toISOString(), ...entrada });
   if (perfil.progresso.registro.length > LIMITE_REGISTRO) {
     perfil.progresso.registro.splice(0, perfil.progresso.registro.length - LIMITE_REGISTRO);

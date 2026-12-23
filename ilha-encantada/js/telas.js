@@ -2,23 +2,52 @@
 import { el, icone } from './util.js';
 import * as estado from './estado.js';
 import * as audio from './audio.js';
-import { avatarCanvas } from './arte/ilustracoes.js';
+import { ceuEMar, barcoCanvas } from './arte/cenario-inicio.js';
 import { desenharPersonagem } from './arte/personagem.js';
 import { PELES, CABELOS, ROUPAS, CALCAS, ESTILOS_CABELO, ESTILOS_ROUPA, ACESSORIOS } from './arte/paleta.js';
 import { painelRevisaoBiblica, abrirPortaoAdulto } from './oficina.js';
 
 const $ = id => document.getElementById(id);
 
+// Nome do jogo com uma letra de cada cor, levemente dançantes
+function logo(frase) {
+  const cores = ['#ff6f5e', '#ffb21f', '#38b06a', '#2f9fdc', '#a068d8', '#ff7fae'];
+  let n = 0;
+  const linha = (texto, classe) => el('span', { class: `logo-linha ${classe}`, 'aria-hidden': 'true' }, [...texto].map(l => (l === ' ' ? ' ' : el('b', { texto: l, estilo: { color: cores[n % cores.length], '--g': `${[-5, 3, -2, 5, -4, 2][n++ % 6]}deg`, animationDelay: `${n * 0.09}s` } }))));
+  return el('h1', { class: 'logo-jogo', 'aria-label': 'A Ilha Encantada' }, [linha('A Ilha', 'l1'), linha('Encantada', 'l2'), el('small', { texto: frase })]);
+}
+
+// Explorador animado: respira e acena de vez em quando
+function bonecoVivo(aparencia, l = 150, a = 170) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), c = el('canvas', { 'aria-hidden': 'true' });
+  c.width = l * dpr; c.height = a * dpr;
+  const x = c.getContext('2d'), e = a / 100, inicio = performance.now() - Math.random() * 2500;
+  let ultimo = 0;
+  const pintar = agora => {
+    if (agora - ultimo > 40) {
+      ultimo = agora;
+      const t = (agora - inicio) / 1000, ciclo = t % 4.2, acena = ciclo < 1.8 && !document.body.classList.contains('reduzir-movimento');
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, l, a); x.translate(l / 2, a - 12);
+      x.fillStyle = 'rgba(24,72,52,.22)'; x.beginPath(); x.ellipse(2, 0, 20 * e, 6 * e, 0, 0, 7); x.fill();
+      x.scale(e, e);
+      desenharPersonagem(x, { ...aparencia, mochila: '#d9784a' }, { vista: 'frente', t, acao: acena ? 'acenar' : null, progressoAcao: ciclo / 1.8, piscar: t % 3.1 < 0.12 });
+    }
+    if (c.isConnected || agora - inicio < 4000) requestAnimationFrame(pintar);
+  };
+  pintar(performance.now());
+  return c;
+}
+
 export function mostrarInicio(app, aoEscolher) {
   const tela = $('tela-inicio');
   tela.hidden = false;
   const est = estado.obter();
-  const cartoes = est.perfis.map(p => el('button', { class: 'perfil-cartao', onclick: () => aoEscolher(p) }, [avatarCanvas(p.aparencia, 120, 132), el('span', { texto: p.apelido })]));
+  const cartoes = est.perfis.map(p => el('button', { class: 'perfil-cartao', onclick: () => { audio.efeito('pop'); aoEscolher(p); } }, [bonecoVivo(p.aparencia), el('span', { texto: p.apelido })]));
   const novo = el('button', { class: 'perfil-cartao novo', 'aria-label': 'Novo explorador (para adultos)', onclick: () => abrirComPortao(app, () => editorPerfil(app, null, () => mostrarInicio(app, aoEscolher), () => mostrarInicio(app, aoEscolher))) }, [icone('i-novo'), el('span', { texto: 'Novo' })]);
-  tela.replaceChildren(el('div', { class: 'inicio' }, [
-    el('h1', { class: 'logo-jogo' }, ['A Ilha Encantada', el('small', { texto: 'Quem vai explorar hoje?' })]),
+  tela.replaceChildren(ceuEMar({ ilha: true, barco: barcoCanvas() }), el('div', { class: 'inicio' }, [
+    logo('Quem vai explorar hoje?'),
     el('div', { class: 'perfis' }, [...cartoes, novo]),
-    el('button', { class: 'btn-grande secundario', estilo: { minHeight: '48px', fontSize: '1rem' }, onclick: () => abrirComPortao(app, null) }, [icone('i-engrenagem'), 'Oficina dos Responsáveis']),
+    el('button', { class: 'btn-oficina', onclick: () => abrirComPortao(app, null) }, [icone('i-engrenagem'), 'Oficina dos Responsáveis']),
   ]));
 }
 
@@ -31,8 +60,8 @@ function abrirComPortao(app, depois) {
 export function fluxoPrimeiroUso(app, aoTerminar) {
   const tela = $('tela-inicio');
   tela.hidden = false;
-  tela.replaceChildren(el('div', { class: 'inicio' }, [
-    el('h1', { class: 'logo-jogo' }, ['A Ilha Encantada', el('small', { texto: 'Uma aventura para aprender e conhecer a Bíblia' })]),
+  tela.replaceChildren(ceuEMar({ ilha: true, barco: barcoCanvas() }), el('div', { class: 'inicio' }, [
+    logo('Uma aventura para aprender e conhecer a Bíblia'),
     el('div', { class: 'painel oficina', estilo: { maxWidth: '620px', margin: '0' } }, [
       el('div', { class: 'oficina-conteudo' }, [
         el('h3', { texto: 'Olá! Antes de começar (para o adulto)' }),
@@ -48,7 +77,7 @@ function revisaoInicial(app, aoTerminar) {
   const tela = $('tela-inicio');
   const conteudo = el('div', { class: 'oficina-conteudo' });
   painelRevisaoBiblica(app, conteudo, { somenteUsados: true });
-  tela.replaceChildren(el('div', { class: 'inicio' }, [
+  tela.replaceChildren(ceuEMar(), el('div', { class: 'inicio' }, [
     el('div', { class: 'painel oficina', estilo: { maxWidth: '760px', margin: '0', maxHeight: '86vh' } }, [
       el('div', { class: 'painel-topo' }, [el('div', { class: 'titulo', texto: 'Textos bíblicos deste trecho' })]),
       el('div', { class: 'painel-rolavel', estilo: { overflowY: 'auto' } }, [conteudo]),
@@ -117,7 +146,7 @@ export function editorPerfil(app, perfil, aoSalvar, aoCancelar) {
     aoSalvar(resultado);
   };
 
-  tela.replaceChildren(el('div', { class: 'inicio' }, [
+  tela.replaceChildren(ceuEMar(), el('div', { class: 'inicio' }, [
     el('div', { class: 'painel oficina', estilo: { maxWidth: '900px', width: '100%', margin: '0' } }, [
       el('div', { class: 'painel-topo' }, [
         el('button', { class: 'btn-redondo btn-topo fechar', 'aria-label': 'Cancelar', onclick: () => { parar(); aoCancelar(); } }, [icone('i-fechar')]),

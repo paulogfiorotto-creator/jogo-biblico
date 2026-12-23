@@ -233,6 +233,8 @@ export function parar() {
 }
 
 export const estaFalando = () => falando;
+/** Espera a fala atual terminar (no máximo `limite` ms), para não cortar uma frase com outra. */
+export async function esperarSilencio(limite = 6000) { const fim = Date.now() + limite; while (falando && Date.now() < fim) await new Promise(r => setTimeout(r, 120)); }
 export function repetirUltima() { if (ultimaFala) return falar(ultimaFala.texto, { legenda: ultimaFala.legenda, quem: ultimaFala.quem }); return Promise.resolve('fim'); }
 export function definirUltima(texto) { ultimaFala = { texto, legenda: texto }; }
 
@@ -291,8 +293,35 @@ export function efeito(nome) {
       break;
     }
     case 'barco': nota(NOTAS.C4, t, 0.6, { tipo: 'triangle', volume: 0.08 }); break;
+    // Sons das brincadeiras do boneco
+    case 'pulo': deslizar(300, 720, t, 0.2, 0.13); break;
+    case 'pouso': deslizar(190, 90, t, 0.12, 0.2, 'triangle'); break;
+    case 'colher': deslizar(520, 880, t, 0.09, 0.14); nota(NOTAS.C6, t + 0.08, 0.3, { volume: 0.12, harmonicos: sino }); break;
+    case 'splash': chiado(t, 0.5, 900, 260, 0.42); deslizar(420, 150, t, 0.18, 0.1); [0.12, 0.2, 0.27].forEach((d, i) => deslizar(700 + i * 160, 1100 + i * 160, t + d, 0.06, 0.05)); break;
+    case 'boia': deslizar(360, 620, t, 0.12, 0.12); chiado(t, 0.18, 1200, 700, 0.12); break;
+    case 'fisgou': [0, 0.13, 0.26].forEach(d => deslizar(560, 860, t + d, 0.09, 0.15)); break;
+    case 'carretilha': for (let i = 0; i < 9; i++) nota(1250 + (i % 2) * 180, t + i * 0.07, 0.04, { tipo: 'square', volume: 0.025 }); break;
+    case 'escapou': deslizar(620, 300, t, 0.24, 0.13, 'triangle'); deslizar(460, 230, t + 0.24, 0.3, 0.12, 'triangle'); chiado(t, 0.35, 1000, 350, 0.25); break;
+    case 'chute': deslizar(240, 80, t, 0.14, 0.32, 'triangle'); chiado(t, 0.06, 1800, 900, 0.18); break;
+    case 'quique': deslizar(300, 170, t, 0.09, 0.12, 'triangle'); break;
+    case 'balanco': deslizar(330, 420, t, 0.4, 0.035); break;
     default: break;
   }
+}
+
+// Nota que escorrega de uma altura a outra (pulo, boia, escorregão)
+function deslizar(de, ate, inicio, dur, volume, tipo = 'sine') {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(de, inicio); o.frequency.exponentialRampToValueAtTime(ate, inicio + dur);
+  g.gain.setValueAtTime(0.0001, inicio); g.gain.exponentialRampToValueAtTime(volume, inicio + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, inicio + dur + 0.05);
+  o.connect(g); g.connect(ganhoEfeitos); o.start(inicio); o.stop(inicio + dur + 0.08);
+}
+// Chiado filtrado (água, chute)
+function chiado(inicio, dur, de, ate, volume) {
+  const src = ruido(dur), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = 'bandpass'; f.Q.value = 0.8; f.frequency.setValueAtTime(de, inicio); f.frequency.exponentialRampToValueAtTime(ate, inicio + dur);
+  g.gain.setValueAtTime(volume, inicio); g.gain.exponentialRampToValueAtTime(0.0001, inicio + dur);
+  src.connect(f); f.connect(g); g.connect(ganhoEfeitos); src.start(inicio);
 }
 
 // ---------- Música de fundo gerada (calimba suave, pentatônica) ----------
