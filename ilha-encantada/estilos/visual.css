@@ -1,6 +1,9 @@
 /* A Ilha Encantada — camada visual (carregada depois de jogo.css)
    Céu, mar e ilha nas telas de início; botões "de brinquedo"; painéis,
    mochila, histórias e atividades com mais cor e melhor uso do espaço. */
+/* Tamanho base fixo: o site que hospeda o jogo pode trazer outro */
+body { font-size: 16px; line-height: normal; }
+
 
 :root {
   --folha: #35a862; --folha-escura: #23834a;
