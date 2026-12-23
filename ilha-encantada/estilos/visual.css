@@ -95,6 +95,7 @@
 .balao-fala .quem { font-size: 1rem; }
 .faixa-regiao { background: linear-gradient(#ffd967, #ffb92e); color: #573903; font-size: 1.5rem; padding: 10px 34px; box-shadow: var(--contorno), var(--sombra); }
 body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-top)); }
+#tela-mundo:has(.faixa-regiao) .rotulo-lugar { visibility: hidden; }
 .rotulo-lugar { background: #fff; font-size: 1.12rem; padding: 7px 16px; border-radius: 22px; }
 .legenda { background: rgba(28, 58, 78, .88); border-radius: 22px; }
 
@@ -148,7 +149,8 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 .cartao.tipo-txt.txt-curta, .cartao.tipo-txt.txt-dia { height: auto; min-height: max(60px, calc(var(--u) * 100)); }
 .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes.n4 .cartao.tipo-txt.txt-dia, .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes.n4 .cartao.tipo-txt.txt-curta { width: max(120px, calc(var(--u) * 200)); }
 .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes .cartao.tipo-seq { width: max(130px, calc(var(--u) * 212)); height: max(84px, calc(var(--u) * 140)); }
-.mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes .cartao.tipo-seq .arte-seq { flex-wrap: nowrap; }
+.mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes .cartao.tipo-seq .arte-seq { flex-wrap: nowrap; gap: max(2px, calc(var(--u) * 6)); }
+.mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes .cartao.tipo-seq .arte-seq > .arte-preco { width: max(32px, calc(var(--u) * 68)); }
 .arte-seq .etiqueta { font-size: max(12px, calc(var(--u) * 22)); border-width: 1.5px; right: 0; bottom: -6%; }
 .classe-rotulo:has(.arte-rotulada) { width: auto; min-width: max(96px, calc(var(--u) * 200)); height: max(56px, calc(var(--u) * 104)); }
 .classe-rotulo .arte-rotulo { white-space: nowrap; }
