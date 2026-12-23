@@ -116,7 +116,7 @@ export async function classificar(ctx) {
   const { n, dados } = ctx;
   montarPalco(ctx, 'mec-classificar');
   const caixas = el('div', { class: `classe-caixas n${dados.grupos.length}` });
-  const bandeja = el('div', { class: 'classe-bandeja' });
+  const bandeja = el('div', { class: `classe-bandeja${dados.itens.length > 4 ? ' muitos' : ''}` });
   ctx.palcoEl.append(caixas, bandeja);
   const grupos = dados.grupos.map((g, gi) => {
     const conteudo = el('div', { class: 'classe-conteudo' });

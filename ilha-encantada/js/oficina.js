@@ -85,7 +85,7 @@ function abrirOficina(app, camada) {
     camada.replaceChildren(el('div', { class: 'painel oficina' }, [
       el('div', { class: 'painel-topo' }, [
         el('button', { class: 'btn-redondo btn-topo fechar', 'aria-label': 'Fechar a oficina', onclick: fechar }, [icone('i-fechar')]),
-        el('div', { class: 'titulo' }, ['Oficina dos Responsáveis', el('small', { texto: `Versão ${app.versao} · Entrega 2 · 5 ilhas` })]),
+        el('div', { class: 'titulo' }, ['Oficina dos Responsáveis', el('small', { texto: `Versão ${app.versao} · 5 ilhas` })]),
       ]),
       barra,
       el('div', { class: 'painel-corpo painel-rolavel' }, [conteudo]),
@@ -259,16 +259,16 @@ function abrirOficina(app, camada) {
     }
 
     function sobre() {
-      conteudo.append(el('h3', { texto: 'O que é este protótipo' }));
-      conteudo.append(el('p', { texto: 'Entrega 1: um trecho da ilha (Pomar da Partilha) com duas missões (contagem e sílabas), uma história da Bíblia (João 6:1-14), narração pré-gerada, salvamento e controles por toque.' }));
+      conteudo.append(el('h3', { texto: 'O que é este jogo' }));
+      conteudo.append(el('p', { texto: 'Cinco ilhas para explorar, 12 matérias em 3 níveis de dificuldade, 14 histórias da Bíblia e narração gravada em duas vozes. Entre uma atividade e outra, a criança pode brincar com o boneco até 3 vezes (pular galho, colher amoras, pescar e outras); depois, o jogo a leva para uma atividade.' }));
       conteudo.append(el('h3', { texto: 'Privacidade' }));
       conteudo.append(el('p', { texto: 'Sem anúncios, compras, contas ou envio de dados. Não há inteligência artificial conversando com a criança. O progresso fica neste aparelho. A hospedagem do site pode registrar acessos técnicos (como qualquer site).' }));
       conteudo.append(el('h3', { texto: 'Limitações conhecidas' }));
       conteudo.append(el('ul', {}, [
         'Testado em navegador automatizado (Chromium) em tamanhos de celular e tablet; ainda precisa ser conferido em aparelhos reais Android e iPhone.',
-        'A arte é desenhada em código (provisória de produção); a arte final depende da decisão sobre ilustração.',
+        'A arte é toda desenhada em código, sem ilustrador profissional.',
         'As vozes atuais são sintéticas neurais gratuitas (Kokoro, licença Apache-2.0); avalie-as no aparelho real.',
-        'Os textos bíblicos foram conferidos por busca na internet (fonte secundária) e aguardam conferência direta e sua aprovação.',
+        'Os versículos trazem a fonte e a data da conferência na aba “Textos bíblicos” e só aparecem para a criança depois da sua aprovação.',
       ].map(t => el('li', { texto: t }))));
       conteudo.append(el('h3', { texto: 'Créditos e licenças' }));
       conteudo.append(el('ul', {}, [
@@ -303,7 +303,7 @@ export function painelRevisaoBiblica(app, alvo, { somenteUsados }) {
       el('div', { class: 'campo', estilo: { margin: '0' } }, [el('strong', { texto: v.referencia }), estadoEl, usados.has(id) ? el('span', { class: 'estado aprovado', texto: 'Usado no jogo' }) : el('span', { class: 'meta', texto: 'Catálogo' })]),
       v.texto ? el('blockquote', { texto: `“${v.texto}”` }) : el('p', { class: 'meta', texto: 'Sem texto: a redação na tradução escolhida ainda não foi confirmada.' }),
       el('div', { class: 'meta', texto: `${v.abrangencia} · ${acervo.traducoes[v.traducao].nome} (${v.traducao}) · Contexto: ${v.contexto}` }),
-      el('div', { class: 'meta', html: `Fonte: <a href="${v.fonte}" target="_blank" rel="noopener">${v.fonte}</a> · Conferência: ${v.conferencia.metodo} em ${v.conferencia.data}. Pendente: ${v.conferencia.pendente}.` }),
+      el('div', { class: 'meta', html: `Fonte: <a href="${v.fonte}" target="_blank" rel="noopener">${v.fonte}</a> · Conferência: ${v.conferencia.metodo} em ${v.conferencia.data}.${v.conferencia.pendente ? ` Pendente: ${v.conferencia.pendente}.` : ''}` }),
       v.alerta ? el('p', { class: 'aviso', texto: v.alerta }) : null,
     ]);
     if (v.texto) {

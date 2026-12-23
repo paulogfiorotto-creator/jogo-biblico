@@ -58,6 +58,14 @@ export const FALA_ERROU = 'Não foi dessa vez. Olhe a resposta certa. Essa ativi
 export const FALA_REFAZER = 'Vamos começar tentando de novo as atividades que ficaram da última vez.';
 export const FALA_VOLTAM = 'Algumas atividades vão voltar na próxima visita para você tentar de novo.';
 
+// Papeizinhos coloridos da comemoração (só enfeite; param com "reduzir movimentos")
+const CORES_FESTA = ['#ff7a59', '#ffc23c', '#3fb56b', '#3aa7e0', '#a46de0', '#ff8fb5'];
+const festa = n => el('div', { class: 'festa', 'aria-hidden': 'true' }, Array.from({ length: n }, (_, k) => {
+  const i = el('i', { class: k % 3 === 0 ? 'bola' : k % 3 === 1 ? 'fita' : 'estrela' });
+  i.style.cssText = `left:${(k * 61 + 7) % 100}%;--cor:${CORES_FESTA[k % CORES_FESTA.length]};animation-delay:${((k * 37) % 90) / 100}s;--vai:${((k * 53) % 60) - 30}px;--fica:${8 + (k * 47) % 84}%`;
+  return i;
+}));
+
 export const nivelDaArea = (perfil, area) => perfil.ajustes.dificuldade[area] || 1;
 
 // Na tela, a grafia de pronúncia vira a sílaba escrita (pá → PA) e as palavras
@@ -196,6 +204,8 @@ export class ExecutorMissao {
     this.camada.hidden = true;
     salvar(true);
     if (this.resolverAtual) this.resolverAtual('fechado');
+    // Fechou com o X numa tela de comemoração: libera quem está esperando, senão o jogo fica travado
+    if (this.encerrarTela) this.encerrarTela();
     if (this.aoFechar) this.aoFechar();
   }
 
@@ -376,11 +386,13 @@ export class ExecutorMissao {
   }
 
   telaGrupoConcluido(estacao, feito, proximo, { certas = 0, total = 10, voltam = 0 } = {}) {
-    return new Promise(resolve => {
+    return new Promise(pronto => {
+      const resolve = this.encerrarTela = () => { this.encerrarTela = null; pronto(); };
       audio.efeito('celebrar');
       const personagem = PERSONAGENS[estacao.personagem];
       const fala = estacao.falas[feito - 1];
       const cel = el('div', { class: 'celebracao' }, [
+        festa(30),
         personagem ? el('div', { class: 'retrato-conclusao' }, [retratoAmigo(personagem.aparencia, 120)]) : null,
         el('div', { class: 'textos' }, [
           el('h2', { texto: 'Grupo completo!' }),
@@ -405,9 +417,10 @@ export class ExecutorMissao {
       let feito = false;
       const terminar = valor => {
         if (feito) return; feito = true;
-        clearTimeout(tempo); cel.remove(); resolve(valor);
+        clearTimeout(tempo); cel.remove(); this.encerrarTela = null; resolve(valor);
       };
-      const cel = el('div', { class: 'celebracao' }, [el('div', { class: 'textos' }, [
+      this.encerrarTela = () => terminar('ilha');
+      const cel = el('div', { class: 'celebracao' }, [errou ? null : festa(16), el('div', { class: 'textos' }, [
         el('h2', { texto: errou ? 'Vamos seguir!' : 'Muito bem!' }),
         el('p', { texto: errou ? 'Essa atividade volta na próxima visita.' : `Atividade ${proxima} de ${total} concluída.` }),
         el('div', { class: 'barra-tempo', 'aria-hidden': 'true' }, [barra]),
@@ -431,7 +444,8 @@ export class ExecutorMissao {
   }
 
   async telaConclusao(missao, novaFigurinha, voltam = 0) {
-    return new Promise(resolve => {
+    return new Promise(pronto => {
+      const resolve = this.encerrarTela = () => { this.encerrarTela = null; pronto(); };
       audio.efeito('celebrar');
       const personagem = PERSONAGENS[missao.personagem];
       const cel = el('div', { class: 'celebracao' }, [

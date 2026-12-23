@@ -59,7 +59,7 @@ const desenhar = {
     else for (const p of arranjo(s.n)) svg.append(simbolo(s.k, p.x - p.t / 2, p.y - p.t / 2, p.t));
     return svg;
   },
-  txt(s) { return el('span', { class: `arte-txt txt-${s.c || 'palavra'}${String(s.v).length > 6 ? ' longa' : ''}`, texto: s.v }); },
+  txt(s) { return el('span', { class: `arte-txt txt-${s.c || 'palavra'}${String(s.v).length > 7 ? ' longa bem-longa' : String(s.v).length > 5 ? ' longa' : ''}`, texto: s.v }); },
   pontos(s) {
     const svg = svgQuadro('0 0 100 100', 'arte-pontos');
     svg.append(svgEl('rect', { x: 4, y: 4, width: 92, height: 92, rx: 16, fill: '#fffaf0', stroke: '#e6cfa6', 'stroke-width': 3 }));
