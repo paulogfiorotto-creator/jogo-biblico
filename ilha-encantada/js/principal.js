@@ -233,7 +233,7 @@ async function entrarNoMundo(perfil) {
   const mostrarAviso = setTimeout(() => $('tela-inicio').append(aviso), 300);
   await audio.aguardarPacotes();
   clearTimeout(mostrarAviso); aviso.remove();
-  audio.prepararPacote('historias');   // histórias novas e frases gerais (Entrega 4), em segundo plano
+  audio.prepararPacote('historias'); audio.prepararPacote('historias2');   // histórias novas e frases gerais (Entrega 4), em segundo plano
   $('tela-inicio').hidden = true;
   $('tela-mundo').hidden = false;
   if (app.minimapa) app.minimapa.definirVisitadas(app.perfil.progresso.ilhasVisitadas);
@@ -758,6 +758,7 @@ function aoEntrarRegiao(regiao) {
   if (app.regioesSessao.has(regiao.id) || app.cena.roteiro) return;
   app.regioesSessao.add(regiao.id);
   const faixa = el('div', { class: 'faixa-regiao', texto: regiao.nome });
+  document.querySelectorAll('.faixa-regiao').forEach(f => f.remove());   // uma faixa de cada vez
   $('rotulos-mundo').append(faixa);
   setTimeout(() => faixa.remove(), 3700);
   if (!audio.estaFalando()) audio.falar(app.falasSistema[`regiao.${regiao.id}`] || regiao.nome, { guardar: false });
@@ -770,7 +771,7 @@ let somaQuadros = 0, contaQuadros = 0;
 function cuidarDaFluidez(ms) {
   if (ms > 250) return;                       // aba voltou do segundo plano
   somaQuadros += ms; contaQuadros++;
-  if (contaQuadros < 45) return;
+  if (contaQuadros < (somaQuadros > 1400 ? 24 : 45)) return;   // muito lento: decide mais cedo
   const media = somaQuadros / contaQuadros;
   somaQuadros = contaQuadros = 0;
   if (media < 24) return;

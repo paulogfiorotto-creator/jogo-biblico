@@ -5,7 +5,7 @@
 //  3. Física nivelada: perfil antigo recebe a Física no ponto da matéria mais atrasada.
 //  4. Rodízio de histórias: o convite oferece a história menos ouvida da estação.
 // Uso: servidor em ilha-encantada (python3 -m http.server 8123) e
-//      node testes/fisica-e-equilibrio.js [fisica|equilibrio|tudo]
+//      node testes/fisica-e-equilibrio.js [fisica|equilibrio|tudo] [nivel da Física, para dividir]
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -65,7 +65,7 @@ async function resolver(pagina, def) {
 }
 
 async function testarFisica(navegador) {
-  for (const nivel of [1, 2, 3]) {
+  for (const nivel of process.argv[3] ? [Number(process.argv[3])] : [1, 2, 3]) {
     const lista = FISICA.filter(a => a.nivel === nivel);
     const perfil = perfilBase({ ilha: 'descobertas', ilhasVisitadas: ['pomar', 'descobertas'] });
     perfil.ajustes.dificuldade.fisica = nivel;

@@ -28,7 +28,7 @@ export async function montarPalavra(ctx) {
   p.no.append(quadro, linhaEncaixes, linhaPecas);
   const posicionar = () => {
     if (p.retrato) { p.pos(quadro, 300, 190, 300, 300); p.pos(linhaEncaixes, 300, 440, 580, 150); p.pos(linhaPecas, 300, 660, 580, 150); }
-    else { p.pos(quadro, 135, 205, 230, 230); p.pos(linhaEncaixes, 520, 125, 540, 150); p.pos(linhaPecas, 520, 315, 540, 150); }
+    else { p.pos(quadro, 125, 122, 215, 215); p.pos(linhaEncaixes, 520, 122, 540, 150); p.pos(linhaPecas, 400, 330, 780, 150); }
   };
   posicionar();
   ctx.aoRedimensionar(posicionar);

@@ -12,7 +12,8 @@ const ok = (c, m) => { console.log(`${c ? '✔' : '✘'} ${m}`); if (!c) falhas+
 
 (async () => {
   const b = await chromium.launch();
-  for (const [leitura, mat] of COMBOS) {
+  // argumento opcional: número da combinação (0 a 3), para rodar em partes ao mesmo tempo
+  for (const [leitura, mat] of process.argv[2] ? [COMBOS[Number(process.argv[2])]] : COMBOS) {
     const p = await b.newPage({ viewport: { width: 1000, height: 720 } });
     const erros = [];
     p.on('pageerror', e => erros.push(e.message));

@@ -38,7 +38,7 @@
 /* ---------- Carregamento e viagem ---------- */
 .carregando { place-content: center; background: #58bff0; }
 .carregando .barquinho, .cortina-viagem .barquinho { left: calc(50% - clamp(75px, 16vh, 120px)); width: clamp(150px, 32vh, 240px); bottom: 18%; }
-.carregando p, .cortina-viagem p { position: relative; margin: 0 0 26vh; font-size: clamp(1.5rem, 5vh, 2.3rem); font-weight: 600; color: #fff; text-shadow: 0 3px 0 rgba(20, 96, 146, .55); }
+.carregando p, .cortina-viagem p { position: relative; margin: 0 16px 26vh; text-align: center; font-size: clamp(1.5rem, 5vh, 2.3rem); font-weight: 600; color: #fff; text-shadow: 0 3px 0 rgba(20, 96, 146, .55); }
 .barra-carga { position: absolute; left: 50%; bottom: 7%; width: min(340px, 66vw); height: 22px; margin-left: calc(min(340px, 66vw) / -2); border-radius: 20px; background: rgba(255, 255, 255, .45); padding: 4px; }
 .barra-carga i { display: block; height: 100%; border-radius: 16px; background: linear-gradient(#ffe07a, #ffb41f); transform: scaleX(.02); transform-origin: 0 50%; transition: transform .25s ease-out; }
 .cortina-viagem { background: #58bff0; }
@@ -131,9 +131,17 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 .progresso-atividade span.feita { background: var(--folha); }
 .progresso-atividade span.atual { background: var(--sol); box-shadow: 0 0 0 4px rgba(255, 194, 51, .35); }
 .cartao { background: linear-gradient(#fff, #fffaf0); box-shadow: 0 0 0 4px #fff, 0 9px 0 rgba(38, 92, 120, .26), 0 16px 22px rgba(24, 66, 88, .14); }
+.cartao-opcoes { gap: max(14px, calc(var(--u) * 20)); }
 .cartao-alvo { background: #fff; box-shadow: inset 0 0 0 6px #ffd98a, var(--sombra-leve); }
 .opcao { box-shadow: 0 0 0 4px #fff, 0 9px 0 rgba(38, 92, 120, .26), 0 14px 20px rgba(24, 66, 88, .14); }
 .cartao:hover, .opcao:hover { transform: translateY(-3px); }
+.grade-centro { grid-template-rows: minmax(0, 1fr); }
+.grade-tabuleiro { grid-auto-rows: minmax(0, 1fr); }
+.mapa-quadro { background: #bfe3f2; border-radius: 24px; box-shadow: 0 0 0 5px #fff, var(--sombra-leve); overflow: hidden; }
+.mec-mapa { padding: 14px !important; }
+.cartao:has(.arte-rotulada) { height: max(108px, calc(var(--u) * 200)) !important; }
+.arte-rotulada { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.cartao-alvo.tipo-seq { height: auto !important; min-height: max(100px, calc(var(--u) * 200)); }
 .celebracao { background: radial-gradient(circle at 50% 42%, rgba(255, 252, 240, .97) 0 38%, rgba(255, 233, 170, .95) 100%); }
 .celebracao h2 { font-size: 2.4rem; }
 
@@ -174,6 +182,10 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 .cartao-historia small { color: var(--tinta-suave); font-size: .85rem; }
 .figurinha, .galeria figure { border-radius: 22px; box-shadow: inset 0 0 0 4px #ffe3a6, var(--sombra-leve); }
 .figurinha.vazia { background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 4px #f0d8a8; }
+.figurinha.vazia { color: #dcb878; font-size: 2.8rem; font-weight: 600; display: grid; place-items: center; }
+.figurinha.vazia > div { display: none; }
+.mapa-mini { box-shadow: 0 0 0 6px #fff, var(--sombra-leve); }
+.mapa-mini .marco { background: #fff; box-shadow: 0 0 0 3px #ffd98a, var(--sombra-leve); }
 .estacoes-progresso { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); padding: 0 16px; }
 .titulo-secao { padding: 0 18px; }
 
@@ -190,11 +202,27 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
   .balao-rosto { width: 54px; height: 54px; }
   .balao-rosto canvas { width: 54px !important; height: 54px !important; }
   .faixa-regiao { font-size: 1.2rem; padding: 7px 24px; }
-  body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(98px + var(--seg-top)); }
+  body:has(#balao-fala:not([hidden])) .faixa-regiao { display: none; }
+  .mapa-mini .marco { padding: 4px 10px; min-height: 38px; font-size: .82rem; } .mapa-mini .marco svg { display: none; }
   .painel { border-radius: 26px; }
   .painel-topo { padding: 7px 10px 5px; }
   .painel:not(.oficina) .btn-topo { width: 50px; height: 50px; }
   .palco { margin: 0 8px 8px; border-radius: 20px; }
+  /* Atividades: tudo cabe sem cortar na altura do celular deitado */
+  .mec-grade:not(.retrato) { display: grid !important; grid-template: minmax(0, 1fr) auto / minmax(110px, auto) minmax(0, auto); justify-content: center; align-content: stretch; gap: 4px 16px !important; }
+  .mec-grade:not(.retrato) .grade-topo { grid-area: 1 / 1 / 3 / 2; flex-direction: column; flex-wrap: nowrap; align-self: center; }
+  .mec-grade:not(.retrato) .grade-topo:empty { display: none; }
+  .mec-grade:not(.retrato) .grade-centro { grid-area: 1 / 2; min-width: 330px; align-self: stretch; height: 100%; }
+  .mec-grade:not(.retrato) .grade-tabuleiro { width: auto; max-width: 100%; height: min(100%, calc(var(--u) * (var(--tam, 92) + 8) * var(--linhas))); }
+  .mec-grade:not(.retrato) .grade-cel { min-width: 0; min-height: 0; }
+  .mec-grade:not(.retrato) .grade-rodape { grid-area: 2 / 2; width: 100%; }
+  .mec-classificar:not(.retrato) { gap: 10px !important; }
+  .mec-classificar:not(.retrato) .cartao { width: 72px; height: 72px; }
+  .mec-classificar:not(.retrato) .classe-caixa { min-height: 104px; }
+  .mec-classificar:not(.retrato) .classe-conteudo .cartao { width: 46px; height: 46px; }
+  .desenho-ferramentas { max-width: 214px !important; }
+  .rodape-atividade { padding: 2px 12px 8px; }
+  .rodape-atividade .btn-grande { min-height: 48px; }
   .historia-corpo { gap: 12px; padding: 0 12px 4px; }
   .historia-ilustracao { margin: 9px 8px; width: min(56%, calc((100vh - 168px) * 1.6)); }
   .historia-nav { padding: 2px 12px 8px; }
@@ -216,7 +244,11 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
   .zoom { top: calc(94px + var(--seg-top)); }
   .balao-fala { top: calc(96px + var(--seg-top)); left: calc(50% - 32px); max-width: none; width: calc(100vw - 92px); }
   .faixa-regiao { top: calc(100px + var(--seg-top)); font-size: 1.25rem; padding: 9px 24px; }
-  body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(228px + var(--seg-top)); }
+  body:has(#balao-fala:not([hidden])) .faixa-regiao { display: none; }
+  .balao-fala { font-size: 1.05rem; line-height: 1.25; gap: 10px; padding: 9px 14px 9px 10px; }
+  .balao-rosto { width: 54px; height: 54px; }
+  .balao-rosto canvas { width: 54px !important; height: 54px !important; }
+  .mapa-mini .marco { padding: 4px 10px; min-height: 38px; font-size: .82rem; } .mapa-mini .marco svg { display: none; }
   .btn-acao { max-width: 56vw; font-size: 1.15rem; padding-right: 20px; }
   .btn-adulto { bottom: calc(8px + var(--seg-base)); left: auto; right: 8px; transform: none; }
   .btn-acao { bottom: calc(60px + var(--seg-base)); }

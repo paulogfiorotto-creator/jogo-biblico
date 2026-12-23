@@ -86,8 +86,25 @@ export function sprite(tipo, variante = 0) {
   return s;
 }
 
+// Cópia da figura já no tamanho exato da tela: desenhar sem redimensionar é mais leve e mais nítido
+const copias = new Map();
+let escalaDasCopias = 0;
+function noTamanhoDaTela(tipo, variante, escala, tela) {
+  if (escalaDasCopias !== tela) { copias.clear(); escalaDasCopias = tela; }
+  const chave = `${tipo}:${variante}:${escala}`;
+  if (copias.has(chave)) return copias.get(chave);
+  const s = sprite(tipo, variante), k = escala * tela;
+  if (k >= ESCALA) { copias.set(chave, s); return s; }
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(s.l * k); c.height = Math.ceil(s.a * k);
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(s.tela, 0, 0, s.l * k, s.a * k);
+  const nova = { ...s, tela: c, l: c.width / k, a: c.height / k };
+  copias.set(chave, nova);
+  return nova;
+}
+
 export function desenharSprite(ctx, tipo, variante, x, y, opcoes = {}) {
-  const s = sprite(tipo, variante);
+  const s = opcoes.tela ? noTamanhoDaTela(tipo, variante, opcoes.escala || 1, opcoes.tela) : sprite(tipo, variante);
   const { escala = 1, balanco = 0 } = opcoes;
   if (balanco) {
     ctx.save();

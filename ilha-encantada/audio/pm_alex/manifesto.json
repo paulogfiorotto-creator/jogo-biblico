@@ -29575,6 +29575,106 @@
    "fisica",
    11786982,
    8877
+  ],
+  "Duas amoras!": [
+   "historias2",
+   0,
+   7581
+  ],
+  "Fique de olho na boia.": [
+   "historias2",
+   7581,
+   10317
+  ],
+  "O peixe escapou! Ele foi mais rápido.": [
+   "historias2",
+   17898,
+   14637
+  ],
+  "Olha, peixes! Quer pescar?": [
+   "historias2",
+   32535,
+   11613
+  ],
+  "Para a frente e para trás!": [
+   "historias2",
+   44148,
+   10893
+  ],
+  "Primeiro, uma atividade. Depois você brinca mais.": [
+   "historias2",
+   55041,
+   20109
+  ],
+  "Quanta água!": [
+   "historias2",
+   75150,
+   6717
+  ],
+  "Que chute forte!": [
+   "historias2",
+   81867,
+   8589
+  ],
+  "Que divertido! Agora vamos fazer uma atividade.": [
+   "historias2",
+   90456,
+   19821
+  ],
+  "Que pulo alto!": [
+   "historias2",
+   110277,
+   7581
+  ],
+  "Quer balançar?": [
+   "historias2",
+   117858,
+   7869
+  ],
+  "Quer chutar a bola?": [
+   "historias2",
+   125727,
+   9165
+  ],
+  "Quer colher amoras?": [
+   "historias2",
+   134892,
+   9165
+  ],
+  "Quer pular na poça?": [
+   "historias2",
+   144057,
+   9741
+  ],
+  "Quer pular o tronco?": [
+   "historias2",
+   153798,
+   9597
+  ],
+  "Três amoras!": [
+   "historias2",
+   163395,
+   7437
+  ],
+  "Um peixe! Toque para puxar!": [
+   "historias2",
+   170832,
+   12045
+  ],
+  "Uma amora!": [
+   "historias2",
+   182877,
+   6429
+  ],
+  "Você já pode brincar de novo!": [
+   "historias2",
+   189306,
+   14781
+  ],
+  "Você pegou um peixe! Agora ele volta para o mar.": [
+   "historias2",
+   204087,
+   18957
   ]
  },
  "pacotes": {
@@ -29633,7 +29733,11 @@
   "fisica": {
    "arquivo": "fisica-6824b768.mp3",
    "bytes": 11795859
+  },
+  "historias2": {
+   "arquivo": "historias2-7b8d9a71.mp3",
+   "bytes": 223044
   }
  },
- "atualizado": "2026-12-17"
+ "atualizado": "2026-12-23"
 }

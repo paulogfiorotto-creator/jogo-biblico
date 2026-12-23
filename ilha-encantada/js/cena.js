@@ -477,7 +477,7 @@ export class Cena {
 
   atualizarCamera(dt) {
     const c = this.camera, j = this.jogador;
-    c.zoomFator += (c.zoomAlvo - c.zoomFator) * (1 - Math.exp(-dt * 6));
+    c.zoomFator += (c.zoomAlvo - c.zoomFator) * (1 - Math.exp(-dt * 6)); if (Math.abs(c.zoomAlvo - c.zoomFator) < 0.002) c.zoomFator = c.zoomAlvo;
     const alvoX = j.x + j.vx * 0.35, alvoY = j.y - 30 + j.vy * 0.35;
     const k = 1 - Math.exp(-dt * (this.reduzirMovimento ? 3 : 4.5));
     c.x += (alvoX - c.x) * k; c.y += (alvoY - c.y) * k;
@@ -549,6 +549,10 @@ export class Cena {
     const s = z * dpr;
     ctx.setTransform(s, 0, 0, s, (-this.camera.x * z + L / 2) * dpr, (-this.camera.y * z + A / 2) * dpr);
     this.matrizMundo = ctx.getTransform();
+    // Zoom parado há alguns quadros: usa as figuras já prontas no tamanho da tela
+    this.quadrosParados = s === this.escalaAnterior ? (this.quadrosParados || 0) + 1 : 0;
+    this.escalaAnterior = s;
+    this.escalaParada = this.quadrosParados > 12 ? s : 0;
     const vx0 = this.camera.x - L / 2 / z, vy0 = this.camera.y - A / 2 / z, vx1 = vx0 + L / z, vy1 = vy0 + A / z;
     const visivel = (x, y, m = 120) => x > vx0 - m && x < vx1 + m && y > vy0 - m && y < vy1 + m * 2;
 
@@ -638,17 +642,20 @@ export class Cena {
       const n = pts.length;
       for (let w = 0; w < 3; w++) {
         const f = (t * 0.13 + w / 3) % 1, longe = 58 * (1 - f) + 3;
-        ctx.beginPath();
-        let desenhando = false;
+        const fino = new Path2D(), cheio = new Path2D();   // a onda afina nas pontas, em vez de acabar cortada
+        let desenhando = false, grosso = false;
         for (let i = 0; i <= n; i++) {
           const [x, y, nx, ny, semOnda] = pts[i % n];
-          const falha = Math.sin(i * 0.31 + w * 2.1 + Math.floor(t * 0.13 + w / 3) * 1.7) > 0.45;
-          if (falha || semOnda || x < vx0 - m || x > vx1 + m || y < vy0 - m || y > vy1 + m) { desenhando = false; continue; }
+          const forca = Math.sin(i * 0.31 + w * 2.1 + Math.floor(t * 0.13 + w / 3) * 1.7);
+          if (forca > 0.45 || semOnda || x < vx0 - m || x > vx1 + m || y < vy0 - m || y > vy1 + m) { desenhando = grosso = false; continue; }
           const d = longe + Math.sin(i * 0.83 + t * 0.9 + w) * 4.5;
-          if (desenhando) ctx.lineTo(x + nx * d, y + ny * d); else { ctx.moveTo(x + nx * d, y + ny * d); desenhando = true; }
+          const px = x + nx * d, py = y + ny * d;
+          if (desenhando) fino.lineTo(px, py); else { fino.moveTo(px, py); desenhando = true; }
+          if (forca > 0) grosso = false; else if (grosso) cheio.lineTo(px, py); else { cheio.moveTo(px, py); grosso = true; }
         }
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(Math.sin(f * Math.PI) * 0.72).toFixed(3)})`;
-        ctx.lineWidth = 2 + f * 5; ctx.stroke();
+        const alfa = Math.sin(f * Math.PI);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(alfa * 0.4).toFixed(3)})`; ctx.lineWidth = 1.6 + f * 2; ctx.stroke(fino);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(alfa * 0.55).toFixed(3)})`; ctx.lineWidth = 2 + f * 4.4; ctx.stroke(cheio);
       }
     }
     // Correnteza do rio
@@ -680,7 +687,7 @@ export class Cena {
     const encobre = (arvore || o.tipo === 'casa') && j.y < o.y - 4 && j.y > o.y - (o.tipo === 'casa' ? 250 : 235) * e
       && Math.abs(j.x - o.x - (o.tipo === 'casa' ? 18 : 0)) < (o.tipo === 'casa' ? 130 : 96) * e;
     if (encobre) ctx.globalAlpha = 0.45;
-    desenharSprite(ctx, o.tipo, o.variante, o.x, o.y, { balanco, escala: e });
+    desenharSprite(ctx, o.tipo, o.variante, o.x, o.y, { balanco, escala: e, tela: this.escalaParada });
     ctx.globalAlpha = 1;
     if (o.tipo === 'placa' && this.estadoMundo.placasFeitas) escreverPlaca(ctx, o.x, o.y, o.palavra);
     if (o.tipo === 'placa-direcao') escreverPlaca(ctx, o.x, o.y, o.texto, true);
@@ -748,25 +755,36 @@ export class Cena {
     ctx.restore();
   }
 
+  /** Moradores são guardados numa figura e repintados ~20 vezes por segundo (o jogo segue a 60):
+      desenhar cada um do zero, a cada quadro, era o que mais pesava nas ilhas cheias. */
+  pintarMorador(ctx, dono, pose) {
+    const s = this.zoom * (this.dpr || 1), f = dono.figura || (dono.figura = { tela: document.createElement('canvas'), ate: 0, s: 0, vez: 0 });
+    const L = 112, A = 158, BASE = 142, chave = `${pose.vista}${pose.espelhar ? 1 : 0}${pose.acao || ''}${pose.piscar ? 1 : 0}`;
+    const mudouTamanho = Math.abs(f.s - s) > 0.02;
+    if (mudouTamanho) { f.s = s; f.tela.width = Math.ceil(L * s); f.tela.height = Math.ceil(A * s); }
+    if (mudouTamanho || f.chave !== chave || this.t >= f.ate) {
+      f.chave = chave; f.ate = this.t + 0.045;
+      const c = f.tela.getContext('2d');
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, f.tela.width, f.tela.height);
+      c.setTransform(s, 0, 0, s, L / 2 * s, BASE * s);
+      desenharPersonagem(c, dono.ap, pose);
+    }
+    ctx.drawImage(f.tela, dono.x - L / 2, dono.y - BASE, f.tela.width / s, f.tela.height / s);
+  }
+
   desenharNpc(ctx, n) {
     this.sombraPes(ctx, n.x, n.y, 1.1);
-    ctx.save(); ctx.translate(n.x, n.y);
-    desenharPersonagem(ctx, n.ap, { vista: n.vista, espelhar: n.espelhar, t: this.reduzirMovimento ? 0 : n.t, acao: n.acao, progressoAcao: n.acao ? n.tAcao / n.durAcao : 0, piscar: n.piscar });
-    ctx.restore();
+    this.pintarMorador(ctx, n, { vista: n.vista, espelhar: n.espelhar, t: this.reduzirMovimento ? 0 : n.t, acao: n.acao, progressoAcao: n.acao ? n.tAcao / n.durAcao : 0, piscar: n.piscar });
   }
 
   desenharMorador(ctx, m) {
     this.sombraPes(ctx, m.x, m.y, m.ap.proporcao === 'adulto' ? 1.1 : 1);
-    ctx.save(); ctx.translate(m.x, m.y);
-    desenharPersonagem(ctx, m.ap, { vista: m.vista, espelhar: m.espelhar, fase: m.fase, andando: m.andando, t: this.reduzirMovimento ? 0 : m.t, piscar: m.piscar });
-    ctx.restore();
+    this.pintarMorador(ctx, m, { vista: m.vista, espelhar: m.espelhar, fase: m.fase, andando: m.andando, t: this.reduzirMovimento ? 0 : m.t, piscar: m.piscar });
   }
 
   desenharVizinho(ctx, v) {
     this.sombraPes(ctx, v.x, v.y, v.ap.proporcao === 'adulto' ? 1.1 : 1);
-    ctx.save(); ctx.translate(v.x, v.y);
-    desenharPersonagem(ctx, v.ap, { vista: v.vista || 'frente', espelhar: v.espelhar, t: this.reduzirMovimento ? 0 : v.t, piscar: v.piscar });
-    ctx.restore();
+    this.pintarMorador(ctx, v, { vista: v.vista || 'frente', espelhar: v.espelhar, t: this.reduzirMovimento ? 0 : v.t, piscar: v.piscar });
   }
 
   // Balão sobre quem tem algo a mostrar: "!" (há uma atividade) ou coração (já feito)

@@ -530,6 +530,8 @@ export function pintarMiniMapa(ctx, terreno, escala) {
   const { mapa, formas } = terreno;
   ctx.save(); ctx.scale(escala, escala);
   ctx.fillStyle = P.marMedio; ctx.fillRect(0, 0, mapa.largura, mapa.altura);
+  ctx.lineJoin = 'round';
+  for (const [l, cor] of [[230, 'rgba(150, 235, 240, .22)'], [140, 'rgba(170, 242, 240, .32)'], [52, 'rgba(255, 255, 255, .6)']]) { ctx.lineWidth = l; ctx.strokeStyle = cor; ctx.stroke(formas.costa); }
   ctx.fillStyle = P.areia; ctx.fill(formas.costa);
   ctx.fillStyle = P.grama; ctx.fill(formas.grama);
   if (formas.mata) { ctx.fillStyle = P.mata; ctx.fill(formas.mata); }

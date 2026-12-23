@@ -7,6 +7,7 @@ import { painel } from './atividades/motor.js';
 import { figurinhaSVG, FIGURINHAS } from './arte/ilustracoes.js';
 import { pintarMiniMapa } from './arte/pintura.js';
 import { cenaSVG } from './arte/cenas-biblicas.js';
+import { desenharSprite } from './arte/objetos.js';
 
 const $ = id => document.getElementById(id);
 
@@ -92,6 +93,8 @@ export function abrirMochila(app) {
       const c = tela.getContext('2d');
       c.scale(dpr, dpr);
       pintarMiniMapa(c, app.cena.terreno, escala);
+      // Árvores, casas e barracas em miniatura, para a criança reconhecer os lugares
+      for (const o of [...app.cena.objetos, ...app.cena.arvoresAssadas].sort((a, b) => a.y - b.y)) desenharSprite(c, o.tipo, o.variante, o.x * escala, o.y * escala, { escala: escala * (o.escala || 1) });
       const j = app.cena.jogador;
       c.fillStyle = '#ef8a6f'; c.strokeStyle = '#fff'; c.lineWidth = 3;
       c.beginPath(); c.arc(j.x * escala, j.y * escala, 9, 0, Math.PI * 2); c.fill(); c.stroke();

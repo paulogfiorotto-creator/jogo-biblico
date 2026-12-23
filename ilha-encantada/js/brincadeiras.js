@@ -267,8 +267,11 @@ export class Brincadeiras {
     p.peixes.forEach((x, i) => {
       if (sumidos && i === 0) return;
       const an = x.a + t * x.v, px = p.x + Math.cos(an) * x.r * 1.3, py = p.y + Math.sin(an) * x.r * 0.55, dir = -Math.sin(an) >= 0 ? 1 : -1;
-      ctx.globalAlpha = 0.55; ctx.fillStyle = 'rgba(12,70,110,.5)'; ctx.beginPath(); ctx.ellipse(px + 3, py + 7, 13, 4, 0, 0, 7); ctx.fill();
-      ctx.globalAlpha = 0.86; ctx.save(); ctx.translate(px, py); ctx.scale(dir, 1); desenharPeixe(ctx, x.tipo, 0.72, Math.sin(t * 7 + i)); ctx.restore();
+      const b = this.cena.jogador, perto = Math.abs(px - b.x) < 100 && py > b.y - 62 && py < b.y + 22;
+      x.some = Math.max(0, Math.min(1, (x.some ?? 1) + (perto ? -0.08 : 0.05)));   // mergulha ao passar pelo barco
+      if (!x.some) return;
+      ctx.globalAlpha = 0.55 * x.some; ctx.fillStyle = 'rgba(12,70,110,.5)'; ctx.beginPath(); ctx.ellipse(px + 3, py + 7, 13, 4, 0, 0, 7); ctx.fill();
+      ctx.globalAlpha = 0.86 * x.some; ctx.save(); ctx.translate(px, py); ctx.scale(dir, 1); desenharPeixe(ctx, x.tipo, 0.72, Math.sin(t * 7 + i)); ctx.restore();
     });
     ctx.globalAlpha = 1;
     // de vez em quando um peixinho pula
