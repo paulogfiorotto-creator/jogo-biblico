@@ -308,7 +308,8 @@ export class Cena {
     const j = this.jogador;
     const v = entrada.vetor();
     let alvoVx = 0, alvoVy = 0;
-    if (v.origem) {
+    if (v.origem && (v.x || v.y)) {   // dedo parado no meio do direcional não cancela o caminho escolhido
+      if (j.rota) this.emitir('rotaCancelada');
       j.rota = null; j.aoChegar = null; this.marcadorDestino = null;
       const vmax = this.modoMar ? VEL_MAX * 1.6 : VEL_MAX;
       alvoVx = v.x * vmax; alvoVy = v.y * vmax;

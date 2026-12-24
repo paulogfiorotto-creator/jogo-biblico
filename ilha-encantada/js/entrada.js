@@ -4,6 +4,42 @@
 
 const ZONA_MORTA = 0.2;
 
+/**
+ * Botão do mundo que responde assim que o dedo encosta.
+ * O navegador do celular não gera "click" para o segundo dedo (quando o primeiro está no direcional),
+ * nem para um aperto demorado ou tremido; por isso o jogo escuta o toque, e o "click" fica para
+ * teclado, leitor de tela e testes.
+ */
+export function aoApertar(botao, fn) {
+  let jaAgiu = false, espera = null;
+  botao.addEventListener('pointerdown', ev => {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    clearTimeout(espera); jaAgiu = true;
+    fn();
+  });
+  const soltou = () => { clearTimeout(espera); espera = setTimeout(() => { jaAgiu = false; }, 450); };
+  botao.addEventListener('pointerup', soltou);
+  botao.addEventListener('pointercancel', soltou);
+  // Sem isto, o "click" atrasado do toque cairia na tela que acabou de abrir embaixo do dedo
+  botao.addEventListener('touchstart', ev => ev.preventDefault(), { passive: false });
+  botao.addEventListener('click', () => { if (jaAgiu) { jaAgiu = false; return; } fn(); });
+}
+
+/**
+ * Mão apoiada na tela: o navegador só gera "click" para o primeiro dedo. Aqui, um toque curto
+ * de qualquer outro dedo também vale, em todas as telas (atividades, histórias, mochila).
+ */
+export function valerQualquerDedo() {
+  const inicio = new Map();
+  document.addEventListener('pointerdown', ev => { if (ev.pointerType === 'touch' && !ev.isPrimary) inicio.set(ev.pointerId, { alvo: ev.target, x: ev.clientX, y: ev.clientY }); }, true);
+  document.addEventListener('pointercancel', ev => inicio.delete(ev.pointerId), true);
+  document.addEventListener('pointerup', ev => {
+    const i = inicio.get(ev.pointerId); inicio.delete(ev.pointerId);
+    if (!i || !i.alvo.isConnected || i.alvo.closest(':disabled') || Math.hypot(ev.clientX - i.x, ev.clientY - i.y) > 24) return;
+    i.alvo.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: ev.clientX, clientY: ev.clientY }));
+  });
+}
+
 export function criarEntrada({ canvas, joystickEl, aoTocar, aoPinca }) {
   const estado = {
     modo: 'joystick', lado: 'esquerda',
@@ -12,7 +48,7 @@ export function criarEntrada({ canvas, joystickEl, aoTocar, aoPinca }) {
     joyPonteiro: null, joyCentro: null, joyRaio: 70,
     toques: new Map(),
     pinca: null,
-    ativo: true,
+    ativo: true, soToques: false,   // soToques: o boneco não anda, mas tocar na tela vale (pescaria)
   };
   const pino = joystickEl.querySelector('.joystick-pino');
 
@@ -34,7 +70,9 @@ export function criarEntrada({ canvas, joystickEl, aoTocar, aoPinca }) {
     estado.vetor.y = (dy / (d || 1)) * forca;
   }
   joystickEl.addEventListener('pointerdown', ev => {
-    if (estado.modo !== 'joystick' || estado.joyPonteiro !== null) return;
+    if (estado.modo !== 'joystick') return;
+    // Outro dedo já está no direcional; se o aparelho perdeu aquele dedo, o novo assume
+    if (estado.joyPonteiro !== null && joystickEl.hasPointerCapture(estado.joyPonteiro)) return;
     ev.preventDefault();
     estado.joyPonteiro = ev.pointerId;
     joystickEl.setPointerCapture(ev.pointerId);
@@ -71,7 +109,7 @@ export function criarEntrada({ canvas, joystickEl, aoTocar, aoPinca }) {
 
   // ----- Toques no mundo: tocar para andar, tocar em personagens, pinça -----
   canvas.addEventListener('pointerdown', ev => {
-    if (!estado.ativo) return;
+    if (!estado.ativo && !estado.soToques) return;
     canvas.setPointerCapture(ev.pointerId);
     estado.toques.set(ev.pointerId, { x0: ev.clientX, y0: ev.clientY, x: ev.clientX, y: ev.clientY, t0: performance.now() });
     if (estado.toques.size === 2) {
@@ -98,13 +136,14 @@ export function criarEntrada({ canvas, joystickEl, aoTocar, aoPinca }) {
     if (estado.toques.size < 2) estado.pinca = null;
     if (eraPinca || ev.type === 'pointercancel') return;
     const moveu = Math.hypot(t.x - t.x0, t.y - t.y0);
-    if (moveu < 18 && performance.now() - t.t0 < 600) aoTocar(t.x, t.y);
+    if (moveu < 26 && performance.now() - t.t0 < 1000) aoTocar(t.x, t.y);   // dedo de criança demora e treme
   };
   canvas.addEventListener('pointerup', fimToque);
   canvas.addEventListener('pointercancel', fimToque);
 
   return {
     configurar({ modo, lado }) {
+      if (modo !== 'joystick' && estado.joyPonteiro !== null) soltarJoy({ pointerId: estado.joyPonteiro });
       estado.modo = modo; estado.lado = lado;
       joystickEl.hidden = modo !== 'joystick';
       joystickEl.classList.toggle('esquerda', lado === 'esquerda');
@@ -122,9 +161,14 @@ export function criarEntrada({ canvas, joystickEl, aoTocar, aoPinca }) {
       }
       return { x: estado.vetor.x, y: estado.vetor.y, origem: estado.joyPonteiro !== null ? 'joystick' : null };
     },
-    ativar(sim) {
-      estado.ativo = sim;
-      if (!sim) { estado.vetor.x = estado.vetor.y = 0; estado.teclas.clear(); posicionarPino(0, 0); estado.joyPonteiro = null; estado.toques.clear(); estado.pinca = null; }
+    // Desligado, o boneco não anda. O dedo que já está no direcional continua valendo:
+    // quando o controle volta, a criança não precisa soltar e apertar de novo.
+    ativar(sim, { toques = false } = {}) {
+      estado.ativo = sim; estado.soToques = !sim && toques;
+      if (!sim) {
+        estado.teclas.clear(); estado.toques.clear(); estado.pinca = null;
+        if (estado.joyPonteiro !== null && !joystickEl.hasPointerCapture(estado.joyPonteiro)) soltarJoy({ pointerId: estado.joyPonteiro });
+      }
     },
     get modo() { return estado.modo; },
     get lado() { return estado.lado; },

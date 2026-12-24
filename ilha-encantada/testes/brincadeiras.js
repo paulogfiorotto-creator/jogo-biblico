@@ -52,9 +52,9 @@ async function jogar(navegador, ilha) {
   await p.waitForFunction(() => !document.getElementById('camada-sobreposta').hidden, null, { timeout: 60000 });
   confere(true, `${ilha}: depois de 3, abriu a atividade em ${await p.evaluate(() => window.__app.ilhaAtual)}`);
   if (pasta) await p.screenshot({ path: `${pasta}/${ilha}-3-atividade.png` });
-  // Saindo sem fazer, continua bloqueado; ao fazer uma atividade, as 3 voltam
-  const r = await p.evaluate(() => { const a = window.__app, pf = a.estado.obter().perfis[0]; const antes = a.estado.brincadeirasRestantes(pf); a.estado.registrarPratica(pf, { materia: 'matematica', certa: true }); return [antes, a.estado.brincadeirasRestantes(pf)]; });
-  confere(r[0] === 0 && r[1] === 3, `${ilha}: bloqueado (${r[0]}) até fazer atividade, depois volta a ${r[1]}`);
+  // Saindo sem fazer, continua bloqueado; só o grupo completo devolve as 3
+  const r = await p.evaluate(() => { const a = window.__app, pf = a.estado.obter().perfis[0]; const antes = a.estado.brincadeirasRestantes(pf); a.estado.registrarPratica(pf, { atividadeId: 'x', area: 'matematica', concluida: true }); const meio = a.estado.brincadeirasRestantes(pf); a.estado.progressoEstacao(pf, 'matematica', 1); a.estado.concluirGrupo(pf, 'matematica', 1); return [antes, meio, a.estado.brincadeirasRestantes(pf)]; });
+  confere(r.join() === '0,0,3', `${ilha}: bloqueado (${r[0]}), 1 atividade não libera (${r[1]}), grupo completo libera (${r[2]})`);
   await p.close();
 }
 

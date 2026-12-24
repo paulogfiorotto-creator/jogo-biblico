@@ -260,7 +260,7 @@ function abrirOficina(app, camada) {
 
     function sobre() {
       conteudo.append(el('h3', { texto: 'O que é este jogo' }));
-      conteudo.append(el('p', { texto: 'Cinco ilhas para explorar, 12 matérias em 3 níveis de dificuldade, 14 histórias da Bíblia e narração gravada em duas vozes. Entre uma atividade e outra, a criança pode brincar com o boneco até 3 vezes (pular galho, colher amoras, pescar e outras); depois, o jogo a leva para uma atividade.' }));
+      conteudo.append(el('p', { texto: 'Cinco ilhas para explorar, 12 matérias em 3 níveis de dificuldade, 14 histórias da Bíblia e narração gravada em duas vozes. Entre uma atividade e outra, a criança pode brincar com o boneco até 3 vezes (pular galho, colher amoras, pescar e outras); depois, o jogo a leva para uma atividade. As 3 brincadeiras voltam quando ela completa um grupo de 10 atividades.' }));
       conteudo.append(el('h3', { texto: 'Privacidade' }));
       conteudo.append(el('p', { texto: 'Sem anúncios, compras, contas ou envio de dados. Não há inteligência artificial conversando com a criança. O progresso fica neste aparelho. A hospedagem do site pode registrar acessos técnicos (como qualquer site).' }));
       conteudo.append(el('h3', { texto: 'Limitações conhecidas' }));

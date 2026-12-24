@@ -10,7 +10,7 @@ Dependências: pip install kokoro-onnx soundfile; ffmpeg no sistema.
 
 - Os pacotes já publicados NÃO são alterados (quem já baixou não baixa de novo).
 - Falas novas da área geral (histórias, frases do sistema) vão para o pacote "historias";
-  as de uma matéria vão para o pacote da matéria (ou "<matéria>2" se o pacote já existir).
+  as de uma matéria vão para o pacote da matéria (ou "<matéria>2", "3"… se já existir).
 - Cada fala é um MP3 próprio (24 kHz, mono, 48 kb/s); o pacote é a sequência deles e o
   manifesto guarda [pacote, início, tamanho]. O nome do pacote leva um hash do conteúdo.
 - Há um cache em <pasta-do-modelo>/cache-<voz>/ para retomar se for interrompido.
@@ -68,12 +68,15 @@ def main():
                 if n % 50 == 0:
                     print(f'  {n}/{len(tarefas)}', flush=True)
         # agrupa por pacote
-        destinos = {}
+        destinos, existentes = {}, set(man['pacotes'])
         for (t, _, arq) in tarefas:
             p = faltam[t]
             nome = 'historias' if p == 'pomar' else p
-            if nome in man['pacotes'] and nome not in destinos:
-                nome = nome + '2'
+            if nome in existentes:           # pacote publicado não muda: usa o próximo número livre
+                n = 2
+                while f'{nome}{n}' in existentes:
+                    n += 1
+                nome = f'{nome}{n}'
             destinos.setdefault(nome, []).append((t, arq))
         for nome, itens in destinos.items():
             dados, refs = bytearray(), {}

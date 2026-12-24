@@ -29675,6 +29675,21 @@
    "historias2",
    198183,
    17805
+  ],
+  "Complete um grupo de atividades. Depois você brinca mais!": [
+   "historias3",
+   0,
+   23421
+  ],
+  "Que divertido! Agora vamos fazer as atividades.": [
+   "historias3",
+   23421,
+   19965
+  ],
+  "Você completou o grupo! Já pode brincar de novo!": [
+   "historias3",
+   43386,
+   20109
   ]
  },
  "pacotes": {
@@ -29737,7 +29752,11 @@
   "historias2": {
    "arquivo": "historias2-34cd0e60.mp3",
    "bytes": 215988
+  },
+  "historias3": {
+   "arquivo": "historias3-c7417409.mp3",
+   "bytes": 63495
   }
  },
- "atualizado": "2026-12-23"
+ "atualizado": "2026-12-24"
 }

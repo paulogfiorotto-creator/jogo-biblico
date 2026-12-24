@@ -4,7 +4,7 @@ import * as estado from './estado.js';
 import * as audio from './audio.js';
 import { Cena, qualidade } from './cena.js';
 import { BRINCADEIRAS } from './brincadeiras.js';
-import { criarEntrada } from './entrada.js';
+import { criarEntrada, aoApertar, valerQualquerDedo } from './entrada.js';
 import { ExecutorMissao } from './atividades/motor.js';
 import { LeitorHistoria } from './historia.js';
 import { instalarSimbolos, retratoAmigo } from './arte/ilustracoes.js';
@@ -16,7 +16,7 @@ import { abrirMochila } from './mochila.js';
 import { abrirPortaoAdulto } from './oficina.js';
 import { Minimapa } from './minimapa.js';
 
-const VERSAO_APP = '0.5.0';
+const VERSAO_APP = '0.5.1';
 const $ = id => document.getElementById(id);
 
 const app = {
@@ -88,6 +88,10 @@ async function iniciar() {
 
 function irParaInicio() {
   pararLaco();
+  // Nada do jogador anterior continua: viagem, brincadeira pela metade ou destino escolhido
+  app.viagemPara = null; app.interagirAoChegar = null;
+  if (app.cena) app.cena.brincadeiras.encerrar();
+  $('rotulos-mundo').classList.remove('escondido');
   $('tela-mundo').hidden = true;
   const est = estado.obter();
   if (!est.perfis.length) {
@@ -101,24 +105,25 @@ function irParaInicio() {
 // Mundo
 
 function ligarMundo() {
+  valerQualquerDedo();
   app.entrada = criarEntrada({
     canvas: $('canvas-mundo'),
     joystickEl: $('joystick'),
     aoTocar: (x, y) => tocarNoMundo(x, y),
     aoPinca: fator => app.cena.ajustarZoom(fator),
   });
-  $('btn-zoom-mais').addEventListener('click', () => app.cena.ajustarZoom(1.18));
-  $('btn-zoom-menos').addEventListener('click', () => app.cena.ajustarZoom(1 / 1.18));
-  $('btn-ouvir').addEventListener('click', () => { if (audio.estaFalando()) audio.parar(); else audio.repetirUltima(); });
+  aoApertar($('btn-zoom-mais'), () => app.cena.ajustarZoom(1.18));
+  aoApertar($('btn-zoom-menos'), () => app.cena.ajustarZoom(1 / 1.18));
+  aoApertar($('btn-ouvir'), () => { if (audio.estaFalando()) audio.parar(); else audio.repetirUltima(); });
   audio.aoMudarFala(f => {
     $('btn-ouvir').querySelector('use').setAttribute('href', f ? '#i-parar' : '#i-ouvir');
     if (!f) setTimeout(() => { if (!audio.estaFalando()) $('balao-fala').hidden = true; }, 1600);
   });
-  $('btn-mochila').addEventListener('click', () => {
+  aoApertar($('btn-mochila'), () => {
     audio.efeito('toque');
     abrirSobreposicao(() => abrirMochila(app));
   });
-  $('btn-acao').addEventListener('click', () => {
+  aoApertar($('btn-acao'), () => {
     if (app.cena.brincadeiras.ocupado()) { app.cena.brincadeiras.puxar(); return; }
     if (app.cena.poiProximo) interagir(app.cena.poiProximo);
   });
@@ -134,6 +139,7 @@ function ligarCena(cena) {
   cena.on('proximidade', poi => aoAproximar(poi));
   cena.on('regiao', regiao => aoEntrarRegiao(regiao));
   cena.on('chegadaConcluida', () => aoTerminarChegada());
+  cena.on('rotaCancelada', () => { if (app.cena === cena) app.interagirAoChegar = null; });
   cena.on('somBarco', () => audio.efeito('barco'));
   cena.on('brincadeira', (tipo, valor, atual) => { if (app.cena === cena) aoBrincar(tipo, valor, atual); });
   cena.on('morador', m => {
@@ -153,7 +159,26 @@ async function atividadesDaIlha(id) {
 }
 
 /** Troca a cena: de uma ilha para o mar (de barco) ou do mar para uma ilha. */
-async function trocarIlha(destino, { chegarDe = null, retomar = false, semSalvar = false } = {}) {
+async function trocarIlha(destino, opcoes = {}) {
+  if (app.trocando) return false;
+  if (!opcoes.emViagem) app.viagemPara = null;   // a criança escolheu outro destino: a viagem automática acaba
+  const minha = app.trocando = Symbol(destino);   // fazerTroca limpa quando a ilha nova já está pronta
+  const cenaAntes = app.cena, ilhaAntes = app.ilhaAtual;
+  try { await fazerTroca(destino, opcoes); return true; } catch (erro) {
+    console.error(erro);
+    if (app.trocando !== minha) return true;
+    // Sem internet, por exemplo: volta para onde estava, em vez de ficar parado na cortina
+    app.trocando = null;
+    document.querySelectorAll('.cortina-viagem').forEach(c => c.remove());
+    app.cena = cenaAntes; app.ilhaAtual = ilhaAntes; app.viagemPara = null;
+    if (app.perfil) app.perfil.progresso.ilha = ilhaAntes;
+    app.cena.poiProximo = null;
+    iniciarLaco(); ajustarEntrada();
+    return false;
+  }
+}
+
+async function fazerTroca(destino, { chegarDe = null, retomar = false, semSalvar = false } = {}) {
   const de = app.ilhaAtual;
   if (!semSalvar) salvarPosicao(true);
   pararLaco();
@@ -198,7 +223,8 @@ async function trocarIlha(destino, { chegarDe = null, retomar = false, semSalvar
   iniciarLaco();
   cortina.classList.remove('visivel');
   setTimeout(() => cortina.remove(), 420);
-  app.entrada.ativar(true);
+  app.trocando = null;
+  ajustarEntrada();
   if (destino === 'mar') {
     await esperar(300);
     falarSistema(pr.marVisto ? 'marDeNovo' : 'marPrimeiraVez');
@@ -233,7 +259,7 @@ async function entrarNoMundo(perfil) {
   const mostrarAviso = setTimeout(() => $('tela-inicio').append(aviso), 300);
   await audio.aguardarPacotes();
   clearTimeout(mostrarAviso); aviso.remove();
-  audio.prepararPacote('historias'); audio.prepararPacote('historias2');   // histórias novas e frases gerais (Entrega 4), em segundo plano
+  for (const nome of Object.keys(audio.infoNarrador().pacotes || {})) if (nome.startsWith('historias')) audio.prepararPacote(nome);   // histórias novas e frases gerais, em segundo plano
   $('tela-inicio').hidden = true;
   $('tela-mundo').hidden = false;
   if (app.minimapa) app.minimapa.definirVisitadas(app.perfil.progresso.ilhasVisitadas);
@@ -398,23 +424,14 @@ function tituloDoPonto(poi) {
 function aoAproximar(poi) {
   const rotulos = $('rotulos-mundo');
   rotulos.querySelectorAll('.rotulo-lugar').forEach(r => r.remove());
-  const botao = $('btn-acao');
-  if (!poi) { botao.hidden = true; app.rotuloAtual = null; return; }
+  atualizarBotaoAcao();
+  if (!poi) { app.rotuloAtual = null; return; }
   const brinca = poi.tipo === 'brincar';
   const icn = poi.selo === 'biblia' ? 'i-livro' : brinca ? 'i-brincar' : 'i-ilha';
   const rotulo = el('div', { class: `rotulo-lugar ${poi.selo}` }, [icone(icn), tituloDoPonto(poi)]);
   rotulos.append(rotulo);
   app.rotuloAtual = { no: rotulo, poi };
-  let textoBotao = 'Olhar';
-  if (brinca) textoBotao = BRINCADEIRAS[poi.brincadeira].botao;
-  else if (poi.missao) textoBotao = app.conteudo.pacote.missoes.find(m => m.id === poi.missao).botao;
-  else if (poi.estacao) textoBotao = 'Brincar';
-  else if (poi.tipo === 'barco') textoBotao = 'Navegar';
-  else if (poi.tipo === 'porto') textoBotao = 'Desembarcar';
-  else if (poi.tipo === 'historia') textoBotao = 'Ouvir a história';
-  else if (poi.tipo === 'animal') textoBotao = 'Olhar o pato';
-  definirBotaoAcao(textoBotao, brinca ? 'i-brincar' : poi.selo === 'biblia' ? 'i-livro' : poi.tipo === 'npc' ? 'i-estrela' : ['barco', 'porto'].includes(poi.tipo) ? 'i-barco' : 'i-ilha', brinca ? 'brincar' : poi.selo === 'biblia' ? 'biblia' : '');
-  botao.hidden = false;
+  if (app.viagemPara) return;   // na viagem automática ninguém interrompe com convites
   // Saudação curta do morador (não repete se voltou há pouco)
   const agora = Date.now();
   if (poi.tipo === 'npc' && (!app.ultimaSaudacao[poi.id] || agora - app.ultimaSaudacao[poi.id] > 25000)) {
@@ -429,12 +446,40 @@ function aoAproximar(poi) {
     }
   }
   // Convite para brincar (uma vez por tipo em cada visita)
-  if (brinca && !audio.estaFalando() && !app.viagemPara && estado.brincadeirasRestantes(app.perfil) && !app.convitesBrincar.has(poi.brincadeira)) {
+  if (brinca && !audio.estaFalando() && estado.brincadeirasRestantes(app.perfil) && !app.convitesBrincar.has(poi.brincadeira)) {
     app.convitesBrincar.add(poi.brincadeira); falarSistema(`brincar.${poi.brincadeira}`);
   }
   if (poi.tipo === 'porto' && !audio.estaFalando()) audio.falar(app.falasSistema[`porto.${poi.ilha}`] || '', { guardar: false });
   // Tocar para andar: ao chegar ao destino escolhido, abre direto a atividade
   if (app.interagirAoChegar === poi.id) { app.interagirAoChegar = null; interagir(poi); }
+}
+
+/** O botão grande acompanha o lugar mais próximo. Só aparece quando apertar funciona. */
+function atualizarBotaoAcao() {
+  const botao = $('btn-acao'), cena = app.cena, poi = cena.poiProximo;
+  if (cena.brincadeiras.ocupado()) return;            // na pescaria, a própria brincadeira usa o botão
+  if (!poi || app.viagemPara || cena.roteiro) { botao.hidden = true; return; }
+  if (poi.tipo === 'brincar') {
+    if (estado.brincadeirasRestantes(app.perfil)) definirBotaoAcao(BRINCADEIRAS[poi.brincadeira].botao, 'i-brincar', 'brincar');
+    else definirBotaoAcao('Ir para a atividade', 'i-estrela');
+    botao.hidden = false;
+    return;
+  }
+  let texto = 'Olhar';
+  if (poi.missao) texto = app.conteudo.pacote.missoes.find(m => m.id === poi.missao).botao;
+  else if (poi.estacao) texto = 'Brincar';
+  else if (poi.tipo === 'barco') texto = 'Navegar';
+  else if (poi.tipo === 'porto') texto = 'Desembarcar';
+  else if (poi.tipo === 'historia') texto = 'Ouvir a história';
+  else if (poi.tipo === 'animal') texto = 'Olhar o pato';
+  definirBotaoAcao(texto, poi.selo === 'biblia' ? 'i-livro' : poi.tipo === 'npc' ? 'i-estrela' : ['barco', 'porto'].includes(poi.tipo) ? 'i-barco' : 'i-ilha', poi.selo === 'biblia' ? 'biblia' : '');
+  botao.hidden = false;
+}
+
+/** Quem manda no boneco agora: a criança, a brincadeira (só toques na tela) ou a viagem automática (ninguém). */
+function ajustarEntrada() {
+  const brincando = app.cena.brincadeiras.ocupado();
+  app.entrada.ativar(!app.emSobreposicao && !app.trocando && !app.viagemPara && !brincando && !app.cena.roteiro, { toques: brincando && !app.emSobreposicao });
 }
 
 // Botão grande do mundo: texto, desenho e cor. Nas brincadeiras mostra quantas ainda restam.
@@ -451,19 +496,19 @@ function definirBotaoAcao(texto, simbolo, tipo = '') {
 }
 
 // ---------- Brincadeiras do boneco ----------
-// Até 3, somando todas; depois disso o jogo leva a criança a uma atividade. Fazer uma atividade renova.
+// Até 3, somando todas; depois disso o jogo leva a criança a uma atividade. Completar um grupo inteiro renova.
 app.convitesBrincar = new Set();
 
-async function brincar(poi) {
-  if (app.cena.brincadeiras.ocupado() || app.viagemPara) return;
-  if (!estado.brincadeirasRestantes(app.perfil)) { app.entrada.ativar(false); await falarSistema('brincar.bloqueado'); irParaAtividade(); return; }
+function brincar(poi) {
+  if (app.cena.brincadeiras.ocupado() || app.viagemPara || app.emSobreposicao || app.trocando) return;
+  if (!estado.brincadeirasRestantes(app.perfil)) { falarNoBalao(app.falasSistema['brincar.bloqueado'], null); irParaAtividade(); return; }
   audio.parar();
   app.convitesBrincar.add(poi.brincadeira);
-  app.entrada.ativar(false);
   $('btn-acao').hidden = true;
   $('rotulos-mundo').classList.add('escondido');
   if (app.cena.brincadeiras.colhidas >= 3) app.cena.brincadeiras.renovar();
   app.cena.brincadeiras.comecar(poi, poi.brincadeira === 'pescar' ? { pega: estado.proximaPesca(app.perfil) } : {});
+  ajustarEntrada();
 }
 
 function aoBrincar(tipo, valor, atual) {
@@ -475,28 +520,28 @@ function aoBrincar(tipo, valor, atual) {
   if (tipo === 'pegou' || tipo === 'escapou') {
     $('btn-acao').hidden = true; audio.parar();
     if (tipo === 'pegou') setTimeout(() => audio.efeito('acerto'), 650);
-    return setTimeout(() => falarSistema(`brincar.pescar.${tipo}`), 700);
+    const cena = app.cena;
+    return setTimeout(() => { if (app.cena === cena && cena.brincadeiras.ocupado()) falarSistema(`brincar.pescar.${tipo}`); }, 700);
   }
   if (tipo === 'fim') return terminarBrincadeira();
 }
 
 async function terminarBrincadeira() {
-  const restam = estado.registrarBrincadeira(app.perfil), cena = app.cena;
+  const restam = estado.registrarBrincadeira(app.perfil);
   $('rotulos-mundo').classList.remove('escondido');
-  cena.poiProximo = null;                      // reavalia a proximidade e mostra o botão de novo
-  if (restam) { app.entrada.ativar(true); return; }
-  // Acabaram as 3: fala e vai para a atividade (o controle volta quando ela abre)
-  $('btn-acao').hidden = true;
-  app.viagemPara = 'fim-da-brincadeira';
-  await audio.esperarSilencio();
-  await falarSistema('brincar.fim');
-  if (app.cena !== cena || app.viagemPara !== 'fim-da-brincadeira') return;
-  app.viagemPara = null;
-  irParaAtividade();
+  if (restam) { ajustarEntrada(); atualizarBotaoAcao(); return; }
+  // Acabaram as 3: fala e vai para a atividade
+  const vale = comecarViagem('atividade');
+  await audio.esperarSilencio(4000);
+  if (!vale()) return;
+  await falarNoBalao(app.falasSistema['brincar.fim'], null);
+  if (vale()) irParaAtividade();
 }
 
-/** Leva até a próxima atividade: a missão pendente do Pomar ou a matéria mais atrasada. */
+/** Leva até a próxima atividade: o grupo que ela já começou, a missão pendente do Pomar ou a matéria mais atrasada. */
 function irParaAtividade() {
+  const comecado = estado.grupoComecado(app.perfil, ilhaDaMateria, app.ilhaAtual);
+  if (comecado) { levarAteMateria(comecado); return; }
   if (app.ilhaAtual === 'pomar') {
     const pend = app.cena.estadoMundo.pendencias;
     const poi = app.cena.mapa.pontos.find(p => p.missao && pend[p.id] === 'pendente');
@@ -506,7 +551,7 @@ function irParaAtividade() {
 }
 
 function tocarNoMundo(x, y) {
-  if (app.emSobreposicao) return;
+  if (app.emSobreposicao || app.viagemPara || app.trocando) return;
   const cena = app.cena;
   // Durante a pescaria, tocar em qualquer lugar também puxa a vara
   if (cena.brincadeiras.ocupado()) { cena.brincadeiras.puxar(); return; }
@@ -516,7 +561,8 @@ function tocarNoMundo(x, y) {
     if (alvo.poi.tipo === 'brincar') {
       const p = alvo.poi, lado = cena.jogador.x < p.x ? -1 : 1, longe = p.brincadeira === 'pescar' ? 96 : p.brincadeira === 'balanco' ? 0 : 54;
       app.interagirAoChegar = p.id;
-      cena.andarAte(p.x + lado * longe, p.y + (p.brincadeira === 'balanco' ? 30 : 4), () => { if (app.interagirAoChegar === p.id && cena.poiProximo === p) { app.interagirAoChegar = null; interagir(p); } });
+      const foi = cena.andarAte(p.x + lado * longe, p.y + (p.brincadeira === 'balanco' ? 30 : 4), () => { if (app.interagirAoChegar === p.id && app.cena === cena) { app.interagirAoChegar = null; interagir(p); } });
+      if (!foi) { app.interagirAoChegar = null; if (Math.hypot(cena.jogador.x - p.x, cena.jogador.y - p.y) < 260) interagir(p); }
       audio.efeito('toque');
       return;
     }
@@ -537,7 +583,7 @@ function tocarNoMundo(x, y) {
 
 async function interagir(poi) {
   const cena = app.cena;
-  if (cena.brincadeiras.ocupado()) return;
+  if (cena.brincadeiras.ocupado() || app.viagemPara || app.emSobreposicao || app.trocando) return;
   if (poi.tipo === 'brincar') { app.interagirAoChegar = null; brincar(poi); return; }
   cena.pararJogador();
   app.interagirAoChegar = null;
@@ -568,6 +614,9 @@ async function interagir(poi) {
 async function abrirSobreposicao(fn) {
   if (app.emSobreposicao) return;
   app.emSobreposicao = true;
+  // Abriu a mochila no meio da viagem automática: a viagem para aqui e recomeça ao fechar
+  const viagem = app.viagemPara, perfil = app.perfil;
+  if (viagem) { app.viagemPara = null; app.cena.pararJogador(); }
   audio.parar();
   $('balao-fala').hidden = true;
   app.entrada.ativar(false);
@@ -578,13 +627,15 @@ async function abrirSobreposicao(fn) {
   const camada = $('camada-sobreposta');
   camada.hidden = true; camada.replaceChildren();
   app.emSobreposicao = false;
-  if (!$('tela-mundo').hidden) {
-    app.entrada.ativar(true);
+  if (!$('tela-mundo').hidden && !app.trocando) {
     aplicarAjustesPerfil();
+    ajustarEntrada();
+    atualizarBotaoAcao();
     iniciarLaco();
-    // Fez uma atividade depois de gastar as 3 brincadeiras: avisa que pode brincar de novo
+    if (viagem && app.perfil === perfil) { if (app.conteudo.estacoes[viagem]) levarAteMateria(viagem); else irParaAtividade(); return; }
+    // Completou um grupo depois de gastar as 3 brincadeiras: avisa que pode brincar de novo
     if (semBrincar && estado.brincadeirasRestantes(app.perfil)) {
-      app.cena.brincadeiras.renovar(); app.cena.poiProximo = null;
+      app.cena.brincadeiras.renovar();
       setTimeout(async () => { await audio.esperarSilencio(); if (!app.emSobreposicao && !app.viagemPara) falarSistema('brincar.renovou'); }, 2600);
     }
   }
@@ -636,11 +687,12 @@ async function encaminharSeAdiantada(poi) {
   if (!travas[poi.estacao]) return false;
   const destino = estado.materiaMaisAtrasada(app.perfil, ilhaDaMateria, app.ilhaAtual);
   if (!destino || destino === poi.estacao) return false;
-  app.entrada.ativar(false);
+  const vale = comecarViagem(destino);
   const quem = PERSONAGENS[poi.personagem] ? PERSONAGENS[poi.personagem].nome : null;
   app.cena.acaoNpc(poi.id, 'interagir', 0.9);
   await falarNoBalao(app.falasSistema['equilibrio.aviso'], quem);
-  await falarNoBalao(app.falasSistema[`equilibrio.ir.${destino}`], quem);
+  if (vale()) await falarNoBalao(app.falasSistema[`equilibrio.ir.${destino}`], quem);
+  if (!vale()) return true;
   $('balao-fala').hidden = true;
   levarAteMateria(destino);
   return true;
@@ -682,73 +734,83 @@ function trilhaAte(cena, x, y) {
   return rota;
 }
 
+// ---------- Viagem automática ----------
+// Enquanto `app.viagemPara` tem um destino, o boneco anda sozinho e o botão grande fica escondido.
+// Toda viagem começa em comecarViagem e termina em terminarViagem (ou é cancelada ao abrir a mochila,
+// trocar de ilha ou de jogador). comecarViagem devolve um teste: "esta viagem ainda é a que vale?".
+let numeroViagem = 0;
+function comecarViagem(nome) {
+  const meu = ++numeroViagem;
+  app.viagemPara = nome; app.viagemParada = 0; app.interagirAoChegar = null;
+  app.cena.pararJogador();
+  ajustarEntrada(); atualizarBotaoAcao();
+  return () => numeroViagem === meu && !!app.viagemPara;
+}
+function terminarViagem() {
+  app.viagemPara = null;
+  ajustarEntrada(); atualizarBotaoAcao();
+}
+
 // Anda até o ponto pelas trilhas do mapa (sem cortar pelas árvores). Se um morador travar o caminho,
-// espera e tenta de novo; se não der, segue a viagem assim mesmo. `viagem` identifica a viagem em curso.
-function andarPelasTrilhas(cena, poi, dy, viagem, aoChegar) {
-  app.entrada.ativar(false);
-  const pontos = [...trilhaAte(cena, poi.x, poi.y + dy), [poi.x, poi.y + dy]];
-  let tentativas = 0;
-  const proximo = () => {
-    if (app.viagemPara !== viagem || app.cena !== cena) return;
-    if (!pontos.length) { aoChegar(); return; }
-    tentativas = 0;
-    tentar();
-  };
-  const fimDoTrecho = () => { pontos.shift(); proximo(); };
-  const tentar = () => {
-    if (app.viagemPara !== viagem || app.cena !== cena) return;
-    const [x, y] = pontos[0];
-    if (tentativas++ >= 5 || !cena.andarAte(x, y, fimDoTrecho)) { fimDoTrecho(); return; }
-    vigiar();
-  };
-  const vigiar = () => setTimeout(() => {
-    if (app.viagemPara !== viagem || app.cena !== cena) return;
-    const j = cena.jogador;
-    if (j.aoChegar !== fimDoTrecho) return;                // trecho concluído
-    if (!j.rota) setTimeout(tentar, 400); else vigiar();   // travou: espera e tenta de novo
-  }, 600);
-  proximo();
+// espera e tenta de novo; se não der, segue assim mesmo. Devolve true se chegou e a viagem ainda vale.
+function andarPelasTrilhas(poi, dy, vale) {
+  const cena = app.cena, pontos = [...trilhaAte(cena, poi.x, poi.y + dy), [poi.x, poi.y + dy]];
+  return new Promise(resolve => {
+    let tentativas = 0;
+    const proximo = () => {
+      if (!vale()) return resolve(false);
+      if (!pontos.length) return resolve(true);
+      tentativas = 0;
+      tentar();
+    };
+    const fimDoTrecho = () => { pontos.shift(); proximo(); };
+    const tentar = () => {
+      if (!vale()) return resolve(false);
+      const [x, y] = pontos[0];
+      if (tentativas++ >= 5 || !cena.andarAte(x, y, fimDoTrecho)) { fimDoTrecho(); return; }
+      vigiar();
+    };
+    const vigiar = () => setTimeout(() => {
+      if (!vale()) return resolve(false);
+      const j = cena.jogador;
+      if (j.aoChegar !== fimDoTrecho) return;                // trecho concluído
+      if (!j.rota) setTimeout(tentar, 400); else vigiar();   // travou: espera e tenta de novo
+    }, 600);
+    proximo();
+  });
+}
+
+// Chegou: deixa a frase terminar (com limite) e abre a atividade
+async function chegarEAbrir(poi, vale) {
+  await audio.esperarSilencio(4500);
+  if (!vale()) return;
+  $('balao-fala').hidden = true;
+  terminarViagem();
+  interagir(poi);
 }
 
 /** Leva a criança a pé até um ponto da ilha atual e já abre a atividade dele. */
-function levarAtePonto(poi) {
-  const cena = app.cena, viagem = `ponto:${poi.id}`;
-  app.viagemPara = viagem;
-  andarPelasTrilhas(cena, poi, 46, viagem, () => {
-    if (app.viagemPara !== viagem) return;
-    app.viagemPara = null;
-    app.entrada.ativar(true);
-    if (!app.emSobreposicao) interagir(poi);
-  });
+async function levarAtePonto(poi) {
+  const vale = comecarViagem('atividade');
+  if (await andarPelasTrilhas(poi, 46, vale)) chegarEAbrir(poi, vale);
 }
 
 /** Viagem automática até a estação: anda até o barco, navega até o porto certo e anda até a barraca. */
 async function levarAteMateria(materia) {
-  app.viagemPara = materia;
-  const ilha = ilhaDaMateria(materia);
-  const cena = app.cena;
-  const andar = (poi, dy, aoChegar) => andarPelasTrilhas(cena, poi, dy, materia, aoChegar);
-  if (app.viagemPara !== materia) return;
-  if (app.ilhaAtual === ilha) {
-    const poi = cena.mapa.pontos.find(p => p.estacao === materia);
-    if (!poi) { app.viagemPara = null; app.entrada.ativar(true); return; }
-    andar(poi, 46, () => {
-      if (app.viagemPara !== materia) return;
-      app.viagemPara = null;
-      app.entrada.ativar(true);
-      if (!app.emSobreposicao) interagir(poi);
-    });
-    return;
+  const vale = comecarViagem(materia), ilha = ilhaDaMateria(materia);
+  if (app.ilhaAtual !== ilha && app.ilhaAtual !== 'mar') {
+    const barco = app.cena.mapa.pontos.find(p => p.tipo === 'barco');
+    if (barco && !await andarPelasTrilhas(barco, 46, vale)) return;
+    if (!await trocarIlha('mar', { emViagem: true }) || !vale()) return;
   }
   if (app.ilhaAtual === 'mar') {
-    const porto = cena.mapa.pontos.find(p => p.tipo === 'porto' && p.ilha === ilha);
-    const seguir = async () => { if (app.viagemPara !== materia) return; await trocarIlha(ilha); levarAteMateria(materia); };
-    if (porto) andar(porto, 0, seguir); else seguir();
-    return;
+    const porto = app.cena.mapa.pontos.find(p => p.tipo === 'porto' && p.ilha === ilha);
+    if (porto && !await andarPelasTrilhas(porto, 0, vale)) return;
+    if (!await trocarIlha(ilha, { emViagem: true }) || !vale()) return;
   }
-  const barco = cena.mapa.pontos.find(p => p.tipo === 'barco');
-  const seguir = async () => { if (app.viagemPara !== materia) return; await trocarIlha('mar'); levarAteMateria(materia); };
-  if (barco) andar(barco, 46, seguir); else seguir();
+  const poi = app.cena.mapa.pontos.find(p => p.estacao === materia);
+  if (!poi) { terminarViagem(); return; }
+  if (await andarPelasTrilhas(poi, 46, vale)) chegarEAbrir(poi, vale);
 }
 app.levarAteMateria = levarAteMateria;
 
@@ -779,36 +841,49 @@ function cuidarDaFluidez(ms) {
   if (menor) { qualidade.dpr = menor; app.cena.redimensionar(); } else qualidade.enfeites = false;
 }
 
-let quadro = null, ultimo = 0, ultimoSalvar = 0, ociosoDesde = 0, ultimaDicaFalada = 0;
+let quadro = null, ultimo = 0, ultimoSalvar = 0, ociosoDesde = 0, ultimaDicaFalada = 0, laco = 0, errosSeguidos = 0;
 
 function iniciarLaco() {
   if (quadro) return;
-  ultimo = performance.now();
+  const meu = ++laco;
+  ultimo = performance.now(); errosSeguidos = 0;
   const passo = agora => {
-    const dt = Math.min(0.05, (agora - ultimo) / 1000);
-    cuidarDaFluidez(agora - ultimo);
-    ultimo = agora;
-    const cena = app.cena;
-    cena.atualizar(dt, app.entrada);
-    cena.desenhar();
-    atualizarRotulos();
-    if (app.minimapa) app.minimapa.atualizar(cena, app.ilhaAtual, agora);
-    // Seta de orientação aparece quando a criança fica um tempo parada
-    const j = cena.jogador;
-    if (j.andando > 0 || cena.roteiro) ociosoDesde = agora;
-    if (cena.brincadeiras.ocupado()) ociosoDesde = agora;
-    cena.mostrarDica = agora - ociosoDesde > 5000 && !cena.poiProximo;
-    if (!cena.mostrarDica) cena.dicaVisivel = false;
-    if (agora - ociosoDesde > 30000 && agora - ultimaDicaFalada > 45000 && !audio.estaFalando() && app.dicaFala && app.dicaFala !== 'explorar') {
-      ultimaDicaFalada = agora; falarSistema(app.dicaFala);
-    }
-    if (agora - ultimoSalvar > 3000) { ultimoSalvar = agora; salvarPosicao(); }
+    if (laco !== meu) return;
+    // O próximo quadro é pedido antes: um defeito inesperado num quadro nunca congela o jogo
     quadro = requestAnimationFrame(passo);
+    try { umQuadro(agora); errosSeguidos = 0; } catch (erro) {
+      if (++errosSeguidos <= 3) console.error(erro);
+      if (errosSeguidos === 3 && app.cena.brincadeiras.ocupado()) { app.cena.brincadeiras.encerrar(); $('rotulos-mundo').classList.remove('escondido'); ajustarEntrada(); atualizarBotaoAcao(); }
+    }
   };
   quadro = requestAnimationFrame(passo);
 }
 
-function pararLaco() { if (quadro) cancelAnimationFrame(quadro); quadro = null; }
+function umQuadro(agora) {
+  const dt = Math.min(0.05, (agora - ultimo) / 1000);
+  cuidarDaFluidez(agora - ultimo);
+  ultimo = agora;
+  const cena = app.cena;
+  cena.atualizar(dt, app.entrada);
+  cena.desenhar();
+  atualizarRotulos();
+  if (app.minimapa) app.minimapa.atualizar(cena, app.ilhaAtual, agora);
+  // Seta de orientação aparece quando a criança fica um tempo parada
+  const j = cena.jogador;
+  if (j.andando > 0 || cena.roteiro) ociosoDesde = agora;
+  if (cena.brincadeiras.ocupado()) ociosoDesde = agora;
+  // Segurança: viagem automática parada por 10 s (sem andar e sem fala) devolve o controle à criança
+  if (!app.viagemPara || j.andando > 0 || audio.estaFalando() || app.trocando) app.viagemParada = 0;
+  else if ((app.viagemParada += dt) > 10) terminarViagem();
+  cena.mostrarDica = agora - ociosoDesde > 5000 && !cena.poiProximo;
+  if (!cena.mostrarDica) cena.dicaVisivel = false;
+  if (agora - ociosoDesde > 30000 && agora - ultimaDicaFalada > 45000 && !audio.estaFalando() && app.dicaFala && app.dicaFala !== 'explorar') {
+    ultimaDicaFalada = agora; falarSistema(app.dicaFala);
+  }
+  if (agora - ultimoSalvar > 3000) { ultimoSalvar = agora; salvarPosicao(); }
+}
+
+function pararLaco() { laco++; if (quadro) cancelAnimationFrame(quadro); quadro = null; }
 
 function atualizarRotulos() {
   const r = app.rotuloAtual;

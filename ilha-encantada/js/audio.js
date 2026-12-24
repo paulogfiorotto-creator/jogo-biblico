@@ -56,6 +56,8 @@ export async function desbloquear() {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { ctx.suspend(); parar(); } else ctx.resume();
     });
+    // Ligação, alarme ou outro aplicativo podem calar o jogo: o próximo toque na tela religa o som
+    for (const t of ['pointerdown', 'pointerup']) document.addEventListener(t, religar, { capture: true, passive: true });
   }
   if (ctx.state !== 'running') {
     try { await ctx.resume(); } catch { /* segue */ }
@@ -65,6 +67,8 @@ export async function desbloquear() {
   const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0);
   return true;
 }
+
+function religar() { if (ctx && ctx.state !== 'running' && !document.hidden) ctx.resume().catch(() => { /* tenta no próximo toque */ }); }
 
 // Pacotes de narração: um arquivo por região com todas as falas em sequência.
 // É baixado uma vez (e guardado para uso offline); cada fala é um trecho dele.
@@ -180,8 +184,13 @@ export async function falar(texto, { legenda = texto, quem = null, guardar = tru
   return resultado;
 }
 
+// Nenhuma fala pode prender o jogo: se a gravação demora a baixar, entra a voz do aparelho;
+// se o som foi interrompido no meio, a fala termina pelo relógio.
+const ESPERA_GRAVACAO = 7000;
+const demorou = ms => new Promise((_, falha) => setTimeout(() => falha(new Error('a gravação demorou')), ms));
+
 function tocarGravacao(url, minha) {
-  return buffer(url).then(buf => new Promise(resolve => {
+  return Promise.race([buffer(url), demorou(ESPERA_GRAVACAO)]).then(buf => new Promise(resolve => {
     if (minha !== geracao) return resolve('interrompido');
     const fonte = ctx.createBufferSource();
     fonte.buffer = buf;
@@ -189,10 +198,14 @@ function tocarGravacao(url, minha) {
     duck(true);
     fonteAtual = fonte;
     resolverAtual = resolve;
-    fonte.onended = () => {
+    const limite = setTimeout(() => { fonte.onended = null; try { fonte.stop(); } catch { /* não chegou a tocar */ } terminar(); }, buf.duration * 1000 + 1500);
+    const terminar = () => {
+      clearTimeout(limite);
       if (fonteAtual === fonte) { fonteAtual = null; resolverAtual = null; duck(false); }
       resolve(minha === geracao ? 'fim' : 'interrompido');
     };
+    fonte.onended = terminar;
+    religar();
     fonte.start();
   }));
 }

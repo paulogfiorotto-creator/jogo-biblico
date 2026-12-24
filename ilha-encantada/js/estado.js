@@ -136,10 +136,12 @@ export function progressoEstacao(perfil, materia, nivel) {
   return p;
 }
 // ---------- Brincadeiras do boneco (pular, colher, pescar…) ----------
-// Somadas todas as brincadeiras, a criança brinca até 3 vezes e depois faz uma atividade.
+// Somadas todas as brincadeiras, a criança brinca até 3 vezes; elas só voltam quando ela completa
+// um grupo inteiro de 10 atividades numa estação (as missões do Pomar têm só 3 e não renovam).
 export const LIMITE_BRINCADEIRAS = 3;
 export const brincadeirasRestantes = perfil => Math.max(0, LIMITE_BRINCADEIRAS - perfil.progresso.brincadeiras.feitas);
 export function registrarBrincadeira(perfil) { perfil.progresso.brincadeiras.feitas++; salvar(); return brincadeirasRestantes(perfil); }
+function renovarBrincadeiras(perfil) { perfil.progresso.brincadeiras.feitas = 0; }
 /** Resultado da próxima pescaria. A cada três, uma escapa e duas são pegas (ordem variada). */
 export function proximaPesca(perfil) {
   const b = perfil.progresso.brincadeiras;
@@ -201,8 +203,16 @@ export function concluirGrupo(perfil, materia, nivel) {
   if (p.grupo === GRUPOS_POR_NIVEL) p.rodadas++;
   p.grupo = p.grupo % GRUPOS_POR_NIVEL + 1;
   p.indice = 0; p.parcial = {}; p.sessao = null; p.certas = 0;
+  renovarBrincadeiras(perfil);
   salvar(true);
   return p;
+}
+
+/** Matéria com um grupo começado e ainda aberta (a de grupo mais adiantado; em empate, a da ilha indicada). */
+export function grupoComecado(perfil, ilhaDe = () => null, ilhaPreferida = null) {
+  const { travas } = equilibrio(perfil);
+  const feitas = m => { const p = perfil.progresso.estacoes[`${m}:${perfil.ajustes.dificuldade[m] || 1}`]; return p && p.sessao && p.indice < p.sessao.length ? p.indice : 0; };
+  return Object.keys(AREAS).filter(m => feitas(m) > 0 && !travas[m]).sort((a, b) => feitas(b) - feitas(a) || (ilhaDe(b) === ilhaPreferida) - (ilhaDe(a) === ilhaPreferida))[0] || null;
 }
 
 export function guardarDesenho(tema, imagem) {
@@ -297,7 +307,6 @@ export function reiniciarMissao(perfil, missaoId) {
 }
 
 export function registrarPratica(perfil, entrada) {
-  perfil.progresso.brincadeiras.feitas = 0;   // fez uma atividade: pode brincar com o boneco de novo
   perfil.progresso.registro.push({ quando: new Date().toISOString(), ...entrada });
   if (perfil.progresso.registro.length > LIMITE_REGISTRO) {
     perfil.progresso.registro.splice(0, perfil.progresso.registro.length - LIMITE_REGISTRO);

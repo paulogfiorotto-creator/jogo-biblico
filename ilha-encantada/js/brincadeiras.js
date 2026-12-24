@@ -25,7 +25,7 @@ export class Brincadeiras {
     this.colhidas = 0;                       // amoras já na cestinha
     this.aneis = [];                         // ondas redondas na água
     for (const p of this.pontos) {
-      if (p.brincadeira === 'bola') this.bola = { poi: p, x: p.x, y: p.y, z: 0, vx: 0, vy: 0, vz: 0, giro: 0.3 };
+      if (p.brincadeira === 'bola') this.bola = { poi: p, casa: p.x, x: p.x, y: p.y, z: 0, vx: 0, vy: 0, vz: 0, giro: 0.3 };
       if (p.brincadeira === 'pescar') p.peixes = Array.from({ length: 4 }, (_, i) => ({ a: i * 1.6 + p.x, r: 34 + (i % 3) * 17, v: 0.5 + (i % 2) * 0.22, tipo: (Math.round(p.x / 10) + i) % 5 }));
     }
   }
@@ -53,7 +53,8 @@ export class Brincadeiras {
     else if (a.tipo === 'bola') {
       // chuta para o lado que tiver mais espaço livre
       const g = this.cena.grade, b = this.bola, livre = s => { let d = 0; while (d < 260 && g.corpoLivre(b.x + s * (d + 10), b.y, 9)) d += 10; return d; };
-      const preferido = j.x <= b.x ? 1 : -1;
+      // longe do lugar dela, a bola volta (não vai se perder no canto da ilha)
+      const preferido = Math.abs(b.x - b.casa) > 130 ? Math.sign(b.casa - b.x) : j.x <= b.x ? 1 : -1;
       a.lado = livre(preferido) > 120 ? preferido : (livre(1) >= livre(-1) ? 1 : -1);
       a.inicio = [b.x - 22 * a.lado, b.y - 1];
     } else if (a.tipo === 'pescar') { a.lado = poi.x >= j.x ? 1 : -1; a.fase = 'lancar'; a.boia = [j.x + a.lado * 118, j.y + 16]; a.peixe = Math.floor(Math.random() * 5); a.espera = 1.6 + Math.random() * 1.6; this.cena.proaEsquerda = a.lado < 0; this.emitir('som', 'carretilha'); }
@@ -66,7 +67,16 @@ export class Brincadeiras {
   /** O botão grande, durante a pescaria, vira "Puxar!". Sem limite de tempo. */
   puxar() { const a = this.atual; if (a && a.fase === 'fisgou') { a.fase = 'puxar'; a.t = 0; this.emitir('som', 'carretilha'); return true; } return false; }
 
-  concluir() { const a = this.atual; this.atual = null; this.cena.jogador.acao = null; this.cena.jogador.andando = 0; this.cena.emitir('brincadeira', 'fim', a.resultado, a); }
+  concluir() { const a = this.atual; this.encerrar(); this.cena.emitir('brincadeira', 'fim', a.resultado, a); }
+
+  /** Interrompe sem contar como brincadeira feita (troca de jogador, defeito inesperado). */
+  encerrar() {
+    if (!this.atual) return;
+    const j = this.cena.jogador;
+    this.atual = null; j.acao = null; j.andando = 0;
+    // nunca deixa o boneco dentro de um tronco, arbusto ou pedra
+    if (!this.cena.grade.corpoLivre(j.x, j.y)) { const l = this.cena.grade.pontoLivreProximo(j.x, j.y); if (l) { j.x = l[0]; j.y = l[1]; } }
+  }
 
   // ---------- Atualização ----------
   atualizar(dt) {
@@ -76,6 +86,7 @@ export class Brincadeiras {
     const a = this.atual;
     if (!a) return;
     a.t += dt;
+    if (a.t > 12 && a.fase !== 'fisgou') { this.concluir(); return; }   // segurança: só a espera pelo "Puxar!" não tem limite
     if (a.fase === 'ir') return this.irAteOInicio(a, dt);
     this[`fazer_${a.tipo}`](a, dt);
   }
@@ -104,7 +115,7 @@ export class Brincadeiras {
     if (k >= 1 && !a.pousou) { a.pousou = true; this.cena.poeira(j.x, j.y, 10); this.emitir('som', 'pouso'); }
     if (a.t > 0.95) {
       if (!a.vibrou) { a.vibrou = true; j.x = (this.cena.grade.pontoLivreProximo(a.fim[0], a.fim[1], 90) || a.inicio)[0]; j.vista = 'frente'; this.cena.acaoJogador('celebrar', 1); }
-      if (a.t > 1.95) { const l = this.cena.grade.pontoLivreProximo(j.x, j.y, 90); if (l) { j.x = l[0]; j.y = l[1]; } this.concluir(); }
+      if (a.t > 1.95) this.concluir();
     }
   }
 
