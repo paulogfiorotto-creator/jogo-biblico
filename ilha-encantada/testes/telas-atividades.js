@@ -3,7 +3,7 @@
 //  - o conteúdo dos cartões cabe dentro deles;
 //  - montar palavra, grade, mapa e escolher continuam podendo ser resolvidas;
 //  - toda fala dita tem gravação nas duas vozes.
-// Uso: node testes/telas-atividades.js [celular|empe|computador] [pasta-das-fotos-com-defeito] [quantas por grupo] [parte/partes, ex.: 1/3]
+// Uso: node testes/telas-atividades.js [celular|empe|computador|tablet] [pasta-das-fotos-com-defeito] [quantas por grupo] [parte/partes, ex.: 1/3]
 // FILTRO='expressão' testa só as atividades cujo conteúdo combina com ela (ex.: FILTRO='"id":"fin.3.52"')
 // RESOLVER=todas resolve cada atividade até o fim, e não só a maior de cada grupo
 // (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const semGravacao = require('./gravadas.js'), resolverNaTela = require('./resolver.js');
 const RAIZ = path.join(__dirname, '..');
-const TELAS = { celular: [844, 390], empe: [390, 844], computador: [1200, 760] };
+const TELAS = { celular: [844, 390], empe: [390, 844], computador: [1200, 760], tablet: [820, 1180] };
 const qual = process.argv[2] || 'celular', pasta = process.argv[3], porGrupo = Number(process.argv[4] || 2);
 const [L, A] = TELAS[qual];
 if (pasta) fs.mkdirSync(pasta, { recursive: true });

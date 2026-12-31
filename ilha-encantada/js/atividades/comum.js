@@ -123,6 +123,7 @@ export async function maoPasseia(alvos, { reduzir = false, continuar = () => tru
   await esperar(30);
   mao.style.transition = ''; mao.style.opacity = '1';
   for (const [x, y] of centros) { if (!continuar()) break; ir(x, y); await esperar(620); }
+  if (!alvos[0].isConnected) { mao.remove(); return; }   // a atividade foi fechada no meio
   // termina embaixo e no meio, longe de qualquer opção
   ir(centros.reduce((soma, c) => soma + c[0], 0) / centros.length, Math.max(...centros.map(c => c[2])) + 24);
   mao.style.opacity = '0';
@@ -150,6 +151,7 @@ export async function maoDemo(de, para = null, { reduzir = false } = {}) {
   mao.classList.add('toque');
   await esperar(450);
   mao.classList.remove('toque');
+  if (!de.isConnected || (para && !para.isConnected)) { mao.remove(); return; }   // a atividade foi fechada no meio
   if (para) {
     const r2 = para.getBoundingClientRect();
     colocar(r2.left + r2.width / 2, r2.top + r2.height / 2);

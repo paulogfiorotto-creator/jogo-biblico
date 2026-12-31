@@ -172,6 +172,17 @@ const desenhar = {
     }
     return svg;
   },
+  pote(s) {   // pote de vidro com s.n moedas dentro (de 1 a 5), separadas para dar para contar
+    const svg = svgQuadro('0 0 100 100', 'arte-fig');
+    const LUGARES = { 1: [[50, 72]], 2: [[34, 74], [66, 74]], 3: [[34, 78], [66, 78], [50, 50]], 4: [[34, 78], [66, 78], [34, 48], [66, 48]], 5: [[30, 80], [70, 80], [50, 62], [30, 44], [70, 44]] };
+    svg.append(svgEl('rect', { x: 11, y: 17, width: 78, height: 80, rx: 17, fill: '#d9f0fb', stroke: '#9ccbe2', 'stroke-width': 3 }));
+    for (const [x, y] of LUGARES[s.n]) svg.append(
+      svgEl('circle', { cx: x, cy: y, r: 12.5, fill: '#ffcf3a', stroke: '#d9971c', 'stroke-width': 2.4 }),
+      svgEl('circle', { cx: x, cy: y, r: 7.6, fill: 'none', stroke: '#e9ad27', 'stroke-width': 2 }));
+    svg.append(svgEl('rect', { x: 18, y: 3, width: 64, height: 15, rx: 5, fill: '#b98149' }),
+      svgEl('path', { d: 'M19 36V52', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }));
+    return svg;
+  },
   moedas(s) {
     const caixa = el('div', { class: 'arte-moedas' + (s.v.length > 16 ? ' muitas' : '') });   // muitas: 5 por fileira, para caber sem cortar
     for (const v of s.v) caixa.append(moeda(v));

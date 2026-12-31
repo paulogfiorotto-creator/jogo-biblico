@@ -171,6 +171,19 @@ def equilibrar(atividades):
             if lista: lista[novo], lista[velho] = lista[velho], lista[novo]
         d['resposta'] = novo
 
+def variar_no_titulo(atividades):
+    """Título com 4 ou mais perguntas em que a certa caiu sempre no mesmo lugar: muda o lugar de uma para outra (só trocas, para poder rodar de novo)."""
+    titulos = {}
+    for a in atividades:
+        if a['mecanica'] == 'escolher-cartao': titulos.setdefault((a['nivel'], a['titulo']), []).append(a['dados'])
+    for ds in titulos.values():
+        if len(ds) < 4 or len({d['resposta'] for d in ds}) > 1: continue
+        for i, d in enumerate(ds):
+            velho = d['resposta']; novo = (velho + i) % len(d['opcoes'])
+            for lista in (d['opcoes'], d.get('falas')):
+                if lista: lista[novo], lista[velho] = lista[velho], lista[novo]
+            d['resposta'] = novo
+
 def gravar_atividades(caminho, d):
     """Uma atividade por linha: arquivo pequeno e mudanças fáceis de conferir."""
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
@@ -182,7 +195,7 @@ def main():
     for arq in sorted(glob.glob(os.path.join(RAIZ, 'conteudo/atividades/*.json'))):
         d = J(arq)
         for a in d['atividades']: completar(d['materia'], a)
-        if d['materia'] in ('fisica', 'astronomia'): equilibrar(d['atividades'])
+        if d['materia'] in ('fisica', 'astronomia'): equilibrar(d['atividades']); variar_no_titulo(d['atividades'])
         gravar_atividades(arq, d)
         com = [a for a in d['atividades'] if a['mecanica'] == 'escolher-cartao']
         soma = lambda f: sum(1 for a in com if f(a['dados']))
