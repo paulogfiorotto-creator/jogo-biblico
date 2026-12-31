@@ -38,7 +38,11 @@ const ocupado = p => p.jogo(() => window.__app.cena.brincadeiras.ocupado());
 const feitas = p => p.jogo(() => window.__app.perfil.progresso.brincadeiras.feitas);
 const esperar = (p, fn, arg, ms = 4000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 50 }).then(() => true).catch(() => false);
 // Põe o boneco a uns passos do ponto; quem anda até lá é o dedo no direcional
-const perto = (p, tipo, dist, n = 0) => p.jogo(([tipo, dist, n]) => { const c = window.__app.cena, q = c.mapa.pontos.filter(x => x.brincadeira === tipo)[n]; const l = c.grade.pontoLivreProximo(q.x - dist, q.y + 8); Object.assign(c.jogador, { x: l[0], y: l[1], rota: null, aoChegar: null }); c.camera.x = l[0]; c.camera.y = l[1]; return q.id; }, [tipo, dist, n]);
+const perto = (p, tipo, dist, n = 0) => p.jogo(([tipo, dist, n]) => { const c = window.__app.cena, q = c.mapa.pontos.filter(x => x.brincadeira === tipo)[n]; let l = c.grade.pontoLivreProximo(q.x - dist, q.y + 8);
+  // obstáculo ao lado (a bola rola e para em qualquer canto): chega por outro lado, à mesma distância, como a criança faria
+  const longe = t => Math.hypot(t[0] - q.x, t[1] - q.y) > q.raio - 4;
+  if (Math.abs(dist) < q.raio && longe(l)) for (let g = 20; g <= 180 && longe(l); g += 20) for (const s of [g, -g]) { const r = Math.atan2(8, -dist) + s * Math.PI / 180, x = q.x + Math.cos(r) * 58, y = q.y + Math.sin(r) * 58; if (longe(l) && c.grade.corpoLivre(x, y)) l = [x, y]; }
+  Object.assign(c.jogador, { x: l[0], y: l[1], rota: null, aoChegar: null }); c.camera.x = l[0]; c.camera.y = l[1]; return q.id; }, [tipo, dist, n]);
 async function dirigir(p, id, dx, dy) { const [x, y] = await p.centro('#joystick .joystick-base'); await p.encostar(id, x, y); await p.mover(id, x + dx * 40, y + dy * 40); }
 const botao = (p, ms = 6000) => esperar(p, () => !document.getElementById('btn-acao').hidden && (window.__app.cena.poiProximo || {}).tipo === 'brincar', null, ms);
 const apertar = async (p, ms) => { const [x, y] = await p.centro('#btn-acao'); await p.tocar(2, x, y, ms); };
