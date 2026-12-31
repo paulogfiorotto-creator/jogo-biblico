@@ -18,8 +18,9 @@ export const AREAS = {
   musica: 'Música',
   desenho: 'Desenho e cores',
   fisica: 'Física',
+  astronomia: 'Astronomia',
 };
-// Matérias que existiam antes da Física: servem de base para nivelar matérias novas em perfis antigos.
+// Matérias que existiam antes da Física e da Astronomia: servem de base para nivelar matérias novas em perfis antigos.
 const MATERIAS_ORIGINAIS = ['matematica', 'leitura', 'tempo', 'formas', 'espaco', 'geografia', 'bandeiras', 'ciencias', 'financas', 'musica', 'desenho'];
 export const GALERIA_MAX = 20;
 
@@ -38,6 +39,7 @@ export function ajustesPorIdade(idade) {
     reduzirMovimento: false,
     silabasSegmentadas: true,
     dificuldade: Object.fromEntries(Object.keys(AREAS).map(a => [a, nivel])),
+    lerOpcoes: true,   // para quem ainda não lê: depois da pergunta, o jogo lê cada resposta
   };
 }
 
@@ -103,7 +105,11 @@ function normalizarPerfil(p) {
 }
 
 function progressoNormalizado(pr = {}) {
+  const jaEsteve = Object.keys(pr.posicoes || {});      // versões antigas esqueciam as ilhas visitadas ao recarregar
   return {
+    ...pr,                              // o que não está listado aqui também é guardado
+    ilhasVisitadas: [...new Set(['pomar', ...(pr.ilhasVisitadas || []), ...jaEsteve.filter(i => i !== 'mar')])],
+    marVisto: !!pr.marVisto || jaEsteve.includes('mar'),
     missoes: pr.missoes || {},
     historias: pr.historias || {},
     caderno: pr.caderno || [],
@@ -137,11 +143,11 @@ export function progressoEstacao(perfil, materia, nivel) {
 }
 // ---------- Brincadeiras do boneco (pular, colher, pescar…) ----------
 // Somadas todas as brincadeiras, a criança brinca até 3 vezes; elas só voltam quando ela completa
-// um grupo inteiro de 10 atividades numa estação (as missões do Pomar têm só 3 e não renovam).
+// um grupo inteiro de 10 atividades numa estação ou uma missão inteira do Pomar.
 export const LIMITE_BRINCADEIRAS = 3;
 export const brincadeirasRestantes = perfil => Math.max(0, LIMITE_BRINCADEIRAS - perfil.progresso.brincadeiras.feitas);
 export function registrarBrincadeira(perfil) { perfil.progresso.brincadeiras.feitas++; salvar(); return brincadeirasRestantes(perfil); }
-function renovarBrincadeiras(perfil) { perfil.progresso.brincadeiras.feitas = 0; }
+export function renovarBrincadeiras(perfil) { perfil.progresso.brincadeiras.feitas = 0; }
 /** Resultado da próxima pescaria. A cada três, uma escapa e duas são pegas (ordem variada). */
 export function proximaPesca(perfil) {
   const b = perfil.progresso.brincadeiras;
@@ -196,7 +202,7 @@ export function materiaMaisAtrasada(perfil, ilhaDe = () => null, ilhaPreferida =
   return candidatas.find(m => ilhaDe(m) === ilhaPreferida) || candidatas[0];
 }
 
-/** Fecha o grupo atual e passa para o próximo (depois do 5º, volta ao 1º). */
+/** Fecha o grupo atual e passa para o próximo (depois do último, volta ao 1º). */
 export function concluirGrupo(perfil, materia, nivel) {
   const p = progressoEstacao(perfil, materia, nivel);
   if (!p.gruposFeitos.includes(p.grupo)) p.gruposFeitos.push(p.grupo);

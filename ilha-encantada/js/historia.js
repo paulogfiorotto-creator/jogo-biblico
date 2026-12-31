@@ -14,12 +14,14 @@ export class LeitorHistoria {
   }
 
   abrir(historia) {
+    audio.prepararPacote(historia.id);
     // Detalhes extras aparecem conforme o nível de leitura (4 anos: só o essencial)
     const nivelLeitura = this.perfil.ajustes.dificuldade.leitura || 1;
     this.quadrosTodos = historia.quadros;   // as perguntas apontam para o índice da lista completa
     historia = { ...historia, quadros: historia.quadros.filter(q => (q.minNivel || 1) <= nivelLeitura) };
     this.h = historia;
     this.pagina = 0;
+    this.repetir = null;
     this.fechado = false;
     return new Promise(resolve => {
       this.resolver = resolve;
@@ -85,7 +87,9 @@ export class LeitorHistoria {
     this.narrar(primeira);
   }
 
+  /** Narra o quadro aberto. O botão de ouvir recomeça daqui, quantas vezes a criança quiser. */
   async narrar(comAbertura = false) {
+    if (this.repetir) { this.repetir(); return; }   // perguntas e "Vamos praticar": repete o que está na tela
     const q = this.h.quadros[this.pagina];
     const v = q.versiculo ? this.textoBiblico(q.versiculo) : null;
     const falas = [];
@@ -93,11 +97,7 @@ export class LeitorHistoria {
     falas.push(q.explicacao);
     if (v) falas.push(q.falaVersiculo);
     if (v && q.explicacaoDepois) falas.push(q.explicacaoDepois);
-    for (const f of falas) {
-      const r = await audio.falar(f);
-      if (r === 'interrompido' || this.fechado) return;
-      await esperar(250);
-    }
+    if (await audio.falarEmSequencia(falas) === 'interrompido' || this.fechado) return;
     // destaca o botão de seguir quando a narração termina
     if (!this.fechado && !this.reduzir) this.btnDepois.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 900, iterations: 2 });
   }
@@ -129,7 +129,8 @@ export class LeitorHistoria {
           }
         }));
         opcoes.append(...botoes);
-        audio.falar(q.pergunta);
+        this.repetir = () => audio.falar(q.pergunta);
+        this.repetir();
       });
     }
     if (this.fechado) return;
@@ -154,14 +155,12 @@ export class LeitorHistoria {
       el('p', { class: 'explicacao' }, [el('span', { class: 'rotulo', texto: 'Conversa em família' }), pr.conversa]),
       novaFigurinha ? el('p', { class: 'explicacao', texto: 'Uma figurinha nova entrou no seu caderno de descobertas.' }) : null,
       el('div', { class: 'rodape-atividade' }, [
-        el('button', { class: 'btn-grande sol', onclick: () => { gratidao.hidden = false; audio.falar(pr.gratidao); } }, [icone('i-coracao'), 'Momento de gratidão']),
+        el('button', { class: 'btn-grande sol', onclick: () => { gratidao.hidden = false; this.repetir = () => audio.falar(pr.gratidao); this.repetir(); } }, [icone('i-coracao'), 'Momento de gratidão']),
         el('button', { class: 'btn-grande secundario', onclick: () => this.fechar('concluida') }, [icone('i-ilha'), 'Voltar à ilha']),
       ]),
       gratidao,
     );
-    (async () => {
-      for (const f of [pr.explicacao, pr.conversa]) { const r = await audio.falar(f); if (r === 'interrompido') break; }
-      if (novaFigurinha && !this.fechado) await audio.falar('Você ganhou uma figurinha nova no seu caderno de descobertas!');
-    })();
+    this.repetir = () => audio.falarEmSequencia([pr.explicacao, pr.conversa, novaFigurinha ? 'Você ganhou uma figurinha nova no seu caderno de descobertas!' : null]);
+    this.repetir();
   }
 }

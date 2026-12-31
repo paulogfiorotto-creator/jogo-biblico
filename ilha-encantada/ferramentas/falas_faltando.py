@@ -1,52 +1,141 @@
 #!/usr/bin/env python3
-"""Lista as falas do jogo que ainda não têm gravação no manifesto de uma voz.
+"""Todas as falas do jogo e o pacote de narração de cada uma.
+
 Uso: python3 ferramentas/falas_faltando.py [pf_dora] [--json saida.json]
-Cada fala vem com o pacote onde deve ficar (pomar = geral; nome da matéria = estação)."""
-import json, os, re, sys, glob
+     mostra as falas que ainda não têm gravação no manifesto da voz.
+
+Pacotes (nome igual ao que js/principal.js e js/historia.js pedem):
+  base               frases que podem ser ditas em qualquer lugar; as saudações vêm primeiro,
+                     porque o jogo só abre depois que o começo deste pacote chega
+  pomar              missões da Dona Amora e do Seu Lino
+  <matéria>-<nível>  atividades na ordem dos grupos, depois a conclusão e "Vamos praticar"
+  <id da história>   uma história da Bíblia (historia.natal, historia.criacao…)
+
+As pistas das atividades não entram: com uma chance só, elas nunca são ditas.
+"""
+import glob, json, os, re, sys
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda p: json.load(open(os.path.join(RAIZ, p), encoding='utf-8'))
 norm = lambda t: re.sub(r'\s+', ' ', t).strip()
 
-def falas_do_jogo():
-    """{texto: pacote}"""
+UNIDADES = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze',
+            'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove']
+DEZENAS = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa']
+
+
+def por_extenso(n, genero='m'):
+    """Igual a porExtenso de js/util.js."""
+    fem = {1: 'uma', 2: 'duas'} if genero == 'f' else {}
+    if n < 20:
+        return fem.get(n, UNIDADES[n])
+    if n == 100:
+        return 'cem'
+    d, u = divmod(n, 10)
+    return DEZENAS[d] + (f' e {fem.get(u, UNIDADES[u])}' if u else '')
+
+
+NOMES = J('conteudo/figuras.json')['nomes']
+
+# Campos falados de uma atividade, na ordem em que são usados
+CAMPOS = ('instrucao', 'demo', 'falaPalavra', 'pergunta', 'falaDevagar', 'pronto', 'falta', 'excesso',
+          'pratoFalta', 'pratoDemais', 'lugarErrado', 'acerto')
+
+
+def falas_da_atividade(a):
+    """Falas de uma atividade (ou de um nível de atividade do Pomar)."""
+    d = a.get('dados') or {}
+    saida = [a.get('instrucao')]
+    saida += [d.get('falaAlvo')]
+    saida += d.get('falas') or []
+    saida += [g.get('nome') for g in d.get('grupos') or []]
+    if a.get('mecanica') == 'classificar':       # tocar num cartão diz o nome da figura
+        specs = [i['s'][0] if isinstance(i['s'], list) else i['s'] for i in d['itens']]
+        saida += [NOMES.get(s['k'], s['k']) for s in specs if s['t'] == 'fig']
+    saida += [a.get(c) for c in CAMPOS[1:]]
+    for item in a.get('itens') or []:
+        saida += falas_da_atividade(item)
+    saida += [*(a.get('falasSilabas') or {}).values(), *(a.get('falasPalavras') or {}).values()]
+    return [f for f in saida if isinstance(f, str) and f.strip()]
+
+
+def pacotes():
+    """[(pacote, [falas na ordem])], sem repetir a fala dentro do mesmo pacote."""
     saida = {}
-    def add(t, pacote):
-        if isinstance(t, str) and t.strip():
-            saida.setdefault(norm(t), pacote)
-    for k, t in J('conteudo/falas-sistema.json')['falas'].items():
-        add(t, 'pomar')
-    hist = J('conteudo/historias.json')['historias']
-    for h in hist.values():
-        add(h.get('abertura'), 'pomar')
-        add(f"Quer ouvir a história: {h['titulo']}?", 'pomar')
+
+    def add(nome, *falas):
+        lista = saida.setdefault(nome, {})
+        for f in falas:
+            if isinstance(f, str) and f.strip():
+                lista.setdefault(norm(f), True)
+
+    sistema = J('conteudo/falas-sistema.json')['falas']
+    estacoes = J('conteudo/estacoes.json')['estacoes']
+    historias = J('conteudo/historias.json')['historias']
+    missoes = J('conteudo/missoes-pomar.json')
+    mapas = {os.path.basename(f)[5:-5]: json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(RAIZ, 'conteudo/mapa-*.json')))}
+    materias = {}
+    for f in sorted(glob.glob(os.path.join(RAIZ, 'conteudo/atividades/*.json'))):
+        d = json.load(open(f, encoding='utf-8'))
+        materias[d['materia']] = d['atividades']
+
+    # Frases gerais: primeiro o que a criança ouve logo que o jogo abre
+    primeiras = ['chegada', 'voltou', 'tutorialJoystick', 'tutorialTocar', 'irDonaAmora', 'explorar', 'irSeuLino', 'irHistoria', 'irBarco', 'marDeNovo', 'marPrimeiraVez']
+    add('base', *(sistema[k] for k in primeiras))
+    for m in missoes['missoes'].values() if isinstance(missoes['missoes'], dict) else missoes['missoes']:
+        add('base', m.get('convite'), m.get('convite-repetir'))
+    add('base', *(f for e in estacoes.values() for f in (e['convite'], e['saudacao'])))   # na porta e na entrada da barraca
+    add('base', *(por_extenso(n, g) for n in range(0, 21) for g in 'mf'))   # contagem em voz alta: vai no máximo até doze
+    add('base', *(t for k, t in sistema.items() if k not in primeiras))
+    for mapa in mapas.values():
+        add('base', *(m.get('fala') for m in mapa.get('moradores') or []), *(p.get('fala') for p in mapa['pontos']))
+    add('base', *(f"Quer ouvir a história: {h['titulo']}?" for h in historias.values()))
+
+    # Missões do Pomar
+    defs = missoes['atividades'] if isinstance(missoes['atividades'], list) else list(missoes['atividades'].values())
+    for a in defs:
+        for n in (a.get('niveis') or {}).values():
+            add('pomar', *falas_da_atividade(n))
+        add('pomar', *falas_da_atividade(a))
+    for m in missoes['missoes'].values() if isinstance(missoes['missoes'], dict) else missoes['missoes']:
+        c = m.get('conclusao') or {}
+        add('pomar', c.get('fala'))
+        p = m.get('praticar') or c.get('praticar') or {}
+        add('pomar', p.get('ligacao'), p.get('falaVersiculo'), p.get('explicacao'), p.get('conversa'), (p.get('convite') or {}).get('fala'))
+
+    # Matérias: um pacote por nível, na ordem dos grupos
+    for m, atividades in materias.items():
+        e = estacoes.get(m)
+        for nivel in (1, 2, 3):
+            nome = f'{m}-{nivel}'
+            do_nivel = sorted((a for a in atividades if a['nivel'] == nivel), key=lambda a: a['id'])
+            for a in sorted(do_nivel, key=lambda a: a.get('grupo', 0)):
+                add(nome, *falas_da_atividade(a))
+            if e:
+                p = e['praticar']
+                add(nome, *e.get('falas', []), p.get('ligacao'), p.get('falaVersiculo'), p.get('explicacao'), p.get('conversa'), p['convite'].get('fala'))
+
+    # Histórias da Bíblia
+    for i, h in historias.items():
+        add(i, h.get('abertura'))
         for q in h['quadros']:
-            for c in ('explicacao', 'explicacaoDepois', 'falaVersiculo'):
-                add(q.get(c), 'pomar')
+            add(i, q.get('explicacao'), q.get('falaVersiculo'), q.get('explicacaoDepois'))
         for lista in h['perguntas'].values():
             for q in lista:
-                for c in ('pergunta', 'acerto', 'pista'):
-                    add(q.get(c), 'pomar')
-        for c in ('explicacao', 'conversa', 'gratidao'):
-            add(h['praticar'].get(c), 'pomar')
-    for m, e in J('conteudo/estacoes.json')['estacoes'].items():
-        for c in ('saudacao', 'convite'):
-            add(e.get(c), m)
-        for f in e.get('falas', []):
-            add(f, m)
-        p = e['praticar']
-        for c in ('falaVersiculo', 'ligacao', 'explicacao', 'conversa'):
-            add(p.get(c), m)
-        add(p['convite'].get('fala'), m)
-    for arq in sorted(glob.glob(os.path.join(RAIZ, 'conteudo/atividades/*.json'))):
-        d = json.load(open(arq, encoding='utf-8'))
-        m = d['materia']
-        for a in d['atividades']:
-            add(a.get('instrucao'), m); add(a.get('acerto'), m)
-            for p in a.get('pistas', []):
-                add(p, m)
-            for f in (a.get('dados') or {}).get('falas', []) or []:
-                add(f, m)
+                add(i, q.get('pergunta'), q.get('acerto'), q.get('pista'))
+        p = h['praticar']
+        add(i, p.get('explicacao'), p.get('conversa'), p.get('gratidao'))
+    return [(nome, list(lista)) for nome, lista in saida.items()]
+
+
+def falas_do_jogo():
+    """{texto: primeiro pacote onde aparece}"""
+    saida = {}
+    for nome, lista in pacotes():
+        for f in lista:
+            saida.setdefault(f, nome)
     return saida
+
 
 if __name__ == '__main__':
     voz = next((x for x in sys.argv[1:] if not x.startswith('--') and not x.endswith('.json')), 'pf_dora')

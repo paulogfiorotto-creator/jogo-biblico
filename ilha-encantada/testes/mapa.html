@@ -1,17 +1,20 @@
-<!doctype html><meta charset="utf-8"><title>Visão do mapa</title>
+<!doctype html><meta charset="utf-8"><title>Visão do mapa</title><base href="../">
 <style>body{margin:0;background:#123}canvas{width:1000px;height:820px;display:block}</style>
 <canvas id="c"></canvas>
 <script type="module">
 // Visão de cima de uma ilha inteira (apoio ao desenvolvimento): testes/mapa.html?ilha=descobertas
-import { Cena } from '../js/cena.js';
-const ilha = new URLSearchParams(location.search).get('ilha') || 'descobertas';
-const mapa = await (await fetch(`../conteudo/mapa-${ilha}.json?${Date.now()}`)).json();
+import { Cena } from './js/cena.js';
+import { desenharSprite, CAIXAS } from './js/arte/objetos.js';
+const par = new URLSearchParams(location.search), ilha = par.get('ilha') || 'descobertas', Z = +par.get('zoom') || 0.5;
+if (par.get('l')) { document.getElementById('c').style.width = par.get('l') + 'px'; document.getElementById('c').style.height = par.get('a') + 'px'; }
+const mapa = await (await fetch(`./conteudo/mapa-${ilha}.json?${Date.now()}`)).json();
 const cv = document.getElementById('c');
 const cena = new Cena(cv, mapa);
 cena.redimensionar(); await cena.preparar(() => {});
-cena.camera.x = mapa.largura / 2; cena.camera.y = mapa.altura / 2;
-cena.zoomAtual = () => 0.5;
-Object.defineProperty(cena, 'zoom', { get: () => 0.5 });
+cena.camera.x = +par.get('x') || mapa.largura / 2; cena.camera.y = +par.get('y') || (mapa.altura + (mapa.topo || 0)) / 2;
+cena.zoomAtual = () => Z;
+Object.defineProperty(cena, 'zoom', { get: () => Z });
 cena.desenhar();
+window.__cena = cena; window.__desenho = { desenharSprite, CAIXAS };
 window.__pronto = true;
 </script>

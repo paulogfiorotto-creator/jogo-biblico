@@ -6,7 +6,7 @@ import { el, svgEl } from '../util.js';
 let mapas = null, prontoFiguras = null;
 const NOMES = {};
 
-/** Carrega as figuras (símbolos SVG) e os mapas. Chamado uma vez. */
+/** Carrega as figuras (símbolos SVG) e os mapas. Começa na tela inicial; se faltar internet, a próxima atividade tenta de novo. */
 export function prepararArte() {
   if (!prontoFiguras) {
     prontoFiguras = Promise.all([
@@ -20,9 +20,9 @@ export function prepararArte() {
         let html = '';
         for (const [k, s] of Object.entries(dados.simbolos)) if (!document.getElementById('s-' + k)) html += `<symbol id="s-${k}" viewBox="${s.viewBox}">${s.corpo}</symbol>`;
         banco.innerHTML += html;
-      }).catch(e => console.warn('Figuras indisponíveis', e)),
-      fetch('./conteudo/mapas.json').then(r => r.json()).then(m => { mapas = m; }).catch(e => console.warn('Mapas indisponíveis', e)),
-    ]);
+      }),
+      fetch('./conteudo/mapas.json').then(r => r.json()).then(m => { mapas = m; }),
+    ]).catch(e => { prontoFiguras = null; console.warn('Figuras ou mapas indisponíveis', e); });
   }
   return prontoFiguras;
 }

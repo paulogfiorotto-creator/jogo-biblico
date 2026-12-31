@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Grava (Kokoro-82M, ONNX int8) as falas do jogo que ainda não têm áudio e cria pacotes novos.
+"""Grava (Kokoro-82M, ONNX int8) as falas do jogo que ainda não têm áudio e refaz os pacotes de narração.
 
 Uso:
-  python3 ferramentas/gerar_audios.py <pasta-do-modelo> [pf_dora pm_alex]
+  python3 ferramentas/gerar_audios.py <pasta-do-modelo> [pf_dora pm_alex] [--so-gravar] [--processos 3]
 
 <pasta-do-modelo> precisa ter kokoro-v1.0.int8.onnx e voices-v1.0.bin
 (https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
 Dependências: pip install kokoro-onnx soundfile; ffmpeg no sistema.
 
-- Os pacotes já publicados NÃO são alterados (quem já baixou não baixa de novo).
-- Falas novas da área geral (histórias, frases do sistema) vão para o pacote "historias";
-  as de uma matéria vão para o pacote da matéria (ou "<matéria>2", "3"… se já existir).
-- Cada fala é um MP3 próprio (24 kHz, mono, 48 kb/s); o pacote é a sequência deles e o
-  manifesto guarda [pacote, início, tamanho]. O nome do pacote leva um hash do conteúdo.
-- Há um cache em <pasta-do-modelo>/cache-<voz>/ para retomar se for interrompido.
+- Cada fala é um MP3 próprio (24 kHz, mono, 48 kb/s), guardado em <pasta-do-modelo>/cache-<voz>/.
+  Se a gravação for interrompida, é só rodar de novo: continua de onde parou.
+- Depois de gravar, ferramentas/empacotar_audios.py junta as falas nos pacotes (sem gravar de novo as antigas).
 """
-import hashlib, json, os, subprocess, sys, tempfile, datetime
+import hashlib, json, os, subprocess, sys, tempfile, time
 from multiprocessing import Pool
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,12 +22,18 @@ from falas_faltando import falas_do_jogo  # noqa: E402
 VELOCIDADE = 0.92
 _k = None
 
+arquivo_da_fala = lambda pasta, voz, texto: os.path.join(pasta, f'cache-{voz}', hashlib.sha1(texto.encode()).hexdigest()[:16] + '.mp3')
+
 
 def _iniciar(pasta):
     global _k
-    os.environ.setdefault('OMP_NUM_THREADS', '1')
+    import onnxruntime as rt
     from kokoro_onnx import Kokoro
-    _k = Kokoro(os.path.join(pasta, 'kokoro-v1.0.int8.onnx'), os.path.join(pasta, 'voices-v1.0.bin'))
+    opcoes = rt.SessionOptions()
+    opcoes.intra_op_num_threads = 1       # um núcleo por processo: rende mais do que dividir cada fala
+    opcoes.inter_op_num_threads = 1
+    sessao = rt.InferenceSession(os.path.join(pasta, 'kokoro-v1.0.int8.onnx'), opcoes, providers=['CPUExecutionProvider'])
+    _k = Kokoro.from_session(sessao, os.path.join(pasta, 'voices-v1.0.bin'))
 
 
 def _gravar(tarefa):
@@ -48,52 +51,34 @@ def _gravar(tarefa):
 
 
 def main():
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    processos = 4
+    if '--processos' in args:
+        i = args.index('--processos'); processos = int(args[i + 1]); del args[i:i + 2]
+    so_gravar = '--so-gravar' in args
+    args = [a for a in args if not a.startswith('--')]
+    if not args:
         raise SystemExit(__doc__)
-    pasta = sys.argv[1]
-    vozes = sys.argv[2:] or ['pf_dora', 'pm_alex']
+    pasta, vozes = args[0], args[1:] or ['pf_dora', 'pm_alex']
     falas = falas_do_jogo()
+    tarefas = []
     for voz in vozes:
-        dir_voz = os.path.join(RAIZ, 'audio', voz)
-        caminho_man = os.path.join(dir_voz, 'manifesto.json')
-        man = json.load(open(caminho_man, encoding='utf-8'))
-        faltam = {t: p for t, p in falas.items() if t not in man['falas']}
-        if not faltam:
-            print(f'{voz}: nada a gravar'); continue
-        cache = os.path.join(pasta, f'cache-{voz}'); os.makedirs(cache, exist_ok=True)
-        tarefas = [(t, voz, os.path.join(cache, hashlib.sha1(t.encode()).hexdigest()[:16] + '.mp3')) for t in faltam]
-        print(f'{voz}: gravando {len(tarefas)} falas…', flush=True)
-        with Pool(4, initializer=_iniciar, initargs=(pasta,)) as pool:
-            for n, _ in enumerate(pool.imap_unordered(_gravar, tarefas, chunksize=4), 1):
-                if n % 50 == 0:
-                    print(f'  {n}/{len(tarefas)}', flush=True)
-        # agrupa por pacote
-        destinos, existentes = {}, set(man['pacotes'])
-        for (t, _, arq) in tarefas:
-            p = faltam[t]
-            nome = 'historias' if p == 'pomar' else p
-            if nome in existentes:           # pacote publicado não muda: usa o próximo número livre
-                n = 2
-                while f'{nome}{n}' in existentes:
-                    n += 1
-                nome = f'{nome}{n}'
-            destinos.setdefault(nome, []).append((t, arq))
-        for nome, itens in destinos.items():
-            dados, refs = bytearray(), {}
-            for t, arq in sorted(itens):
-                b = open(arq, 'rb').read()
-                refs[t] = [nome, len(dados), len(b)]
-                dados += b
-            hash8 = hashlib.sha1(dados).hexdigest()[:8]
-            arquivo = f'{nome}-{hash8}.mp3'
-            if len(dados) > 15 * 1024 * 1024:
-                raise SystemExit(f'{voz}/{arquivo}: {len(dados)} bytes passa de 15 MB; divida o pacote.')
-            open(os.path.join(dir_voz, arquivo), 'wb').write(dados)
-            man['pacotes'][nome] = {'arquivo': arquivo, 'bytes': len(dados)}
-            man['falas'].update(refs)
-            print(f'  pacote {arquivo}: {len(itens)} falas, {len(dados) / 1e6:.1f} MB')
-        man['atualizado'] = datetime.date.today().isoformat()
-        json.dump(man, open(caminho_man, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        os.makedirs(os.path.join(pasta, f'cache-{voz}'), exist_ok=True)
+        man = json.load(open(os.path.join(RAIZ, 'audio', voz, 'manifesto.json'), encoding='utf-8'))
+        faltam = [(t, voz, arquivo_da_fala(pasta, voz, t)) for t in falas if t not in man['falas']]
+        faltam = [x for x in faltam if not os.path.exists(x[2])]
+        print(f'{voz}: {len(faltam)} falas para gravar', flush=True)
+        tarefas += faltam
+    inicio = time.time()
+    if tarefas:
+        with Pool(processos, initializer=_iniciar, initargs=(pasta,)) as pool:
+            for n, _ in enumerate(pool.imap_unordered(_gravar, tarefas, chunksize=2), 1):
+                if n % 50 == 0 or n == len(tarefas):
+                    print(f'  {n}/{len(tarefas)} em {(time.time() - inicio) / 60:.1f} min', flush=True)
+    if not so_gravar:
+        from empacotar_audios import empacotar
+        for voz in vozes:
+            empacotar(pasta, voz)
 
 
 if __name__ == '__main__':

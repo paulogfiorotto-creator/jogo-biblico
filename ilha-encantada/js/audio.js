@@ -8,11 +8,9 @@ let ctx = null;
 let ganhoMestre, ganhoVoz, ganhoMusica, ganhoEfeitos, ganhoDucking;
 let manifesto = { falas: {} };
 let vozAtual = null;
-const cacheBuffers = new Map();     // url -> Promise<AudioBuffer>
-let fonteAtual = null;
-let resolverAtual = null;
+const cacheBuffers = new Map();     // fala -> Promise<AudioBuffer>
 let ultimaFala = null;
-let falando = false;
+let falando = false, carregando = false;   // carregando: a gravação ainda está chegando (ninguém ouve nada)
 const ouvintes = new Set();
 let preferencias = { volumeVoz: 1, volumeMusica: 0.35, volumeEfeitos: 0.7, legendas: false, musicaLigada: true };
 let aoLegendar = () => {};
@@ -34,33 +32,41 @@ function aplicarVolumes() {
   ganhoEfeitos.gain.setTargetAtTime(preferencias.volumeEfeitos, t, 0.05);
 }
 
+// Saída de som: voz, música e efeitos, cada um com o seu volume
+function montarSaida() {
+  const Contexto = window.AudioContext || window.webkitAudioContext;
+  if (!Contexto) return false;
+  // No iOS 16.4+, permite tocar mesmo com a chave de silencioso ligada.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* opcional */ }
+  ctx = new Contexto({ latencyHint: 'interactive' });
+  ganhoMestre = ctx.createGain();
+  ganhoMestre.connect(ctx.destination);
+  // Compressor leve: mantém o volume estável entre falas diferentes.
+  const compressor = ctx.createDynamicsCompressor();
+  compressor.threshold.value = -18; compressor.ratio.value = 3; compressor.attack.value = 0.01; compressor.release.value = 0.25;
+  compressor.connect(ganhoMestre);
+  ganhoVoz = ctx.createGain(); ganhoVoz.connect(compressor);
+  ganhoDucking = ctx.createGain(); ganhoDucking.connect(compressor);
+  ganhoMusica = ctx.createGain(); ganhoMusica.connect(ganhoDucking);
+  ganhoEfeitos = ctx.createGain(); ganhoEfeitos.connect(compressor);
+  aplicarVolumes();
+  return true;
+}
+
 // Precisa ser chamado dentro de um toque (exigência do iOS e do Android).
 export async function desbloquear() {
   if (!ctx) {
-    const Contexto = window.AudioContext || window.webkitAudioContext;
-    if (!Contexto) return false;
-    // No iOS 16.4+, permite tocar mesmo com a chave de silencioso ligada.
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* opcional */ }
-    ctx = new Contexto({ latencyHint: 'interactive' });
-    ganhoMestre = ctx.createGain();
-    ganhoMestre.connect(ctx.destination);
-    // Compressor leve: mantém o volume estável entre falas diferentes.
-    const compressor = ctx.createDynamicsCompressor();
-    compressor.threshold.value = -18; compressor.ratio.value = 3; compressor.attack.value = 0.01; compressor.release.value = 0.25;
-    compressor.connect(ganhoMestre);
-    ganhoVoz = ctx.createGain(); ganhoVoz.connect(compressor);
-    ganhoDucking = ctx.createGain(); ganhoDucking.connect(compressor);
-    ganhoMusica = ctx.createGain(); ganhoMusica.connect(ganhoDucking);
-    ganhoEfeitos = ctx.createGain(); ganhoEfeitos.connect(compressor);
-    aplicarVolumes();
+    if (!montarSaida()) return false;
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { ctx.suspend(); parar(); } else ctx.resume();
     });
     // Ligação, alarme ou outro aplicativo podem calar o jogo: o próximo toque na tela religa o som
-    for (const t of ['pointerdown', 'pointerup']) document.addEventListener(t, religar, { capture: true, passive: true });
+    for (const t of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(t, religar, { capture: true, passive: true });
+    // Destrava também a voz do aparelho (o iPhone só libera depois de um toque)
+    try { const vazia = new SpeechSynthesisUtterance(''); vazia.volume = 0; window.speechSynthesis.speak(vazia); } catch { /* opcional */ }
   }
   if (ctx.state !== 'running') {
-    try { await ctx.resume(); } catch { /* segue */ }
+    try { await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 1500))]); } catch { /* segue */ }
   }
   // Toca um silêncio curto: destrava o áudio no Safari antigo.
   const b = ctx.createBuffer(1, 1, 22050);
@@ -70,49 +76,126 @@ export async function desbloquear() {
 
 function religar() { if (ctx && ctx.state !== 'running' && !document.hidden) ctx.resume().catch(() => { /* tenta no próximo toque */ }); }
 
-// Pacotes de narração: um arquivo por região com todas as falas em sequência.
-// É baixado uma vez (e guardado para uso offline); cada fala é um trecho dele.
-const pacotes = new Map();   // "voz/pacote" -> Promise<ArrayBuffer>
-const pacotesDesejados = new Set(['pomar']);
-
-/** Pede o pacote de narração de uma ilha (baixa em segundo plano, se ainda não tiver). */
-export function prepararPacote(nome) {
-  pacotesDesejados.add(nome);
-  if (vozAtual && manifesto.pacotes && manifesto.pacotes[nome]) return baixarPacote(vozAtual, nome).catch(() => {});
-  return Promise.resolve();
+/** O aparelho travou a saída de som: abre outra no lugar. */
+async function refazerSaida() {
+  const antiga = ctx;
+  if (!montarSaida()) return;
+  try { antiga.close(); } catch { /* já fechada */ }
+  proximoTempo = 0;
+  try { await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 400))]); } catch { /* o próximo toque religa */ }
 }
 
+// ---------- Pacotes de narração ----------
+// Cada pacote junta num arquivo as falas de uma parte do jogo (uma matéria num nível, uma história…),
+// na ordem em que são usadas. Uma fala fica pronta assim que o trecho dela chega: não é preciso
+// esperar o arquivo inteiro. Em segundo plano desce um pacote de cada vez; o que a criança precisa
+// agora começa na hora, sem esperar a fila.
+const pacotes = new Map();              // "voz/pacote" -> Pacote
+let pacotesDesejados = ['base', 'pomar'];
+
+class Pacote {
+  constructor(url, tamanho) {
+    this.url = url;
+    this.dados = new Uint8Array(tamanho || 0);
+    this.chegou = 0;
+    this.situacao = 'na fila';          // na fila → baixando → completo | falhou
+    this.esperando = [];
+    this.controle = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  }
+
+  iniciar() {
+    if (this.situacao !== 'na fila') return;
+    this.situacao = 'baixando';
+    this.baixar().then(() => { this.situacao = 'completo'; }, () => { this.situacao = 'falhou'; }).then(() => {
+      for (const e of this.esperando.splice(0)) e.falha(new Error('pacote incompleto'));
+      andarFila();
+    });
+  }
+
+  async baixar() {
+    const resp = await fetch(this.url, this.controle ? { signal: this.controle.signal } : {});
+    if (!resp.ok) throw new Error(`${resp.status} em ${this.url}`);
+    const leitor = resp.body && resp.body.getReader ? resp.body.getReader() : null;
+    if (!leitor) { this.receber(new Uint8Array(await resp.arrayBuffer())); return; }
+    for (;;) {
+      const { done, value } = await leitor.read();
+      if (done) return;
+      this.receber(value);
+    }
+  }
+
+  receber(parte) {
+    const total = this.chegou + parte.length;
+    if (total > this.dados.length) { const maior = new Uint8Array(total); maior.set(this.dados.subarray(0, this.chegou)); this.dados = maior; }
+    this.dados.set(parte, this.chegou);
+    this.chegou = total;
+    this.esperando = this.esperando.filter(e => { if (e.fim > total) return true; e.pronto(); return false; });
+  }
+
+  /** Os bytes de uma fala, assim que tiverem chegado. */
+  trecho(inicio, tamanho) {
+    const fim = inicio + tamanho, copia = () => this.dados.slice(inicio, fim).buffer;
+    if (this.chegou >= fim) return Promise.resolve(copia());
+    if (this.situacao === 'completo' || this.situacao === 'falhou') return Promise.reject(new Error('pacote incompleto'));
+    this.iniciar();
+    return new Promise((ok, falha) => this.esperando.push({ fim, falha, pronto: () => ok(copia()) }));
+  }
+
+  /** Ninguém mais precisa dele: para de baixar e libera a rede. */
+  cancelar() { if (this.situacao === 'baixando' && this.controle) this.controle.abort(); }
+}
+
+function andarFila() {
+  const lista = [...pacotes.values()];
+  if (lista.some(p => p.situacao === 'baixando')) return;
+  const proximo = lista.find(p => p.situacao === 'na fila');
+  if (proximo) proximo.iniciar();
+}
+
+function pacoteDe(voz, nome) {
+  const chave = `${voz}/${nome}`, anterior = pacotes.get(chave);
+  if (anterior && anterior.situacao !== 'falhou') return anterior;
+  const info = manifesto.pacotes[nome];
+  const p = new Pacote(`${BASE_AUDIO}/${voz}/${info.arquivo}`, info.bytes);
+  pacotes.set(chave, p);
+  return p;
+}
+
+/** Pede um pacote de narração: entra na fila e desce em segundo plano. */
+export function prepararPacote(nome) {
+  if (!pacotesDesejados.includes(nome)) pacotesDesejados.push(nome);
+  if (vozAtual && (manifesto.pacotes || {})[nome]) { pacoteDe(vozAtual, nome); andarFila(); }
+}
+
+/** Troca de ilha: ficam na memória só as frases gerais e os pacotes desta lista (os outros voltam quando precisar). */
+export function manterPacotes(nomes) {
+  pacotesDesejados = [...new Set(['base', ...nomes])];
+  soltarPacotes(chave => pacotesDesejados.includes(chave.slice(chave.indexOf('/') + 1)));
+  pacotesDesejados.forEach(prepararPacote);
+}
+function soltarPacotes(fica) { for (const [chave, p] of [...pacotes]) if (!fica(chave)) { p.cancelar(); pacotes.delete(chave); } }
+
 export async function carregarNarrador(voz) {
-  if (vozAtual !== voz) cacheBuffers.clear();
+  if (vozAtual !== voz) { cacheBuffers.clear(); soltarPacotes(chave => chave.startsWith(`${voz}/`)); }
   vozAtual = voz;
   try {
     const resp = await fetch(`${BASE_AUDIO}/${voz}/manifesto.json`, { cache: 'no-cache' });
     if (!resp.ok) throw new Error(resp.status);
     manifesto = await resp.json();
-    // Só o pacote da ilha inicial é baixado agora; os das outras ilhas, quando a criança chega lá.
-    for (const nome of [...pacotesDesejados]) if ((manifesto.pacotes || {})[nome]) baixarPacote(voz, nome);
+    // Só as frases gerais e o Pomar são baixados agora; os das outras ilhas, quando a criança chega lá.
+    pacotesDesejados.forEach(prepararPacote);
   } catch (erro) {
     console.warn('Manifesto de narração indisponível; usaremos a voz do aparelho.', erro);
     manifesto = { falas: {} };
   }
 }
 
-function baixarPacote(voz, nome) {
-  const chave = `${voz}/${nome}`;
-  if (!pacotes.has(chave)) {
-    const info = manifesto.pacotes[nome];
-    const p = fetch(`${BASE_AUDIO}/${voz}/${info.arquivo}`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
-    p.catch(() => pacotes.delete(chave));
-    pacotes.set(chave, p);
-  }
-  return pacotes.get(chave);
-}
-
-// Aguarda (com limite de tempo) o pacote principal: a primeira fala sai com a voz certa
-export function aguardarPacotes(limiteMs = 8000) {
-  const lista = [...pacotes.values()];
-  if (!lista.length) return Promise.resolve();
-  return Promise.race([Promise.allSettled(lista), new Promise(r => setTimeout(r, limiteMs))]);
+/** Espera (com limite de tempo) chegarem as primeiras frases gerais: o começo do pacote traz as saudações. */
+export function aguardarPrimeirasFalas(limiteMs = 6000) {
+  const base = pacotes.get(`${vozAtual}/base`);
+  if (!base) return Promise.resolve();
+  const pedaco = Math.min(base.dados.length, 160 * 1024);
+  return Promise.race([base.trecho(0, pedaco).catch(() => {}), new Promise(r => setTimeout(r, limiteMs))]);
 }
 
 export const narradorAtual = () => vozAtual;
@@ -120,25 +203,36 @@ export const temGravacao = texto => !!manifesto.falas[normalizarTexto(texto)];
 export const infoNarrador = () => manifesto;
 export const reservaEmUso = () => usandoReserva;
 
-// Referência da fala: arquivo próprio (texto) ou trecho de pacote ([pacote, início, tamanho])
+// Onde está a gravação: [pacote, início, tamanho, pacote2, início2, tamanho2…].
+// A mesma fala pode estar em mais de um pacote; vale o que já chegou ou já está chegando.
 function urlDe(texto) {
   const ref = manifesto.falas[normalizarTexto(texto)];
   if (!ref) return null;
-  return Array.isArray(ref) ? { voz: vozAtual, pacote: ref[0], inicio: ref[1], tamanho: ref[2] } : `${BASE_AUDIO}/${vozAtual}/${ref}`;
+  let melhor = null, nota = -1;
+  for (let i = 0; i < ref.length; i += 3) {
+    const p = pacotes.get(`${vozAtual}/${ref[i]}`);
+    // 3: já chegou; 2: está chegando; 1: está na fila; 0: nem foi pedido
+    const n = !p || p.situacao === 'falhou' ? 0 : p.chegou >= ref[i + 1] + ref[i + 2] ? 3 : p.situacao === 'baixando' ? 2 : 1;
+    if (n > nota) { nota = n; melhor = { voz: vozAtual, pacote: ref[i], inicio: ref[i + 1], tamanho: ref[i + 2] }; }
+  }
+  return melhor;
 }
 
 const decodificar = dados => new Promise((ok, falha) => ctx.decodeAudioData(dados, ok, falha));
 
+// Falas prontas para tocar. Uma fala aberta ocupa perto de 1 MB de memória: só as últimas ficam guardadas.
+const LIMITE_BUFFERS = 32;
 function buffer(ref) {
-  const chave = typeof ref === 'string' ? ref : `${ref.voz}/${ref.pacote}@${ref.inicio}`;
-  if (!cacheBuffers.has(chave)) {
-    const p = typeof ref === 'string'
-      ? fetch(ref).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decodificar)
-      : baixarPacote(ref.voz, ref.pacote).then(ab => decodificar(ab.slice(ref.inicio, ref.inicio + ref.tamanho)));
-    p.catch(() => cacheBuffers.delete(chave));
-    cacheBuffers.set(chave, p);
+  const chave = `${ref.voz}/${ref.pacote}@${ref.inicio}`;
+  let p = cacheBuffers.get(chave);
+  if (p) cacheBuffers.delete(chave);          // volta para o fim da fila (usada há pouco)
+  else {
+    p = pacoteDe(ref.voz, ref.pacote).trecho(ref.inicio, ref.tamanho).then(decodificar);
+    p.catch(() => { if (cacheBuffers.get(chave) === p) cacheBuffers.delete(chave); });
   }
-  return cacheBuffers.get(chave);
+  cacheBuffers.set(chave, p);
+  while (cacheBuffers.size > LIMITE_BUFFERS) cacheBuffers.delete(cacheBuffers.keys().next().value);
+  return p;
 }
 
 // Carrega antecipadamente as falas de uma atividade (resposta rápida ao toque).
@@ -150,105 +244,158 @@ export function preCarregar(textos) {
   }
 }
 
-export function aoMudarFala(fn) { ouvintes.add(fn); return () => ouvintes.delete(fn); }
-function avisar() { for (const fn of ouvintes) fn(falando); }
+/** Avisa quando uma fala começa ou termina: fn(falando, carregando). */
+export function aoMudarFala(fn) { ouvintes.add(fn); fn(falando, carregando); return () => ouvintes.delete(fn); }
+function avisar() { for (const fn of ouvintes) fn(falando, carregando); }
 
 function duck(ativo) {
   if (!ctx) return;
   ganhoDucking.gain.setTargetAtTime(ativo ? 0.22 : 1, ctx.currentTime, ativo ? 0.08 : 0.5);
 }
 
-/**
- * Fala um texto. Interrompe a fala anterior (nunca há falas sobrepostas).
- * Resolve com 'fim' ou 'interrompido'. Cada fala recebe um número de geração:
- * se outra fala começar enquanto o áudio ainda carrega, a antiga é descartada.
- */
-let geracao = 0;
-export async function falar(texto, { legenda = texto, quem = null, guardar = true } = {}) {
-  if (!texto) return 'fim';
-  if (window.__testeSemVoz) { if (guardar) ultimaFala = { texto, legenda, quem }; window.__falasTeste?.push(texto); return 'fim'; }
+// ---------- Falas ----------
+// Só existe uma fala por vez. `atual` é a que está em andamento; quem começa outra encerra a anterior.
+let atual = null;
+let geracao = 0;             // muda a cada fala nova e a cada parada: serve para saber se "alguém falou no meio"
+let espera = { texto: null, desde: 0 };
+
+/** Fala um texto (interrompe a fala anterior). Resolve com 'fim' ou 'interrompido'. */
+export function falar(texto, { legenda = texto, quem = null, guardar = true, balao = false } = {}) {
+  if (!texto) return Promise.resolve('fim');
+  if (window.__testeSemVoz) { geracao++; if (guardar) ultimaFala = { texto, legenda, quem, balao }; window.__falasTeste?.push(texto); return Promise.resolve('fim'); }
   parar();
-  const minha = ++geracao;
-  if (guardar) ultimaFala = { texto, legenda, quem };
+  if (guardar) ultimaFala = { texto, legenda, quem, balao };
   if (preferencias.legendas) aoLegendar(legenda, quem);
-  falando = true; avisar();
-  const url = ctx ? urlDe(texto) : null;
-  let resultado;
-  if (url) {
-    usandoReserva = false;
-    resultado = await tocarGravacao(url, minha).catch(() => (minha === geracao ? falarReserva(texto, minha) : 'interrompido'));
-  } else {
-    resultado = await falarReserva(texto, minha);
-  }
-  if (minha === geracao && resultado !== 'interrompido') { falando = false; avisar(); if (preferencias.legendas) aoLegendar(null); }
-  return resultado;
-}
-
-// Nenhuma fala pode prender o jogo: se a gravação demora a baixar, entra a voz do aparelho;
-// se o som foi interrompido no meio, a fala termina pelo relógio.
-const ESPERA_GRAVACAO = 7000;
-const demorou = ms => new Promise((_, falha) => setTimeout(() => falha(new Error('a gravação demorou')), ms));
-
-function tocarGravacao(url, minha) {
-  return Promise.race([buffer(url), demorou(ESPERA_GRAVACAO)]).then(buf => new Promise(resolve => {
-    if (minha !== geracao) return resolve('interrompido');
-    const fonte = ctx.createBufferSource();
-    fonte.buffer = buf;
-    fonte.connect(ganhoVoz);
-    duck(true);
-    fonteAtual = fonte;
-    resolverAtual = resolve;
-    const limite = setTimeout(() => { fonte.onended = null; try { fonte.stop(); } catch { /* não chegou a tocar */ } terminar(); }, buf.duration * 1000 + 1500);
-    const terminar = () => {
-      clearTimeout(limite);
-      if (fonteAtual === fonte) { fonteAtual = null; resolverAtual = null; duck(false); }
-      resolve(minha === geracao ? 'fim' : 'interrompido');
-    };
-    fonte.onended = terminar;
-    religar();
-    fonte.start();
-  }));
-}
-
-// Alternativa de emergência: voz do aparelho. Registrada para o responsável.
-function falarReserva(texto, minha) {
   return new Promise(resolve => {
-    if (minha !== geracao) return resolve('interrompido');
-    const sintese = window.speechSynthesis;
-    if (!sintese || preferencias.volumeVoz === 0) {
-      setTimeout(() => resolve(minha === geracao ? 'fim' : 'interrompido'), Math.min(4000, 400 + texto.length * 55));
-      return;
-    }
-    usandoReserva = true;
-    registrarVozReserva();
-    const fala = new SpeechSynthesisUtterance(texto);
-    fala.lang = 'pt-BR';
-    const vozes = sintese.getVoices();
-    fala.voice = vozes.find(v => v.lang === 'pt-BR') || vozes.find(v => v.lang && v.lang.startsWith('pt')) || null;
-    fala.rate = 0.95;
-    fala.volume = preferencias.volumeVoz;
-    resolverAtual = resolve;
-    duck(true);
-    // Alguns aparelhos não avisam o fim da fala: um limite de tempo evita travar a atividade
-    const limite = setTimeout(() => terminar(), 2500 + texto.length * 120);
-    const terminar = () => { clearTimeout(limite); if (resolverAtual === resolve) { resolverAtual = null; duck(false); } resolve(minha === geracao ? 'fim' : 'interrompido'); };
-    fala.onend = fala.onerror = terminar;
-    sintese.speak(fala);
+    const fala = {
+      texto, desligar: () => {},
+      encerrar(resultado) {
+        if (atual !== fala) return;
+        atual = null;
+        fala.desligar();
+        falando = carregando = false;
+        duck(false); aoLegendar(null); avisar();
+        resolve(resultado);
+      },
+    };
+    atual = fala;
+    falando = carregando = true; avisar();
+    emitir(fala);
   });
 }
 
-export function parar() {
-  geracao++;
-  if (fonteAtual) { try { fonteAtual.onended = null; fonteAtual.stop(); } catch { /* já parou */ } fonteAtual = null; }
-  if (window.speechSynthesis && window.speechSynthesis.speaking) window.speechSynthesis.cancel();
-  if (resolverAtual) { const r = resolverAtual; resolverAtual = null; r('interrompido'); }
-  if (falando) { falando = false; avisar(); duck(false); aoLegendar(null); }
+// Nenhuma fala pode prender o jogo nem ficar muda: se a gravação demora a chegar, entra a voz do
+// aparelho (quando ele tem uma em português); se o som para no meio, a fala termina pelo relógio.
+const PACIENCIA = 4000, PACIENCIA_SEM_RESERVA = 15000;
+async function emitir(fala) {
+  const ref = ctx ? urlDe(fala.texto) : null;
+  if (ref) {
+    // Apertar várias vezes não recomeça a contagem: a espera é medida desde o primeiro pedido
+    if (espera.texto !== fala.texto) espera = { texto: fala.texto, desde: Date.now() };
+    const resta = Math.max(200, (temReserva() ? PACIENCIA : PACIENCIA_SEM_RESERVA) - (Date.now() - espera.desde));
+    try {
+      const buf = await Promise.race([buffer(ref), new Promise((_, falha) => setTimeout(() => falha(new Error('a gravação demorou')), resta))]);
+      if (atual !== fala) return;
+      espera = { texto: null, desde: 0 };
+      usandoReserva = false;
+      tocarBuffer(fala, buf);
+      return;
+    } catch { if (atual !== fala) return; }
+  }
+  falarReserva(fala);
 }
 
-export const estaFalando = () => falando;
+function tocarBuffer(fala, buf, refeito = false) {
+  const fonte = ctx.createBufferSource(), inicio = ctx.currentTime;
+  fonte.buffer = buf;
+  fonte.connect(ganhoVoz);
+  const limite = setTimeout(() => fala.encerrar('fim'), buf.duration * 1000 + 2500);
+  // Relógio do som parado (depois de uma ligação, por exemplo): refaz a saída de som e toca de novo
+  const vigia = refeito ? null : setTimeout(async () => {
+    if (atual !== fala || ctx.currentTime > inicio) return;
+    fala.desligar(); fala.desligar = () => {};
+    await refazerSaida();
+    if (atual === fala) tocarBuffer(fala, buf, true);
+  }, 1300);
+  fala.desligar = () => { clearTimeout(limite); clearTimeout(vigia); fonte.onended = null; try { fonte.stop(); } catch { /* não chegou a tocar */ } fonte.disconnect(); };
+  fonte.onended = () => fala.encerrar('fim');
+  carregando = false; avisar(); duck(true);
+  religar();
+  fonte.start();
+}
+
+// Voz do aparelho: só quando falta a gravação. Registrada para o responsável.
+const vozesPt = () => { try { return window.speechSynthesis.getVoices().filter(v => v.lang && /^pt/i.test(v.lang)); } catch { return []; } };
+function temReserva() {
+  const s = window.speechSynthesis;
+  if (!s) return false;
+  try { return !s.getVoices().length || vozesPt().length > 0; } catch { return false; }   // lista vazia: o aparelho ainda está carregando as vozes
+}
+
+function falarReserva(fala) {
+  const sintese = window.speechSynthesis, texto = fala.texto;
+  carregando = false; avisar();
+  if (!temReserva() || preferencias.volumeVoz === 0) {
+    const t = setTimeout(() => fala.encerrar('fim'), Math.min(4000, 400 + texto.length * 55));
+    fala.desligar = () => clearTimeout(t);
+    return;
+  }
+  usandoReserva = true;
+  registrarVozReserva();
+  const dita = new SpeechSynthesisUtterance(texto), vozes = vozesPt();
+  dita.lang = 'pt-BR';
+  dita.voice = vozes.find(v => /^pt[-_]BR$/i.test(v.lang)) || vozes[0] || null;
+  dita.rate = 0.95;
+  dita.volume = preferencias.volumeVoz;
+  duck(true);
+  // Alguns aparelhos não avisam o fim da fala: um limite de tempo evita travar a atividade
+  const limite = setTimeout(() => fala.encerrar('fim'), 2500 + texto.length * 120);
+  dita.onend = dita.onerror = () => fala.encerrar('fim');
+  // Logo depois de um cancelamento, alguns navegadores engolem a fala nova: por isso a pequena espera
+  const comecar = setTimeout(() => { try { sintese.resume(); sintese.speak(dita); } catch { fala.encerrar('fim'); } }, sintese.speaking || sintese.pending ? 90 : 0);
+  fala.desligar = () => { clearTimeout(limite); clearTimeout(comecar); dita.onend = dita.onerror = null; try { sintese.cancel(); } catch { /* segue */ } };
+}
+
+/** Cala a voz e os sons das atividades. */
+export function parar() {
+  geracao++;
+  pararSom();
+  if (atual) atual.encerrar('interrompido');
+}
+
+/** Pausa entre duas falas. Resolve com 'interrompido' se alguém falou ou parou a voz no meio dela. */
+let pausas = 0;
+export function pausaEntreFalas(ms = 250) {
+  if (window.__testeSemVoz) return Promise.resolve('fim');
+  const g = geracao;
+  pausas++;
+  return new Promise(r => setTimeout(() => { pausas--; r(g === geracao ? 'fim' : 'interrompido'); }, ms));
+}
+
+/**
+ * Toca uma lista, um item de cada vez. Cada item é um texto, { texto, legenda, quem } ou { som, botao }.
+ * `durante` (opcional) é chamado quando o item começa e devolve o que fazer quando ele acaba (ex.: apagar o destaque).
+ * Só o primeiro texto fica guardado para o "ouvir de novo" do mundo. Outra fala ou som encerra a lista.
+ */
+export async function falarEmSequencia(itens, { pausa = 250 } = {}) {
+  const lista = itens.filter(Boolean).map(i => (typeof i === 'string' ? { texto: i } : i));
+  for (const [i, item] of lista.entries()) {
+    const desligar = item.durante && item.durante();
+    const r = item.som ? await tocarSom(item.som, item.botao)
+      : await falar(item.texto, { legenda: item.legenda || item.texto, quem: item.quem, guardar: i === 0 && item.guardar !== false });
+    if (desligar) desligar();
+    if (r === 'interrompido' || (i < lista.length - 1 && await pausaEntreFalas(item.pausa ?? pausa) === 'interrompido')) return 'interrompido';
+  }
+  return 'fim';
+}
+
+/** Há uma fala tocando, chegando ou no intervalo entre duas frases de uma lista. */
+export const estaFalando = () => falando || pausas > 0;
 /** Espera a fala atual terminar (no máximo `limite` ms), para não cortar uma frase com outra. */
-export async function esperarSilencio(limite = 6000) { const fim = Date.now() + limite; while (falando && Date.now() < fim) await new Promise(r => setTimeout(r, 120)); }
-export function repetirUltima() { if (ultimaFala) return falar(ultimaFala.texto, { legenda: ultimaFala.legenda, quem: ultimaFala.quem }); return Promise.resolve('fim'); }
+export async function esperarSilencio(limite = 6000) { const fim = Date.now() + limite; while ((estaFalando() || somTocando) && Date.now() < fim) await new Promise(r => setTimeout(r, 120)); }
+/** Fala de novo, desde o começo, a última frase guardada. */
+export function repetirUltima() { return ultimaFala ? falar(ultimaFala.texto, { legenda: ultimaFala.legenda, quem: ultimaFala.quem }) : Promise.resolve('fim'); }
+export const ultimaDita = () => ultimaFala;
 export function definirUltima(texto) { ultimaFala = { texto, legenda: texto }; }
 
 // ---------- Efeitos sonoros (sintetizados, curtos e suaves) ----------
@@ -357,6 +504,7 @@ export function iniciarMusica() {
   proximoTempo = ctx.currentTime + 0.2;
   const colcheia = 60 / 76 / 2;
   musicaTimer = setInterval(() => {
+    if (proximoTempo < ctx.currentTime - 1) proximoTempo = ctx.currentTime + 0.2;   // voltou de uma pausa: não toca tudo de uma vez
     while (proximoTempo < ctx.currentTime + 0.4) {
       const compasso = Math.floor(passo / 8) % 8;
       const acorde = ACORDES[Math.floor(compasso / 2)];
@@ -430,8 +578,7 @@ function tocarNota(inst, f, t, dur, vol, saida) {
 
 /** Toca um som de atividade: { notas: [[nota|null, tempos]], inst, bpm, vol }. */
 export function tocarSom(s, botao = null) {
-  if (!ctx || window.__testeSemVoz) return Promise.resolve();
-  pararSom();
+  if (!ctx || window.__testeSemVoz) { geracao++; return Promise.resolve('fim'); }
   parar();
   const saida = ctx.createGain(); saida.gain.value = 1; saida.connect(ganhoEfeitos);
   const seg = 60 / (s.bpm || 100);
@@ -445,8 +592,8 @@ export function tocarSom(s, botao = null) {
   duck(true);
   if (botao) botao.classList.add('tocando');
   return new Promise(resolve => {
-    const fim = () => { if (somTocando && somTocando.saida === saida) somTocando = null; if (botao) botao.classList.remove('tocando'); duck(false); resolve(); };
-    const id = setTimeout(fim, (t - inicio) * 1000 + 450);
+    const fim = resultado => { if (somTocando && somTocando.saida === saida) somTocando = null; if (botao) botao.classList.remove('tocando'); duck(false); resolve(resultado); };
+    const id = setTimeout(() => fim('fim'), (t - inicio) * 1000 + 450);
     somTocando = { saida, id, fim };
   });
 }
@@ -455,7 +602,7 @@ export function pararSom() {
   const { saida, id, fim } = somTocando;
   clearTimeout(id);
   try { saida.gain.setTargetAtTime(0, ctx.currentTime, 0.02); setTimeout(() => saida.disconnect(), 200); } catch { /* já parado */ }
-  fim();
+  fim('interrompido');
 }
 /** Uma batida curta (usada quando a criança toca no tambor). */
 export function batida(inst = 'tambor') { if (ctx) tocarNota(inst, 0, ctx.currentTime + 0.005, 0.2, 0.45, ganhoEfeitos); }

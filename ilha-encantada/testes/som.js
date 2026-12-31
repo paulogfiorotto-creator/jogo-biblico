@@ -1,0 +1,168 @@
+// Botões de som com a voz DE VERDADE ligada: mede o que sai no alto-falante depois de cada toque.
+// (Os outros testes rodam sem voz; foi por isso que o botão mudo passou despercebido por eles.)
+// Uso: servidor em ilha-encantada (python3 -m http.server 8123) e
+//      node testes/som.js [dados|telas|outras|musica|lenta|tudo]
+//   dados   toda resposta tem fala, e toda fala do jogo tem gravação nas duas vozes
+//   telas   botão de ouvir no mundo e nas atividades, e o som de cada resposta
+//   outras  botão de ouvir na mochila, nas histórias e em "Vamos praticar"
+//   musica  sons de instrumento e nota nos cartões
+//   lenta   internet de 3 Mb/s e sem cópia guardada no aparelho (como no link publicado)
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const fs = require('fs'), path = require('path');
+const RAIZ = path.join(__dirname, '..'), URL_JOGO = process.env.URL_JOGO || 'http://localhost:8123/index.html';
+const parte = process.argv[2] || 'tudo', falhas = [];
+const ok = (certo, msg) => { console.log(`${certo ? '✔' : '✘'} ${msg}`); if (!certo) falhas.push(msg); };
+const atividades = fs.readdirSync(path.join(RAIZ, 'conteudo/atividades')).flatMap(f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'conteudo/atividades', f), 'utf8')).atividades);
+const achar = id => atividades.find(a => a.id === id);
+
+function dados() {
+  // Resposta com palavra, preço ou hora tem de falar. Só figura pode ficar sem som, e apenas nestes casos, em que a
+  // pergunta já é ouvida e o nome da resposta não existe ("qual montinho tem menos?") ou seria a própria resposta.
+  const SEM_NOME = ['bandeira', 'pos', 'moedas', 'forma', 'rosa', 'pontos', 'fig', 'som'], sem = [], mudas = {};
+  const partes = o => (Array.isArray(o) ? o.flatMap(partes) : o.itens ? o.itens.flatMap(partes) : [o]);
+  for (const a of atividades) {
+    const d = a.dados || {}, lista = a.mecanica === 'escolher-cartao' ? d.opcoes : a.mecanica === 'ordenar' ? d.itens : null;
+    if (!lista) continue;
+    if (Array.isArray(d.falas)) { if (d.falas.length !== lista.length || d.falas.some(f => !f || !String(f).trim())) sem.push(a.id); continue; }
+    if (lista.flatMap(partes).every(o => SEM_NOME.includes(o.t) && !/\D/.test(o.rotulo || ''))) mudas[a.materia] = (mudas[a.materia] || 0) + 1; else sem.push(a.id);
+  }
+  ok(!sem.length, `${atividades.length} atividades: toda resposta com palavra, preço ou hora tem fala${sem.length ? ` (faltam em ${sem.length}: ${sem.slice(0, 5)})` : ''}`);
+  console.log(`  só figura, sem alto-falante na resposta: ${JSON.stringify(mudas)}`);
+  for (const voz of ['pf_dora', 'pm_alex']) {
+    const saida = execFileSync('python3', [path.join(RAIZ, 'ferramentas/falas_faltando.py'), voz], { encoding: 'utf8' }), n = Number(/total: (\d+)/.exec(saida)[1]);
+    ok(n === 0, `${voz}: ${n} falas do jogo sem gravação`);
+    const man = JSON.parse(fs.readFileSync(path.join(RAIZ, 'audio', voz, 'manifesto.json'), 'utf8'));
+    const errados = Object.values(man.pacotes).filter(p => !fs.existsSync(path.join(RAIZ, 'audio', voz, p.arquivo)) || fs.statSync(path.join(RAIZ, 'audio', voz, p.arquivo)).size !== p.bytes);
+    ok(!errados.length, `${voz}: ${Object.keys(man.pacotes).length} pacotes no lugar e do tamanho certo`);
+  }
+}
+
+async function abrir(navegador, { ilha = 'escola', mbps = 0 } = {}) {
+  const ctx = await navegador.newContext({ viewport: { width: 1180, height: 740 }, hasTouch: true, serviceWorkers: 'block' });
+  const p = await ctx.newPage(); p.erros = []; p.on('pageerror', e => p.erros.push(e.message)); p.setDefaultTimeout(20000);
+  await p.addInitScript(ilha => {
+    window.__testeSemVoz = true;      // só para o jogo abrir window.__app; desligado antes do primeiro toque
+    // medidor ligado à saída de som, e registro do que foi tocado
+    const ligar = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (d, ...r) {
+      if (d instanceof AudioDestinationNode) { const c = this.context; if (!c.__med) { c.__med = c.createAnalyser(); c.__med.fftSize = 2048; (window.__saidas ||= []).push(c); } ligar.call(this, c.__med); }
+      return ligar.call(this, d, ...r);
+    };
+    window.__nivel = () => Math.max(0, ...(window.__saidas || []).map(c => { const a = new Float32Array(2048); c.__med.getFloatTimeDomainData(a); return Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length); }));
+    window.__gravacoes = 0; window.__aparelho = [];
+    const comecar = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer && this.buffer.duration > 0.25) { window.__gravacoes++; window.__ultima = performance.now(); } return comecar.apply(this, a); };
+    if (window.speechSynthesis) speechSynthesis.speak = f => { if (f.text) window.__aparelho.push(f.text); };
+    const perfil = { id: 'p1', apelido: 'Teste', idadeInicial: 5, criadoEm: new Date().toISOString(), aparencia: {}, ajustes: { controle: 'tocar', reduzirMovimento: true, dificuldade: {} },
+      progresso: { introVista: true, marVisto: true, ilha, ilhasVisitadas: ['pomar', ilha], regioesVistas: [`ilha-${ilha}`], missoes: {}, historias: {}, estacoes: {} } };
+    localStorage.setItem('ilha-encantada:v1', JSON.stringify({ versao: 1, perfis: [perfil], perfilAtivoId: 'p1', preferencias: { narrador: 'pf_dora', musicaLigada: false } }));
+  }, ilha);
+  if (mbps) { const cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: mbps * 125000, uploadThroughput: 125000 }); }
+  await p.goto(URL_JOGO, { timeout: 90000 }); await p.waitForFunction(() => window.__pronto && window.__app, null, { timeout: 180000 });
+  await p.evaluate(() => { window.__testeSemVoz = false; });
+  p.dedo = async alvo => { const l = typeof alvo === 'string' ? p.locator(alvo).first() : alvo; await l.waitFor(); const q = await l.boundingBox(); await p.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); };
+  await p.waitForSelector('#carregando', { state: 'detached' });
+  await p.dedo('#tela-inicio .perfil-cartao');
+  await p.waitForFunction(i => window.ilha.ilhaAtual === i && !document.querySelector('.cortina-viagem'), ilha, { timeout: 180000 });
+  /** Toca (ou abre a tela) e devolve em quanto tempo saiu som, se foi gravação e se a voz do aparelho precisou entrar. */
+  p.ouvir = async (alvo, limite = 5000, sintetizado = false) => {
+    // Som sintetizado (nota, instrumento) não conta como gravação: espera o silêncio para saber que é ele que está tocando
+    if (sintetizado) await p.waitForFunction(() => { if (window.__nivel() > 0.002) window.__calado = 0; else window.__calado ||= performance.now(); return window.__calado && performance.now() - window.__calado > 300; }, null, { timeout: 15000, polling: 40 }).catch(() => {});
+    const antes = await p.evaluate(() => [window.__gravacoes, window.__aparelho.length]);
+    const t0 = Date.now(), acao = typeof alvo === 'function' ? alvo() : p.dedo(alvo);
+    // gravação nova começou e, um instante depois (o medidor guarda 46 ms), há som saindo
+    const saiu = await p.waitForFunction(([g, sintetizado]) => (sintetizado || (window.__gravacoes > g && performance.now() - window.__ultima > 60)) && window.__nivel() > 0.004, [antes[0], sintetizado], { timeout: limite, polling: 30 }).then(() => Date.now() - t0, () => null);
+    await acao;
+    const d = await p.evaluate(a => [window.__gravacoes - a[0], window.__aparelho.slice(a[1])], antes);
+    return { ms: saiu, gravacoes: d[0], aparelho: d[1] };
+  };
+  p.conferir = async (nome, alvo, limite) => { const r = await p.ouvir(alvo, limite); ok(r.ms !== null && r.gravacoes > 0 && !r.aparelho.length, `${nome}: ${r.ms === null ? 'SILÊNCIO' : `som em ${r.ms} ms`}${r.aparelho.length ? `, voz do aparelho (${r.aparelho})` : ''}`); return r; };
+  /** Abre uma atividade como se a criança tivesse chegado à barraca. */
+  p.atividade = async a => {
+    await p.evaluate(a => {
+      const app = window.ilha, g = app.perfil.progresso; app.perfil.ajustes.dificuldade[a.materia] = a.nivel; g.estacoes = {};
+      g.estacoes[`${a.materia}:${a.nivel}`] = { grupo: 1, indice: 0, parcial: {}, rodadas: 0, gruposFeitos: [], refazer: [], sessao: [a.id, a.id + '-fim'], certas: 0 };
+      const m = app.cena.mapa.pontos.find(q => q.estacao === a.materia) || { id: a.materia, estacao: a.materia, tipo: 'estacao' };
+      window.__abrir({ ...m, estacao: a.materia, x: app.cena.jogador.x, y: app.cena.jogador.y });
+    }, { id: a.id, materia: a.materia, nivel: a.nivel });
+    await p.waitForSelector('#camada-sobreposta .palco > *');
+  };
+  await p.evaluate(() => { window.__abrir = poi => window.__app.interagir(poi); });
+  return p;
+}
+const fechar = async p => { await p.evaluate(() => document.querySelector('#camada-sobreposta .fechar')?.click()); await p.waitForFunction(() => document.getElementById('camada-sobreposta').hidden); };
+
+async function telas(b) {
+  const p = await abrir(b);
+  await p.waitForTimeout(400);
+  await p.conferir('mundo: botão de ouvir', '#btn-ouvir');
+  for (const [id, nome] of [['mat.1.01', 'Matemática'], ['fis.2.22', 'Física (a da foto)'], ['ast.2.01', 'Astronomia'], ['lei.2.01', 'Leitura']]) {
+    const a = achar(id);
+    await p.conferir(`${nome} ${id}: a pergunta é lida sozinha`, () => p.atividade(a), 6000);
+    for (const vez of [1, 2, 3]) await p.conferir(`${nome} ${id}: botão de cima, toque ${vez}`, '.btn-topo.ouvir');
+    const n = await p.locator('.btn-ouvir-opcao').count();
+    for (let i = 0; i < n; i++) await p.conferir(`${nome} ${id}: som da resposta ${i + 1}`, p.locator('.btn-ouvir-opcao').nth(i));
+    if (id === 'fis.2.22') ok(n === a.dados.opcoes.length, `${id}: ${n} respostas com alto-falante`);
+    ok(!await p.locator('.cartao.certa, .cartao.tentou, .celebracao').count(), `${nome} ${id}: ouvir a resposta não conta como escolher`);
+    await fechar(p);
+  }
+  ok(!p.erros.length, `telas de atividade sem erro ${p.erros}`); await p.context().close();
+}
+
+async function outras(b) {
+  const p = await abrir(b);
+  await p.dedo('#btn-mochila');
+  await p.conferir('mochila: botão de ouvir', '#camada-sobreposta .btn-topo.ouvir');
+  await p.dedo(p.getByText('Histórias da Bíblia').first());
+  await p.conferir('lista de histórias: botão de ouvir', '#camada-sobreposta .btn-topo.ouvir');
+  await p.conferir('história: narração começa sozinha', '.cartao-historia', 8000);
+  for (const vez of [1, 2]) await p.conferir(`história: botão de ouvir, toque ${vez}`, '#camada-sobreposta .btn-topo.ouvir');
+  await p.dedo('.historia-nav button[aria-label="Próximo quadro"]');
+  await p.conferir('história, quadro 2: botão de ouvir', '#camada-sobreposta .btn-topo.ouvir');
+  await fechar(p);
+  // Última atividade do grupo → "Vamos praticar"
+  const a = atividades.find(x => x.materia === 'matematica' && x.nivel === 1 && x.mecanica === 'escolher-cartao');
+  await p.evaluate(a => { const app = window.ilha, g = app.perfil.progresso; app.perfil.ajustes.dificuldade.matematica = 1; g.estacoes = { 'matematica:1': { grupo: 1, indice: 0, parcial: {}, rodadas: 0, gruposFeitos: [], refazer: [], sessao: [a], certas: 9 } }; window.__abrir(app.cena.mapa.pontos.find(q => q.estacao === 'matematica')); }, a.id);
+  await p.waitForSelector('#camada-sobreposta .palco > *');
+  await p.dedo(p.locator('.palco .caixa-opcao > button.cartao').nth(a.dados.resposta));
+  const seguir = p.locator('#camada-sobreposta button:has-text("Continuar"), #camada-sobreposta button:has-text("Próxima")').first();
+  await seguir.waitFor({ timeout: 12000 });
+  await p.conferir('"Vamos praticar": lido sozinho', async () => { await p.dedo(seguir); await p.locator('.selo-praticar').waitFor({ timeout: 12000 }); }, 6000);
+  await p.conferir('"Vamos praticar": botão de ouvir', '#camada-sobreposta .btn-topo.ouvir');
+  ok(!p.erros.length, `mochila, história e "Vamos praticar" sem erro ${p.erros}`); await p.context().close();
+}
+
+async function musica(b) {
+  const p = await abrir(b, { ilha: 'artes' });
+  const comSom = atividades.filter(a => a.materia === 'musica' && JSON.stringify(a.dados || {}).includes('"t":"som"'));
+  const escolhidas = ['escolher-cartao', 'ordenar', 'classificar'].map(m => comSom.find(a => a.mecanica === m)).filter(Boolean);
+  for (const a of escolhidas) {
+    await p.atividade(a); await p.waitForTimeout(300);
+    const alvos = p.locator('#camada-sobreposta .arte-som, #camada-sobreposta .btn-ouvir-opcao'), n = await alvos.count();
+    for (let i = 0; i < Math.min(n, 4); i++) { const r = await p.ouvir(alvos.nth(i), 5000, true); ok(r.ms !== null, `Música ${a.id} (${a.mecanica}): alto-falante ${i + 1} ${r.ms === null ? 'SILÊNCIO' : `som em ${r.ms} ms`}`); }
+    ok(n > 0, `Música ${a.id}: ${n} alto-falantes`);
+    await fechar(p);
+  }
+  ok(!p.erros.length, `Música sem erro ${p.erros}`); await p.context().close();
+}
+
+async function lenta(b) {
+  const p = await abrir(b, { ilha: 'descobertas', mbps: 3 });
+  // Chega e já abre a Física: a narração dela ainda está descendo
+  await p.conferir('internet lenta: a pergunta é lida sozinha', () => p.atividade(achar('fis.2.22')), 9000);
+  await p.conferir('internet lenta: botão de cima', '.btn-topo.ouvir', 6000);
+  await p.conferir('internet lenta: som da resposta 1', p.locator('.btn-ouvir-opcao').first(), 6000);
+  await p.conferir('internet lenta: som da resposta 2', p.locator('.btn-ouvir-opcao').nth(1), 6000);
+  ok(!p.erros.length, `internet lenta sem erro ${p.erros}`); await p.context().close();
+}
+
+(async () => {
+  if (['dados', 'tudo'].includes(parte)) dados();
+  if (parte !== 'dados') {
+    const b = await chromium.launch(), quais = { telas: [telas], outras: [outras], musica: [musica], lenta: [lenta], tudo: [telas, outras, musica, lenta] }[parte];
+    await Promise.all(quais.map(f => f(b).catch(e => ok(false, `${f.name}: ${e.message.split('\n')[0]}`))));
+    await b.close();
+  }
+  console.log(falhas.length ? `\n${falhas.length} falha(s)` : '\nTudo certo'); process.exit(falhas.length ? 1 : 0);
+})();

@@ -1,6 +1,6 @@
 // Peças comuns às atividades: palco com coordenadas virtuais, arrastar/tocar,
 // opções numéricas (numeral + bolinhas) e mão de demonstração.
-import { el, esperar } from '../util.js';
+import { el, icone, esperar } from '../util.js';
 
 /**
  * Palco: área de jogo com coordenadas "virtuais" que se ajustam à tela.
@@ -110,6 +110,26 @@ export function opcaoNumero(n, aoEscolher) {
   return botao;
 }
 
+/** A mão passa por todas as opções, sem tocar em nenhuma: mostra que é para escolher e não aponta a resposta. */
+export async function maoPasseia(alvos, { reduzir = false, continuar = () => true } = {}) {
+  if (reduzir || !alvos.length || !alvos[0].isConnected) return;
+  const mao = el('div', { class: 'mao-demo', 'aria-hidden': 'true' });
+  mao.innerHTML = '<svg viewBox="0 0 48 48"><use href="#i-mao"/></svg>';
+  mao.style.cssText = 'left: 0; top: 0; opacity: 0; transition: none;';
+  document.body.append(mao);
+  const ir = (x, y) => { mao.style.transform = `translate(${x - 18}px, ${y - 6}px)`; };
+  const centros = alvos.map(a => { const r = a.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .62, r.bottom]; });
+  ir(centros[0][0] - 40, centros[0][1] + 20);
+  await esperar(30);
+  mao.style.transition = ''; mao.style.opacity = '1';
+  for (const [x, y] of centros) { if (!continuar()) break; ir(x, y); await esperar(620); }
+  // termina embaixo e no meio, longe de qualquer opção
+  ir(centros.reduce((soma, c) => soma + c[0], 0) / centros.length, Math.max(...centros.map(c => c[2])) + 24);
+  mao.style.opacity = '0';
+  await esperar(500);
+  mao.remove();
+}
+
 // Mão animada que demonstra o gesto (tocar ou arrastar)
 export async function maoDemo(de, para = null, { reduzir = false } = {}) {
   if (!de || !de.isConnected) return;
@@ -138,6 +158,21 @@ export async function maoDemo(de, para = null, { reduzir = false } = {}) {
   mao.style.opacity = '0';
   await esperar(300);
   mao.remove();
+}
+
+// ---------- Som das respostas ----------
+// Cada resposta é uma peça de duas partes: a azul, com o alto-falante, só fala; a branca responde.
+// Assim a criança que ainda não lê ouve todas antes de escolher, sem gastar a sua única chance.
+
+/** Item para a narração em sequência: fala o texto e acende a peça enquanto a voz sai. */
+export const falaDe = (texto, peca) => ({ texto, guardar: false, durante: () => { peca.classList.add('lendo'); return () => peca.classList.remove('lendo'); } });
+
+/** Junta o alto-falante à resposta. `ouvir` recebe a peça inteira; sem `ouvir`, a resposta fica sozinha. */
+export function comSom(resposta, nome, ouvir) {
+  const peca = el('div', { class: `caixa-opcao${ouvir ? ' com-som' : ''}` });
+  if (ouvir) peca.append(el('button', { class: 'btn-ouvir-opcao', 'aria-label': `Ouvir: ${nome}`, onclick: ev => { ev.stopPropagation(); ouvir(peca); } }, [icone('i-ouvir')]));
+  peca.append(resposta);
+  return peca;
 }
 
 export function tremer(no) {

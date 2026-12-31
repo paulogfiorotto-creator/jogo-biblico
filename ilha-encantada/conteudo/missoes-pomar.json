@@ -233,7 +233,7 @@
       "falasSilabas": { "PA": "Pá.", "TO": "Tô.", "BO": "Bó.", "LA": "Lá.", "BA": "Bá.", "NA": "Ná." },
       "falasPalavras": { "BANANA": "Banana.", "CABANA": "Cabana.", "BOLA": "Bola." },
       "niveis": {
-        "1": { "dados": { "tipo": "letra", "letra": "B", "palavra": "BOLA", "figura": "bola", "opcoes": ["M", "B"], "resposta": "B" },
+        "1": { "dados": { "tipo": "letra", "som": "depois", "letra": "B", "palavra": "BOLA", "figura": "bola", "opcoes": ["M", "B"], "resposta": "B" },
           "instrucao": "Esta é a letra bê, de bola. Toque na letra igual.",
           "acerto": "Isso! Você achou a letra bê.",
           "pistas": ["Olhe bem a forma da letra.", "A letra bê tem uma linha reta e duas barriguinhas."] },

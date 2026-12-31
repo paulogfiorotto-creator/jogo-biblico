@@ -1,12 +1,15 @@
 // Confere o layout de atividades de todas as mecânicas, matérias e níveis:
 //  - nada que a criança precisa tocar está cortado, fora do quadro ou coberto;
 //  - o conteúdo dos cartões cabe dentro deles;
-//  - montar palavra, grade, mapa e escolher continuam podendo ser resolvidas.
+//  - montar palavra, grade, mapa e escolher continuam podendo ser resolvidas;
+//  - toda fala dita tem gravação nas duas vozes.
 // Uso: node testes/telas-atividades.js [celular|empe|computador] [pasta-das-fotos-com-defeito] [quantas por grupo] [parte/partes, ex.: 1/3]
 // FILTRO='expressão' testa só as atividades cujo conteúdo combina com ela (ex.: FILTRO='"id":"fin.3.52"')
+// RESOLVER=todas resolve cada atividade até o fim, e não só a maior de cada grupo
 // (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const semGravacao = require('./gravadas.js'), resolverNaTela = require('./resolver.js');
 const RAIZ = path.join(__dirname, '..');
 const TELAS = { celular: [844, 390], empe: [390, 844], computador: [1200, 760] };
 const qual = process.argv[2] || 'celular', pasta = process.argv[3], porGrupo = Number(process.argv[4] || 2);
@@ -24,20 +27,13 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'conteudo/atividades'))) {
   }
 }
 const peso = a => JSON.stringify(a.dados || a.itens || '').length + (a.instrucao || '').length;
-const lista = [...grupos.values()].flatMap(g => g.sort((x, y) => peso(y) - peso(x)).slice(0, porGrupo).map((a, i) => ({ a, resolver: i === 0 })))
+const lista = [...grupos.values()].flatMap(g => g.sort((x, y) => peso(y) - peso(x)).slice(0, porGrupo).map((a, i) => ({ a, resolver: i === 0 || process.env.RESOLVER === 'todas' })))
   .filter((x, i) => { const [parte, partes] = (process.argv[5] || '1/1').split('/').map(Number); return i % partes === parte - 1; });
 
 const est = { versao: 1, perfilAtivoId: 'p', preferencias: { musicaLigada: false }, perfis: [{ id: 'p', apelido: 'T', idadeInicial: 5, aparencia: {}, ajustes: { controle: 'tocar', reduzirMovimento: true, dificuldade: {} }, progresso: { introVista: true, marVisto: true, ilha: 'escola', ilhasVisitadas: ['pomar', 'escola'], missoes: {}, historias: {}, estacoes: {} } }] };
 
 async function resolver(p, a) {
-  const d = a.dados || {}, palco = p.locator('.palco').last();
-  if (a.mecanica === 'montar-palavra') {
-    for (let i = 0; i < d.silabas.length; i++) { await palco.locator(`.linha-pecas .bloco-silaba[data-silaba="${d.silabas[i]}"]`).first().click({ timeout: 4000 }); await palco.locator('.encaixe').nth(i).click({ timeout: 4000 }); }
-  } else if (a.mecanica === 'grade' && ['tocar', 'caminho', 'colocar', 'memoria'].includes(d.modo)) {
-    if (d.modo === 'memoria') await p.locator('button:has-text("Esconder")').click({ timeout: 4000 });
-    for (const id of d.resposta) { const [r, c] = id.split(',').map(Number); await palco.locator('.grade-cel').nth(r * d.colunas + c).click({ timeout: 4000 }); }
-  } else if (a.mecanica === 'escolher-cartao') await palco.locator('.caixa-opcao > button.cartao').nth(d.resposta).click({ timeout: 4000 });
-  else return null;
+  if (!await resolverNaTela(p, a, 4000)) return null;
   await p.locator('.celebracao').waitFor({ timeout: 9000 });
   return true;
 }
@@ -74,6 +70,10 @@ async function resolver(p, a) {
           const folga = n.classList.contains('peca') ? 16 : 0;   // .peca::before alarga a área de toque
           if (Math.min(r.width, r.height) + folga < 39) saida.push(`${nome(n)} pequeno demais para o dedo (${Math.round(Math.min(r.width, r.height))} px)`);
         }
+        for (const n of palco.querySelectorAll('.classe-caixa')) {   // o meio da caixa recebe o cartão; não pode ser o botão de som
+          const r = n.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          if (e && e.closest('.btn-ouvir-opcao')) saida.push('o botão de som está no meio da caixa');
+        }
         for (const n of palco.querySelectorAll('.cartao, .cartao-alvo')) if (visivel(n) && (n.scrollHeight > n.clientHeight + 6 || n.scrollWidth > n.clientWidth + 6)) saida.push(`conteúdo maior que ${nome(n)} (${n.scrollWidth - n.clientWidth}, ${n.scrollHeight - n.clientHeight})`);
         return [...new Set(saida)];
       });
@@ -85,6 +85,9 @@ async function resolver(p, a) {
     await p.waitForFunction(() => document.getElementById('camada-sobreposta').hidden, null, { timeout: 5000 }).catch(() => console.log('  (demorou para fechar)', a.id));
     if (process.env.TEMPOS) console.log(a.id, a.mecanica, Date.now() - t0, 'ms');
   }
+  const ditas = await p.evaluate(() => window.__falasTeste), mudas = semGravacao(ditas);
+  for (const m of mudas) defeitos.set('fala sem gravação,', m);
+  console.log(`${qual}: ${new Set(ditas).size} falas diferentes ditas, ${mudas.length} sem gravação`);
   console.log(`${qual}: ${vistas} de ${lista.length} atividades abertas, ${resolvidas} resolvidas, ${defeitos.total} com defeito, erros de página: ${erros.length ? erros.join(' | ') : 'nenhum'}`);
   await b.close(); process.exit(defeitos.total || erros.length ? 1 : 0);
 })();

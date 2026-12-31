@@ -182,7 +182,7 @@ export async function desenhar(ctx) {
 const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export async function ligarPontos(ctx) {
   const { n, dados } = ctx;
-  montarPalco(ctx, 'mec-ligar');
+  montarPalco(ctx, `mec-ligar${dados.ceu ? ' ceu' : ''}`);
   const pts = dados.pontos;
   const rot = i => (dados.rotulos === 'letras' ? LETRAS[i] : dados.rotulos === 'pares' ? String((i + 1) * 2) : String(i + 1));
   const svg = svgEl('svg', { viewBox: '-8 -8 116 116', class: 'ligar-svg' });

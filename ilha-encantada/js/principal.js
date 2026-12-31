@@ -6,6 +6,7 @@ import { Cena, qualidade } from './cena.js';
 import { BRINCADEIRAS } from './brincadeiras.js';
 import { criarEntrada, aoApertar, valerQualquerDedo } from './entrada.js';
 import { ExecutorMissao } from './atividades/motor.js';
+import { prepararArte } from './atividades/figuras.js';
 import { LeitorHistoria } from './historia.js';
 import { instalarSimbolos, retratoAmigo } from './arte/ilustracoes.js';
 import { ceuEMar, barcoCanvas } from './arte/cenario-inicio.js';
@@ -16,7 +17,7 @@ import { abrirMochila } from './mochila.js';
 import { abrirPortaoAdulto } from './oficina.js';
 import { Minimapa } from './minimapa.js';
 
-const VERSAO_APP = '0.5.1';
+const VERSAO_APP = '0.6.0';
 const $ = id => document.getElementById(id);
 
 const app = {
@@ -84,6 +85,7 @@ async function iniciar() {
   if (window.__testeSemVoz) window.__app = Object.assign(app, { estado, entrarNoMundo, interagir, abrirHistoria, brincar, irParaAtividade });   // só nos testes automáticos
   window.__pronto = true;
   irParaInicio();
+  prepararArte();   // as figuras das atividades vão chegando enquanto a criança escolhe quem vai jogar
 }
 
 function irParaInicio() {
@@ -114,10 +116,11 @@ function ligarMundo() {
   });
   aoApertar($('btn-zoom-mais'), () => app.cena.ajustarZoom(1.18));
   aoApertar($('btn-zoom-menos'), () => app.cena.ajustarZoom(1 / 1.18));
-  aoApertar($('btn-ouvir'), () => { if (audio.estaFalando()) audio.parar(); else audio.repetirUltima(); });
-  audio.aoMudarFala(f => {
-    $('btn-ouvir').querySelector('use').setAttribute('href', f ? '#i-parar' : '#i-ouvir');
-    if (!f) setTimeout(() => { if (!audio.estaFalando()) $('balao-fala').hidden = true; }, 1600);
+  aoApertar($('btn-ouvir'), () => { audio.efeito('toque'); ouvirDeNovo(); });
+  audio.aoMudarFala((falando, carregando) => {
+    $('btn-ouvir').classList.toggle('falando', falando && !carregando);
+    $('btn-ouvir').classList.toggle('carregando', carregando);
+    if (!falando) setTimeout(() => { if (!audio.estaFalando()) $('balao-fala').hidden = true; }, 1600);
   });
   aoApertar($('btn-mochila'), () => {
     audio.efeito('toque');
@@ -158,6 +161,13 @@ async function atividadesDaIlha(id) {
   await Promise.all(materias.filter(m => !app.atividades[m]).map(async m => { app.atividades[m] = (await carregarJSON(`./conteudo/atividades/${m}.json`)).atividades; }));
 }
 
+/** Narração: cada matéria tem um pacote por nível. Baixa em segundo plano só o que esta ilha usa. */
+function prepararVozes(ilha) {
+  if (ilha === 'mar') return;
+  const nivel = m => app.perfil.ajustes.dificuldade[m] || 1;
+  audio.manterPacotes(ilha === 'pomar' ? ['pomar'] : Object.values(app.conteudo.estacoes).filter(e => e.ilha === ilha).map(e => `${e.materia}-${nivel(e.materia)}`));
+}
+
 /** Troca a cena: de uma ilha para o mar (de barco) ou do mar para uma ilha. */
 async function trocarIlha(destino, opcoes = {}) {
   if (app.trocando) return false;
@@ -194,8 +204,7 @@ async function fazerTroca(destino, { chegarDe = null, retomar = false, semSalvar
   cortina.classList.add('visivel');
   audio.efeito('barco');
   const [mapa] = await Promise.all([mapaDe(destino), destino !== 'mar' && destino !== 'pomar' ? atividadesDaIlha(destino) : null, esperar(450)]);
-  // narração: um pacote por matéria da ilha (baixado quando a criança chega)
-  if (destino !== 'mar') for (const e of Object.values(app.conteudo.estacoes)) if (e.ilha === destino) audio.prepararPacote(e.materia);
+  prepararVozes(destino);
   const cena = new Cena($('canvas-mundo'), mapa);
   cena.redimensionar();
   await cena.preparar(() => {});
@@ -254,12 +263,11 @@ async function entrarNoMundo(perfil) {
   await audio.desbloquear();
   const prefs = estado.obter().preferencias;
   if (audio.narradorAtual() !== prefs.narrador) await audio.carregarNarrador(prefs.narrador);
-  // Na primeira visita o pacote de vozes (≈4 MB) ainda pode estar chegando
+  // Na primeira visita as primeiras frases ainda podem estar chegando
   const aviso = el('div', { class: 'faixa-regiao', texto: 'Preparando as vozes…' });
   const mostrarAviso = setTimeout(() => $('tela-inicio').append(aviso), 300);
-  await audio.aguardarPacotes();
+  await audio.aguardarPrimeirasFalas();
   clearTimeout(mostrarAviso); aviso.remove();
-  for (const nome of Object.keys(audio.infoNarrador().pacotes || {})) if (nome.startsWith('historias')) audio.prepararPacote(nome);   // histórias novas e frases gerais, em segundo plano
   $('tela-inicio').hidden = true;
   $('tela-mundo').hidden = false;
   if (app.minimapa) app.minimapa.definirVisitadas(app.perfil.progresso.ilhasVisitadas);
@@ -276,6 +284,7 @@ async function entrarNoMundo(perfil) {
       return;
     }
   }
+  prepararVozes('pomar');
   const cena = app.cena;
   cena.redimensionar();
   cena.definirAparencia(app.perfil.aparencia);
@@ -393,6 +402,13 @@ function falarSistema(chave) {
   return audio.falar(texto);
 }
 
+/** Botão de ouvir do mundo: repete a última frase (com o balão, se foi um morador) ou a dica de agora. */
+function ouvirDeNovo() {
+  const u = audio.ultimaDita();
+  if (!u) return falarSistema(app.dicaFala || 'explorar');
+  return u.balao ? falarNoBalao(u.texto, u.quem) : audio.repetirUltima();
+}
+
 const retratos = new Map();
 function falarNoBalao(texto, quem, aparencia = null) {
   const b = $('balao-fala');
@@ -400,7 +416,7 @@ function falarNoBalao(texto, quem, aparencia = null) {
   if (ap && !retratos.has(quem)) retratos.set(quem, retratoAmigo(ap, 68));
   b.replaceChildren(ap ? el('span', { class: 'balao-rosto', 'aria-hidden': 'true' }, [retratos.get(quem)]) : '', el('span', { class: 'balao-texto' }, [quem ? el('span', { class: 'quem', texto: quem }) : null, texto].filter(Boolean)));
   b.hidden = false;
-  return audio.falar(texto, { quem });
+  return audio.falar(texto, { quem, balao: true });
 }
 
 function mostrarLegenda(texto) {
@@ -496,7 +512,8 @@ function definirBotaoAcao(texto, simbolo, tipo = '') {
 }
 
 // ---------- Brincadeiras do boneco ----------
-// Até 3, somando todas; depois disso o jogo leva a criança a uma atividade. Completar um grupo inteiro renova.
+// Até 3, somando todas; depois disso o jogo leva a criança a uma atividade. Completar um grupo inteiro
+// de uma estação ou uma missão inteira do Pomar renova.
 app.convitesBrincar = new Set();
 
 function brincar(poi) {
@@ -632,8 +649,10 @@ async function abrirSobreposicao(fn) {
     ajustarEntrada();
     atualizarBotaoAcao();
     iniciarLaco();
+    // O que foi dito dentro da atividade fica lá: aqui fora, o botão de ouvir repete a dica do mundo
+    audio.definirUltima(app.falasSistema[app.dicaFala] || app.falasSistema.explorar);
     if (viagem && app.perfil === perfil) { if (app.conteudo.estacoes[viagem]) levarAteMateria(viagem); else irParaAtividade(); return; }
-    // Completou um grupo depois de gastar as 3 brincadeiras: avisa que pode brincar de novo
+    // Completou um grupo ou uma missão depois de gastar as 3 brincadeiras: avisa que pode brincar de novo
     if (semBrincar && estado.brincadeirasRestantes(app.perfil)) {
       app.cena.brincadeiras.renovar();
       setTimeout(async () => { await audio.esperarSilencio(); if (!app.emSobreposicao && !app.viagemPara) falarSistema('brincar.renovou'); }, 2600);

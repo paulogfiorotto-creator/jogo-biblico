@@ -147,6 +147,7 @@ function abrirOficina(app, camada) {
       conteudo.append(linha('Como andar', select(aj.controle, [['tocar', 'Tocar no chão (sugerido aos 4 e 5 anos)'], ['joystick', 'Joystick (sugerido aos 6 anos)']], v => { aj.controle = v; })));
       conteudo.append(linha('Lado do joystick', select(aj.ladoJoystick, [['esquerda', 'Esquerda'], ['direita', 'Direita']], v => { aj.ladoJoystick = v; }), 'O botão de ação fica do lado oposto. No computador, as setas do teclado também funcionam.'));
       conteudo.append(el('h3', { texto: 'Leitura' }));
+      conteudo.append(linha('Ler as respostas em voz alta', select(aj.lerOpcoes !== false ? 'sim' : 'nao', [['sim', 'Sim: ainda não lê sozinho(a)'], ['nao', 'Não: já lê sozinho(a)']], v => { aj.lerOpcoes = v === 'sim'; }), 'Com “Sim”, o jogo lê a pergunta e depois cada resposta escrita. Nos dois casos, cada resposta tem um alto-falante para ouvir de novo. Na matéria Leitura o jogo não lê sozinho: a criança toca no alto-falante quando precisar.'));
       conteudo.append(linha('Palavras', select(aj.silabasSegmentadas ? 'sim' : 'nao', [['sim', 'Mostrar em pedacinhos primeiro (BO-LA)'], ['nao', 'Mostrar inteiras primeiro (BOLA)']], v => { aj.silabasSegmentadas = v === 'sim'; }), 'A criança sempre pode alternar entre as duas formas.'));
       conteudo.append(el('h3', { texto: 'Acessibilidade' }));
       conteudo.append(linha('Movimento e estímulos', select(aj.reduzirMovimento ? 'sim' : 'nao', [['nao', 'Normal (animações suaves)'], ['sim', 'Reduzir movimentos']], v => { aj.reduzirMovimento = v === 'sim'; })));
@@ -260,7 +261,7 @@ function abrirOficina(app, camada) {
 
     function sobre() {
       conteudo.append(el('h3', { texto: 'O que é este jogo' }));
-      conteudo.append(el('p', { texto: 'Cinco ilhas para explorar, 12 matérias em 3 níveis de dificuldade, 14 histórias da Bíblia e narração gravada em duas vozes. Entre uma atividade e outra, a criança pode brincar com o boneco até 3 vezes (pular galho, colher amoras, pescar e outras); depois, o jogo a leva para uma atividade. As 3 brincadeiras voltam quando ela completa um grupo de 10 atividades.' }));
+      conteudo.append(el('p', { texto: 'Cinco ilhas para explorar, 13 matérias em 3 níveis de dificuldade, 14 histórias da Bíblia e narração gravada em duas vozes. Entre uma atividade e outra, a criança pode brincar com o boneco até 3 vezes (pular galho, colher amoras, pescar e outras); depois, o jogo a leva para uma atividade. As 3 brincadeiras voltam quando ela completa um grupo de 10 atividades ou uma missão do Pomar.' }));
       conteudo.append(el('h3', { texto: 'Privacidade' }));
       conteudo.append(el('p', { texto: 'Sem anúncios, compras, contas ou envio de dados. Não há inteligência artificial conversando com a criança. O progresso fica neste aparelho. A hospedagem do site pode registrar acessos técnicos (como qualquer site).' }));
       conteudo.append(el('h3', { texto: 'Limitações conhecidas' }));

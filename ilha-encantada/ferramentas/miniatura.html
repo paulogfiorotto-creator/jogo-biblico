@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Miniatura de ilha</title>
+<script type="module">
+// Usada por ferramentas/miniaturas.mjs: monta a ilha inteira num quadro transparente (sem o mar)
+import { Cena } from '../js/cena.js';
+import { pintarPedaco, prepararTerreno } from '../js/arte/pintura.js';
+import { desenharSprite, CAIXAS } from '../js/arte/objetos.js';
+import { animarMarco } from '../js/arte/marcos.js';
+import { desenharPersonagem } from '../js/arte/personagem.js';
+import { pontoNoPoligono } from '../js/mundo.js';
+const ilha = new URLSearchParams(location.search).get('ilha'), RES = 1.6;
+const ler = async n => (await fetch(`../conteudo/mapa-${n}.json?${Date.now()}`)).json();
+const mapa = await ler(ilha), mar = await ler('mar'), info = mar.ilhas.find(i => i.id === ilha);
+Object.assign(mapa, mapa.contornoMini || {});
+await Promise.all([document.fonts.load('700 20px Andika'), document.fonts.load('700 20px Fredoka')]);
+const tela = document.createElement('canvas'); tela.width = 1000; tela.height = 800; document.body.append(tela);
+const cena = new Cena(tela, mapa); cena.redimensionar();
+cena.assarFundo = async () => { cena.pedacos = []; };        // aqui o chão é pintado direto na miniatura
+await cena.preparar(() => {});
+const dentro = o => pontoNoPoligono(o.x, o.y, mapa.costa) || ['guarda-sol'].includes(o.tipo);
+const objetos = [...cena.arvoresAssadas, ...cena.objetos].filter(o => !['barco', 'veleiro', 'ilhota'].includes(o.tipo) && !(o.tipo === 'rocha' && !dentro(o)) && dentro(o)).sort((a, b) => a.y - b.y);
+const terreno = prepararTerreno(mapa, objetos.map(o => ({ ...o, raioLivre: 40 })));
+const [ex, ey, l, a] = CAIXAS[`mini-${ilha}`], e = info.escala, [ox, oy] = info.origem;
+const c = document.createElement('canvas'); c.width = Math.round(l * RES); c.height = Math.round(a * RES);
+const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+x.scale(RES, RES); x.translate(-ex, -ey); x.scale(e, e); x.translate(-ox, -oy);
+pintarPedaco(x, terreno, 0, mapa.topo || 0, mapa.largura, mapa.altura - (mapa.topo || 0), true);
+for (const o of objetos) { desenharSprite(x, o.tipo, o.variante, o.x, o.y, { escala: o.escala || 1 }); animarMarco(x, o, 0.6, desenharSprite, false); }
+document.body.replaceChildren(c); document.body.style.background = '#34a6c9';
+window.__imagem = c.toDataURL('image/webp', 0.9);
+</script>

@@ -1,9 +1,9 @@
 // Motor de missões: abre a atividade pendente, conduz instrução → ação →
 // pistas graduais → acerto → celebração breve (interrompível) → próxima atividade.
-import { el, icone } from '../util.js';
+import { el, icone, esperar } from '../util.js';
 import * as audio from '../audio.js';
 import { progressoMissao, registrarPratica, adicionarAoCaderno, salvar, versiculoAprovado } from '../estado.js';
-import { Palco } from './comum.js';
+import { Palco, falaDe } from './comum.js';
 import { figurinhaSVG, FIGURINHAS, retratoAmigo } from '../arte/ilustracoes.js';
 import { PERSONAGENS } from '../arte/personagem.js';
 import { contarTocando } from './contar.js';
@@ -18,7 +18,8 @@ import { pagar } from './loja.js';
 import { desenhar, ligarPontos, colorir } from './atelie.js';
 import { ritmo } from './ritmo.js';
 import { porExtenso } from '../util.js';
-import { progressoEstacao, concluirGrupo, GRUPOS_POR_NIVEL } from '../estado.js';
+import { prepararArte } from './figuras.js';
+import { progressoEstacao, concluirGrupo, renovarBrincadeiras, GRUPOS_POR_NIVEL } from '../estado.js';
 
 const MECANICAS = {
   'contar-tocando': contarTocando,
@@ -55,6 +56,10 @@ export function letrasNaTela(texto, falasSilabas) {
 // Nas estações cada atividade vale uma chance só: errou, mostra a resposta, segue em frente
 // e a atividade volta na próxima visita. (Fala idêntica à de conteudo/falas-sistema.json.)
 export const FALA_ERROU = 'Não foi dessa vez. Olhe a resposta certa. Essa atividade volta na próxima visita.';
+// Quando a resposta certa pode ser dita, a criança que ainda não lê também fica sabendo qual era.
+export const FALA_RESPOSTA = 'Não foi dessa vez. A resposta certa é:';
+export const FALA_VOLTA = 'Essa atividade volta na próxima visita.';
+export const FALA_DICA_OUVIR = 'Toque no alto-falante para ouvir cada resposta.';
 export const FALA_REFAZER = 'Vamos começar tentando de novo as atividades que ficaram da última vez.';
 export const FALA_VOLTAM = 'Algumas atividades vão voltar na próxima visita para você tentar de novo.';
 
@@ -78,22 +83,31 @@ export function paraTela(texto) {
   return t.replace('letra bê', 'letra B');
 }
 
-export function painel({ selo, titulo, subtitulo, aoFechar, aoOuvir, classe = '' }) {
-  const botaoOuvir = el('button', { class: 'btn-redondo btn-topo ouvir', 'aria-label': 'Ouvir de novo', onclick: aoOuvir }, [icone('i-ouvir')]);
-  const desligar = audio.aoMudarFala(falando => {
-    botaoOuvir.classList.toggle('falando', falando);
-    botaoOuvir.firstChild.querySelector('use').setAttribute('href', falando ? '#i-parar' : '#i-ouvir');
-    botaoOuvir.setAttribute('aria-label', falando ? 'Parar a fala' : 'Ouvir de novo');
+/**
+ * Botão de ouvir: sempre fala desde o começo, quantas vezes a criança apertar (nunca só "para").
+ * Enquanto a voz sai, ele fica amarelo; enquanto a gravação está chegando, ele gira.
+ */
+export function botaoOuvir(aoOuvir, classe = '') {
+  const b = el('button', { class: `btn-redondo ouvir ${classe}`, 'aria-label': 'Ouvir de novo', onclick: () => { audio.efeito('toque'); aoOuvir(); } }, [icone('i-ouvir')]);
+  let esteveNaTela = false;
+  b.desligar = audio.aoMudarFala((falando, carregando) => {
+    if (b.isConnected) esteveNaTela = true; else if (esteveNaTela) { b.desligar(); return; }   // a tela já foi trocada
+    b.classList.toggle('falando', falando && !carregando);
+    b.classList.toggle('carregando', carregando);
   });
-  botaoOuvir.onclick = () => { if (audio.estaFalando()) audio.parar(); else aoOuvir(); };
+  return b;
+}
+
+export function painel({ selo, titulo, subtitulo, aoFechar, aoOuvir, classe = '' }) {
+  const ouvir = botaoOuvir(aoOuvir, 'btn-topo');
   const raiz = el('div', { class: `painel ${classe}` }, [
     el('div', { class: 'painel-topo' }, [
       el('button', { class: 'btn-redondo btn-topo fechar', 'aria-label': 'Voltar à ilha', onclick: aoFechar }, [icone('i-fechar')]),
       el('div', { class: 'titulo' }, [selo ? seloEl(selo) : null, ' ', titulo, subtitulo ? el('small', { texto: subtitulo }) : null]),
-      botaoOuvir,
+      ouvir,
     ]),
   ]);
-  raiz.desligar = desligar;
+  raiz.desligar = ouvir.desligar;
   return raiz;
 }
 
@@ -129,17 +143,18 @@ export class ExecutorMissao {
       if (prog.concluida) { prog.indiceAtividade = 0; prog.concluida = false; prog.parcial = {}; }
       const primeiro = prog.refazer.filter(id => ids.includes(id));
       prog.sessao = [...new Set([...primeiro, ...ids])];
+      prog.voltaram = primeiro;      // erradas da vez anterior: agora vêm com o som das respostas
       if (primeiro.length) { prog.refazer = []; prog.indiceAtividade = 0; }
     }
     const lista = prog.sessao.filter(id => this.pacote.atividades[id]);
     const comRefazer = prog.indiceAtividade === 0 && lista[0] !== ids[0];
     this.fechado = false;
     this.montarCasca(missao, lista.length);
-    if (comRefazer) await audio.falar(FALA_REFAZER);
+    if (comRefazer) await this.narrarAteOFim(FALA_REFAZER);
     for (let i = prog.indiceAtividade; i < lista.length; i++) {
       this.marcarProgresso(i, lista.length);
       const def = this.pacote.atividades[lista[i]];
-      const r = await this.executarAtividade(def, prog);
+      const r = await this.executarAtividade(def, prog, { refeita: (prog.voltaram || []).includes(def.id) });
       if (r === 'fechado' || this.fechado) return 'fechado';
       prog.indiceAtividade = i + 1;
       if (r === 'errou') { if (!prog.refazer.includes(def.id)) prog.refazer.push(def.id); }
@@ -155,6 +170,7 @@ export class ExecutorMissao {
     prog.concluida = true;
     prog.vezesConcluida = (prog.vezesConcluida || 0) + 1;
     prog.indiceAtividade = 0;
+    renovarBrincadeiras(this.perfil);   // missão completa também libera as 3 brincadeiras
     salvar(true);
     const novaFigurinha = adicionarAoCaderno(this.perfil, missao.conclusao.figurinha);
     if (aoConcluir) aoConcluir(missao);
@@ -171,8 +187,9 @@ export class ExecutorMissao {
     this.camada.hidden = false;
     const p = painel({
       selo: 'aventura', titulo: missao.titulo, subtitulo: PERSONAGENS[missao.personagem].nome,
-      aoFechar: () => this.fechar(), aoOuvir: () => audio.repetirUltima(),
+      aoFechar: () => this.fechar(), aoOuvir: () => this.ouvir(),
     });
+    this.roteiro = [];
     // A instrução fica no topo, junto do botão de ouvir: sobra mais espaço para brincar
     this.instrucaoEl = el('div', { class: 'instrucao', 'aria-live': 'polite' });
     this.progressoEl = el('div', { class: 'progresso-atividade', 'aria-hidden': 'true' });
@@ -189,6 +206,17 @@ export class ExecutorMissao {
     this.corpoEl = corpo;
     this.camada.append(p);
   }
+
+  /** Fala a frase da tela e o que vem junto dela (sons, opções). O botão de ouvir repete tudo isto. */
+  narrar(...itens) { this.roteiro = itens; return this.ouvir(); }
+
+  ouvir() {
+    const itens = (this.roteiro || []).flatMap(i => (typeof i === 'function' ? i() : [i])).filter(Boolean);
+    return itens.length ? audio.falarEmSequencia(itens) : audio.repetirUltima();
+  }
+
+  /** Narra e só devolve quando a voz acabar, mesmo que a criança peça para ouvir de novo no meio. */
+  async narrarAteOFim(...itens) { if (await this.narrar(...itens) === 'interrompido' && !this.fechado) await audio.esperarSilencio(12000); }
 
   marcarProgresso(i) {
     [...this.progressoEl.children].forEach((s, k) => { s.className = k < i ? 'feita' : (k === i ? 'atual' : ''); });
@@ -209,7 +237,7 @@ export class ExecutorMissao {
     if (this.aoFechar) this.aoFechar();
   }
 
-  async executarAtividade(def, prog) {
+  async executarAtividade(def, prog, { refeita = false } = {}) {
     const catalogo = !def.niveis;
     const nivel = catalogo ? def.nivel : nivelDaArea(this.perfil, def.area);
     const n = catalogo ? def : def.niveis[String(nivel)];
@@ -220,6 +248,12 @@ export class ExecutorMissao {
     const primeiraVez = !vistas.includes(def.mecanica);
     let erros = 0, pistas = 0, errou = false;
     const umaChance = !!this.umaChance;
+    const dados = n.dados || {};
+    // Som das respostas: sempre à mão, para quem ainda não lê. Só espera quando ouvir já entregaria a
+    // resposta ("Toque na bandeira do Brasil") ou, para quem já lê, nos exercícios de ler: nesses casos
+    // ele aparece quando a atividade volta depois de um erro.
+    const aindaNaoLe = this.perfil.ajustes.lerOpcoes !== false;
+    const somNasOpcoes = refeita || (dados.som === 'depois' ? false : dados.som === 'leitura' ? aindaNaoLe : true);
     const inicio = Date.now();
     const palco = new Palco(this.palcoEl);
     const ouvintesResize = [];
@@ -232,27 +266,35 @@ export class ExecutorMissao {
       if (medida !== medidaAnterior) { medidaAnterior = medida; aoResize(); }
     }) : null;
     if (observador) observador.observe(this.palcoEl);
-    // Pré-carrega as falas desta atividade
-    audio.preCarregar([n.instrucao, n.demo, n.pergunta, n.acerto, ...(n.pistas || []), n.pronto, n.excesso, n.falta]);
+    // Pré-carrega as falas desta atividade, na ordem em que devem aparecer
+    audio.preCarregar([n.instrucao, ...(somNasOpcoes ? dados.falas || Object.values(def.falasSilabas || {}) : []), n.demo, n.pergunta, n.acerto, n.pronto, n.excesso, n.falta]);
 
     const ctx = {
-      def, n, dados: n.dados || {}, nivel, palco, palcoEl: this.palcoEl, rodape: this.rodapeEl,
+      def, n, dados, nivel, palco, palcoEl: this.palcoEl, rodape: this.rodapeEl,
       primeiraVez, reduzir: this.reduzir,
+      somNasOpcoes,
+      // Lê as respostas em voz alta logo depois da pergunta (em Leitura não: ler é o próprio exercício)
+      lerOpcoes: somNasOpcoes && aindaNaoLe && def.materia !== 'leitura',
+      ouvirOpcao: (texto, peca) => audio.falarEmSequencia([falaDe(texto, peca)]),
+      // Na primeira vez que os alto-falantes das respostas aparecem, a voz explica para que servem
+      dicaOuvir: () => { if (!somNasOpcoes || !aindaNaoLe || vistas.includes('ouvir-respostas')) return null; vistas.push('ouvir-respostas'); return FALA_DICA_OUVIR; },
       parcial: prog.parcial[def.id] || null,
       salvarParcial: obj => { prog.parcial[def.id] = obj; salvar(); },
       aoRedimensionar: f => ouvintesResize.push(f),
-      instrucao: (texto, { falar = true, legenda } = {}) => {
-        this.instrucaoEl.textContent = tela(legenda || texto);
-        audio.definirUltima(texto);
-        return falar ? audio.falar(texto, { legenda: legenda || texto }) : Promise.resolve();
+      // `seguir` (opcional) devolve o que toca depois da pergunta: sons do quadro, leitura das respostas
+      instrucao: (texto, { falar = true, legenda = texto, seguir = null } = {}) => {
+        this.instrucaoEl.textContent = tela(legenda);
+        this.roteiro = [{ texto, legenda }, seguir];
+        return falar ? this.ouvir() : Promise.resolve('fim');
       },
       falar: (texto, op) => audio.falar(texto, op),
       falarSemGuardar: texto => audio.falar(texto, { guardar: false }),
       efeito: nome => audio.efeito(nome),
       contar: (k, genero = 'f') => audio.falar(porExtenso(k, genero), { guardar: false }),
-      // Erro: devolve o nível de ajuda (1, 2, …) e fala a pista correspondente
+      // Erro: devolve o nível de ajuda (1, 2, …) e fala a pista correspondente.
+      // `certa`: a resposta certa em palavras, para dizer em voz alta qual era.
       get umaChance() { return umaChance; },
-      erro: async (textoEspecifico = null, { leve = false } = {}) => {
+      erro: async (textoEspecifico = null, { leve = false, certa = null } = {}) => {
         if (umaChance && !leve) {
           // Errou: bloqueia a tela, mostra a resposta certa (os mecanismos destacam quando recebem 99) e segue.
           if (errou) return 99;
@@ -261,20 +303,19 @@ export class ExecutorMissao {
           this.palcoEl.append(el('div', { class: 'escudo-erro' }));
           // inert: nem toque, nem teclado alcançam mais a atividade
           this.palcoEl.inert = true; this.rodapeEl.inert = true;
-          this.instrucaoEl.textContent = FALA_ERROU;
+          this.instrucaoEl.textContent = certa ? `${FALA_RESPOSTA} ${tela(certa)}. ${FALA_VOLTA}` : FALA_ERROU;
           const seguir = this.resolverAtual;
-          audio.falar(FALA_ERROU).then(() => setTimeout(() => { if (seguir) seguir('errou'); }, 1800));
+          this.narrarAteOFim(...(certa ? [FALA_RESPOSTA, { texto: certa, pausa: 500 }, FALA_VOLTA] : [FALA_ERROU]))
+            .then(() => esperar(1800)).then(() => { if (seguir) seguir('errou'); });
           return 99;
         }
         erros++;
         audio.efeito('tentar');
         const lista = n.pistas || [];
         const pista = textoEspecifico || lista[Math.min(erros - 1, lista.length - 1)];
-        if (Array.isArray(pista)) {
-          // fala montada com pedaços gravados (ex.: "Você colocou" + "sete")
-          pistas++;
-          for (const parte of pista) { const r = await audio.falar(parte, { guardar: false }); if (r === 'interrompido') break; }
-        } else if (pista) { pistas++; await audio.falar(pista); }
+        // fala montada com pedaços gravados (ex.: "Você colocou" + "sete")
+        if (Array.isArray(pista)) { pistas++; await audio.falarEmSequencia(pista.map(texto => ({ texto, guardar: false })), { pausa: 60 }); }
+        else if (pista) { pistas++; await audio.falar(pista); }
         return erros;
       },
       get erros() { return erros; },
@@ -282,7 +323,7 @@ export class ExecutorMissao {
         if (errou) return;
         audio.efeito('acerto');
         this.instrucaoEl.textContent = tela(texto);
-        await audio.falar(texto);
+        await this.narrarAteOFim(texto);
       },
       fechado: () => this.fechado,
     };
@@ -342,14 +383,12 @@ export class ExecutorMissao {
     this.instrucaoEl.textContent = '';
     const selo = this.painelEl.querySelector('.linha-selo > span:not(.selo)');
     if (selo) selo.textContent = `${estacao.nome} · grupo ${prog.grupo} de ${GRUPOS_POR_NIVEL}`;
-    if (!retomando && !this.fechado) {
-      await audio.falar(estacao.saudacao);
-      if (extras && !this.fechado) await audio.falar(FALA_REFAZER);
-    }
+    await this.telaChegada(estacao, retomando ? [] : [estacao.saudacao, extras ? FALA_REFAZER : null]);
+    if (this.fechado) return 'fechado';
     for (let i = prog.indice; i < lista.length; i++) {
       this.marcarProgresso(i, lista.length);
       const def = lista[i];
-      const r = await this.executarAtividade(def, prog);
+      const r = await this.executarAtividade(def, prog, { refeita: !noGrupo.has(def.id) });
       if (r === 'fechado' || this.fechado) return 'fechado';
       if (r === 'errou') { if (!prog.refazer.includes(def.id)) prog.refazer.push(def.id); }
       else prog.certas++;
@@ -385,6 +424,18 @@ export class ExecutorMissao {
     return { ...praticar, convite: { historia: escolhida, fala: `Quer ouvir a história: ${todas[escolhida].titulo}?` } };
   }
 
+  // O morador recebe a criança enquanto as figuras acabam de chegar: o quadro nunca fica vazio
+  async telaChegada(estacao, falas) {
+    const personagem = PERSONAGENS[estacao.personagem];
+    const tela = el('div', { class: 'celebracao chegada' }, [
+      el('div', { class: 'retrato-conclusao' }, [retratoAmigo(personagem.aparencia, 150)]),
+      falas.length ? el('p', { class: 'balao-chegada', texto: estacao.saudacao }) : null,
+    ]);
+    this.corpoEl.append(tela);
+    await Promise.all([falas.length && this.narrarAteOFim(...falas), prepararArte()]);
+    tela.remove();
+  }
+
   telaGrupoConcluido(estacao, feito, proximo, { certas = 0, total = 10, voltam = 0 } = {}) {
     return new Promise(pronto => {
       const resolve = this.encerrarTela = () => { this.encerrarTela = null; pronto(); };
@@ -405,7 +456,7 @@ export class ExecutorMissao {
       this.instrucaoEl.textContent = '';
       this.corpoEl.append(cel);
       this.marcarProgresso(99);
-      (async () => { await audio.falar(fala, { guardar: false }); if (voltam && !this.fechado) await audio.falar(FALA_VOLTAM, { guardar: false }); })();
+      this.narrar({ texto: fala, guardar: false }, voltam ? FALA_VOLTAM : null);
     });
   }
 
@@ -439,7 +490,7 @@ export class ExecutorMissao {
         if (ev.target.closest('button')) return;
         clearTimeout(tempo); barra.getAnimations().forEach(a => a.pause());
       });
-      if (!errou) audio.falar('Muito bem!', { guardar: false });
+      if (errou) this.roteiro = [FALA_VOLTA]; else this.narrar({ texto: 'Muito bem!', guardar: false });
     });
   }
 
@@ -461,11 +512,7 @@ export class ExecutorMissao {
       this.instrucaoEl.textContent = '';
       this.corpoEl.append(cel);
       this.marcarProgresso(99);
-      (async () => {
-        await audio.falar(missao.conclusao.fala);
-        if (voltam && !this.fechado) await audio.falar(FALA_VOLTAM);
-        if (novaFigurinha && !this.fechado) await audio.falar('Você ganhou uma figurinha nova no seu caderno de descobertas!');
-      })();
+      this.narrar(missao.conclusao.fala, voltam ? FALA_VOLTAM : null, novaFigurinha ? 'Você ganhou uma figurinha nova no seu caderno de descobertas!' : null);
     });
   }
 
@@ -479,8 +526,8 @@ export class ExecutorMissao {
       if (praticar.ligacao) falas.push(praticar.ligacao);
       if (aprovado) falas.push(praticar.falaVersiculo);
       falas.push(praticar.explicacao, praticar.conversa);
-      if (praticar.convite) falas.push(praticar.convite.fala);
-      const tocar = async () => { for (const f of falas) { const r = await audio.falar(f); if (r === 'interrompido') break; } };
+      if (praticar.convite) { falas.push(praticar.convite.fala); audio.prepararPacote(praticar.convite.historia); }   // a narração da história já vai chegando
+      const tocar = () => audio.falarEmSequencia(falas);
       const p = painel({ selo: 'praticar', titulo: '', aoFechar: () => { fim('ilha'); }, aoOuvir: tocar });
       const corpo = el('div', { class: 'painel-corpo painel-rolavel', estilo: { padding: '6px 18px 18px' } }, [
         praticar.ligacao ? el('p', { class: 'explicacao' }, [el('span', { class: 'rotulo', texto: 'Ligação com a Bíblia' }), praticar.ligacao]) : null,

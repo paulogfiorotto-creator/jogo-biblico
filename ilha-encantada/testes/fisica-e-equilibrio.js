@@ -1,11 +1,11 @@
 // Teste automático (Playwright) das novidades da Entrega 4:
-//  1. Física: resolve as 210 atividades (as 70 de cada nível numa visita só) clicando a resposta certa.
+//  1. Física e Astronomia: resolve as 210 atividades de cada uma (as 70 de cada nível numa visita só) clicando a resposta certa.
 //  2. Equilíbrio: matéria 2 grupos à frente fica fechada e o jogo leva a criança à mais atrasada
 //     (na mesma ilha e, de barco, em outra ilha).
 //  3. Física nivelada: perfil antigo recebe a Física no ponto da matéria mais atrasada.
 //  4. Rodízio de histórias: o convite oferece a história menos ouvida da estação.
 // Uso: servidor em ilha-encantada (python3 -m http.server 8123) e
-//      node testes/fisica-e-equilibrio.js [fisica|equilibrio|tudo] [nivel da Física, para dividir]
+//      node testes/fisica-e-equilibrio.js [fisica|astronomia|equilibrio|tudo] [nível da matéria, para dividir]
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -13,7 +13,7 @@ const path = require('path');
 const BASE = 'http://localhost:8123/';
 const RAIZ = path.join(__dirname, '..');
 const parte = process.argv[2] || 'tudo';
-const FISICA = JSON.parse(fs.readFileSync(path.join(RAIZ, 'conteudo/atividades/fisica.json'), 'utf8')).atividades;
+const semGravacao = require('./gravadas.js'), resolver = require('./resolver.js');
 let falhas = 0;
 const ok = (cond, msg) => { console.log(`${cond ? '✔' : '✘'} ${msg}`); if (!cond) falhas++; };
 
@@ -46,45 +46,30 @@ async function entrar(pagina, ilha) {
   await pagina.waitForTimeout(600);
 }
 
-// Resolve a atividade que está na tela, clicando a resposta certa
-async function resolver(pagina, def) {
-  const palco = pagina.locator('.palco-flex').last();
-  await palco.waitFor({ timeout: 15000 });
-  const d = def.dados;
-  if (def.mecanica === 'escolher-cartao') {
-    await palco.locator('.caixa-opcao > button.cartao').nth(d.resposta).click();
-  } else if (def.mecanica === 'ordenar') {
-    for (let i = 0; i < d.itens.length; i++) { await palco.locator(`button.cartao[data-idx="${i}"]`).click(); await pagina.waitForTimeout(120); }
-  } else if (def.mecanica === 'classificar') {
-    const pecas = await palco.locator('.peca-classe').all();
-    for (let i = 0; i < d.itens.length; i++) {
-      await pecas[i].click(); await pagina.waitForTimeout(80);
-      await palco.locator('.classe-caixa').nth(d.itens[i].g).click(); await pagina.waitForTimeout(150);
-    }
-  } else throw new Error('mecânica sem resolvedor: ' + def.mecanica);
-}
-
-async function testarFisica(navegador) {
+async function testarMateria(navegador, materia, nome, ilha) {
+  const todas = JSON.parse(fs.readFileSync(path.join(RAIZ, `conteudo/atividades/${materia}.json`), 'utf8')).atividades;
   for (const nivel of process.argv[3] ? [Number(process.argv[3])] : [1, 2, 3]) {
-    const lista = FISICA.filter(a => a.nivel === nivel);
-    const perfil = perfilBase({ ilha: 'descobertas', ilhasVisitadas: ['pomar', 'descobertas'] });
-    perfil.ajustes.dificuldade.fisica = nivel;
-    perfil.progresso.estacoes[`fisica:${nivel}`] = { ...est(1), sessao: lista.map(a => a.id) };
+    const lista = todas.filter(a => a.nivel === nivel);
+    const perfil = perfilBase({ ilha, ilhasVisitadas: ['pomar', ilha] });
+    perfil.ajustes.dificuldade[materia] = nivel;
+    perfil.progresso.estacoes[`${materia}:${nivel}`] = { ...est(1), sessao: lista.map(a => a.id) };
     const { pagina, erros } = await abrirJogo(navegador, perfil);
-    await entrar(pagina, 'descobertas');
-    await pagina.evaluate(() => { const a = window.__app; a.interagir(a.cena.mapa.pontos.find(p => p.estacao === 'fisica')); });
+    await entrar(pagina, ilha);
+    await pagina.evaluate(m => { const a = window.__app; a.interagir(a.cena.mapa.pontos.find(p => p.estacao === m)); }, materia);
     let certas = 0;
     for (let i = 0; i < lista.length; i++) {
-      await resolver(pagina, lista[i]);
-      if (i === 0 || i === 35) await pagina.screenshot({ path: path.join(process.env.SAIDA || '/tmp', `fisica-${nivel}-${i}.png`) });
+      if (!await resolver(pagina, lista[i])) throw new Error(`sem resolvedor para ${lista[i].id} (${lista[i].mecanica})`);
+      if (i === 0 || i === 35) await pagina.screenshot({ path: path.join(process.env.SAIDA || '/tmp', `${materia}-${nivel}-${i}.png`) });
       if (i < lista.length - 1) {
         await pagina.locator('.celebracao button.btn-grande:not(.secundario)').click({ timeout: 15000 });
       }
       certas++;
     }
     const resumo = await pagina.locator('.celebracao p').first().textContent({ timeout: 15000 });
-    ok(/acertou 70/.test(resumo || ''), `Física nível ${nivel}: 70 atividades resolvidas (${(resumo || '').trim()})`);
-    ok(!erros.length, `Física nível ${nivel}: sem erros de página ${erros.join(' | ')}`);
+    ok(/acertou 70/.test(resumo || ''), `${nome} nível ${nivel}: 70 atividades resolvidas (${(resumo || '').trim()})`);
+    ok(!erros.length, `${nome} nível ${nivel}: sem erros de página ${erros.join(' | ')}`);
+    const mudas = semGravacao(await pagina.evaluate(() => window.__falasTeste));
+    ok(!mudas.length, `${nome} nível ${nivel}: tudo o que foi dito tem gravação ${mudas.slice(0, 3).join(' | ')}`);
     await pagina.close();
   }
 }
@@ -111,7 +96,7 @@ async function testarEquilibrio(navegador) {
   // B) Todas da Ilha da Escola em dia; mais atrasada em outra ilha: vai de barco
   {
     const perfil = perfilBase({ estacoes: { 'matematica:2': est(3), 'leitura:2': est(2), 'tempo:2': est(2), 'formas:2': est(2) } });
-    perfil.progresso.avancoInicial = { matematica: 0, leitura: 0, tempo: 0, formas: 0, espaco: 0, geografia: 0, bandeiras: 0, ciencias: 0, financas: 0, musica: 0, desenho: 0, fisica: 0 };
+    perfil.progresso.avancoInicial = { matematica: 0, leitura: 0, tempo: 0, formas: 0, espaco: 0, geografia: 0, bandeiras: 0, ciencias: 0, financas: 0, musica: 0, desenho: 0, fisica: 0, astronomia: 0 };
     const { pagina, erros } = await abrirJogo(navegador, perfil);
     await entrar(pagina, 'escola');
     await pagina.evaluate(() => { const a = window.__app; a.interagir(a.cena.mapa.pontos.find(p => p.estacao === 'matematica')); });
@@ -148,7 +133,7 @@ async function testarEquilibrio(navegador) {
       const e = window.__app.estado; const p = e.criarPerfil({ apelido: 'Nova', idadeInicial: 4, aparencia: {} });
       return [Object.values(p.progresso.avancoInicial).every(v => v === 0), Object.keys(p.progresso.avancoInicial).length];
     });
-    ok(r[0] && r[1] === 12, `perfil novo: 12 matérias começando do zero (${r})`);
+    ok(r[0] && r[1] === 13, `perfil novo: 13 matérias começando do zero (${r})`);
     await pagina.close();
   }
   // E) Rodízio das histórias
@@ -175,7 +160,8 @@ async function testarEquilibrio(navegador) {
   const navegador = await chromium.launch();
   try {
     if (parte === 'tudo' || parte === 'equilibrio') await testarEquilibrio(navegador);
-    if (parte === 'tudo' || parte === 'fisica') await testarFisica(navegador);
+    if (parte === 'tudo' || parte === 'fisica') await testarMateria(navegador, 'fisica', 'Física', 'descobertas');
+    if (parte === 'tudo' || parte === 'astronomia') await testarMateria(navegador, 'astronomia', 'Astronomia', 'horizontes');
   } catch (e) { console.log('✘ falhou:', e.message); falhas++; }
   await navegador.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.');

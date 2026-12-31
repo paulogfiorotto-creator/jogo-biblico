@@ -3,6 +3,7 @@
 // Âncora = ponto da base no chão; usado para a ordenação de profundidade.
 import { PALETA as P, comAlfa, tom, mesclar } from './paleta.js';
 import { criarAleatorio } from '../util.js';
+import { CAIXAS_MARCOS, FISICA_MARCOS, DESENHOS_MARCOS } from './marcos.js';
 
 let ESCALA = 2;
 export function definirEscalaSprites(e) { ESCALA = e; cache.clear(); }
@@ -27,11 +28,15 @@ export const CAIXAS = {
   banco: [-52, -48, 104, 54], fonte: [-66, -106, 132, 124], canteiro: [-54, -60, 108, 66], balanco: [-72, -116, 144, 124],
   lampiao: [-22, -132, 44, 138], horta: [-74, -48, 148, 54], catavento: [-26, -104, 52, 108], poco: [-44, -102, 88, 110],
   telescopio: [-32, -90, 64, 94], quadro: [-40, -112, 80, 118],
+  ...CAIXAS_MARCOS,
+  // Ilhas vistas do mar: imagens feitas por ferramentas/miniaturas.mjs a partir das próprias ilhas
+  ...Object.fromEntries(['pomar', 'escola', 'horizontes', 'descobertas', 'artes'].map(i => [`mini-${i}`, [-360, -620, 720, 710]])),
 };
 
 // Colisores e sombras por tipo (coordenadas relativas à âncora)
 export function fisicaDoObjeto(tipo, escalaObj = 1) {
   const s = escalaObj;
+  if (FISICA_MARCOS[tipo]) return FISICA_MARCOS[tipo];
   switch (tipo) {
     case 'laranjeira': case 'cajueiro': return { colisor: { forma: 'circulo', dx: 0, dy: -4, r: 17 * s }, sombra: { dx: 22, dy: 2, rx: 70 * s, ry: 26 * s } };
     case 'mangueira': return { colisor: { forma: 'circulo', dx: 0, dy: -4, r: 19 * s }, sombra: { dx: 24, dy: 2, rx: 82 * s, ry: 30 * s } };
@@ -104,6 +109,11 @@ function noTamanhoDaTela(tipo, variante, escala, tela) {
 }
 
 export function desenharSprite(ctx, tipo, variante, x, y, opcoes = {}) {
+  if (tipo.startsWith('mini-')) {
+    const img = substitutos.get(tipo), [ex, ey, l, a] = CAIXAS[tipo];
+    if (img) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, x + ex, y + ey, l, a); }
+    return;
+  }
   const s = opcoes.tela ? noTamanhoDaTela(tipo, variante, opcoes.escala || 1, opcoes.tela) : sprite(tipo, variante);
   const { escala = 1, balanco = 0 } = opcoes;
   if (balanco) {
@@ -276,6 +286,7 @@ export function desenharPeixe(ctx, tipo, e = 1, abanar = 0) {
 }
 
 const DESENHOS = {
+  ...DESENHOS_MARCOS,
   laranjeira(ctx, rnd) {
     tronco(ctx, 0, 0, 78, 22, 12, rnd.entre(-4, 4));
     copa(ctx, rnd, 0, -112, 74, 62, CORES_COPA.laranjeira);
@@ -729,7 +740,7 @@ const DESENHOS = {
 
 // Barracas (variante = índice): cor do toldo e símbolo da matéria
 export const BARRACAS = [['#e2504a', 'numeros'], ['#3f7fd0', 'letras'], ['#8a5cc4', 'relogio'], ['#f08a2e', 'formas'], ['#2f8a8a', 'setas'], ['#4fa65a', 'globo'],
-  ['#e56a8a', 'bandeira'], ['#5f9e6e', 'lupa'], ['#d9a42a', 'moeda'], ['#4a8fc1', 'nota'], ['#ef8a6f', 'pincel'], ['#3d5a99', 'ima']];
+  ['#e56a8a', 'bandeira'], ['#5f9e6e', 'lupa'], ['#d9a42a', 'moeda'], ['#4a8fc1', 'nota'], ['#ef8a6f', 'pincel'], ['#3d5a99', 'ima'], ['#4b45a8', 'estrelas']];
 function desenharSimbolo(ctx, s, cor) {
   ctx.fillStyle = cor; ctx.strokeStyle = cor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -744,6 +755,10 @@ function desenharSimbolo(ctx, s, cor) {
     case 'ima': // ímã em forma de U, de cabeça para baixo, com as pontas claras
       ctx.lineWidth = 7; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.arc(0, -3, 8, Math.PI, 0, false); ctx.lineTo(8, 11); ctx.moveTo(-8, -3); ctx.lineTo(-8, 11); ctx.stroke();
       ctx.fillStyle = '#d9dde3'; ctx.fillRect(-11.5, 6, 7, 6); ctx.fillRect(4.5, 6, 7, 6); break;
+    case 'estrelas': { // lua crescente (a do hemisfério Sul) e uma estrela
+      ctx.beginPath(); ctx.arc(-1, 0, 12.5, -Math.PI / 2, Math.PI / 2, true); ctx.bezierCurveTo(-8, 8, -8, -8, -1, -12.500); ctx.fill();
+      ctx.fillStyle = '#e9a92b'; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 3.4 : 7.6; ctx.lineTo(5.5 + Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); break;
+    }
     case 'lupa': ctx.beginPath(); ctx.arc(-3, -3, 9, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(4, 4); ctx.lineTo(12, 12); ctx.stroke(); break;
     case 'moeda': ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.stroke(); ctx.font = '700 15px Fredoka, sans-serif'; ctx.fillText('1', 0, 1); break;
     case 'nota': ctx.beginPath(); ctx.ellipse(-6, 8, 6, 4.5, -0.4, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(-1.5, -13, 3, 21); ctx.beginPath(); ctx.moveTo(1, -13); ctx.quadraticCurveTo(12, -8, 9, 0); ctx.stroke(); break;

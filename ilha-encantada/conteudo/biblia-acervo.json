@@ -201,6 +201,21 @@
    },
    "indicadoPeloResponsavel": true,
    "origem": "versículo escolhido pelo responsável no projeto de referência (scripture.js, 30/10/2026)"
+  },
+  "sl19.1": {
+   "referencia": "Salmos 19:1",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Os céus declaram a glória de Deus e o firmamento anuncia a obra das suas mãos.",
+   "contexto": "Salmo de Davi sobre a glória de Deus vista no céu e na sua palavra.",
+   "fonte": "https://www.bibliaonline.com.br/acf/sl/19",
+   "conferencia": {
+    "data": "2026-12-30",
+    "metodo": "comparação com cópia digital da ACF feita por terceiros; falta conferir na página da Bíblia Online",
+    "fonte": "https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/acf.json"
+   },
+   "indicadoPeloResponsavel": false,
+   "origem": "versículo sugerido para a matéria de Astronomia; só aparece depois da aprovação do responsável"
   }
  }
 }

@@ -1,8 +1,8 @@
 // Mecânica "escolher": reconhecer letra (pelo nome), completar sílaba ou ler palavra.
-// Ajuda gradual: 1º erro libera "ouvir cada opção"; 2º erro destaca a resposta.
-import { el, icone } from '../util.js';
+// Cada opção tem o seu alto-falante. Errou: a resposta certa brilha e é dita em voz alta.
+import { el } from '../util.js';
 import { figura } from '../arte/ilustracoes.js';
-import { tremer } from './comum.js';
+import { tremer, comSom } from './comum.js';
 import { alternadorSegmento } from './montar.js';
 
 const FIGURAS = { pato: 'pato', banana: 'cacho', bola: 'bola' };
@@ -40,16 +40,13 @@ export async function escolher(ctx) {
   const botoes = dados.opcoes.map(o => {
     const classe = dados.tipo === 'letra' ? 'opcao letra' : dados.tipo === 'palavra' ? 'opcao palavra-placa' : 'bloco-silaba opcao-silaba';
     const b = el('button', { class: classe, texto: o, 'aria-label': o });
-    const ouvir = el('button', { class: 'btn-ouvir-opcao', 'aria-label': `ouvir ${o}`, hidden: true }, [icone('i-ouvir')]);
-    ouvir.addEventListener('click', ev => { ev.stopPropagation(); ctx.falarSemGuardar(falaOpcao(o)); });
-    const caixa = el('div', { class: 'caixa-opcao' }, [b, ouvir]);
-    opcoesEl.append(caixa);
+    opcoesEl.append(comSom(b, falaOpcao(o), ctx.somNasOpcoes && (peca => ctx.ouvirOpcao(falaOpcao(o), peca))));
     b.addEventListener('click', async () => {
-      if (resolvido || b.classList.contains('tentou')) return;
+      if (resolvido) return;
+      resolvido = true;
+      opcoesEl.classList.add('resolvido');
       if (o === dados.resposta) {
-        resolvido = true;
         b.classList.add('certa');
-        botoes.forEach(x => { x.b.classList.remove('destaque'); x.ouvir.hidden = true; });
         if (vaga) { vaga.replaceChildren(el('span', { class: 'bloco-silaba fixa', texto: o })); vaga.classList.add('cheio'); }
         ctx.efeito('encaixe');
         await ctx.acertou();
@@ -62,12 +59,11 @@ export async function escolher(ctx) {
       } else {
         b.classList.add('tentou');
         tremer(b);
-        const ajuda = await ctx.erro();
-        if (ajuda === 1 && dados.tipo !== 'letra') { botoes.forEach(x => { if (!x.b.classList.contains('tentou')) x.ouvir.hidden = false; }); }
-        if (ajuda >= 2) botoes.find(x => x.o === dados.resposta).b.classList.add('destaque');
+        botoes.find(x => x.o === dados.resposta).b.classList.add('destaque');
+        ctx.erro(null, { certa: falaOpcao(dados.resposta) });
       }
     });
-    return { o, b, ouvir };
+    return { o, b };
   });
 
   await ctx.instrucao(n.instrucao);

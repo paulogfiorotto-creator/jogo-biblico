@@ -5,9 +5,7 @@ import * as audio from './audio.js';
 import * as estado from './estado.js';
 import { painel } from './atividades/motor.js';
 import { figurinhaSVG, FIGURINHAS } from './arte/ilustracoes.js';
-import { pintarMiniMapa } from './arte/pintura.js';
 import { cenaSVG } from './arte/cenas-biblicas.js';
-import { desenharSprite } from './arte/objetos.js';
 
 const $ = id => document.getElementById(id);
 
@@ -34,10 +32,11 @@ export function abrirMochila(app) {
       audio.falar(falas.mochila);
     };
 
-    const voltar = (titulo, classe = '') => painel({ titulo, aoFechar: inicio, aoOuvir: () => audio.repetirUltima(), classe: `mochila ${classe}` });
+    // Cada tela da mochila tem a sua frase: ela é dita ao abrir e sempre que a criança toca no alto-falante
+    const voltar = (titulo, fala, classe = '') => { audio.falar(fala); return painel({ titulo, aoFechar: inicio, aoOuvir: () => audio.falar(fala), classe: `mochila ${classe}` }); };
 
     const caderno = () => {
-      const p = voltar('Caderno de descobertas');
+      const p = voltar('Caderno de descobertas', falas.caderno);
       const tem = app.perfil.progresso.caderno;
       const grade = el('div', { class: 'figurinhas' }, Object.entries(FIGURINHAS).map(([id, nome]) => tem.includes(id)
         ? el('div', { class: 'figurinha' }, [figurinhaSVG(id), el('div', { texto: nome })])
@@ -53,51 +52,47 @@ export function abrirMochila(app) {
       }));
       p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [grade, el('h3', { class: 'titulo-secao', texto: 'Estações das ilhas' }), estrelas]));
       camada.replaceChildren(p);
-      audio.falar(falas.caderno);
     };
 
     const galeria = () => {
-      const p = voltar('Meus desenhos');
       const lista = app.perfil.progresso.galeria || [];
+      const p = voltar('Meus desenhos', lista.length ? falas.galeria : falas.galeriaVazia);
       const grade = lista.length
         ? el('div', { class: 'galeria' }, lista.map(d => el('figure', {}, [el('img', { src: d.imagem, alt: d.tema }), el('figcaption', { texto: d.tema })])))
         : el('p', { class: 'explicacao', texto: 'Ainda não há desenhos. Visite a Ilha das Artes!' });
       p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [grade]));
       camada.replaceChildren(p);
-      audio.falar(lista.length ? falas.galeria : falas.galeriaVazia);
     };
 
     // Histórias da Bíblia: sempre disponíveis, sem exigir estrelas ou missões
     const historias = () => {
-      const p = voltar('Histórias da Bíblia', 'historias');
+      const p = voltar('Histórias da Bíblia', falas.historias, 'historias');
       const lista = Object.values(app.conteudo.historias).map(h => el('button', {
         class: 'cartao-historia', onclick: async () => { audio.parar(); camada.replaceChildren(); await app.abrirHistoria(h.id); resolve(); },
       }, [el('span', { class: 'ch-cena' }, [cenaSVG(h.quadros[0].ilustracao)]), el('span', { class: 'ch-titulo', texto: h.titulo }), el('small', { texto: h.referencia })]));
       p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [el('div', { class: 'historias-grade' }, lista)]));
       camada.replaceChildren(p);
-      audio.falar(falas.historias);
     };
 
     // Mapa com atalhos para lugares já descobertos
     const mapa = () => {
-      const p = voltar('Mapa da ilha');
+      const p = voltar('Mapa da ilha', falas.mapa);
       const m = app.cena.mapa;
       const caixa = el('div', { class: 'mapa-mini' });
       const tela = el('canvas');
       // Cabe inteiro na tela, sem rolar
-      const escala = Math.min((window.innerWidth - 60) / m.largura, (window.innerHeight - 110) / m.altura, 900 / m.largura);
+      const Y0 = m.topo || 0, alto = m.altura - Y0;
+      const escala = Math.min((window.innerWidth - 60) / m.largura, (window.innerHeight - 110) / alto, 900 / m.largura);
       const largura = m.largura * escala;
       caixa.style.width = `${largura}px`; caixa.style.margin = '6px auto 16px';
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      tela.width = largura * dpr; tela.height = m.altura * escala * dpr;
+      tela.width = largura * dpr; tela.height = alto * escala * dpr;
       const c = tela.getContext('2d');
       c.scale(dpr, dpr);
-      pintarMiniMapa(c, app.cena.terreno, escala);
-      // Árvores, casas e barracas em miniatura, para a criança reconhecer os lugares
-      for (const o of [...app.cena.objetos, ...app.cena.arvoresAssadas].sort((a, b) => a.y - b.y)) desenharSprite(c, o.tipo, o.variante, o.x * escala, o.y * escala, { escala: escala * (o.escala || 1) });
+      app.cena.desenharMiniatura(c, escala);
       const j = app.cena.jogador;
       c.fillStyle = '#ef8a6f'; c.strokeStyle = '#fff'; c.lineWidth = 3;
-      c.beginPath(); c.arc(j.x * escala, j.y * escala, 9, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(j.x * escala, (j.y - Y0) * escala, 9, 0, Math.PI * 2); c.fill(); c.stroke();
       caixa.append(tela);
       const vistas = app.perfil.progresso.regioesVistas;
       const lugares = m.id === 'trecho-pomar' ? [
@@ -111,7 +106,7 @@ export function abrirMochila(app) {
       ];
       for (const l of lugares) {
         if (l.regiao && !vistas.includes(l.regiao)) continue;
-        const b = el('button', { class: 'marco', estilo: { left: `${(l.x / m.largura) * 100}%`, top: `${(l.y / m.altura) * 100}%` }, onclick: () => { app.irPara(l.x, l.y); fechar(); } }, [icone('i-ilha'), l.nome]);
+        const b = el('button', { class: 'marco', estilo: { left: `${(l.x / m.largura) * 100}%`, top: `${((l.y - Y0) / alto) * 100}%` }, onclick: () => { app.irPara(l.x, l.y); fechar(); } }, [icone('i-ilha'), l.nome]);
         b.querySelector('svg').style.width = '22px';
         caixa.append(b);
       }
@@ -121,11 +116,10 @@ export function abrirMochila(app) {
         el('button', { class: 'btn-grande secundario', onclick: () => { fechar(); app.trocarIlha(i.id); } }, [icone('i-ilha'), i.nome])));
       p.append(el('div', { class: 'painel-corpo painel-rolavel' }, [caixa, ilhas.childElementCount ? el('h3', { class: 'titulo-secao', texto: 'Navegar até outra ilha' }) : null, ilhas]));
       camada.replaceChildren(p);
-      audio.falar(falas.mapa);
     };
 
     const recomecar = () => {
-      const p = voltar('Recomeçar uma missão');
+      const p = voltar('Recomeçar uma missão', falas.recomecarMissao);
       const lista = app.conteudo.pacote.missoes.map(mi => el('button', {
         class: 'cartao-mochila pequeno', onclick: ev => {
           estado.reiniciarMissao(app.perfil, mi.id);

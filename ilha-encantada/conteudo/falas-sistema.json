@@ -26,7 +26,7 @@
   "marPrimeiraVez": "Você está navegando! Use o mesmo jeito de andar para levar o barco. Chegue perto de uma ilha e toque em desembarcar.",
   "marDeNovo": "Para qual ilha vamos agora?",
   "regiao.ilha-escola": "Bem-vindo à Ilha da Escola! Aqui moram a Matemática, a Leitura, o Tempo e as Formas.",
-  "regiao.ilha-horizontes": "Bem-vindo à Ilha dos Horizontes! Aqui exploramos o espaço, os mapas e as bandeiras do mundo.",
+  "regiao.ilha-horizontes": "Bem-vindo à Ilha dos Horizontes! Aqui exploramos as posições, os mapas, as bandeiras do mundo e as estrelas do céu.",
   "regiao.ilha-descobertas": "Bem-vindo à Ilha das Descobertas! Aqui tem ciências, física e a vendinha das moedas.",
   "regiao.ilha-artes": "Bem-vindo à Ilha das Artes! Aqui tem música e desenho.",
   "porto.pomar": "Ilha do Pomar.",
@@ -91,7 +91,12 @@
   "brincar.pescar.pegou": "Você pegou um peixe! Agora ele volta para o mar.",
   "brincar.pescar.escapou": "O peixe escapou! Ele foi mais rápido.",
   "brincar.fim": "Que divertido! Agora vamos fazer as atividades.",
-  "brincar.bloqueado": "Complete um grupo de atividades. Depois você brinca mais!",
-  "brincar.renovou": "Você completou o grupo! Já pode brincar de novo!"
+  "brincar.bloqueado": "Complete uma missão ou um grupo de atividades. Depois você brinca mais!",
+  "brincar.renovou": "Você terminou! Já pode brincar de novo!",
+  "equilibrio.ir.astronomia": "Vamos para Astronomia! Eu levo você até lá.",
+  "recomecarMissao": "Escolha a missão que você quer fazer de novo.",
+  "ativ.resposta": "Não foi dessa vez. A resposta certa é:",
+  "ativ.volta": "Essa atividade volta na próxima visita.",
+  "ativ.dicaOuvir": "Toque no alto-falante para ouvir cada resposta."
  }
 }

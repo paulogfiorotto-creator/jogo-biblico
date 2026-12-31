@@ -109,7 +109,11 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 .painel:not(.oficina) .btn-topo { width: 60px; height: 60px; }
 .btn-topo.fechar { background: linear-gradient(#ffb18e, #f47b55); color: #fff; }
 .btn-topo.ouvir { background: linear-gradient(#7fd4f5, #2b98d3); color: #fff; }
-.btn-topo.ouvir.falando { background: linear-gradient(#ffd967, #ffb92e); color: #573903; }
+.btn-topo.ouvir.falando, #btn-ouvir.falando { background: linear-gradient(#ffd967, #ffb92e); color: #573903; }
+/* A gravação está chegando pela internet: o anel gira até a voz começar */
+.ouvir.carregando::after, #btn-ouvir.carregando::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 5px solid rgba(255, 194, 51, .35); border-top-color: #ffb92e; animation: girar .8s linear infinite; }
+.btn-topo.ouvir { position: relative; }
+@keyframes girar { to { transform: rotate(360deg); } }
 .painel-topo .titulo { font-size: 1.6rem; }
 .btn-grande { border-radius: 44px; background: linear-gradient(#5fd38b, #2ba65c); box-shadow: var(--contorno), 0 7px 0 var(--folha-escura), 0 13px 22px rgba(0, 0, 0, .16); transition: transform .12s; }
 .btn-grande:active { box-shadow: var(--contorno), 0 3px 0 var(--folha-escura); transform: translateY(4px); }
@@ -135,7 +139,7 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 .progresso-atividade span.feita { background: var(--folha); }
 .progresso-atividade span.atual { background: var(--sol); box-shadow: 0 0 0 4px rgba(255, 194, 51, .35); }
 .cartao { background: linear-gradient(#fff, #fffaf0); box-shadow: 0 0 0 4px #fff, 0 9px 0 rgba(38, 92, 120, .26), 0 16px 22px rgba(24, 66, 88, .14); }
-.cartao-opcoes { gap: max(14px, calc(var(--u) * 20)); }
+.cartao-opcoes { gap: max(18px, calc(var(--u) * 22)); }
 .cartao-alvo { background: #fff; box-shadow: inset 0 0 0 6px #ffd98a, var(--sombra-leve); }
 .opcao { box-shadow: 0 0 0 4px #fff, 0 9px 0 rgba(38, 92, 120, .26), 0 14px 20px rgba(24, 66, 88, .14); }
 .cartao:hover, .opcao:hover { transform: translateY(-3px); }
@@ -152,6 +156,7 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 .cartao.tipo-txt.txt-curta, .cartao.tipo-txt.txt-dia { height: auto; min-height: max(60px, calc(var(--u) * 100)); }
 .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes.n4 .cartao.tipo-txt.txt-dia, .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes.n4 .cartao.tipo-txt.txt-curta { width: max(120px, calc(var(--u) * 200)); }
 .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes .cartao.tipo-seq { width: max(130px, calc(var(--u) * 212)); height: max(84px, calc(var(--u) * 140)); }
+.mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes:has(.cartao.tipo-seq) { max-width: calc(var(--u) * 800); }   /* duas colunas: três fileiras não cabem no celular deitado */
 .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes .cartao.tipo-seq .arte-seq { flex-wrap: nowrap; gap: max(2px, calc(var(--u) * 6)); }
 .mec-cartao:not(.retrato):has(.cartao-alvo) .cartao-opcoes .cartao.tipo-seq .arte-seq > .arte-preco { width: max(32px, calc(var(--u) * 68)); }
 .arte-seq .etiqueta { font-size: max(12px, calc(var(--u) * 22)); border-width: 1.5px; right: 0; bottom: -6%; }
@@ -314,3 +319,13 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 }
 
 .reduzir-movimento .cenario *, .reduzir-movimento .logo-linha b { animation: none !important; }
+
+/* Chegada à barraca: o morador fala com a criança enquanto as figuras da atividade chegam */
+.celebracao.chegada { flex-wrap: nowrap; gap: 30px; }
+.celebracao.chegada .balao-chegada { position: relative; flex: 0 1 auto; max-width: 520px; padding: 18px 26px; border-radius: 26px; background: #fff; box-shadow: 0 6px 0 rgba(92, 64, 40, .14), 0 10px 22px rgba(92, 64, 40, .12); font-size: 1.4rem; font-weight: 600; text-align: left; color: var(--tinta, #3b4058); }
+.celebracao.chegada .balao-chegada::before { content: ''; position: absolute; left: -13px; top: 50%; margin-top: -13px; border: 13px solid transparent; border-left-width: 0; border-right-color: #fff; }
+@media (orientation: portrait) {
+  .celebracao.chegada { flex-direction: column; gap: 22px; }
+  .celebracao.chegada .balao-chegada { text-align: center; }
+  .celebracao.chegada .balao-chegada::before { left: 50%; top: -13px; margin: 0 0 0 -13px; border: 13px solid transparent; border-top-width: 0; border-bottom-color: #fff; }
+}

@@ -1,18 +1,21 @@
 // Cena da ilha: atualiza o mundo (personagens, câmera, proximidade) e desenha.
 import { GradeColisao, caminho2D, pontoNoPoligono, amostrarCurva, listaDePoligonos } from './mundo.js';
 import { prepararTerreno, pintarPedaco, TERRENO } from './arte/pintura.js';
-import { desenharSprite, fisicaDoObjeto, definirEscalaSprites, escreverPlaca, registrarImagem } from './arte/objetos.js';
+import { desenharSprite, fisicaDoObjeto, definirEscalaSprites, escreverPlaca, registrarImagem, CAIXAS } from './arte/objetos.js';
+import { ALTOS, animarMarco } from './arte/marcos.js';
 import { Brincadeiras, BRINCADEIRAS, poseBalanco } from './brincadeiras.js';
 import { desenharPersonagem, desenharPato, desenharBorboleta, PERSONAGENS } from './arte/personagem.js';
 import { PALETA as P } from './arte/paleta.js';
 import { limitar, criarAleatorio } from './util.js';
 
-const TAM_PEDACO = 600;
+const TAM_PEDACO = 600;         // tamanho máximo de cada pedaço do fundo pintado
 const VEL_MAX = 165;          // px do mundo por segundo (joystick no máximo)
 const VEL_ROTA = 138;         // tocar para andar
 // Resolução máxima da tela. principal.js diminui este valor quando o aparelho está lento.
 export const qualidade = { dpr: 2, enfeites: true };
-const BALANCAM = new Set(['laranjeira', 'mangueira', 'cajueiro', 'arvore', 'ipe', 'bananeira', 'coqueiro']);
+const BALANCAM = new Set(['laranjeira', 'mangueira', 'cajueiro', 'arvore', 'ipe', 'iperosa', 'iperoxo', 'bananeira', 'coqueiro']);
+const ANIMADOS = new Set(['montanha', 'farol', 'moinho']);   // têm uma parte que se mexe
+const FOLHAS = { ipe: ['#ffd84d'], iperosa: ['#ffb9d3', '#f291b9'], iperoxo: ['#cfb1f2', '#ad86de'] };
 
 export class Cena {
   constructor(canvas, mapa) {
@@ -56,24 +59,26 @@ export class Cena {
         ...o, i, variante: o.v || 0,
         colisor: fis.colisor && (fis.colisor.forma === 'circulo'
           ? { forma: 'circulo', x: o.x + fis.colisor.dx, y: o.y + fis.colisor.dy, r: fis.colisor.r }
+          : fis.colisor.forma === 'elipse' ? { forma: 'elipse', x: o.x + fis.colisor.dx, y: o.y + fis.colisor.dy, rx: fis.colisor.rx, ry: fis.colisor.ry }
           : { forma: 'retangulo', x: o.x + fis.colisor.dx, y: o.y + fis.colisor.dy, l: fis.colisor.l, a: fis.colisor.a }),
         sombra: fis.sombra && { x: o.x + fis.sombra.dx, y: o.y + fis.sombra.dy, rx: fis.sombra.rx, ry: fis.sombra.ry },
-        raioLivre: o.tipo === 'casa' ? 150 : 46,
+        raioLivre: fis.livre !== undefined ? fis.livre : o.tipo === 'casa' ? 150 : 46,
         fase: (o.x * 0.013 + o.y * 0.007) % 6.28,
       };
     });
     const mata = this.mapa.mata && this.mapa.rio ? this.gerarMata() : [];
     // Árvores longe das áreas caminháveis vão para o fundo pintado (custo zero por quadro)
     const assadas = this.objetos.filter(o => o.assar);
+    this.marcosNoFundo = assadas.filter(o => ANIMADOS.has(o.tipo));
     this.objetos = this.objetos.filter(o => !o.assar);
     this.arvoresAssadas = [...mata.filter(a => a.assar), ...assadas.map(o => ({ ...o, escala: o.escala || 1 }))].sort((a, b) => a.y - b.y);
     this.objetos.push(...mata.filter(a => !a.assar));
-    const colisores = this.objetos.filter(o => o.colisor && o.tipo !== 'ponte' && !o.decorativo).map(o => o.colisor);
+    const colisores = [...this.objetos, ...(this.modoMar ? [] : assadas)].filter(o => o.colisor && o.tipo !== 'ponte' && !o.decorativo).map(o => o.colisor);
     // NPCs também ocupam espaço
     for (const p of this.mapa.pontos.filter(p => p.tipo === 'npc')) colisores.push({ forma: 'circulo', x: p.x, y: p.y - 4, r: 14 });
     this.grade = new GradeColisao(this.mapa, colisores);
     aoProgresso(0.15);
-    this.terreno = prepararTerreno(this.mapa, this.objetos);
+    this.terreno = prepararTerreno(this.mapa, [...this.objetos, ...assadas.filter(o => !this.modoMar)]);
     aoProgresso(0.3);
     await this.assarFundo(aoProgresso);
 
@@ -100,16 +105,19 @@ export class Cena {
     // Borboletas perto das flores
     const rnd = criarAleatorio(77);
     this.borboletas = this.modoMar ? [] : Array.from({ length: 8 }, (_, i) => ({ cx: rnd.entre(0.2, 0.8) * this.mapa.largura, cy: rnd.entre(0.25, 0.75) * this.mapa.altura, fase: rnd.entre(0, 6), cor: ['#ffffff', '#ffd93d', '#ff9671', '#c9a7ff', '#8fd3ff', '#ff9ec4', '#ffffff', '#ffd93d'][i] }));
+    // Marcos e árvores pintados no fundo escondem o mar atrás deles: ali não há onda nem brilho
+    const escondido = this.arvoresAssadas.filter(a => !a.tipo.startsWith('mini-')).map(a => { const [ex, ey, l, h] = CAIXAS[a.tipo].map(v => v * a.escala); return [a.x + ex, a.y + ey, a.x + ex + l, a.y + ey + h]; }).concat(this.mapa.escondido || []);
+    const atrasDoFundo = (x, y, m = 0) => escondido.some(([x0, y0, x1, y1]) => x > x0 - m && x < x1 + m && y > y0 && y < y1 + m);
     // Brilhos do mar (animados), em três grupos que piscam em tempos diferentes
     this.brilhos = [[], [], []];
     const nBrilhos = this.modoMar ? 900 : 420;
     for (let i = 0; i < nBrilhos; i++) {
       const x = rnd.entre(0, this.mapa.largura), y = rnd.entre(this.mapa.topo || 0, this.mapa.altura);
-      if (this.terreno.classe(x, y) === TERRENO.MAR) this.brilhos[i % 3].push([x, y, rnd.entre(3, 7)]);
+      if (this.terreno.classe(x, y) === TERRENO.MAR && !atrasDoFundo(x, y)) this.brilhos[i % 3].push([x, y, rnd.entre(3, 7)]);
     }
-    // Trechos da praia tapados por copa de árvore pintada no fundo ou pelo cais não recebem onda
+    // Trechos da praia tapados pelo fundo pintado ou pelo cais não recebem onda
     const cais = this.mapa.cais ? [].concat(this.mapa.cais) : [];
-    const tapado = (x, y) => this.arvoresAssadas.some(a => Math.abs(a.x - x) < 150 && y < a.y + 40 && y > a.y - 290) || cais.some(c => x > c.x - 34 && x < c.x + c.largura + 34 && y > c.y - 70 && y < c.y + c.comprimento + 40);
+    const tapado = (x, y) => atrasDoFundo(x, y, 26) || cais.some(c => x > c.x - 34 && x < c.x + c.largura + 34 && y > c.y - 70 && y < c.y + c.comprimento + 40);
     // Contorno da praia com a direção "para fora": as ondas andam por ele
     this.praia = listaDePoligonos(this.mapa.costa).map(pol => {
       const pts = amostrarCurva(pol, true, 18), n = pts.length;
@@ -130,7 +138,8 @@ export class Cena {
       const r = await fetch('./conteudo/recursos-visuais.json');
       if (!r.ok) return;
       const catalogo = await r.json();
-      const comImagem = catalogo.recursos.filter(rec => rec.arquivo && rec.substitui);
+      const tipos = new Set(this.mapa.objetos.map(o => o.tipo));      // só baixa as imagens que este mapa usa
+      const comImagem = catalogo.recursos.filter(rec => rec.arquivo && rec.substitui && tipos.has(rec.substitui.split(':')[0]));
       await Promise.all(comImagem.map(rec => new Promise(ok => {
         const img = new Image();
         img.onload = () => { registrarImagem(rec.substitui, img); ok(); };
@@ -145,20 +154,23 @@ export class Cena {
     this.pedacos = [];
     const Y0 = this.mapa.topo || 0;
     const colunas = Math.ceil(largura / TAM_PEDACO), linhas = Math.ceil((altura - Y0) / TAM_PEDACO);
+    // Pedaços do tamanho certo para o mapa: nada de memória gasta além das bordas
+    const lp = this.larguraPedaco = Math.ceil(largura / colunas), ap = this.alturaPedaco = Math.ceil((altura - Y0) / linhas);
     const total = colunas * linhas;
     let feitos = 0;
     for (let j = 0; j < linhas; j++) {
       for (let i = 0; i < colunas; i++) {
-        const x0 = i * TAM_PEDACO, y0 = Y0 + j * TAM_PEDACO;
+        const x0 = i * lp, y0 = Y0 + j * ap;
         const tela = document.createElement('canvas');
-        tela.width = Math.ceil(TAM_PEDACO * this.escalaFundo);
-        tela.height = Math.ceil(TAM_PEDACO * this.escalaFundo);
+        tela.width = Math.ceil(lp * this.escalaFundo);
+        tela.height = Math.ceil(ap * this.escalaFundo);
         const c = tela.getContext('2d', { alpha: false });
-        c.scale(this.escalaFundo, this.escalaFundo);
+        c.scale(tela.width / lp, tela.height / ap);      // cobre até o último pixel: sem linha escura entre os pedaços
         c.translate(-x0, -y0);
-        pintarPedaco(c, this.terreno, x0, y0, TAM_PEDACO, TAM_PEDACO);
+        pintarPedaco(c, this.terreno, x0, y0, lp, ap);
         for (const a of this.arvoresAssadas) {
-          if (a.x + 140 < x0 || a.x - 140 > x0 + TAM_PEDACO || a.y + 30 < y0 || a.y - 280 > y0 + TAM_PEDACO) continue;
+          const [ex, ey, l, h] = CAIXAS[a.tipo].map(v => v * a.escala);
+          if (a.x + ex + l < x0 || a.x + ex > x0 + lp || a.y + ey + h < y0 || a.y + ey > y0 + ap) continue;
           desenharSprite(c, a.tipo, a.variante, a.x, a.y, { escala: a.escala });
         }
         this.pedacos.push({ tela, x0, y0 });
@@ -292,7 +304,7 @@ export class Cena {
       this.tFolha = 0.5;
       const o = this.objetos[Math.floor(Math.random() * this.objetos.length)];
       if (BALANCAM.has(o.tipo) && Math.abs(o.x - this.camera.x) < 700 && Math.abs(o.y - this.camera.y) < 560 && o.tipo !== 'coqueiro' && o.tipo !== 'bananeira') {
-        this.particulas.push({ tipo: 'folha', x: o.x + (Math.random() - 0.5) * 120, y: o.y - 90 - Math.random() * 50, vx: 10 + Math.random() * 14, vy: 16, g: 5, vida: 3.6, cor: o.tipo === 'ipe' ? '#ffd84d' : ['#8fd268', '#5fb055', '#f2b04a'][Math.floor(Math.random() * 3)], r: 4.4, giro: Math.random() * 6 });
+        this.particulas.push({ tipo: 'folha', x: o.x + (Math.random() - 0.5) * 120, y: o.y - 90 - Math.random() * 50, vx: 10 + Math.random() * 14, vy: 16, g: 5, vida: 3.6, cor: (FOLHAS[o.tipo] || ['#8fd268', '#5fb055', '#f2b04a'])[Math.floor(Math.random() * (FOLHAS[o.tipo] || [0, 0, 0]).length)], r: 4.4, giro: Math.random() * 6 });
       }
     }
     // parada por um tempo, a criança acena ou dá um pulinho
@@ -534,6 +546,15 @@ export class Cena {
 
   pararJogador() { const j = this.jogador; j.rota = null; j.aoChegar = null; j.vx = j.vy = 0; this.marcadorDestino = null; }
 
+  /** Mapa da mochila: a ilha inteira em miniatura, com o mesmo desenho do chão e dos objetos. */
+  desenharMiniatura(c, escala) {
+    const Y0 = this.mapa.topo || 0;
+    c.save(); c.scale(escala, escala); c.translate(0, -Y0); c.imageSmoothingQuality = 'high';
+    for (const p of this.pedacos) c.drawImage(p.tela, p.x0, p.y0, this.larguraPedaco + 1 / escala, this.alturaPedaco + 1 / escala);
+    for (const o of [...this.objetos].sort((a, b) => a.y - b.y)) { desenharSprite(c, o.tipo, o.variante, o.x, o.y, { escala: o.escala || 1 }); if (ANIMADOS.has(o.tipo)) animarMarco(c, o, 0.6, desenharSprite, false); }
+    c.restore();
+  }
+
   // ---------- Desenho ----------
   redimensionar() {
     const dpr = Math.min(window.devicePixelRatio || 1, qualidade.dpr);
@@ -560,9 +581,11 @@ export class Cena {
     // Fundo pintado
     ctx.imageSmoothingEnabled = true;
     for (const p of this.pedacos) {
-      if (p.x0 > vx1 || p.x0 + TAM_PEDACO < vx0 || p.y0 > vy1 || p.y0 + TAM_PEDACO < vy0) continue;
-      ctx.drawImage(p.tela, p.x0, p.y0, TAM_PEDACO + 0.5, TAM_PEDACO + 0.5);
+      if (p.x0 > vx1 || p.x0 + this.larguraPedaco < vx0 || p.y0 > vy1 || p.y0 + this.alturaPedaco < vy0) continue;
+      ctx.drawImage(p.tela, p.x0, p.y0, this.larguraPedaco + 0.5, this.alturaPedaco + 0.5);
     }
+    const tMarco = this.reduzirMovimento ? 0.6 : this.t;
+    for (const o of this.marcosNoFundo) if (visivel(o.x, o.y, 300)) animarMarco(ctx, o, tMarco, desenharSprite, qualidade.enfeites);
     this.desenharAgua(ctx, vx0, vy0, vx1, vy1);
     this.brincadeiras.desenharChao(ctx, visivel);
 
@@ -580,7 +603,7 @@ export class Cena {
     // Entidades ordenadas pela profundidade (y da base)
     const lista = [];
     for (const o of this.objetos) {
-      if (!visivel(o.x, o.y, 230)) continue;
+      if (!visivel(o.x, o.y, 240)) continue;
       if (o.tipo === 'barco') continue;
       lista.push({ y: o.y, d: () => this.desenharObjeto(ctx, o) });
     }
@@ -685,10 +708,11 @@ export class Cena {
     const balanco = arvore && !o.decorativo && !this.reduzirMovimento ? Math.sin(this.t * 0.9 + o.fase) * 0.012 : 0;
     // Se o jogador estiver atrás da copa ou do telhado, o objeto fica translúcido
     const j = this.jogador, e = o.escala || 1;
-    const encobre = (arvore || o.tipo === 'casa') && j.y < o.y - 4 && j.y > o.y - (o.tipo === 'casa' ? 250 : 235) * e
-      && Math.abs(j.x - o.x - (o.tipo === 'casa' ? 18 : 0)) < (o.tipo === 'casa' ? 130 : 96) * e;
+    const [meia, alto] = ALTOS[o.tipo] || (arvore ? [96, 235] : [0, 0]);
+    const encobre = meia && !this.modoMar && j.y < o.y - 4 && j.y > o.y - alto * e && Math.abs(j.x - o.x - (o.tipo === 'casa' ? 18 : 0)) < meia * e;
     if (encobre) ctx.globalAlpha = 0.45;
     desenharSprite(ctx, o.tipo, o.variante, o.x, o.y, { balanco, escala: e, tela: this.escalaParada });
+    if (ANIMADOS.has(o.tipo)) animarMarco(ctx, o, this.reduzirMovimento ? 0.6 : this.t, desenharSprite, qualidade.enfeites);
     ctx.globalAlpha = 1;
     if (o.tipo === 'placa' && this.estadoMundo.placasFeitas) escreverPlaca(ctx, o.x, o.y, o.palavra);
     if (o.tipo === 'placa-direcao') escreverPlaca(ctx, o.x, o.y, o.texto, true);

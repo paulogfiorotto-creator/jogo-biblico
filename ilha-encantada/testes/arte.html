@@ -8,7 +8,8 @@ const ver = new URLSearchParams(location.search).get('ver') || 'objetos';
 await Promise.all([document.fonts.load('700 20px Andika'), document.fonts.load('600 20px Fredoka')]);
 if (ver === 'objetos') {
   definirEscalaSprites(1);
-  for (const tipo of Object.keys(CAIXAS)) for (const v of (tipo === 'barraca' ? [0, 5, 11] : ['arvore', 'coqueiro', 'arbusto'].includes(tipo) ? [0, 1] : [0])) {
+  const filtro = new URLSearchParams(location.search).get('tipos');
+  for (const tipo of filtro ? filtro.split(',') : Object.keys(CAIXAS)) for (const v of (tipo === 'barraca' ? [0, 5, 11, 12] : ['arvore', 'coqueiro', 'arbusto', 'morro', 'girassol', 'blocos', 'latas'].includes(tipo) ? [0, 1] : tipo === 'rocha' ? [0, 1, 2, 7, 14] : [0])) {
     const f = document.createElement('figure'); f.append(sprite(tipo, v).tela); f.append(`${tipo} ${v}`); document.body.append(f);
   }
 } else {

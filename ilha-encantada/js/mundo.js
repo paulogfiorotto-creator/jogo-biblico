@@ -80,6 +80,27 @@ export function distanciaACurva(px, py, amostras) {
 }
 
 /**
+ * Degrau de relevo: a curva (sempre da esquerda para a direita) é a beirada de cima; o paredão
+ * desce dela e some aos poucos nas pontas. A pintura e a colisão usam esta mesma geometria.
+ */
+export function geometriaDegrau(d) {
+  const linha = amostrarCurva(d.pontos, false, 12), n = linha.length, acum = [0];
+  for (let i = 1; i < n; i++) acum.push(acum[i - 1] + Math.hypot(linha[i][0] - linha[i - 1][0], linha[i][1] - linha[i - 1][1]));
+  const rampa = d.rampa || 130, alturas = acum.map(s => { const k = Math.min(1, Math.min(s, acum[n - 1] - s) / rampa); return d.altura * k * k * (3 - 2 * k); });
+  const naPosicao = x => {
+    const i = Math.max(1, linha.findIndex(p => p[0] >= x)), [x0, y0] = linha[i - 1], [x1, y1] = linha[i], t = (x - x0) / (x1 - x0 || 1);
+    return { y: y0 + (y1 - y0) * t, h: alturas[i - 1] + (alturas[i] - alturas[i - 1]) * t };
+  };
+  return { linha, alturas, escadas: (d.escadas || []).map(e => ({ x: e.x, l: e.l, ...naPosicao(e.x) })) };
+}
+
+/** Contorno do paredão onde ele é alto o bastante para barrar a passagem. */
+export function contornoDoParedao({ linha, alturas }, minimo = 12) {
+  const alto = linha.map((p, i) => [p, alturas[i]]).filter(([, h]) => h >= minimo);
+  return [...alto.map(([[x, y]]) => [x, y - 3]), ...alto.reverse().map(([[x, y], h]) => [x, y + h + 4])];
+}
+
+/**
  * Grade de colisão desenhada a partir do mapa.
  * colisores: [{ forma: 'circulo', x, y, r } | { forma: 'retangulo', x, y, l, a }]
  */
@@ -99,6 +120,8 @@ export class GradeColisao {
       c.fillStyle = '#000'; c.fill(costa);
       c.strokeStyle = '#000'; c.lineWidth = 70; c.stroke(costa);
       c.lineWidth = 60; c.strokeRect(0, 0, mapa.largura, mapa.altura);
+      c.fillStyle = '#000'; for (const k of mapa.cais || []) c.fillRect(k.x - 14, k.y, k.largura + 28, k.comprimento + 12);
+      for (const o of mapa.objetos) { const r = { rocha: [52, 18], ilhota: [108, 34] }[o.tipo], e = o.escala || 1; if (r) { c.beginPath(); c.ellipse(o.x, o.y, r[0] * e + 40, r[1] * e + 30, 0, 0, Math.PI * 2); c.fill(); } }
     } else {
       c.fillStyle = '#000'; c.fillRect(0, 0, mapa.largura, mapa.altura);
       // Terra firme
@@ -111,14 +134,23 @@ export class GradeColisao {
     if (mapa.rio) { c.lineWidth = mapa.rio.largura + 46; c.stroke(caminho2D(mapa.rio.pontos, false)); }
     if (mapa.lago) { const lago = caminho2D(mapa.lago, true); c.fill(lago); c.lineWidth = 22; c.stroke(lago); }
     if (mapa.mata) c.fill(caminho2D(mapa.mata, true));
+    // Morros e montanhas do fundo, e o paredão (a escada abre passagem)
+    const poligono = pts => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); };
+    for (const b of mapa.bloqueios || []) poligono(b);
+    for (const d of mapa.degraus || []) {
+      const g = geometriaDegrau(d); c.fillStyle = '#000'; poligono(contornoDoParedao(g));
+      c.fillStyle = '#fff'; for (const e of g.escadas) c.fillRect(e.x - e.l / 2 + 2, e.y - 26, e.l - 4, e.h + 52);
+    }
+    c.fillStyle = '#000';
     for (const col of colisores) {
       c.beginPath();
       if (col.forma === 'circulo') c.arc(col.x, col.y, col.r, 0, Math.PI * 2);
+      else if (col.forma === 'elipse') c.ellipse(col.x, col.y, col.rx, col.ry, 0, 0, Math.PI * 2);
       else c.rect(col.x, col.y, col.l, col.a);
       c.fill();
     }
     // Cais: plataforma sobre a água
-    const k = mapa.cais;
+    const k = mapa.modo === 'mar' ? null : mapa.cais;
     if (k) { c.fillStyle = '#fff'; c.fillRect(k.x + 8, k.y - 30, k.largura - 16, k.comprimento + 30 - 8); }
     const dados = c.getImageData(0, 0, this.colunas, this.linhas).data;
     this.livre = new Uint8Array(this.colunas * this.linhas);

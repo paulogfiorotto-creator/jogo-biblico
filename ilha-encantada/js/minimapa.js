@@ -1,22 +1,12 @@
 // Minimapa do mundo: mostra todas as ilhas e onde a criança está.
 // No mar, o ponto fica na posição exata do barco; numa ilha, o ponto fica
 // dentro dessa ilha, na mesma posição relativa. Toque: amplia e mostra os nomes.
-import { caminhoMulti, caminho2D, listaDePoligonos } from './mundo.js';
+import { caminhoMulti, caminho2D } from './mundo.js';
 import { PALETA as P } from './arte/paleta.js';
+import { CAIXAS } from './arte/objetos.js';
 import { el } from './util.js';
 
 const LARGURA_PEQUENO = 132;
-const caixaCache = new Map();
-
-function caixaDoMapa(mapa) {
-  if (!caixaCache.has(mapa.id)) {
-    const pts = listaDePoligonos(mapa.costa).flat();
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    caixaCache.set(mapa.id, { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) });
-  }
-  return caixaCache.get(mapa.id);
-}
-
 export class Minimapa {
   constructor(hud, mar, aoMudarTamanho = () => {}) {
     this.mar = mar;
@@ -29,7 +19,7 @@ export class Minimapa {
     this.rotulos = el('div', { class: 'mm-rotulos', 'aria-hidden': 'true' }, mar.ilhas.map(i => {
       const r = el('span', { class: 'mm-rotulo', texto: i.nome.replace(/^Ilha d[oa]s? /, '') });
       r.style.left = `${(i.x / mar.largura) * 100}%`;
-      r.style.top = `${((i.y + i.ry * 0.9) / mar.altura) * 100}%`;
+      r.style.top = `${((i.y + i.ry * 1.12) / mar.altura) * 100}%`;
       r.dataset.id = i.id;
       return r;
     }));
@@ -37,6 +27,7 @@ export class Minimapa {
     this.no.addEventListener('click', () => {
       const grande = this.no.classList.toggle('grande');
       this.no.setAttribute('aria-expanded', String(grande));
+      this.carregarFiguras();
       this.desenhar();
       aoMudarTamanho(grande);
     });
@@ -45,8 +36,19 @@ export class Minimapa {
     window.addEventListener('resize', () => this.desenhar());
   }
 
+  /** Ampliado, o mapa mostra cada ilha com o desenho de verdade (as mesmas figuras do mar). */
+  carregarFiguras() {
+    if (this.figuras) return;
+    this.figuras = {};
+    for (const { id } of this.mar.ilhas) {
+      const img = new Image();
+      img.onload = () => { this.figuras[id] = img; this.desenhar(); };
+      img.src = `./arte/mini-${id}.webp`;
+    }
+  }
+
   desenhar() {
-    const m = this.mar;
+    const m = this.mar, comFigura = this.no.classList.contains('grande') ? this.figuras || {} : {};
     const largura = this.no.clientWidth || LARGURA_PEQUENO;
     const altura = Math.round(largura * m.altura / m.largura);
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -61,6 +63,8 @@ export class Minimapa {
     c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 46; c.stroke(costa);
     c.fillStyle = P.areia; c.fill(costa);
     c.fillStyle = P.grama; c.fill(grama);
+    c.imageSmoothingQuality = 'high';
+    for (const i of m.ilhas) if (comFigura[i.id]) { const [ex, ey, l, a] = CAIXAS[`mini-${i.id}`]; c.drawImage(comFigura[i.id], i.x + ex, i.y + i.ry + ey, l, a); }
     // Ilhas ainda não visitadas ficam "na neblina", com um ponto de interrogação
     m.ilhas.forEach((ilha, i) => {
       if (this.visitadas.has(ilha.id)) return;
@@ -94,9 +98,8 @@ export class Minimapa {
     if (ilhaAtual === 'mar') return { x: j.x, y: j.y };
     const ilha = this.mar.ilhas.find(i => i.id === ilhaAtual);
     if (!ilha) return null;
-    const b = caixaDoMapa(cena.mapa);
-    const u = Math.max(0, Math.min(1, (j.x - b.x0) / (b.x1 - b.x0))), v = Math.max(0, Math.min(1, (j.y - b.y0) / (b.y1 - b.y0)));
-    return { x: ilha.x + (u - 0.5) * 2 * ilha.rx * 0.78, y: ilha.y + (v - 0.5) * 2 * ilha.ry * 0.7 };
+    const [x0, y0] = ilha.origem;      // mesma conta que põe a miniatura no mar
+    return { x: ilha.x + (j.x - x0) * ilha.escala, y: ilha.y + ilha.ry + (j.y - y0) * ilha.escala };
   }
 
   atualizarAnel() {
