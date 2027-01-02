@@ -7,6 +7,8 @@ import { painel } from './atividades/motor.js';
 import { figurinhaSVG, FIGURINHAS } from './arte/ilustracoes.js';
 import { cenaSVG } from './arte/cenas-biblicas.js';
 import './arte/cenas-biblicas-2.js';
+import './arte/cenas-biblicas-3.js';
+import './arte/cenas-biblicas-4.js';
 
 const $ = id => document.getElementById(id);
 

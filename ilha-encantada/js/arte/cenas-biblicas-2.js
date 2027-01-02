@@ -36,10 +36,10 @@ export function coroa({ cx, cy, r }, cor = '#ffc93a') {
   return `<path d="M${cx - r * 0.98} ${b} L${cx - r * 1.1} ${b - r * 0.88} L${cx - r * 0.52} ${b - r * 0.42} L${cx} ${b - r * 1.1} L${cx + r * 0.52} ${b - r * 0.42} L${cx + r * 1.1} ${b - r * 0.88} L${cx + r * 0.98} ${b} Q${cx} ${b + r * 0.3} ${cx - r * 0.98} ${b}z" fill="${cor}" stroke="#c98a14" stroke-width="${r * 0.09}" stroke-linejoin="round"/>
     <circle cx="${cx}" cy="${b - r * 0.16}" r="${r * 0.13}" fill="#e0455a"/><circle cx="${cx - r * 0.55}" cy="${b - r * 0.12}" r="${r * 0.09}" fill="#3fa7e0"/><circle cx="${cx + r * 0.55}" cy="${b - r * 0.12}" r="${r * 0.09}" fill="#3fa7e0"/>`;
 }
-const rei = (nome, p) => P(nome, p) + coroa(cabecaEm(p));
+export const rei = (nome, p) => P(nome, p) + coroa(cabecaEm(p));
 
 /** Sentado num trono: colo e pernas de frente, mãos nos braços da cadeira (y = chão). */
-function noTrono(nome, { x, y, h, boca = 'sorriso', olhos = 'abertos', aponta = 0 }) {
+export function noTrono(nome, { x, y, h, boca = 'sorriso', olhos = 'abertos', aponta = 0, enfeite = coroa }) {
   const g = GENTE[nome], r = h * 0.15, cy = y - h * 0.86 + r, ombro = cy + r * 1.05;
   const braco = (lado, ex, ey) => `<path d="M${x + lado * h * 0.13} ${ombro + 3} L${x + lado * h * 0.2} ${ombro + h * 0.17} L${ex} ${ey}" stroke="${g.tunica}" stroke-width="${h * 0.078}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${ex}" cy="${ey}" r="${h * 0.036}" fill="${g.pele}"/>`;
   let s = `<ellipse cx="${x - h * 0.09}" cy="${y}" rx="${h * 0.075}" ry="${h * 0.03}" fill="#8a5a2c"/><ellipse cx="${x + h * 0.09}" cy="${y}" rx="${h * 0.075}" ry="${h * 0.03}" fill="#8a5a2c"/>`;
@@ -48,16 +48,16 @@ function noTrono(nome, { x, y, h, boca = 'sorriso', olhos = 'abertos', aponta = 
   s += `<path d="M${x - h * 0.15} ${ombro} L${x - h * 0.05} ${ombro - r * 0.1} Q${x - h * 0.06} ${y - h * 0.3} ${x - h * 0.12} ${y - h * 0.02} L${x - h * 0.2} ${y - h * 0.02} Q${x - h * 0.24} ${y - h * 0.2} ${x - h * 0.19} ${y - h * 0.34} Q${x - h * 0.16} ${y - h * 0.46} ${x - h * 0.15} ${ombro}z" fill="${g.manto}"/><path d="M${x + h * 0.15} ${ombro} L${x + h * 0.05} ${ombro - r * 0.1} Q${x + h * 0.06} ${y - h * 0.3} ${x + h * 0.12} ${y - h * 0.02} L${x + h * 0.2} ${y - h * 0.02} Q${x + h * 0.24} ${y - h * 0.2} ${x + h * 0.19} ${y - h * 0.34} Q${x + h * 0.16} ${y - h * 0.46} ${x + h * 0.15} ${ombro}z" fill="${g.manto}"/>`;
   s += aponta < 0 ? braco(1, x + h * 0.29, y - h * 0.4) + braco(-1, x - h * 0.42, ombro + h * 0.04) : aponta > 0 ? braco(-1, x - h * 0.29, y - h * 0.4) + braco(1, x + h * 0.42, ombro + h * 0.04) : braco(-1, x - h * 0.29, y - h * 0.4) + braco(1, x + h * 0.29, y - h * 0.4);
   s += cabecaDe({ x, cy, r, h, pele: g.pele, cabeca: g.cabeca, cabelo: g.cabelo, barba: g.barba, boca, olhos });
-  return s + coroa({ cx: x, cy, r });
+  return s + enfeite({ cx: x, cy, r });
 }
-function trono(x, y, s = 1, estofo = '#c23b55') {
+export function trono(x, y, s = 1, estofo = '#c23b55') {
   return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="112" ry="14" fill="rgba(60,40,20,.22)"/><rect x="-104" y="-12" width="208" height="22" rx="7" fill="#d69a34"/>
     <path d="M-66 -10 V-206 Q-66 -240 -36 -244 Q0 -280 36 -244 Q66 -240 66 -206 V-10z" fill="#f2b632" stroke="#b87a14" stroke-width="5"/><path d="M-48 -14 V-196 Q-46 -224 0 -230 Q46 -224 48 -196 V-14z" fill="${estofo}"/>
     <circle cx="0" cy="-250" r="11" fill="#3fa7e0" stroke="#b87a14" stroke-width="4"/><rect x="-86" y="-94" width="24" height="88" rx="9" fill="#f2b632" stroke="#b87a14" stroke-width="4"/><rect x="62" y="-94" width="24" height="88" rx="9" fill="#f2b632" stroke="#b87a14" stroke-width="4"/></g>`;
 }
 
 // De joelhos, de lado (h = altura do boneco em pé). bracos: 'orar' | 'erguidos' | 'rosto' | 'frente'
-function ajoelhado(nome, { x, y, h, espelhar = false, bracos = 'orar', olhos = 'fechados', boca = 'sorriso', vista = 'lado', barba }) {
+export function ajoelhado(nome, { x, y, h, espelhar = false, bracos = 'orar', olhos = 'fechados', boca = 'sorriso', vista = 'lado', barba }) {
   const g = { ...GENTE[nome] }; if (barba !== undefined) g.barba = barba;
   const r = h * 0.15, cx = x + h * 0.05, cy = y - h * 0.575, om = y - h * 0.42;
   let s = `<g transform="translate(${x} 0) scale(${espelhar ? -1 : 1} 1) translate(${-x} 0)"><ellipse cx="${x - h * 0.06}" cy="${y + 1}" rx="${h * 0.34}" ry="${h * 0.045}" fill="rgba(40,30,30,.24)"/>`;
@@ -74,7 +74,7 @@ function ajoelhado(nome, { x, y, h, espelhar = false, bracos = 'orar', olhos = '
   return s + '</g>';
 }
 /** Curvado até o chão (multidão diante da estátua). */
-function curvado(x, y, h, tunica, pano, espelhar = false) {
+export function curvado(x, y, h, tunica, pano, espelhar = false) {
   return `<g transform="translate(${x} ${y}) scale(${(espelhar ? -1 : 1) * h / 100} ${h / 100})"><ellipse cx="2" cy="1" rx="44" ry="5" fill="rgba(40,30,30,.2)"/><path d="M-36 0 Q-40 -30 -8 -31 Q18 -31 24 -12 L28 0z" fill="${tunica}"/><path d="M-36 0 Q-40 -30 -8 -31 Q-20 -18 -18 0z" fill="#5a2f10" opacity=".12"/><path d="M14 -10 L44 -2" stroke="${tunica}" stroke-width="9" stroke-linecap="round"/><circle cx="26" cy="-11" r="11" fill="${pano}"/></g>`;
 }
 
@@ -103,7 +103,7 @@ function caraLeao({ dormindo = false } = {}) {
   return s + `<path d="M-5.5 5 Q0 2.5 5.5 5 Q3 11 0 11.5 Q-3 11 -5.5 5z" fill="#8a4630"/><path d="M0 11.5 V15 M0 15 Q-6 20 -10 15.5 M0 15 Q6 20 10 15.5" stroke="#8a4630" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-13 12 l-13 -2M-13 15 l-13 2M13 12 l13 -2M13 15 l13 2" stroke="#fff3d6" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>`;
 }
 /** Leão deitado, virado para a direita (y = chão). */
-function leao(x, y, s = 1, { espelhar = false, dormindo = false } = {}) {
+export function leao(x, y, s = 1, { espelhar = false, dormindo = false } = {}) {
   return `<g transform="translate(${x} ${y}) scale(${espelhar ? -s : s} ${s})"><ellipse cx="0" cy="3" rx="96" ry="11" fill="rgba(20,14,30,.3)"/>
     <path d="M-76 -16 Q-118 -12 -112 -48" stroke="#dc9a3a" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="-112" cy="-55" rx="9" ry="13" fill="#98561a" transform="rotate(8 -112 -55)"/>
     <path d="M-82 0 Q-98 -54 -42 -62 Q14 -70 44 -46 L54 0z" fill="#e8a741"/><path d="M-60 -50 Q-20 -66 26 -54" stroke="${PELO2}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
@@ -112,8 +112,8 @@ function leao(x, y, s = 1, { espelhar = false, dormindo = false } = {}) {
 }
 
 /** Cavalo de lado, virado para a direita. Com `fogo`, todo feito de chamas. */
-function cavalo(x, y, s = 1, { cor = '#9a6238', crina = '#4f2f1a', espelhar = false, fogo = false } = {}) {
-  const c = fogo ? '#ff9b2f' : cor, c2 = fogo ? '#ff7a1f' : '#7d4d2a', cr = fogo ? '#ffe27a' : crina;
+export function cavalo(x, y, s = 1, { cor = '#9a6238', crina = '#4f2f1a', fundo = '#7d4d2a', espelhar = false, fogo = false } = {}) {
+  const c = fogo ? '#ff9b2f' : cor, c2 = fogo ? '#ff7a1f' : fundo, cr = fogo ? '#ffe27a' : crina;
   const perna = (px, dx, tom) => `<path d="M${px} -48 Q${px + dx * 0.3} -26 ${px + dx} -4" stroke="${tom}" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M${px + dx - 6} 0 h12 l-1 -7 h-10z" fill="${fogo ? '#ffe27a' : '#3a2a22'}"/>`;
   let g = `<g transform="translate(${x} ${y}) scale(${espelhar ? -s : s} ${s})">`;
   g += fogo ? `<ellipse cx="10" cy="-66" rx="92" ry="74" fill="#ffb84a" opacity=".28"/>` : `<ellipse cx="4" cy="2" rx="62" ry="7" fill="rgba(40,30,30,.22)"/>`;
@@ -130,11 +130,11 @@ function carro(x, y, s = 1, { espelhar = false, fogo = false } = {}) {
 }
 
 // ---------- Lugares e objetos ----------
-function coluna(x, y0, y1, l = 46, cor = '#fff3d6') {
+export function coluna(x, y0, y1, l = 46, cor = '#fff3d6') {
   return `<rect x="${x - l / 2}" y="${y0 + 18}" width="${l}" height="${y1 - y0 - 36}" fill="${cor}"/><path d="M${x - l * 0.27} ${y0 + 20}V${y1 - 20}M${x} ${y0 + 20}V${y1 - 20}M${x + l * 0.27} ${y0 + 20}V${y1 - 20}" stroke="#e0bf8c" stroke-width="3.5" opacity=".8"/><rect x="${x + l * 0.2}" y="${y0 + 18}" width="${l * 0.3}" height="${y1 - y0 - 36}" fill="#a86a2a" opacity=".12"/><rect x="${x - l * 0.72}" y="${y0}" width="${l * 1.44}" height="21" rx="6" fill="#ffd98f"/><rect x="${x - l * 0.72}" y="${y1 - 21}" width="${l * 1.44}" height="21" rx="6" fill="#ffd98f"/>`;
 }
 /** Sala do palácio da Babilônia: faixa de tijolos azuis esmaltados com rosetas, colunas e piso. */
-function palacio({ parede = '#fbe6ba', faixa = '#2f78c2', colunas = [64, 736] } = {}) {
+export function palacio({ parede = '#fbe6ba', faixa = '#2f78c2', colunas = [64, 736] } = {}) {
   let s = `<rect width="800" height="500" fill="${parede}"/><rect width="800" height="54" fill="${faixa}"/><path d="M0 56H800" stroke="#ffcf5a" stroke-width="8"/>`;
   for (let i = 0; i < 12; i++) { const x = 34 + i * 66.5; for (let k = 0; k < 8; k++) s += `<ellipse cx="${x}" cy="17" rx="3.6" ry="8" fill="#fff6dc" transform="rotate(${k * 45} ${x} 26)"/>`; s += `<circle cx="${x}" cy="26" r="5" fill="#ffc93a"/>`; }
   for (const x of colunas) s += coluna(x, 60, 394);
@@ -143,7 +143,7 @@ function palacio({ parede = '#fbe6ba', faixa = '#2f78c2', colunas = [64, 736] } 
   return s + `<path d="M0 416H800M0 454H800" stroke="#c98f4b" stroke-width="2.5" opacity=".75"/>`;
 }
 /** Muralha com ameias, torres e portão fechado. torres: [x…]; portao: x do centro. */
-function muralha(x0, x1, topo, base, { cor = '#e8bd7c', torres = [], portao = null, aberto = false } = {}) {
+export function muralha(x0, x1, topo, base, { cor = '#e8bd7c', torres = [], portao = null, aberto = false } = {}) {
   const pedra = (xa, xb, ya, yb) => { let g = ''; for (let y = ya, l = 0; y < yb; y += 24, l++) { g += `<path d="M${xa} ${y}H${xb}"/>`; for (let x = xa + 14 + (l % 2) * 26; x < xb; x += 52) g += `<path d="M${x} ${y}v${Math.min(24, yb - y)}"/>`; } return `<g stroke="#bb8743" stroke-width="2.4" opacity=".55">${g}</g>`; };
   let s = `<rect x="${x0}" y="${topo}" width="${x1 - x0}" height="${base - topo}" fill="${cor}"/>`;
   for (let x = x0 + 4; x < x1 - 12; x += 38) s += `<rect x="${x}" y="${topo - 20}" width="23" height="22" rx="3" fill="${cor}"/>`;
@@ -152,32 +152,32 @@ function muralha(x0, x1, topo, base, { cor = '#e8bd7c', torres = [], portao = nu
   if (portao !== null) { s += `<path d="M${portao - 54} ${base} V${base - 84} Q${portao - 54} ${base - 136} ${portao} ${base - 136} Q${portao + 54} ${base - 136} ${portao + 54} ${base - 84} V${base}z" fill="#f7d79c" stroke="#bb8743" stroke-width="4"/><path d="M${portao - 42} ${base} V${base - 82} Q${portao - 42} ${base - 122} ${portao} ${base - 122} Q${portao + 42} ${base - 122} ${portao + 42} ${base - 82} V${base}z" fill="${aberto ? '#5a3a1e' : '#9a5f2c'}"/>`; if (!aberto) s += `<path d="M${portao} ${base - 120}V${base}M${portao - 21} ${base - 112}V${base}M${portao + 21} ${base - 112}V${base}" stroke="#6b3f1a" stroke-width="4"/><path d="M${portao - 42} ${base - 40}H${portao + 42}M${portao - 42} ${base - 84}H${portao + 42}" stroke="#4f3a2a" stroke-width="7"/><circle cx="${portao - 8}" cy="${base - 56}" r="5" fill="#e8bb4e"/><circle cx="${portao + 8}" cy="${base - 56}" r="5" fill="#e8bb4e"/>`; }
   return s;
 }
-function palmeira(x, y, s = 1) {
+export function palmeira(x, y, s = 1) {
   let g = `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="4" cy="2" rx="34" ry="6" fill="rgba(40,40,20,.2)"/><path d="M-7 0 Q-2 -60 6 -118 L16 -116 Q10 -58 9 0z" fill="#a8713a"/><path d="M-5 -18h14M-3 -36h13M-2 -54h13M0 -72h12M2 -90h12" stroke="#7d5126" stroke-width="3"/>`;
   for (const [a, c] of [[-150, '#3f9a4a'], [-118, '#58b75a'], [-62, '#58b75a'], [-30, '#3f9a4a'], [-178, '#4fae52'], [-2, '#4fae52'], [-90, '#6cc766']]) g += `<path d="M0 0 Q34 -18 66 10 Q32 4 0 9z" fill="${c}" transform="translate(11 -118) rotate(${a + 90 - 90})"/>`;
   return g + `<circle cx="6" cy="-112" r="5" fill="#b5622a"/><circle cx="16" cy="-110" r="5" fill="#c97a34"/></g>`;
 }
-function tenda(x, y, s = 1, cor = '#e2b06a', faixa = '#c9603f') {
+export function tenda(x, y, s = 1, cor = '#e2b06a', faixa = '#c9603f') {
   return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="92" ry="9" fill="rgba(60,50,30,.2)"/><path d="M-86 0 L-16 -92 L16 -92 L86 0z" fill="${cor}"/><path d="M16 -92 L86 0 L44 0z" fill="#8a5a2c" opacity=".18"/><path d="M-22 0 Q-6 -46 0 -84 Q6 -46 22 0z" fill="#6b4526"/><path d="M-62 -31 L-50 -47 M50 -47 L62 -31" stroke="${faixa}" stroke-width="7"/><path d="M-70 -20 L-27 -77M70 -20 L27 -77" stroke="${faixa}" stroke-width="5" opacity=".8"/><path d="M0 -92 v-14" stroke="#7d5126" stroke-width="5" stroke-linecap="round"/></g>`;
 }
-function rolo(x, y, s = 1, aberto = true) {
+export function rolo(x, y, s = 1, aberto = true) {
   return aberto ? `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-34" y="-22" width="68" height="44" fill="#fff3d3" stroke="#d9b878" stroke-width="2"/><path d="M-24 -10h48M-24 0h48M-24 10h34" stroke="#b9935a" stroke-width="3" stroke-linecap="round"/><rect x="-42" y="-28" width="12" height="56" rx="5" fill="#c98f4b"/><rect x="30" y="-28" width="12" height="56" rx="5" fill="#c98f4b"/></g>` : `<g transform="translate(${x} ${y}) scale(${s}) rotate(-18)"><rect x="-30" y="-9" width="60" height="18" rx="6" fill="#fff3d3" stroke="#d9b878" stroke-width="2"/><rect x="-5" y="-10" width="10" height="20" fill="#d8453f"/></g>`;
 }
 /** Pedra grande e redonda que fecha a cova. */
-function pedrao(x, y, r) {
+export function pedrao(x, y, r) {
   return `<ellipse cx="${x + r * 0.1}" cy="${y}" rx="${r * 1.05}" ry="${r * 0.18}" fill="rgba(40,30,30,.28)"/><circle cx="${x}" cy="${y - r * 0.94}" r="${r}" fill="#a9a29a"/><path d="M${x - r * 0.7} ${y - r * 1.35} Q${x - r * 0.2} ${y - r * 1.95} ${x + r * 0.45} ${y - r * 1.6}" stroke="#d3cdc4" stroke-width="${r * 0.14}" fill="none" stroke-linecap="round"/><path d="M${x + r * 0.2} ${y - r * 0.5} l${r * 0.3} ${-r * 0.24} M${x - r * 0.45} ${y - r * 0.6} l${r * 0.22} ${r * 0.16}" stroke="#827b74" stroke-width="${r * 0.06}" stroke-linecap="round"/>`;
 }
 /** Boca da cova no chão, com anel de pedras. */
-function cova(x, y, rx) {
+export function cova(x, y, rx) {
   const ry = rx * 0.3; let s = `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#c9a36c"/><ellipse cx="${x}" cy="${y + 3}" rx="${rx * 0.88}" ry="${ry * 0.8}" fill="#2c2030"/>`;
   for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; s += `<ellipse cx="${(x + Math.cos(a) * rx * 0.96).toFixed(1)}" cy="${(y + Math.sin(a) * ry * 0.94).toFixed(1)}" rx="${rx * 0.13}" ry="${rx * 0.065}" fill="${i % 2 ? '#b8b0a6' : '#a39b92'}"/>`; }
   return s;
 }
-const sol = (x, y, r, cor = '#ffd45a') => `<circle cx="${x}" cy="${y}" r="${r * 1.5}" fill="${cor}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cor}"/>`;
-const solzinho = (x, y, r = 16) => `<g transform="translate(${x} ${y})"><path d="${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `M${(Math.cos(a) * r * 1.3).toFixed(1)} ${(Math.sin(a) * r * 1.3).toFixed(1)}L${(Math.cos(a) * r * 1.75).toFixed(1)} ${(Math.sin(a) * r * 1.75).toFixed(1)}`; }).join('')}" stroke="#f59a1f" stroke-width="${r * 0.26}" stroke-linecap="round"/><circle r="${r}" fill="#ffd045" stroke="#f0a020" stroke-width="${r * 0.14}"/></g>`;
-const brilho = (id, x, y, r, cor = '#fff3c0', forca = 1) => `<defs><radialGradient id="${id}"><stop offset="0" stop-color="${cor}" stop-opacity="${forca}"/><stop offset=".55" stop-color="${cor}" stop-opacity="${forca * 0.45}"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`;
-const noite = (rnd, n = 50, baixo = '#3a4c9a', yMax = 260) => `<defs><linearGradient id="noite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16204e"/><stop offset="1" stop-color="${baixo}"/></linearGradient></defs><rect width="800" height="500" fill="url(#noite)"/>` + Array.from({ length: n }, () => estrela(rnd.entre(8, 792), rnd.entre(8, yMax), rnd.entre(1, 2.8))).join('');
-const lua = (x, y, r, fundo = '#1d2a63') => `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="#fff6cf" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff3c4"/><circle cx="${x + r * 0.45}" cy="${y - r * 0.22}" r="${r * 0.86}" fill="${fundo}"/>`;
+export const sol = (x, y, r, cor = '#ffd45a') => `<circle cx="${x}" cy="${y}" r="${r * 1.5}" fill="${cor}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cor}"/>`;
+export const solzinho = (x, y, r = 16) => `<g transform="translate(${x} ${y})"><path d="${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `M${(Math.cos(a) * r * 1.3).toFixed(1)} ${(Math.sin(a) * r * 1.3).toFixed(1)}L${(Math.cos(a) * r * 1.75).toFixed(1)} ${(Math.sin(a) * r * 1.75).toFixed(1)}`; }).join('')}" stroke="#f59a1f" stroke-width="${r * 0.26}" stroke-linecap="round"/><circle r="${r}" fill="#ffd045" stroke="#f0a020" stroke-width="${r * 0.14}"/></g>`;
+export const brilho = (id, x, y, r, cor = '#fff3c0', forca = 1) => `<defs><radialGradient id="${id}"><stop offset="0" stop-color="${cor}" stop-opacity="${forca}"/><stop offset=".55" stop-color="${cor}" stop-opacity="${forca * 0.45}"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`;
+export const noite = (rnd, n = 50, baixo = '#3a4c9a', yMax = 260) => `<defs><linearGradient id="noite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16204e"/><stop offset="1" stop-color="${baixo}"/></linearGradient></defs><rect width="800" height="500" fill="url(#noite)"/>` + Array.from({ length: n }, () => estrela(rnd.entre(8, 792), rnd.entre(8, yMax), rnd.entre(1, 2.8))).join('');
+export const lua = (x, y, r, fundo = '#1d2a63') => `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="#fff6cf" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff3c4"/><circle cx="${x + r * 0.45}" cy="${y - r * 0.22}" r="${r * 0.86}" fill="${fundo}"/>`;
 
 // ---------- Daniel na cova dos leões (Daniel 6) ----------
 Object.assign(CENAS, {
@@ -323,7 +323,7 @@ Object.assign(CENAS, {
 
 // ---------- Os espias em Jericó (Josué 2) ----------
 /** Feixe de canas de linho, amarrado no meio. */
-function feixe(x, y, s = 1) {
+export function feixe(x, y, s = 1) {
   let g = `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="26" ry="5" fill="rgba(30,20,40,.3)"/>`;
   for (let i = -5; i <= 5; i++) g += `<path d="M${i * 3} 0 Q${i * 1.6} -48 ${i * 6.5} -104" stroke="${i % 2 ? '#d9b04e' : '#efcf74'}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="${i * 6.5}" cy="-105" r="3.6" fill="${i % 2 ? '#b98a34' : '#d9b04e'}"/>`;
   return g + `<rect x="-15" y="-54" width="30" height="11" rx="5" fill="#a8622c"/></g>`;
@@ -405,7 +405,7 @@ Object.assign(CENAS, {
 
 // ---------- Os muros de Jericó (Josué 6) ----------
 /** Buzina de chifre de carneiro (bocal na origem, aponta para a direita e para cima). */
-const buzina = (x, y, s = 1, ang = 0) => `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})"><path d="M0 -3 Q26 2 42 -16 Q50 -26 48 -38 Q66 -34 66 -16 Q62 12 30 12 Q12 12 0 4z" fill="#f1d9a8" stroke="#a8763a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 2 q2 4 0 8M26 1 q3 4 2 10M38 -6 q5 4 6 11" stroke="#b98a4a" stroke-width="2" fill="none"/><ellipse cx="57" cy="-36" rx="10" ry="4.5" fill="#7a4a24" transform="rotate(12 57 -36)"/></g>`;
+export const buzina = (x, y, s = 1, ang = 0) => `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})"><path d="M0 -3 Q26 2 42 -16 Q50 -26 48 -38 Q66 -34 66 -16 Q62 12 30 12 Q12 12 0 4z" fill="#f1d9a8" stroke="#a8763a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 2 q2 4 0 8M26 1 q3 4 2 10M38 -6 q5 4 6 11" stroke="#b98a4a" stroke-width="2" fill="none"/><ellipse cx="57" cy="-36" rx="10" ry="4.5" fill="#7a4a24" transform="rotate(12 57 -36)"/></g>`;
 /** Sacerdote de branco tocando a buzina, virado para a direita. */
 export function sacerdote(x, y, h, i = 0, espelhar = false) {
   const p = { x, y, h, pele: PELES[i % PELES.length], tunica: '#fffaf0', manto: '#6fb6e0', cabeca: 'faixa', corCabeca: '#fff', cabelo: '#2b211c', vista: 'lado', espelhar, bracos: [0.5, 1.95], barba: i % 3 === 1 ? '#3b2a22' : null }, c = cabecaEm(p);
@@ -492,7 +492,7 @@ Object.assign(CENAS, {
 
 // ---------- Eliseu e o exército de fogo (2 Reis 6:8-23) ----------
 /** Cidade no alto do morro (y = base do morro). */
-function cidadeNoMorro(x, y, s = 1, cor = '#e8bd7c') {
+export function cidadeNoMorro(x, y, s = 1, cor = '#e8bd7c') {
   let g = `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-210 0 Q-150 -96 -70 -112 H70 Q150 -96 210 0z" fill="#b4dc86"/><path d="M-210 0 Q-150 -96 -70 -112 H-20 Q-110 -80 -120 0z" fill="#8ed267" opacity=".7"/>`;
   g += `<rect x="-104" y="-160" width="208" height="58" fill="${cor}"/>`;
   for (let i = 0; i < 7; i++) g += `<rect x="${-104 + i * 32}" y="-172" width="18" height="14" rx="2" fill="${cor}"/>`;
@@ -627,9 +627,9 @@ Object.assign(CENAS, {
 });
 
 // ---------- Jesus cura um cego de nascença (João 9) ----------
-const discipulo = (x, y, h, i, extras = {}) => pessoa({ x, y, h, pele: PELES[(i * 2 + 1) % 6], tunica: ['#fde6bd', '#eccb93', '#fff0d0'][i % 3], manto: ['#5d9b57', '#9a66b0', '#d1853f'][i % 3], cabeca: 'faixa', corCabeca: ['#5d9b57', '#9a66b0', '#d1853f'][i % 3], vista: 'lado', barba: i % 2 ? '#3b2a22' : null, ...extras });
-const rua = (rnd, id, y = 300) => ceu(id, '#6fcbf3', '#e4f8f4') + predios(rnd, y, '#fbdfa6') + `<path d="M0 ${y} H800 V500 H0z" fill="#f0cb82"/><path d="M0 ${y + 2}H800" stroke="#dcb066" stroke-width="5"/><path d="M0 ${y + 62}H800M0 ${y + 128}H800M90 ${y + 4}L40 ${y + 62}M260 ${y + 4}L240 ${y + 62}M430 ${y + 4}L440 ${y + 62}M600 ${y + 4}L640 ${y + 62}M170 ${y + 62}L110 ${y + 128}M350 ${y + 62}L340 ${y + 128}M540 ${y + 62}L570 ${y + 128}M720 ${y + 62}L790 ${y + 128}" stroke="#dcb066" stroke-width="3" opacity=".7"/>`;
-const bastao = (x, y0, y1, dx = 0) => `<path d="M${x} ${y0}L${x + dx} ${y1}" stroke="#8a5a2c" stroke-width="7" stroke-linecap="round"/>`;
+export const discipulo = (x, y, h, i, extras = {}) => pessoa({ x, y, h, pele: PELES[(i * 2 + 1) % 6], tunica: ['#fde6bd', '#eccb93', '#fff0d0'][i % 3], manto: ['#5d9b57', '#9a66b0', '#d1853f'][i % 3], cabeca: 'faixa', corCabeca: ['#5d9b57', '#9a66b0', '#d1853f'][i % 3], vista: 'lado', barba: i % 2 ? '#3b2a22' : null, ...extras });
+export const rua = (rnd, id, y = 300) => ceu(id, '#6fcbf3', '#e4f8f4') + predios(rnd, y, '#fbdfa6') + `<path d="M0 ${y} H800 V500 H0z" fill="#f0cb82"/><path d="M0 ${y + 2}H800" stroke="#dcb066" stroke-width="5"/><path d="M0 ${y + 62}H800M0 ${y + 128}H800M90 ${y + 4}L40 ${y + 62}M260 ${y + 4}L240 ${y + 62}M430 ${y + 4}L440 ${y + 62}M600 ${y + 4}L640 ${y + 62}M170 ${y + 62}L110 ${y + 128}M350 ${y + 62}L340 ${y + 128}M540 ${y + 62}L570 ${y + 128}M720 ${y + 62}L790 ${y + 128}" stroke="#dcb066" stroke-width="3" opacity=".7"/>`;
+export const bastao = (x, y0, y1, dx = 0) => `<path d="M${x} ${y0}L${x + dx} ${y1}" stroke="#8a5a2c" stroke-width="7" stroke-linecap="round"/>`;
 /** Barro sobre os olhos (boneco de frente). */
 const barro = ({ cx, cy, r }) => [-1, 1].map(l => `<ellipse cx="${cx + l * r * 0.38}" cy="${cy + r * 0.04}" rx="${r * 0.3}" ry="${r * 0.24}" fill="#8a5a34"/><ellipse cx="${cx + l * r * 0.34}" cy="${cy - r * 0.03}" rx="${r * 0.12}" ry="${r * 0.08}" fill="#b07a4c"/>`).join('');
 

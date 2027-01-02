@@ -48,7 +48,7 @@ function semente(s) { return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul
       if (new Set(feitas).size !== ids.size) ok(false, `${h.id} nível ${nivel}: alguma pergunta nunca apareceu`);
     }
   }
-  ok(Object.keys(HIST).length === 21, `21 histórias; ${Math.min(...porHistoria)} a ${Math.max(...porHistoria)} perguntas em cada uma já no nível 1`);
+  ok(Object.keys(HIST).length === 30, `30 histórias; ${Math.min(...porHistoria)} a ${Math.max(...porHistoria)} perguntas em cada uma já no nível 1`);
   ok(quantas[1] === 2 && quantas[2] === 2 && quantas[3] === 3, `perguntas por escuta: ${JSON.stringify(quantas)}`);
   ok(!cedo, `${escutas} escutas: nenhuma pergunta voltou antes de todas aparecerem (${cedo})`);
   ok(!repetidasSeguidas, `nenhuma pergunta apareceu em duas escutas seguidas (${repetidasSeguidas})`);

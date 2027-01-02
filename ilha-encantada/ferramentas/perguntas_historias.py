@@ -403,6 +403,176 @@ BANCO['historia.pentecostes'] = [
 ]
 
 # O quadro 2 e o 3 de "Cinco pães e dois peixinhos" terminam em dois-pontos e chamam o versículo. Se o versículo ainda não
+# ===================== Histórias da Entrega 8 =====================
+LEGENDAS['historia.jonas'] = {0: 'Jonas fugiu num navio.', 1: 'Veio uma tempestade.', 2: 'Jonas caiu no mar.', 3: 'Jonas orou dentro do peixe.', 4: 'Jonas foi para Nínive.', 5: 'O povo de Nínive se arrependeu.'}
+BANCO['historia.jonas'] = [
+    contar('no-navio', 2, 'Quantas pessoas aparecem dentro do navio?', [3, 1, 5], 'São três pessoas no navio.', 'Olhe o navio e conte as pessoas.'),
+    contar('dias', 3, 'Quantos dias Jonas ficou dentro do peixe?', [3, 1, 7], 'Jonas ficou três dias e três noites lá dentro.', 'Conte os sóis no alto do desenho.'),
+    contar('aboboras', 6, 'Quantas abóboras aparecem na planta?', [3, 1, 5], 'São três abóboras.', 'Conte as bolas cor de laranja.'),
+    quem('fugiu', 0, 'Quem entrou no navio para fugir?', [R('Jonas', 'jonas'), R('O rei', 'rei'), R('Um anjo', 'anjo')], 'Foi Jonas.', 'Deus tinha mandado esse homem ir a Nínive.'),
+    quem('dormia', 1, 'Quem dormia no fundo do navio?', [R('Jonas', 'jonas'), R('O capitão', 'capitao'), R('Um marinheiro', 'marinheiro')], 'Era Jonas. O capitão foi acordá-lo.', 'Olhe quem está deitado no desenho.'),
+    oque('engoliu', 3, 'Que animal Deus preparou para engolir Jonas?', [C('Um grande peixe', 'jn2-peixe', '96 110 400 380'), F('Um leão', 'leao'), F('Um jacaré', 'jacare')], 'Foi um grande peixe.', 'Ele mora no mar.'),
+    oque('orou', 3, 'O que Jonas fez dentro do peixe?', [C('Orou a Deus', 'jn2-peixe', '320 210 210 190'), F('Jogou bola', 'bola'), F('Andou de bicicleta', 'bicicleta')], 'Jonas orou e agradeceu a Deus.', 'Olhe as mãos de Jonas no desenho.'),
+    onde('foi', 4, 'Aonde Deus mandou Jonas ir?', [C('À cidade de Nínive', 'jn3-ninive', '210 110 380 300'), F('À praia', 'praia'), F('À montanha', 'montanha')], 'Jonas foi à grande cidade de Nínive.', 'Era um lugar com muita gente.'),
+    oque('sombra', 6, 'O que Deus fez crescer para dar sombra a Jonas?', [C('Uma planta', 'jn4-planta', '60 130 400 350'), F('Um guarda-chuva', 'guarda_chuva'), F('Uma casa', 'casa')], 'Deus fez crescer uma planta.', 'Ela tem folhas bem verdes.'),
+    oque('bichinho', 6, 'O que estragou a planta?', [C('Um bichinho', 'jn4-planta', '84 196 96 76'), F('Uma vaca', 'vaca'), F('Um elefante', 'elefante')], 'Foi um bichinho.', 'Ele é pequeno e está em cima da folha.'),
+    nao('logo', 0, 'Na primeira vez, Jonas foi logo para Nínive?', 'Jonas não obedeceu e fugiu num navio.', 'Olhe para onde Jonas está indo no desenho.'),
+    sim('obedeceu', 4, 'Na segunda vez, Jonas obedeceu a Deus?', 'Jonas foi para Nínive e deu o aviso de Deus.', 'Olhe onde Jonas está no desenho.'),
+    sim('mudou', 5, 'O povo de Nínive se arrependeu?', 'O povo se arrependeu, e até o rei.', 'Olhe o que as pessoas estão fazendo no desenho.'),
+    nao('castigou', 5, 'Deus castigou a cidade de Nínive?', 'Deus viu que eles mudaram e não castigou a cidade.', 'O povo tinha se arrependido.'),
+    sentir('medo', 1, 'Como os marinheiros ficaram na tempestade?', [MEDO, ALEGRE, SONO], 'Eles ficaram com medo do mar bravo.', 'Olhe o rosto dos marinheiros no desenho.'),
+]
+
+LEGENDAS['historia.jose'] = {0: 'José ganhou uma túnica de várias cores.', 1: 'Os irmãos colocaram José num poço.', 2: 'José ajudou os presos.', 3: 'José explicou o sonho do faraó.', 4: 'José guardou muito trigo.', 5: 'José perdoou os irmãos.'}
+BANCO['historia.jose'] = [
+    contar('camelos', 1, 'Quantos camelos aparecem no desenho?', [3, 1, 5], 'São três camelos.', 'Olhe lá longe e conte os camelos.'),
+    contar('gordas', 3, 'Quantas vacas gordas o faraó viu no sonho?', [7, 4, 10], 'Sete vacas gordas e sete vacas magras.', 'Conte as vacas da fileira de cima.'),
+    contar('presos', 2, 'Quantas pessoas estão sentadas na prisão?', [2, 1, 4], 'São duas pessoas. José levou pão para elas.', 'Olhe quem está sentado no chão.'),
+    contar('celeiros', 4, 'Quantas casas de guardar trigo aparecem no desenho?', [3, 1, 5], 'São três. Elas se chamam celeiros.', 'Elas são redondas em cima. Conte uma por uma.'),
+    quem('ganhou', 0, 'Quem ganhou a túnica de várias cores?', [R('José', 'joseMoco'), R('O faraó', 'farao'), R('Um soldado', 'soldado')], 'Foi José.', 'Olhe a roupa colorida no desenho.'),
+    quem('deu', 0, 'Quem deu a túnica de várias cores a José?', [R('Jacó, o pai dele', 'jaco'), R('O faraó', 'farao'), R('Um soldado', 'soldado')], 'Foi Jacó, o pai de José.', 'Ele tem a barba branca.'),
+    quem('sonhou', 3, 'Quem sonhou com as vacas?', [R('O faraó', 'farao'), R('Jacó', 'jaco'), R('Um soldado', 'soldado')], 'Foi o faraó, o rei do Egito.', 'Olhe quem está no trono.'),
+    onde('poco', 1, 'Onde os irmãos colocaram José?', [C('Num poço vazio', 'gn37-poco', '190 300 280 190'), F('Num barco', 'barco'), F('Numa cama', 'cama')], 'Colocaram José num poço vazio.', 'É um buraco no chão, com pedras em volta.'),
+    oque('guardou', 4, 'O que José guardou nos anos bons?', [C('Trigo', 'gn41-trigo', '490 324 230 120'), F('Flores', 'tulipa'), F('Bolas', 'bola')], 'José guardou muito trigo.', 'Com isso se faz pão.'),
+    oque('abraco', 5, 'O que José fez com os irmãos no final?', [C('Abraçou os irmãos', 'gn45-perdao', '290 230 230 230'), F('Andou a cavalo', 'cavalo'), F('Foi dormir', DORMIR)], 'José abraçou e perdoou os irmãos.', 'Olhe os braços de José no desenho.'),
+    sim('perdoou', 5, 'José perdoou os irmãos?', 'José perdoou todos eles.', 'Pense no abraço de José.'),
+    sim('na-prisao', 2, 'Deus estava com José na prisão?', 'Deus continuava com José.', 'Pense em quem nunca deixou José sozinho.'),
+    nao('certo', 1, 'Os irmãos fizeram uma coisa certa com José?', 'O que eles fizeram foi muito errado.', 'Eles tiraram a túnica e venderam o irmão.'),
+    nao('conheceram', 5, 'Os irmãos reconheceram José logo que chegaram ao Egito?', 'Eles não sabiam quem era. José contou depois.', 'José precisou contar quem ele era.', 2),
+    sentir('irmaos', 0, 'Como os irmãos ficaram por causa da túnica?', [BRAVO, ALEGRE, SONO], 'Eles ficaram bravos, com muita inveja.', 'Olhe o rosto dos irmãos no desenho.'),
+]
+
+LEGENDAS['historia.ester'] = {0: 'Ester recebeu a coroa de rainha.', 1: 'Hamã ficou furioso com Mardoqueu.', 2: 'Mardoqueu mandou um recado para Ester.', 3: 'Ester foi até o rei.', 4: 'Mardoqueu andou no cavalo do rei.', 5: 'Ester contou tudo ao rei.'}
+BANCO['historia.ester'] = [
+    contar('inclinados', 1, 'Quantas pessoas estão inclinadas diante de Hamã?', [4, 2, 6], 'São quatro pessoas inclinadas.', 'Conte quem está abaixado no chão.'),
+    contar('guardas', 3, 'Quantos guardas aparecem no desenho?', [2, 1, 4], 'São dois guardas.', 'Eles usam capacete.'),
+    contar('jejum', 2, 'Quantos dias o povo ficou sem comer?', [3, 1, 7], 'O povo ficou três dias em jejum.', 'É o número que vem depois do dois.', 2, **SC),
+    contar('presentes', 6, 'Quantos presentes aparecem na festa?', [5, 3, 8], 'São cinco presentes.', 'Eles estão no chão, com um laço em cima.'),
+    quem('rainha', 0, 'Quem virou rainha?', [R('Ester', 'ester'), R('Mardoqueu', 'mardoqueu'), R('Hamã', 'hama')], 'Foi Ester.', 'Ela usa um véu cor-de-rosa.'),
+    quem('cuidou', 0, 'Quem cuidou de Ester como filha?', [R('Mardoqueu', 'mardoqueu'), R('O rei', 'assuero'), R('Hamã', 'hama')], 'Foi Mardoqueu, o primo dela.', 'Ele olha da porta, com roupa azul.'),
+    quem('mal', 1, 'Quem queria fazer mal ao povo judeu?', [R('Hamã', 'hama'), R('Ester', 'ester'), R('Mardoqueu', 'mardoqueu')], 'Era Hamã.', 'Ele está bravo no desenho.'),
+    quem('cavalo', 4, 'Quem andou no cavalo do rei?', [R('Mardoqueu', 'mardoqueu'), R('Hamã', 'hama'), R('Ester', 'ester')], 'Foi Mardoqueu.', 'Olhe quem está em cima do cavalo.'),
+    oque('cetro', 3, 'O que o rei estendeu para Ester?', [C('O cetro de ouro', 'et5-cetro', '264 204 174 174'), F('Uma flor', 'flor'), F('Um livro', 'livro')], 'O rei estendeu o cetro de ouro.', 'É comprido e brilha como ouro.'),
+    oque('animal', 4, 'Em que animal Mardoqueu andou pela cidade?', [F('Num cavalo', 'cavalo'), F('Num elefante', 'elefante'), F('Num camelo', 'camelo')], 'Foi no cavalo do rei.', 'Olhe o animal do desenho.'),
+    sim('coragem', 3, 'Ester teve coragem de ir até o rei?', 'Ester foi muito corajosa.', 'Era perigoso, mas ela foi.'),
+    sim('perigoso', 2, 'Era perigoso ir até o rei sem ser chamado?', 'Era perigoso, e mesmo assim Ester decidiu ir.', 'Pense no que Mardoqueu pediu.', 2),
+    nao('inclinou', 1, 'Mardoqueu se inclinava diante de Hamã?', 'Mardoqueu ficava de pé.', 'Olhe quem está de pé, do outro lado de Hamã.'),
+    sentir('rei', 5, 'Como o rei ficou com Hamã?', [BRAVO, ALEGRE, SONO], 'O rei ficou muito bravo com Hamã.', 'Olhe o rosto do rei no desenho.'),
+    sentir('povo', 6, 'Como o povo ficou na festa?', [ALEGRE, TRISTE, MEDO], 'O povo ficou muito alegre.', 'Olhe o rosto das pessoas no desenho.'),
+]
+
+LEGENDAS['historia.gideao'] = {0: 'O anjo do Senhor falou com Gideão.', 1: 'A lã ficou cheia de orvalho.', 2: 'Deus escolheu trezentos homens.', 4: 'Gideão dividiu os homens em três grupos.', 5: 'Todos tocaram as buzinas.', 6: 'Os inimigos fugiram.'}
+BANCO['historia.gideao'] = [
+    contar('bebem', 2, 'Quantos homens estão bebendo água no desenho?', [4, 2, 6], 'São quatro homens bebendo água.', 'Eles estão de joelhos, com a mão na boca.'),
+    contar('grupos', 4, 'Em quantos grupos Gideão dividiu os homens?', [3, 1, 5], 'Gideão fez três grupos.', 'Olhe os círculos de luz no chão.'),
+    contar('tochas', 5, 'Quantas tochas aparecem no desenho?', [5, 3, 8], 'São cinco tochas acesas.', 'Conte os foguinhos no alto.'),
+    quem('apareceu', 0, 'Quem apareceu para Gideão?', [R('O anjo do Senhor', 'anjo'), R('Um rei', 'rei'), R('Um soldado', 'soldado')], 'Foi o anjo do Senhor.', 'Olhe a luz embaixo da árvore.'),
+    quem('valente', 0, 'Quem o anjo chamou de valente?', [R('Gideão', 'gideao'), R('Um midianita', 'midianita'), R('Um rei', 'rei')], 'O anjo chamou Gideão de valente.', 'Ele preparava o trigo escondido.'),
+    oque('la', 1, 'O que ficou molhado de orvalho?', [C('A lã', 'jz6-la', '356 290 136 136'), F('A bola', 'bola'), F('O livro', 'livro')], 'A lã ficou molhada, e o chão ficou seco.', 'Ela é branca e bem macia.'),
+    oque('preparava', 0, 'O que Gideão preparava escondido?', [C('Trigo', 'jz6-trigo', '262 322 116 106'), F('Um bolo', 'bolo'), F('Um suco', 'suco')], 'Gideão preparava o trigo.', 'É amarelo e serve para fazer pão.'),
+    oque('tocaram', 5, 'O que os homens tocaram no meio da noite?', [C('Buzinas', 'jz7-jarros', '304 410 90 90'), F('Um violão', 'violao'), F('Um piano', 'teclado')], 'Todos tocaram as buzinas.', 'É feita de chifre e faz um som bem forte.'),
+    oque('dentro', 4, 'O que havia dentro de cada jarro?', [C('Uma tocha acesa', 'jz7-noite', '282 160 126 126'), F('Um peixe', 'peixe'), F('Uma flor', 'flor')], 'Dentro do jarro havia uma tocha acesa.', 'Olhe a luz que sai do jarro.'),
+    sim('voltou', 2, 'Quem estava com medo voltou para casa?', 'Quem estava com medo voltou para casa.', 'Olhe os homens lá longe, no caminho.'),
+    nao('muitos', 2, 'Deus escolheu um grupo muito grande de homens?', 'Deus escolheu só trezentos homens.', 'Deus disse que era gente demais.', 2),
+    sim('deu-vitoria', 6, 'Foi Deus quem deu a vitória?', 'Foi Deus quem deu a vitória a Gideão.', 'Os homens de Gideão ficaram parados no lugar.'),
+    nao('correram', 6, 'Os homens de Gideão saíram correndo?', 'Eles ficaram parados, cada um no seu lugar.', 'Olhe os homens com as tochas.'),
+    sentir('inimigos', 6, 'Como os inimigos ficaram com o barulho e as luzes?', [MEDO, ALEGRE, SONO], 'Eles levaram um susto e fugiram.', 'Olhe o rosto de quem está correndo.'),
+]
+
+LEGENDAS['historia.zaqueu'] = {0: 'Zaqueu não conseguia ver Jesus.', 1: 'Zaqueu subiu na árvore.', 2: 'Jesus chamou Zaqueu.', 3: 'Zaqueu recebeu Jesus em casa.', 4: 'As pessoas reclamaram.', 5: 'Zaqueu quis consertar o que fez de errado.'}
+BANCO['historia.zaqueu'] = [
+    contar('de-costas', 0, 'Quantas pessoas altas aparecem de costas no desenho?', [5, 3, 8], 'São cinco pessoas na frente de Zaqueu.', 'Conte as pessoas grandes, uma por uma.'),
+    contar('reclamando', 4, 'Quantas pessoas estão reclamando no desenho?', [4, 2, 6], 'São quatro pessoas reclamando.', 'Conte quem está do lado de fora da casa.'),
+    contar('moedas', 6, 'Para cada moeda errada, quantas moedas Zaqueu ia devolver?', [4, 1, 2], 'Zaqueu ia devolver quatro moedas.', 'Conte as moedas que estão juntas na mesa.'),
+    quem('baixinho', 0, 'Quem era baixinho e queria ver Jesus?', [R('Zaqueu', 'zaqueu'), R('Golias', 'golias'), R('Pedro', 'pedro')], 'Era Zaqueu.', 'Ele tem roupa amarela e roxa.'),
+    quem('chamou', 2, 'Quem chamou Zaqueu pelo nome?', [R('Jesus', 'jesus'), R('Um soldado', 'soldado'), R('Um rei', 'rei')], 'Foi Jesus.', 'Olhe quem está perto da árvore.'),
+    onde('subiu', 1, 'Onde Zaqueu subiu para ver Jesus?', [C('Numa árvore', 'lc19-arvore', '350 30 430 430'), F('Numa escada', 'escada'), F('Num cavalo', 'cavalo')], 'Zaqueu subiu numa árvore.', 'Ela tem muitas folhas verdes.'),
+    onde('recebeu', 3, 'Onde Zaqueu recebeu Jesus?', [C('Em casa', 'lc19-casa', '320 120 340 340'), F('Num barco', 'barco'), F('Na escola', 'escola')], 'Zaqueu recebeu Jesus em casa.', 'Olhe a porta aberta no desenho.'),
+    oque('repartiu', 5, 'O que Zaqueu quis repartir com os pobres?', [C('O dinheiro dele', 'lc19-mudanca', '384 262 158 158'), F('Uma pedra', 'pedra'), F('Um peixe', 'peixe')], 'Zaqueu quis dar metade do que tinha.', 'Olhe o que está em cima da mesa.'),
+    sim('correu', 1, 'Zaqueu correu na frente para ver Jesus?', 'Zaqueu correu e subiu na árvore.', 'Ele queria muito ver Jesus.'),
+    nao('demorou', 3, 'Zaqueu demorou para descer da árvore?', 'Zaqueu desceu bem depressa.', 'Ele estava muito alegre.'),
+    sim('consertar', 5, 'Zaqueu quis consertar o que fez de errado?', 'Zaqueu quis repartir e devolver o dinheiro.', 'Pense no que ele ia fazer com as moedas.'),
+    nao('gostaram', 4, 'As pessoas gostaram de ver Jesus na casa de Zaqueu?', 'Elas ficaram reclamando.', 'Olhe o rosto das pessoas no desenho.'),
+    sentir('zaqueu', 3, 'Como Zaqueu ficou ao receber Jesus?', [ALEGRE, TRISTE, BRAVO], 'Zaqueu ficou muito alegre.', 'Olhe o rosto de Zaqueu no desenho.'),
+    sentir('pessoas', 4, 'Como ficaram as pessoas do lado de fora?', [BRAVO, ALEGRE, SONO], 'Elas ficaram bravas e reclamaram.', 'Olhe o rosto delas no desenho.'),
+]
+
+LEGENDAS['historia.tempestade'] = {0: 'Jesus e os discípulos entraram no barco.', 1: 'Jesus dormiu no barco.', 2: 'Veio uma tempestade.', 3: 'Os discípulos acordaram Jesus.', 5: 'O mar ficou calmo.', 6: 'Os discípulos ficaram admirados.'}
+BANCO['historia.tempestade'] = [
+    contar('barquinhos', 0, 'Quantos barquinhos foram junto, no desenho?', [3, 1, 5], 'São três barquinhos.', 'Olhe lá longe e conte os barquinhos com vela.'),
+    contar('com-medo', 2, 'Quantos discípulos estão com medo no desenho?', [4, 2, 6], 'São quatro discípulos com medo.', 'Conte quem está de pé no barco.'),
+    contar('acordando', 3, 'Quantos discípulos estão acordando Jesus no desenho?', [2, 1, 4], 'São dois discípulos.', 'Tem um de cada lado.'),
+    contar('admirados', 6, 'Quantos discípulos admirados aparecem no desenho?', [5, 3, 8], 'São cinco discípulos.', 'Conte quem está olhando para Jesus.'),
+    quem('dormia', 1, 'Quem estava dormindo no barco?', [R('Jesus', 'jesus'), R('Pedro', 'pedro'), R('João', 'joao')], 'Era Jesus.', 'Olhe quem está deitado na almofada.'),
+    quem('mandou', 5, 'Quem mandou o mar ficar quieto?', [R('Jesus', 'jesus'), R('Pedro', 'pedro'), R('João', 'joao')], 'Foi Jesus.', 'Olhe quem está de pé, no meio do barco.'),
+    onde('cabeca', 1, 'Onde Jesus encostou a cabeça para dormir?', [C('Numa almofada', 'mc4-dormindo', '106 166 150 130'), F('Numa pedra', 'pedra'), F('Num cesto', 'cesto')], 'Jesus dormiu com uma almofada.', 'É macia e fica embaixo da cabeça.'),
+    oque('viagem', 0, 'Em que Jesus e os discípulos viajaram?', [C('Num barco', 'mc4-partida', '180 90 520 350'), F('Num cavalo', 'cavalo'), F('Num carro', 'carro')], 'Eles viajaram num barco.', 'Ele anda em cima da água.'),
+    oque('veio', 2, 'O que aconteceu no meio da viagem?', [C('Veio uma tempestade', 'mc4-tempestade', '120 60 420 380'), F('Caiu neve', 'neve'), F('Nasceu uma flor', 'flor')], 'Veio uma tempestade muito forte.', 'Tinha vento forte e ondas bem altas.'),
+    sim('calmo', 5, 'O mar ficou calmo quando Jesus mandou?', 'O vento parou, e o mar ficou bem calmo.', 'Olhe a água no desenho.'),
+    nao('com-medo-jesus', 2, 'Jesus ficou com medo da tempestade?', 'Jesus não ficou com medo. Ele estava dormindo.', 'Olhe onde Jesus está no desenho.'),
+    sim('obedeceram', 6, 'O vento e o mar obedeceram a Jesus?', 'Até o vento e o mar obedeciam a Jesus.', 'Pense em como o mar ficou.'),
+    nao('manha', 0, 'A viagem começou de manhã?', 'Era fim de tarde.', 'Olhe a cor do céu no desenho.', 2),
+    sentir('medo', 3, 'Como os discípulos ficaram na tempestade?', [MEDO, ALEGRE, SONO], 'Eles ficaram com muito medo.', 'O barco estava se enchendo de água.'),
+    sentir('admirados-rosto', 6, 'Como os discípulos ficaram quando o mar se acalmou?', [E('Admirados', 'admirado'), BRAVO, SONO], 'Eles ficaram admirados com Jesus.', 'Olhe a boca dos discípulos no desenho.'),
+]
+
+LEGENDAS['historia.ressurreicao'] = {0: 'Os amigos de Jesus ficaram tristes.', 1: 'O sepulcro foi fechado com uma pedra.', 2: 'As mulheres viram a pedra fora do lugar.', 3: 'O anjo contou que Jesus ressuscitou.', 5: 'Jesus chamou Maria pelo nome.', 6: 'Jesus apareceu aos discípulos.'}
+BANCO['historia.ressurreicao'] = [
+    contar('mulheres', 2, 'Quantas mulheres aparecem no desenho?', [3, 1, 5], 'São três mulheres.', 'Elas estão chegando perto do sepulcro.'),
+    contar('discipulos', 6, 'Quantos discípulos estão em volta de Jesus no desenho?', [6, 4, 8], 'São seis discípulos.', 'Conte os de um lado e depois os do outro.'),
+    quem('tirou', 2, 'Quem tirou a pedra da entrada?', [R('O anjo do Senhor', 'anjo'), R('Pedro', 'pedro'), R('Um soldado', 'soldado')], 'Foi o anjo do Senhor.', 'Ele está sentado em cima da pedra.'),
+    quem('cedo', 2, 'Quem foi bem cedinho até o sepulcro?', [R('As mulheres', 'mulheres'), R('Um rei', 'rei'), R('Um soldado', 'soldado')], 'Foram as mulheres.', 'Olhe quem está chegando no desenho.'),
+    quem('chorava', 5, 'Quem estava chorando perto do sepulcro?', [R('Maria Madalena', 'madalena'), R('Pedro', 'pedro'), R('Um soldado', 'soldado')], 'Era Maria Madalena. Jesus chamou Maria pelo nome.', 'Ela usa um véu vermelho.'),
+    quem('colocou', 1, 'Quem colocou o corpo de Jesus no sepulcro?', [R('José de Arimateia', 'arimateia'), R('Pedro', 'pedro'), R('Um rei', 'rei')], 'Foi José de Arimateia.', 'Ele está empurrando a pedra no desenho.', 2),
+    oque('fechou', 1, 'Com o que fecharam a entrada do sepulcro?', [C('Com uma pedra', 'mt27-sepulcro', '366 232 190 190'), F('Com uma porta', 'porta'), F('Com uma caixa', 'caixa')], 'Foi com uma pedra muito grande.', 'Ela é redonda e pesada.'),
+    oque('viram', 4, 'O que Pedro viu dentro do sepulcro?', [C('Só os lençóis', 'jo20-lencois', '450 214 222 222'), F('Uma cadeira', 'cadeira'), F('Um livro', 'livro')], 'Pedro viu só os lençóis. Jesus não estava lá.', 'São panos brancos.'),
+    oque('quando', 2, 'Quando as mulheres foram até o sepulcro?', [F('De manhã bem cedo', 'nascer_sol'), F('De noite', 'noite'), F('Num dia de chuva', 'chuva')], 'Foi no domingo, bem cedinho.', 'O sol estava nascendo.'),
+    sim('vivo', 6, 'Jesus está vivo?', 'Jesus ressuscitou. Ele está vivo!', 'Pense no que o anjo contou às mulheres.'),
+    nao('errado', 0, 'Jesus fez alguma coisa errada?', 'Jesus nunca fez nada errado.', 'Pense em como Jesus tratava as pessoas.'),
+    nao('ainda', 3, 'Jesus ainda estava no sepulcro?', 'Jesus não estava mais ali, porque ressuscitou.', 'O anjo mostrou que o sepulcro estava vazio.'),
+    sim('contar', 3, 'As mulheres correram para contar aos discípulos?', 'Elas correram com grande alegria.', 'Olhe o que elas estão fazendo no desenho.'),
+    sentir('triste', 0, 'Como os amigos ficaram quando Jesus morreu?', [TRISTE, ALEGRE, SONO], 'Os amigos ficaram muito tristes.', 'Eles amavam muito Jesus.'),
+    sentir('alegres', 6, 'Como os discípulos ficaram quando viram Jesus?', [ALEGRE, BRAVO, SONO], 'Eles ficaram muito alegres.', 'Olhe o rosto dos discípulos no desenho.'),
+]
+
+LEGENDAS['historia.semeador'] = {1: 'Os passarinhos comeram as sementes.', 2: 'As plantinhas secaram no meio das pedras.', 3: 'Os espinhos sufocaram as plantinhas.', 4: 'A terra boa deu muito fruto.', 5: 'Jesus explicou a parábola.'}
+BANCO['historia.semeador'] = [
+    contar('passarinhos', 1, 'Quantos passarinhos estão comendo as sementes?', [5, 3, 8], 'São cinco passarinhos.', 'Conte os passarinhos do caminho.'),
+    contar('secas', 2, 'Quantas plantinhas secaram no meio das pedras?', [4, 2, 6], 'São quatro plantinhas secas.', 'Elas estão amarelas e caídas.'),
+    contar('nos-espinhos', 3, 'Quantas plantinhas estão no meio dos espinhos?', [3, 1, 5], 'São três plantinhas.', 'Elas estão bem na frente, amarelinhas.'),
+    quem('plantou', 1, 'Quem saiu para plantar?', [R('O semeador', 'semeador'), R('Um rei', 'rei'), R('Um soldado', 'soldado')], 'Foi o semeador.', 'Ele leva uma cesta cheia de sementes.'),
+    quem('contou', 0, 'Quem contou essa história ao povo?', [R('Jesus', 'jesus'), R('Um rei', 'rei'), R('O semeador', 'semeador')], 'Foi Jesus.', 'Olhe quem está sentado no barco.'),
+    quem('comeu', 1, 'Quem comeu as sementes do caminho?', [C('Os passarinhos', 'mt13-caminho', '340 290 212 210'), F('Uma vaca', 'vaca'), F('Um leão', 'leao')], 'Foram os passarinhos.', 'Eles têm asas e bico.'),
+    onde('sentou', 0, 'Onde Jesus se sentou para ensinar?', [C('Num barco', 'mt13-barco', '320 120 470 270'), F('Numa cadeira', 'cadeira'), F('Num cavalo', 'cavalo')], 'Jesus se sentou num barco.', 'O povo ficou na praia.'),
+    onde('fruto', 4, 'Onde as sementes deram muito fruto?', [C('Na terra boa', 'mt13-boa-terra', '446 200 290 290'), C('Nas pedras', 'mt13-pedras', '252 220 280 280'), C('Nos espinhos', 'mt13-espinhos', '230 180 340 300')], 'Foi na terra boa.', 'Lá o trigo cresceu bem alto.'),
+    oque('sol', 2, 'O que fez as plantinhas das pedras secarem?', [F('O sol forte', 'sol_quente'), F('A neve', 'neve'), F('A chuva', 'chuva')], 'Foi o sol forte. Elas quase não tinham raiz.', 'Olhe o que brilha no céu do desenho.'),
+    oque('semente', 5, 'Na história, a semente é o quê?', [F('A Palavra de Deus', 'livro'), F('Uma moeda', 'moeda'), F('Um doce', 'doce')], 'A semente é a Palavra de Deus.', 'Nós lemos e ouvimos na Bíblia.'),
+    sim('boa', 4, 'A terra boa deu muito fruto?', 'Uma semente deu trinta, outra sessenta e outra cem!', 'Olhe o tamanho do trigo no desenho.'),
+    nao('espinhos', 3, 'As plantinhas do meio dos espinhos deram fruto?', 'Os espinhos sufocaram as plantinhas.', 'Olhe como elas ficaram no desenho.'),
+    sim('guarda', 5, 'A terra boa é quem ouve e guarda a Palavra de Deus?', 'Essa pessoa dá bons frutos.', 'Pense no coração do desenho.'),
+    nao('raiz', 2, 'As plantinhas das pedras tinham raiz grande?', 'Elas quase não tinham raiz.', 'Olhe embaixo da terra, no desenho.', 2),
+    sentir('semeador', 4, 'Como o semeador está no desenho?', [ALEGRE, TRISTE, BRAVO], 'O semeador está alegre com o trigo grande.', 'Olhe o rosto e os braços dele.'),
+]
+
+LEGENDAS['historia.porta'] = {0: 'O homem pedia ajuda na porta do templo.', 2: 'Pedro e João chegaram ao templo.', 3: 'Pedro falou em nome de Jesus.', 4: 'Pedro ajudou o homem a se levantar.', 5: 'O homem pulou e louvou a Deus.', 6: 'As pessoas ficaram admiradas.'}
+BANCO['historia.porta'] = [
+    contar('moedas', 0, 'Quantas moedas estão na tigela do homem?', [2, 1, 4], 'São duas moedas.', 'Olhe a tigela perto da mão dele.'),
+    contar('dois', 2, 'Quantos discípulos chegaram ao templo?', [2, 1, 4], 'Eram dois: Pedro e João.', 'Conte quem está de pé no desenho.'),
+    contar('admiradas', 6, 'Quantas pessoas admiradas aparecem no desenho?', [4, 2, 6], 'São quatro pessoas admiradas.', 'Conte quem está do outro lado da coluna.'),
+    quem('chegaram', 2, 'Quem chegou ao templo na hora da oração?', [R('Pedro e João', 'pedroJoao'), R('Um rei', 'rei'), R('Um soldado', 'soldado')], 'Foram Pedro e João.', 'Eram dois discípulos de Jesus.'),
+    quem('mao', 4, 'Quem segurou a mão do homem?', [R('Pedro', 'pedro'), R('Um soldado', 'soldado'), R('Um rei', 'rei')], 'Foi Pedro.', 'Ele tem a barba cinza.'),
+    quem('nome', 3, 'Em nome de quem o homem foi curado?', [R('De Jesus', 'jesus'), R('De Pedro', 'pedro'), R('De um rei', 'rei')], 'Foi em nome de Jesus.', 'Pedro falou o nome dele.'),
+    onde('porta', 0, 'Onde o homem pedia ajuda?', [C('Na porta do templo', 'at3-porta', '250 60 300 330'), F('Na praia', 'praia'), F('Na escola', 'escola')], 'Ele ficava na porta do templo.', 'Ela é dourada e muito bonita.'),
+    oque('pedia', 0, 'O que o homem pedia às pessoas?', [F('Dinheiro', 'moeda'), F('Uma bola', 'bola'), F('Um livro', 'livro')], 'Ele pedia dinheiro.', 'Olhe o que está na tigela.'),
+    oque('pulou', 5, 'O que o homem fez quando ficou bom?', [C('Pulou de alegria', 'at3-pulando', '240 142 330 330'), F('Foi dormir', DORMIR), F('Andou de carro', 'carro')], 'Ele andou, pulou e louvou a Deus.', 'Olhe os pés dele no desenho.'),
+    sim('andou', 5, 'O homem conseguiu andar?', 'Ele andou e entrou no templo.', 'Olhe o homem no meio do desenho.'),
+    nao('ouro', 3, 'Pedro deu ouro para o homem?', 'Pedro não tinha prata nem ouro.', 'Ele deu uma coisa muito melhor.'),
+    nao('poder', 6, 'Pedro disse que curou o homem com o seu próprio poder?', 'Pedro disse que foi pela fé em Jesus.', 'Pense no nome que Pedro falou.'),
+    sim('louvou', 5, 'O homem louvou a Deus?', 'Ele entrou no templo louvando a Deus.', 'Ele estava muito feliz e agradecido.'),
+    sentir('homem', 5, 'Como o homem ficou quando conseguiu andar?', [ALEGRE, TRISTE, BRAVO], 'Ele ficou muito alegre.', 'Olhe o rosto dele no desenho.'),
+    sentir('povo', 6, 'Como as pessoas ficaram quando viram o homem andando?', [E('Admiradas', 'admirado'), BRAVO, SONO], 'Elas ficaram admiradas.', 'Olhe a boca das pessoas no desenho.'),
+]
+
 # foi aprovado na Oficina, a criança ouve estas frases no lugar (explicação em palavras simples, não é citação).
 SEM_VERSICULO = {'historia.jo6': {
     2: 'Então André, outro discípulo, contou a Jesus que um rapaz tinha cinco pães e dois peixinhos. Era muito pouco para tanta gente!',
@@ -413,7 +583,7 @@ SEM_VERSICULO = {'historia.jo6': {
 def _conferir(historias):
     """Para se algo estiver errado: figura que não existe, opção repetida, pergunta sobre quadro que o nível não ouviu…"""
     figuras = json.loads((RAIZ / 'conteudo' / 'figuras.json').read_text(encoding='utf-8'))['nomes']
-    arte = ''.join((RAIZ / 'js' / 'arte' / a).read_text(encoding='utf-8') for a in ('cenas-biblicas.js', 'cenas-biblicas-2.js'))
+    arte = ''.join((RAIZ / 'js' / 'arte' / a).read_text(encoding='utf-8') for a in ('cenas-biblicas.js', 'cenas-biblicas-2.js', 'cenas-biblicas-3.js', 'cenas-biblicas-4.js'))
     cenas = set(re.findall(r"^\s*'([a-z]+\d+-[a-z-]+)'(?:\(\)|:)", arte, flags=re.M))
     arq = RAIZ / 'js' / 'arte' / 'retratos.js'
     retratos = set(re.findall(r'^  (\w+):', arq.read_text(encoding='utf-8'), flags=re.M)) if arq.exists() else None

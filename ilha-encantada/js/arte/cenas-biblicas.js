@@ -78,7 +78,7 @@ export function cabecaDe({ x, cy, r, h = r / 0.15, pele, cabeca = 'veu', corCabe
 
 // Pessoa em túnica (de pé ou sentada), vista de frente, lado ou costas
 // bracos: nome de uma pose ou [ângulo esquerdo, ângulo direito] (0 = para baixo, π/2 = para o lado, π = para cima; negativo = para dentro)
-export function pessoa({ x, y, h, pele, tunica, manto, cabeca = 'veu', corCabeca = '#d8c6a5', vista = 'frente', sentado = false, bracos = 'baixo', espelhar = false, rosto = true, cabelo = '#3b2a22', barba = null, olhos = 'abertos', boca = 'sorriso', faixaAtras = false }) {
+export function pessoa({ x, y, h, pele, tunica, manto, cabeca = 'veu', corCabeca = '#d8c6a5', vista = 'frente', sentado = false, bracos = 'baixo', espelhar = false, rosto = true, cabelo = '#3b2a22', barba = null, olhos = 'abertos', boca = 'sorriso', faixaAtras = false, listras = null }) {
   const r = h * 0.15;   // cabeça um pouco maior: rosto legível no celular
   const topo = sentado ? y - h * 0.62 : y - h;
   const cy = topo + r;
@@ -92,6 +92,11 @@ export function pessoa({ x, y, h, pele, tunica, manto, cabeca = 'veu', corCabeca
   else g += `<ellipse cx="${x - h * 0.06}" cy="${y - 1}" rx="${h * 0.06}" ry="${h * 0.025}" fill="#6b4f3a"/><ellipse cx="${x + h * 0.07}" cy="${y - 1}" rx="${h * 0.06}" ry="${h * 0.025}" fill="#6b4f3a"/>`;
   // túnica
   g += `<path d="M${x - lo} ${ombro} Q${x - lo - 2} ${(ombro + base) / 2} ${x - lb} ${base} L${x + lb} ${base} Q${x + lo + 2} ${(ombro + base) / 2} ${x + lo} ${ombro} Q${x} ${ombro - r * 0.3} ${x - lo} ${ombro}z" fill="${tunica}"/>`;
+  // túnica de várias cores (José): faixas que seguem a largura da roupa
+  if (listras) {
+    const larg = t => (1 - t) ** 2 * lo + 2 * t * (1 - t) * (lo + 2) + t * t * lb, n = listras.length;
+    listras.forEach((cor, i) => { const a = 0.05 + i / n * 0.95, b = 0.05 + (i + 1) / n * 0.95, ya = ombro + (base - ombro) * a, yb = ombro + (base - ombro) * b; g += `<path d="M${x - larg(a)} ${ya} Q${x} ${ya + h * 0.02} ${x + larg(a)} ${ya} L${x + larg(b)} ${yb} Q${x} ${yb + h * 0.02} ${x - larg(b)} ${yb}z" fill="${cor}"/>`; });
+  }
   // manto em diagonal
   if (manto) g += `<path d="M${x - lo} ${ombro} Q${x + lo * 0.2} ${ombro + h * 0.2} ${x + lb * 0.9} ${base - h * 0.05} L${x + lb} ${base} L${x + lb * 0.3} ${base} Q${x - lo * 0.6} ${ombro + h * 0.3} ${x - lo} ${ombro + h * 0.06}z" fill="${manto}"/>`;
   // barra bordada e sombra de um lado, para dar volume
@@ -109,7 +114,7 @@ export function pessoa({ x, y, h, pele, tunica, manto, cabeca = 'veu', corCabeca
     for (const lado of [-1, 1]) g += `<path d="M${x + lado * lo * 0.85} ${ombro + 3} L${x + lado * lo * 1.25} ${ombro + h * 0.17} L${x + lado * h * 0.012} ${ombro + h * 0.1}" stroke="${tunica}" stroke-width="${h * 0.07}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
     g += `<ellipse cx="${x}" cy="${ombro + h * 0.065}" rx="${h * 0.03}" ry="${h * 0.045}" fill="${pele}"/>`;
   } else if (Array.isArray(bracos)) g += braco(-1, bracos[0]) + braco(1, bracos[1]);
-  else g += braco(-1, 0.18) + braco(1, 0.18);
+  else if (bracos !== 'nenhum') g += braco(-1, 0.18) + braco(1, 0.18);
   g += cabecaDe({ x, cy, r, h, pele, cabeca, corCabeca, vista, rosto, cabelo, barba, olhos, boca, faixaAtras });
   return g + '</g>';
 }

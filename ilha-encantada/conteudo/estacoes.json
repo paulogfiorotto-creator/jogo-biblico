@@ -34,7 +34,10 @@
       "historia.jo6",
       "historia.noe",
       "historia.pragas",
-      "historia.jerico"
+      "historia.jerico",
+      "historia.jose",
+      "historia.gideao",
+      "historia.zaqueu"
      ]
     }
    }
@@ -70,7 +73,9 @@
       "historia.criancas",
       "historia.pentecostes",
       "historia.abraao",
-      "historia.isaias"
+      "historia.isaias",
+      "historia.semeador",
+      "historia.ressurreicao"
      ]
     }
    }
@@ -107,7 +112,9 @@
       "historia.criacao",
       "historia.noe",
       "historia.daniel",
-      "historia.jerico"
+      "historia.jerico",
+      "historia.jonas",
+      "historia.ressurreicao"
      ]
     }
    }
@@ -143,7 +150,9 @@
       "historia.casas",
       "historia.noe",
       "historia.natal",
-      "historia.fornalha"
+      "historia.fornalha",
+      "historia.ester",
+      "historia.jose"
      ]
     }
    }
@@ -180,7 +189,9 @@
       "historia.marvermelho",
       "historia.abraao",
       "historia.espias",
-      "historia.jerico"
+      "historia.jerico",
+      "historia.zaqueu",
+      "historia.jonas"
      ]
     }
    }
@@ -217,7 +228,9 @@
       "historia.abraao",
       "historia.pentecostes",
       "historia.espias",
-      "historia.eliseu"
+      "historia.eliseu",
+      "historia.jonas",
+      "historia.jose"
      ]
     }
    }
@@ -254,7 +267,9 @@
       "historia.pentecostes",
       "historia.pragas",
       "historia.fornalha",
-      "historia.daniel"
+      "historia.daniel",
+      "historia.ester",
+      "historia.ressurreicao"
      ]
     }
    }
@@ -290,7 +305,9 @@
       "historia.aves",
       "historia.criacao",
       "historia.noe",
-      "historia.cego"
+      "historia.cego",
+      "historia.semeador",
+      "historia.porta"
      ]
     }
    }
@@ -326,7 +343,10 @@
       "historia.jo6",
       "historia.elias",
       "historia.natal",
-      "historia.eliseu"
+      "historia.eliseu",
+      "historia.zaqueu",
+      "historia.jose",
+      "historia.porta"
      ]
     }
    }
@@ -363,7 +383,9 @@
       "historia.davi",
       "historia.marvermelho",
       "historia.fornalha",
-      "historia.jerico"
+      "historia.jerico",
+      "historia.porta",
+      "historia.gideao"
      ]
     }
    }
@@ -400,7 +422,9 @@
       "historia.criacao",
       "historia.natal",
       "historia.isaias",
-      "historia.cego"
+      "historia.cego",
+      "historia.jose",
+      "historia.semeador"
      ]
     }
    }
@@ -438,7 +462,9 @@
       "historia.elias",
       "historia.davi",
       "historia.fornalha",
-      "historia.eliseu"
+      "historia.eliseu",
+      "historia.tempestade",
+      "historia.gideao"
      ]
     }
    }
@@ -474,7 +500,9 @@
       "historia.criacao",
       "historia.natal",
       "historia.abraao",
-      "historia.isaias"
+      "historia.isaias",
+      "historia.tempestade",
+      "historia.ressurreicao"
      ]
     }
    }

@@ -6,6 +6,8 @@ import * as audio from './audio.js';
 import { versiculoAprovado, adicionarAoCaderno, salvar } from './estado.js';
 import { cenaSVG } from './arte/cenas-biblicas.js';
 import './arte/cenas-biblicas-2.js';
+import './arte/cenas-biblicas-3.js';
+import './arte/cenas-biblicas-4.js';
 import { retratoSVG, rostoSVG } from './arte/retratos.js';
 import { painel } from './atividades/motor.js';
 import { opcaoNumero, comSom, falaDe, tremer, brilhar } from './atividades/comum.js';

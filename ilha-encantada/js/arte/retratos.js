@@ -3,6 +3,8 @@
 // Jesus aparece de costas, sem rosto, como nas cenas. Deus nunca é desenhado.
 import { pessoa, anjo, viva, lencoEgipcio, JESUS, FILIPE, JOSE, NOE, MOISES, FARAO } from './cenas-biblicas.js';
 import { P, coroa, cabecaEm, soldado, sacerdote } from './cenas-biblicas-2.js';
+import './cenas-biblicas-3.js';   // cores dos personagens da Entrega 8 (GENTE)
+import './cenas-biblicas-4.js';
 
 const QUADRO = '-33 -113 66 66';                                    // só o busto: cabeça, coroa e ombros
 const B = { x: 0, y: 0, h: 100, vista: 'frente', faixaAtras: true };
@@ -32,6 +34,25 @@ const RETRATOS = {
   sacerdote: () => [sacerdote(0, 0, 100, 1), '-25 -126 82 82'],
   vizinho: () => busto({ pele: '#b17449', tunica: '#fff0d0', manto: '#4f86b5', cabeca: 'faixa', corCabeca: '#4f86b5', cabelo: '#3b2a22' }),
   pais: () => [busto(MAE, { x: -17, y: 2 }) + busto(PAI, { x: 18, y: -2 }), '-41 -117 82 82'],
+  // ----- histórias da Entrega 8 -----
+  jonas: () => daEntrega7('jonas'),
+  capitao: () => daEntrega7('capitao'),
+  marinheiro: () => daEntrega7('marujo1'),
+  joseMoco: () => [daEntrega7('joseMoco'), '-46 -113 92 92'],   // mais aberto, para a túnica colorida aparecer
+  jaco: () => daEntrega7('jaco'),
+  ester: () => comCoroa(daEntrega7('ester')),
+  mardoqueu: () => daEntrega7('mardoqueu'),
+  hama: () => daEntrega7('hama', { boca: 'brava' }),
+  assuero: () => comCoroa(daEntrega7('assuero')),
+  gideao: () => daEntrega7('gideao'),
+  midianita: () => daEntrega7('midia1'),
+  zaqueu: () => daEntrega7('zaqueu'),
+  joao: () => daEntrega7('joao'),
+  pedroJoao: () => [daEntrega7('joao', { x: -18, y: -2 }) + daEntrega7('pedro', { x: 17, y: 2 }), '-41 -117 82 82'],
+  madalena: () => daEntrega7('madalena'),
+  mulheres: () => [daEntrega7('salome', { x: -25, y: -3 }) + daEntrega7('outraMaria', { x: 25, y: -3 }) + daEntrega7('madalena', { x: 0, y: 4 }), '-46 -116 92 92'],
+  arimateia: () => daEntrega7('arimateia'),
+  semeador: () => daEntrega7('semeador'),
   // ----- demais histórias -----
   anjo: () => [anjo(0, 0, 100).replace(/<circle[^>]+>/, ''), '-58 -132 116 116', '#7db9ec'],   // sem o brilho de trás, as asas aparecem melhor
   jesus: () => busto({ pele: JESUS.pele, tunica: JESUS.tunica, manto: JESUS.manto, cabeca: 'cabelo', cabelo: JESUS.cabelo }, { vista: 'costas' }),
