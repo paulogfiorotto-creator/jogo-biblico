@@ -90,7 +90,8 @@ def falar_curta(texto, voz, apoio=APOIO, velocidade=VELOCIDADE):
     a[-360:] *= np.linspace(1, 0, 360)
     # No fim de uma frase a voz baixa: aqui ela volta ao volume das falas inteiras
     a *= min(VOLUME[voz] / np.sqrt(np.mean(a[abs(a) > 0.01] ** 2)), 0.95 / abs(a).max())
-    return a, taxa, float(v.min())
+    # Silêncio no fim, igual ao das outras falas: separa uma resposta da outra quando são lidas em seguida
+    return np.concatenate([a, np.zeros(int(0.17 * taxa), dtype=a.dtype)]), taxa, float(v.min())
 
 
 def salvar(amostras, taxa, destino):

@@ -99,7 +99,7 @@ NOVAS = dict([
     historia('historia.eliseu', 'Eliseu e o exército de fogo', '2 Reis 6:8-23', 'no segundo livro dos Reis', [
         ('rs6-aviso', '2 Reis 6:8-12', 'O rei da Síria fazia guerra contra Israel. Mas o profeta Eliseu sempre avisava o rei de Israel onde os soldados da Síria iam ficar. Profeta é alguém que fala em nome de Deus.', 0),
         ('rs6-cerco', '2 Reis 6:13-15', 'O rei da Síria mandou cavalos, carros e muitos soldados para pegar Eliseu. Eles chegaram de noite e cercaram a cidade. De manhã cedo, o ajudante de Eliseu viu os soldados e ficou com muito medo.', 0),
-        ('rs6-oracao', '2 Reis 6:16-17', 'Eliseu disse ao ajudante que não tivesse medo, porque do lado deles havia muito mais gente. Então Eliseu orou e pediu a Deus que o ajudante pudesse ver.', 0),
+        ('rs6-oracao', '2 Reis 6:16-17', 'Eliseu disse ao ajudante que não tivesse medo, porque os que estavam com eles dois eram mais do que os soldados. Então Eliseu orou e pediu a Deus que o ajudante pudesse ver.', 0),
         ('rs6-fogo', '2 Reis 6:17', 'Deus abriu os olhos do ajudante, e ele viu: o monte estava cheio de cavalos e carros de fogo em volta de Eliseu! Deus estava cuidando deles.', 0),
         ('rs6-caminho', '2 Reis 6:18-20', 'Eliseu orou de novo, e os soldados ficaram sem enxergar. Eliseu levou todos eles até a cidade de Samaria. Lá, ele orou, e Deus abriu os olhos dos soldados.', 0),
         ('rs6-banquete', '2 Reis 6:21-23', 'O rei de Israel perguntou se devia ferir os soldados. Eliseu disse que não: era para dar pão e água a eles. O rei preparou um grande banquete. Os soldados comeram, beberam e voltaram para casa.', 0),

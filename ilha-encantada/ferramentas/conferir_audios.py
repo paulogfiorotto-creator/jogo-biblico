@@ -22,9 +22,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gerar_audios as G  # noqa: E402
 from falas_faltando import falas_do_jogo, por_extenso  # noqa: E402
 
-# Na ordem de preferência: (frase de apoio, velocidade)
-APOIOS = [(G.APOIO, G.VELOCIDADE), ('Preste bastante atenção.', G.VELOCIDADE), ('Vamos ouvir juntos.', G.VELOCIDADE)]
-CLARA = 0.95
+VELOCIDADES = (G.VELOCIDADE, 0.85)      # se a primeira gravação não fica clara, tenta um pouco mais devagar
+CLARA, ACEITA = 0.95, 0.8              # entre as duas notas quase sempre é só grafia ("vê" ouvido como "V")
+FRASE = 60            # letras: acima disto a frase de apoio não ajuda; a gravação fica como está e a nota aparece na lista
 SUJO = 0.006          # volume na emenda: acima disto pode ter sobrado um pedaço da frase de apoio
 _r = None
 
@@ -74,15 +74,15 @@ def conferir(tarefa):
     opcoes = []                                     # (nota, ouvido, como, amostras)
     if atual is not None and not (publicada and G.curta(texto)):
         opcoes.append((*ouvir(texto, atual), 'atual', atual))
-        if opcoes[0][0] >= CLARA:
+        if opcoes[0][0] >= CLARA or len(texto) > FRASE:
             return dict(texto=texto, nota=opcoes[0][0], ouvido=opcoes[0][1], como='atual', seg=round(len(atual) / 24000, 2))
-    for apoio, velocidade in APOIOS:
-        a, _, emenda = G.falar_curta(falado, voz, apoio, velocidade)
+    for velocidade in VELOCIDADES:
+        a, _, emenda = G.falar_curta(falado, voz, velocidade=velocidade)
         nota, ouvido = ouvir(texto, a)
-        opcoes.append((nota - (0.2 if emenda > SUJO else 0), ouvido, apoio, a))
-        if opcoes[-1][0] >= CLARA:
+        opcoes.append((nota - (0.2 if emenda > SUJO else 0), ouvido, f'apoio {velocidade}', a))
+        if opcoes[-1][0] >= ACEITA:
             break
-    if publicada and G.curta(texto) and max(o[0] for o in opcoes) < CLARA:
+    if publicada and G.curta(texto) and max(o[0] for o in opcoes) < ACEITA:
         opcoes.append((*ouvir(texto, abrir(publicada)), 'atual', None))
         opcoes[-1] = (opcoes[-1][0] - 0.05, *opcoes[-1][1:])     # empate ou diferença mínima: fica a nova
     nota, ouvido, como, a = max(opcoes, key=lambda o: o[0])

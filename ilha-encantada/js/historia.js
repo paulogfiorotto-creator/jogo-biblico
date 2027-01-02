@@ -139,12 +139,12 @@ export class LeitorHistoria {
   // Mudam a cada vez (js/perguntas.js). Não valem ponto: quem erra vê a cena da história, ouve uma pista e tenta de novo.
   async perguntas() {
     audio.parar();
+    this.btnAntes.hidden = true; this.btnDepois.hidden = true;     // antes da espera: dois toques seguidos não começam as perguntas em dobro
     await prepararArte();
     if (this.fechado) return;
     const pr = this.perfil.progresso, id = this.h.id;
     const feitas = pr.perguntasFeitas[id] = pr.perguntasFeitas[id] || [];
     const lista = escolherPerguntas(this.completa, this.perfil.ajustes.dificuldade, feitas, { falas: this.falas });
-    this.btnAntes.hidden = true; this.btnDepois.hidden = true;
     this.nav.classList.add('so-pontos');
     this.pontos.replaceChildren(...lista.map(() => el('i')));
     for (const [i, q] of lista.entries()) {

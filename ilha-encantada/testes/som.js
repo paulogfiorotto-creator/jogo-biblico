@@ -29,12 +29,20 @@ function dados() {
   }
   ok(!sem.length, `${atividades.length} atividades: toda resposta com palavra, preço ou hora tem fala${sem.length ? ` (faltam em ${sem.length}: ${sem.slice(0, 5)})` : ''}`);
   console.log(`  só figura, sem alto-falante na resposta: ${JSON.stringify(mudas)}`);
+  const plano = JSON.parse(execFileSync('python3', ['-c', 'import json, sys; sys.path.insert(0, sys.argv[1]); from falas_faltando import pacotes; print(json.dumps(pacotes()))', path.join(RAIZ, 'ferramentas')], { encoding: 'utf8', maxBuffer: 1e8 }));
   for (const voz of ['pf_dora', 'pm_alex']) {
     const saida = execFileSync('python3', [path.join(RAIZ, 'ferramentas/falas_faltando.py'), voz], { encoding: 'utf8' }), n = Number(/total: (\d+)/.exec(saida)[1]);
     ok(n === 0, `${voz}: ${n} falas do jogo sem gravação`);
     const man = JSON.parse(fs.readFileSync(path.join(RAIZ, 'audio', voz, 'manifesto.json'), 'utf8'));
     const errados = Object.values(man.pacotes).filter(p => !fs.existsSync(path.join(RAIZ, 'audio', voz, p.arquivo)) || fs.statSync(path.join(RAIZ, 'audio', voz, p.arquivo)).size !== p.bytes);
     ok(!errados.length, `${voz}: ${Object.keys(man.pacotes).length} pacotes no lugar e do tamanho certo`);
+    // Cada fala começa num MP3 de verdade e está no pacote da parte do jogo que a usa (ou no pacotinho de curtas ao lado dele)
+    const bytes = Object.fromEntries(Object.entries(man.pacotes).map(([n, p]) => [n, fs.readFileSync(path.join(RAIZ, 'audio', voz, p.arquivo))]));
+    const mp3 = (b, i) => b.toString('latin1', i, i + 3) === 'ID3' || (b[i] === 0xff && (b[i + 1] & 0xe0) === 0xe0);
+    const ruins = [], longe = [];
+    for (const [t, ref] of Object.entries(man.falas)) for (let i = 0; i < ref.length; i += 3) { const b = bytes[ref[i]]; if (!b || ref[i + 1] + ref[i + 2] > b.length || !mp3(b, ref[i + 1])) ruins.push(t); }
+    for (const [nome, textos] of plano) for (const t of textos) if (!(man.falas[t] || []).some(x => x === nome || x === `${nome}.curtas`)) longe.push(`${nome}: ${t}`);
+    ok(!ruins.length && !longe.length, `${voz}: toda fala começa no ponto certo e está no pacote de quem a usa${ruins.length + longe.length ? ` (${ruins.length} ruins, ${longe.length} longe: ${[...ruins, ...longe].slice(0, 3)})` : ''}`);
   }
 }
 

@@ -73,6 +73,26 @@ let falhas = 0;
   };
   await Promise.all([caso('Muito bem!', 0, true, '.celebracao'), caso('resposta errada', 0, false, '.escudo-erro'), caso('Grupo completo!', 9, true, '.estrelas-grupo'),
     casoMissao('Missão cumprida!', false, '.retrato-conclusao'), casoMissao('Vamos praticar', true, '.painel-rolavel')]);
-  await Promise.all([casoHistoria('pergunta da história', false), casoHistoria('pista da história', true), casoHistoria('pergunta depois da pista', true, true)]);
+  // Internet lenta: as figuras demoram a chegar, e a criança toca duas vezes em "próximo" no último quadro
+  const casoDoisToques = async () => {
+    const p = await b.newPage({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block' }); const erros = []; p.on('pageerror', e => erros.push(e.message));
+    await p.route('**/conteudo/figuras.json', async r => { await new Promise(s => setTimeout(s, 9000)); await r.continue(); });
+    const e0 = est(0); e0.perfis[0].progresso.ilha = 'pomar';
+    await p.addInitScript(e => { window.__testeSemVoz = true; window.__falasTeste = []; localStorage.setItem('ilha-encantada:v1', JSON.stringify(e)); }, e0);
+    await p.goto('http://localhost:8123/index.html'); await p.waitForFunction(() => window.__pronto && window.__app);
+    await p.evaluate(() => { const a = window.__app; a.entrarNoMundo(a.estado.obter().perfis[0]); }); await p.waitForFunction(() => window.__app.ilhaAtual === 'pomar' && !document.querySelector('.cortina-viagem'));
+    await p.evaluate(() => { window.__app.abrirHistoria('historia.daniel'); }); await p.waitForSelector('.historia-ilustracao svg');
+    await p.waitForTimeout(700);                        // a tela termina de abrir
+    const proximo = p.locator('button[aria-label="Próximo quadro"]'), total = await p.locator('.pontos-pagina i').count();
+    for (let i = 1; i < total; i++) { await proximo.click({ force: true }); await p.waitForTimeout(60); }
+    const q = await proximo.boundingBox();
+    for (let i = 0; i < 2; i++) { await p.mouse.click(q.x + q.width / 2, q.y + q.height / 2); await p.waitForTimeout(40); }
+    const esperou = await p.evaluate(() => !document.querySelector('.respostas'));
+    await p.waitForSelector('.respostas', { timeout: 20000 }); await p.waitForTimeout(300);
+    const feitas = await p.evaluate(() => window.__app.perfil.progresso.perguntasFeitas['historia.daniel'].length);
+    const ok = esperou && feitas === 1 && !erros.length; if (!ok) falhas++;
+    console.log(`${ok ? '✔' : '✘'} dois toques em "próximo" com internet lenta: ${feitas === 1 ? 'as perguntas começam uma vez só' : `as perguntas começaram ${feitas} vezes`}${esperou ? '' : ' (as figuras chegaram antes do toque: o teste não valeu)'} ${erros.join(' | ')}`); await p.close();
+  };
+  await Promise.all([casoHistoria('pergunta da história', false), casoHistoria('pista da história', true), casoHistoria('pergunta depois da pista', true, true), casoDoisToques()]);
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.'); await b.close(); process.exit(falhas ? 1 : 0);
 })();
