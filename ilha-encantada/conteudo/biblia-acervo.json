@@ -216,6 +216,21 @@
    },
    "indicadoPeloResponsavel": false,
    "origem": "versículo sugerido para a matéria de Astronomia; só aparece depois da aprovação do responsável"
+  },
+  "js1.9": {
+   "referencia": "Josué 1:9",
+   "traducao": "ACF",
+   "abrangencia": "versículo completo",
+   "texto": "Não to mandei eu? Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo, por onde quer que andares.",
+   "contexto": "Palavras de Deus a Josué, quando ele recebeu a tarefa de conduzir o povo depois da morte de Moisés.",
+   "fonte": "https://www.bibliaonline.com.br/acf/js/1",
+   "conferencia": {
+    "data": "2027-01-02",
+    "metodo": "comparação com cópia digital da ACF feita por terceiros; falta conferir na página da Bíblia Online",
+    "fonte": "https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/acf.json"
+   },
+   "indicadoPeloResponsavel": false,
+   "origem": "versículo sugerido para a matéria Coragem e Bondade; só aparece depois da aprovação do responsável"
   }
  }
 }

@@ -27,7 +27,12 @@ from falas_faltando import falas_do_jogo  # noqa: E402
 VELOCIDADE = 0.92
 # Palavras que a voz leria errado: aqui vai a escrita que produz o som certo (o texto da tela não muda).
 # Sozinhas, "í", "ú", "ê" e "ô" eram lidas com o nome do acento: "i agudo", "e circunflexo".
-PRONUNCIA = {'Dario': 'Darío', 'í': 'i', 'ú': 'u', 'ê': 'êh', 'ô': 'ôh', 'skate': 'isqueite'}
+PRONUNCIA = {'Dario': 'Darío', 'í': 'i', 'ú': 'u', 'ê': 'êh', 'ô': 'ôh', 'skate': 'isqueite',
+             # vogal que a voz abria ou fechava errado (no jogo, todas aparecem só com este sentido)
+             'pera': 'pêra', 'peras': 'pêras', 'torre': 'tôrre', 'troco': 'trôco', 'sopro': 'sôpro', 'controle': 'contrôle',
+             'patinete': 'patinéte', 'solta': 'sólta', 'Toc': 'Tóc', 'toc': 'tóc'}
+# A mesma palavra com dois sons: "folha seca" (sêca) e "o sol seca" (séca); "de olho" (ôlho) e "eu olho" (ólho)
+EXPRESSOES = {'folha seca': 'folha sêca', 'terra seca': 'terra sêca', 'de olho': 'de ôlho', 'Eu gosto': 'Eu gósto'}
 # Pedacinhos que só dá para escrever pelos sons. "ra", "ru" e "re" têm o r fraco do meio da palavra: pe-ra, pi-ru-li-to, ja-ca-ré
 SONS = {'ra': 'ɾˈa', 'ru': 'ɾˈu', 're': 'ɾˈɛ', 'ês': 'ˈes'}
 NOME_DO_ACENTO = re.compile('aɡˈudʊ|sirkũŋflˈɛks|aɡrˈav')
@@ -49,7 +54,8 @@ def som_proprio(texto):
 
 def sons(texto):
     """Os sons que a voz faz para dizer um texto."""
-    dito = re.sub(r'\w+', lambda m: PRONUNCIA.get(m[0], m[0]), texto)
+    dito = re.sub('|'.join(rf'\b{e}\b' for e in EXPRESSOES), lambda m: EXPRESSOES[m[0]], texto)
+    dito = re.sub(r'\w+', lambda m: PRONUNCIA.get(m[0], m[0]), dito)
     saida = ''
     for i, parte in enumerate(re.split(rf'\b({"|".join(SONS)})\b', dito)):
         espaco = lambda c: ' ' if c.isspace() else ''

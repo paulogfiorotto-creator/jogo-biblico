@@ -430,3 +430,76 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
   .celebracao.chegada .balao-chegada { text-align: center; }
   .celebracao.chegada .balao-chegada::before { left: 50%; top: -13px; margin: 0 0 0 -13px; border: 13px solid transparent; border-top-width: 0; border-bottom-color: #fff; }
 }
+
+/* ---------- Missões de coragem e bondade ---------- */
+.palco.palco-flex.mec-missao { padding: 0; gap: 0; align-items: stretch; background: #bfe8fb; }
+.missao-cena { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; touch-action: none; }
+.missao-cena canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.missao-alvos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.missao-alvo { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; border-radius: 50%; pointer-events: auto; touch-action: manipulation; }
+.missao-alvo i { position: absolute; inset: 5%; border-radius: 50%; border: 5px solid rgba(255, 255, 255, .96); background: radial-gradient(circle, rgba(255, 224, 122, .05) 45%, rgba(255, 214, 90, .42)); box-shadow: 0 0 0 4px var(--sol), inset 0 0 0 3px var(--sol), 0 0 20px rgba(245, 184, 65, .85); animation: alvoMissao 1.1s ease-in-out infinite; }
+.missao-mao { position: absolute; left: 50%; top: 52%; width: max(36px, 46%); opacity: 0; animation: maoMissao 1.5s ease-in-out 2.4s infinite; filter: drop-shadow(0 3px 3px rgba(40, 30, 20, .35)); pointer-events: none; }
+.missao-mao svg { display: block; width: 100%; height: auto; }
+.missao-alvo.discreto i { border-width: 3px; border-style: dashed; box-shadow: none; background: none; opacity: .75; animation: none; }
+.missao-alvo.discreto .missao-mao, .reduzir-movimento .missao-mao { display: none; }
+.missao-alvo.no-escuro { opacity: 0; pointer-events: none; }
+.missao-alvo:focus-visible { outline: 4px solid var(--mar); outline-offset: 2px; }
+@keyframes alvoMissao { 50% { transform: scale(.86); } }
+@keyframes maoMissao { 0%, 100% { opacity: 1; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(-16%, -16%); } }
+.reduzir-movimento .missao-alvo i { animation: none; }
+.missao-acoes:empty { display: none; }
+.missao-acoes.solto { position: absolute; right: max(10px, 3%); bottom: max(10px, 4%); display: flex; flex-direction: column-reverse; align-items: center; gap: 8px; pointer-events: none; }
+.retrato .missao-acoes.solto { right: auto; left: 50%; transform: translateX(-50%); bottom: 5%; }
+.missao-botao { pointer-events: auto; width: max(92px, calc(var(--u) * 138)); aspect-ratio: 1; border: 0; border-radius: 50%; padding: 15%; display: grid; place-items: center; background: radial-gradient(circle at 35% 28%, #fff3c9, #ffd257 58%, #f2a93b); box-shadow: 0 0 0 5px #fff, 0 8px 0 5px #b97d14, 0 16px 24px rgba(0, 0, 0, .25); touch-action: manipulation; animation: pulsar 1.2s ease-in-out infinite; transition: filter .2s; }
+.missao-botao > * { transform: scale(var(--cheio, 1)); }
+.missao-botao:active { translate: 0 5px; }
+.missao-botao.esperando, .missao-botao.apertado { animation: none; filter: saturate(.35) brightness(1.06); }
+.missao-botao.enchendo { animation: none; }
+.reduzir-movimento .missao-botao { animation: none; }
+.missao-vezes { display: flex; gap: 8px; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .85); }
+.missao-vezes i { width: 16px; height: 16px; border-radius: 50%; background: #e6d3b1; }
+.missao-vezes i.feita { background: var(--folha); box-shadow: 0 0 0 3px #d5f0dd; }
+.missao-acoes.opcoes { flex: 0 0 52%; display: grid; place-items: center; overflow: hidden; padding: 8px 8px 8px 14px; background: #fff8ec; box-shadow: inset 6px 0 0 #ecd6b0; }
+.retrato .missao-acoes.opcoes { flex: 0 0 auto; max-height: 54%; box-shadow: inset 0 6px 0 #ecd6b0; padding: 14px 8px 8px; }
+.missao-acoes.opcoes .cartao-opcoes { max-width: none; flex-wrap: nowrap; gap: calc(var(--u) * 14); }
+.missao-acoes.opcoes .caixa-opcao { flex-direction: column-reverse; width: auto; height: auto; }
+.missao-acoes.opcoes .cartao { width: calc(var(--u) * 250); height: calc(var(--u) * 250); }
+.missao-acoes.opcoes .n2 .cartao { width: calc(var(--u) * 300); height: calc(var(--u) * 300); }
+.missao-acoes.opcoes.largas { flex-basis: 63%; }
+.retrato .missao-acoes.opcoes.largas { flex-basis: auto; }
+.retrato .missao-acoes.opcoes .n4 { flex-wrap: wrap; width: calc(var(--u) * 620); row-gap: 4px; }
+/* Cartões com cena (atitudes) e com gente */
+.cartao.tipo-cena { width: max(78px, calc(var(--u) * 176)); height: max(78px, calc(var(--u) * 176)); padding: 0; overflow: hidden; }
+.mec-cartao .cartao.tipo-cena { width: max(104px, calc(var(--u) * 232)); height: max(104px, calc(var(--u) * 232)); }
+.mec-cartao:has(.cartao-alvo) .cartao.tipo-cena { width: max(92px, calc(var(--u) * 190)); height: max(92px, calc(var(--u) * 190)); }
+.mec-ordenar .cartao.tipo-cena { width: max(84px, calc(var(--u) * 178)); height: max(84px, calc(var(--u) * 178)); }
+.mec-ordenar:has(.tipo-cena) .ordem-vaga { width: max(84px, calc(var(--u) * 178)); height: max(84px, calc(var(--u) * 178)); overflow: hidden; }
+.mec-ordenar .ordem-vaga .cartao.tipo-cena { width: 100%; height: 100%; }
+.cartao-alvo.tipo-cena { padding: 0; overflow: hidden; }
+.cartao.peca-classe.tipo-cena { width: max(96px, calc(var(--u) * 190)); height: max(96px, calc(var(--u) * 190)); }
+.mec-classificar:not(.retrato) .classe-bandeja .cartao.peca-classe.tipo-cena { width: max(112px, calc(var(--u) * 204)); height: max(112px, calc(var(--u) * 204)); }
+.mec-classificar:not(.retrato) .classe-bandeja.muitos .cartao.peca-classe.tipo-cena { width: max(98px, calc(var(--u) * 180)); height: max(98px, calc(var(--u) * 180)); }
+.classe-conteudo .cartao.tipo-cena { width: max(50px, calc(var(--u) * 92)); height: max(50px, calc(var(--u) * 92)); padding: 0; }
+.arte-cena, .arte-gente { width: 100%; height: 100%; display: block; object-fit: contain; }
+/* Convite para continuar fora da tela, com a família */
+.missao-casa { display: inline-flex; align-items: center; gap: 10px; text-align: left; padding: 9px 18px 9px 14px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 3px #ffc7cf; color: #7a3140; }
+.missao-casa svg { flex: 0 0 auto; width: 26px; height: 26px; color: #ef5a6f; }
+/* Telas de conclusão: se o texto for comprido, a tela rola, e o botão fica sempre à vista */
+.celebracao { align-content: safe center; }
+.celebracao .botoes { position: sticky; bottom: 6px; z-index: 2; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .celebracao { padding: 6px 14px; gap: 6px 18px; }
+  .celebracao .textos { gap: 6px; max-width: 660px; }
+  .celebracao h2 { font-size: 1.55rem; line-height: 1.15; }
+  .celebracao p { font-size: 1.05rem; line-height: 1.28; max-width: 660px; }
+  .celebracao .botoes { margin-top: 2px; }
+  .celebracao .btn-grande { min-height: 52px; padding-block: 6px; }
+  .missao-casa { padding: 5px 14px 5px 10px; border-radius: 16px; }
+  .estrelas-grupo { font-size: 1.25rem; line-height: 1; }
+}
+@media (max-width: 380px) {
+  .celebracao .textos { gap: 7px; flex-basis: 240px; }
+  .celebracao h2 { font-size: 1.6rem; }
+  .celebracao p { font-size: 1.05rem; line-height: 1.3; }
+  .celebracao .retrato-conclusao { display: none; }
+}

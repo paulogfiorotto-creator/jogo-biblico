@@ -8760,10 +8760,10 @@
      "tipo": "oque",
      "quadro": 5,
      "min": 1,
-     "pergunta": "O que Zaqueu quis repartir com os pobres?",
+     "pergunta": "O que Zaqueu quis dar aos pobres?",
      "opcoes": [
       {
-       "nome": "O dinheiro dele",
+       "nome": "Metade do que tinha",
        "cena": "lc19-mudanca",
        "recorte": "384 262 158 158"
       },
@@ -8776,7 +8776,7 @@
        "fig": "peixe"
       }
      ],
-     "acerto": "Isso! Zaqueu quis dar metade do que tinha.",
+     "acerto": "Isso! Zaqueu quis dar metade dos seus bens.",
      "pista": "Olhe o que está em cima da mesa.",
      "minQuadro": 1
     },
@@ -10302,7 +10302,7 @@
       }
      ],
      "acerto": "Isso! Ele ficava na porta do templo.",
-     "pista": "Ela é dourada e muito bonita.",
+     "pista": "No desenho, ela é dourada e tem flores.",
      "minQuadro": 1
     },
     {

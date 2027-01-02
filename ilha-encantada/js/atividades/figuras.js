@@ -2,6 +2,8 @@
 // figuras, números, relógios, formas, mapas, bandeiras, moedas, cores, sons...
 // Cada especificação é um objeto { t: tipo, ... } e vira um elemento da página.
 import { el, svgEl } from '../util.js';
+import { desenharCena } from '../arte/missoes-cenas.js';
+import { pessoa, figura, soNaTela, GENTE } from '../arte/missoes-arte.js';
 
 let mapas = null, prontoFiguras = null;
 const NOMES = {};
@@ -28,6 +30,8 @@ export function prepararArte() {
 }
 export const dadosMapas = () => mapas;
 export const nomeFigura = k => NOMES[k] || k;
+/** Nome falado de uma especificação: figura do banco ou cena com nome próprio. */
+export const nomeDaArte = s => (s.nome || (s.t === 'fig' ? nomeFigura(s.k) : null));
 
 const COR_MOEDA = { 1: ['#e9c46a', '#b8892c'], 2: ['#d9d9d9', '#9a9a9a'], 5: ['#e8a25a', '#a8652a'], 10: ['#8fc79a', '#3f8a52'], 20: ['#9ab8e6', '#4a6fa8'] };
 
@@ -263,6 +267,27 @@ const desenhar = {
     cores.forEach((c, i) => svg.append(s.dir === 'h' ? svgEl('rect', { x: 0, y: i * 25, width: 100, height: 25, fill: c }) : svgEl('rect', { x: i * 33.4, y: 0, width: 33.4, height: 75, fill: c })));
     svg.append(svgEl('rect', { x: 1, y: 1, width: 98, height: 73, fill: 'none', stroke: '#999', 'stroke-width': 2 }));
     return svg;
+  },
+  // Atitude desenhada com a gente da ilha (h: a criança que joga aparece nela)
+  cena(spec) {
+    const t = el('canvas', { class: 'arte-cena', 'aria-hidden': 'true' }); t.width = t.height = 340;
+    desenharCena(t.getContext('2d'), spec.k, { L: 340, heroi: !!spec.h });
+    return t;
+  },
+  // Objeto desenhado só para as missões (bacia, pano, boneca…); se for do banco, usa o do banco
+  coisa(spec) {
+    if (!soNaTela(spec.k)) return desenhar.fig(spec);
+    const t = el('canvas', { class: 'arte-gente', 'aria-hidden': 'true' }); t.width = t.height = 220;
+    figura(t.getContext('2d'), spec.k, 110, 110, 200);
+    return t;
+  },
+  // Uma pessoa de corpo inteiro: { k: quem, com: ['bengala'], item, humor, acao }; rosto: só do peito para cima, para ver a expressão
+  gente(spec) {
+    const t = el('canvas', { class: 'arte-gente', 'aria-hidden': 'true' }); t.width = t.height = 300;
+    const c = t.getContext('2d'), perto = spec.rosto ? 2.7 : 1.44, g = GENTE[spec.k] || {};
+    c.translate(150, spec.rosto ? 158 + (g.adulto ? 133 : 100) * (g.e || 1) * perto : 276); c.scale(perto, perto);
+    pessoa(c, { quem: spec.k, x: 0, vista: spec.lado ? 'lado' : 'frente', dir: spec.lado || 0, acao: spec.acao, prog: .5, item: spec.item, com: spec.com, humor: spec.humor, lagrima: spec.lagrima }, .4);
+    return t;
   },
 };
 

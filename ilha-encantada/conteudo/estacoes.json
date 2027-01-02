@@ -506,6 +506,46 @@
      ]
     }
    }
+  },
+  "virtudes": {
+   "materia": "virtudes",
+   "ilha": "artes",
+   "nome": "Coragem e Bondade",
+   "personagem": "seu-valentim",
+   "barraca": 13,
+   "saudacao": "Oi! Eu sou o Seu Valentim. Aqui a gente aprende a ter coragem e a cuidar das pessoas. Vamos?",
+   "convite": "Oi! Eu sou o Seu Valentim. Tem gente precisando de ajuda! Toque em Brincar quando quiser.",
+   "falas": [
+    "Muito bem! Você completou o grupo um. Missão para casa: dar bom dia para toda a família.",
+    "Muito bem! Você completou o grupo dois. Missão para casa: ajudar uma pessoa mais velha.",
+    "Muito bem! Você completou o grupo três. Missão para casa: dividir alguma coisa com alguém.",
+    "Muito bem! Você completou o grupo quatro. Missão para casa: fazer uma coisa nova com coragem, junto com um adulto.",
+    "Muito bem! Você completou o grupo cinco. Missão para casa: contar a verdade, mesmo quando for difícil.",
+    "Muito bem! Você completou o grupo seis. Missão para casa: segurar a porta para alguém passar.",
+    "Muito bem! Você completou o grupo sete. Missão para casa: esperar com calma e dar um abraço em alguém."
+   ],
+   "praticar": {
+    "versiculo": "js1.9",
+    "falaVersiculo": "Não to mandei eu? Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo, por onde quer que andares. Josué, capítulo um, versículo nove.",
+    "ligacao": "Hoje você usou a coragem para ajudar e proteger. Josué também precisou de coragem: Deus deu a ele uma tarefa difícil e prometeu estar com ele.",
+    "introducao": "A Bíblia diz:",
+    "explicacao": "Ter coragem não é deixar de sentir medo. É fazer o que é certo, confiando que Deus está com a gente.",
+    "conversa": "O que dá medo em você? Quem pode ficar ao seu lado nessa hora?",
+    "convite": {
+     "historia": "historia.samaritano",
+     "fala": "Quer ouvir uma história da Bíblia?",
+     "historias": [
+      "historia.samaritano",
+      "historia.ester",
+      "historia.davi",
+      "historia.gideao",
+      "historia.zaqueu",
+      "historia.daniel",
+      "historia.porta",
+      "historia.jose"
+     ]
+    }
+   }
   }
  }
 }

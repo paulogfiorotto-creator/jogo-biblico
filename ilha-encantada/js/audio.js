@@ -502,6 +502,7 @@ export function efeito(nome) {
     }
     case 'encaixe': nota(NOTAS.C5, t, 0.25, { volume: 0.22, harmonicos: sino }); nota(NOTAS.G5, t + 0.07, 0.3, { volume: 0.16, harmonicos: sino }); break;
     case 'acerto': nota(NOTAS.E5, t, 0.5, { volume: 0.22, harmonicos: sino }); nota(NOTAS.A5, t + 0.12, 0.7, { volume: 0.2, harmonicos: sino }); break;
+    case 'brilho': [NOTAS.E5, NOTAS.G5, NOTAS.C6 || NOTAS.C5 * 2].forEach((f, i) => nota(f, t + i * 0.09, 0.45, { volume: 0.13, harmonicos: sino })); break;
     case 'tentar': nota(NOTAS.G4, t, 0.25, { tipo: 'triangle', volume: 0.12 }); nota(NOTAS.E4, t + 0.16, 0.35, { tipo: 'triangle', volume: 0.1 }); break;
     case 'celebrar':
       ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => nota(NOTAS[n], t + i * 0.11, 0.7, { volume: 0.16, harmonicos: sino }));

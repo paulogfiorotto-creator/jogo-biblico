@@ -51,7 +51,13 @@ def falas_da_atividade(a):
     saida += [g.get('nome') for g in d.get('grupos') or []]
     if a.get('mecanica') == 'classificar':       # tocar num cartão diz o nome da figura
         specs = [i['s'][0] if isinstance(i['s'], list) else i['s'] for i in d['itens']]
-        saida += [NOMES.get(s['k'], s['k']) for s in specs if s['t'] == 'fig']
+        saida += [s.get('nome') or NOMES.get(s['k'], s['k']) for s in specs if s['t'] in ('fig', 'cena')]
+    for p in d.get('passos') or []:              # missões: igual a falasDoPasso de js/atividades/motor.js
+        for k, v in p.items():
+            if k.startswith('fala') or k in ('dica', 'depois'):
+                saida += v if isinstance(v, list) else [v]
+        if p['t'] == 'usar':
+            saida += [f for i in p['itens'] for f in (i.get('fala'), i.get('depois'))]
     saida += [a.get(c) for c in CAMPOS[1:]]
     for item in a.get('itens') or []:
         saida += falas_da_atividade(item)

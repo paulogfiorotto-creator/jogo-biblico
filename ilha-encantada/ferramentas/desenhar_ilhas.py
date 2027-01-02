@@ -387,9 +387,14 @@ def artes():
     i = Ilha('artes'); m = i.m
     base(i, 700, [(330, 10, -.02), (210, 10, -.02)], [(60, 20, 26), (120, 20, 26)], praia=88, rx=850, ondas=[(7, .05, .6)], tema='artes',
          cores={'areia': '#ffe3d6', 'areiaSombra': '#f3c5b4', 'areiaMolhada': '#e8a99a', 'grama': '#86d17c', 'gramaClara': '#b9eb9c', 'gramaSombra': '#5fb768', 'gramaFunda': '#41955a', 'terra': '#f3d3df', 'terraClara': '#fde8ef', 'terraBorda': '#cd98b4'})
+    p = m['pontos']
+    if not any(q['id'] == 'est-virtudes' for q in p):
+        k = next(j for j, q in enumerate(p) if q['id'] == 'est-desenho') + 1
+        p.insert(k, {'id': 'est-virtudes', 'tipo': 'npc', 'personagem': 'seu-valentim', 'x': 0, 'y': 0, 'raio': 125, 'estacao': 'virtudes', 'selo': 'aventura'})
     m['caminhos'] += [
         caminho('estacao0', CENTRO, (834, 800), (608, 655)),
         caminho('estacao1', CENTRO, (1206, 800), (1472, 655)),
+        caminho('estacao2', CENTRO, (1216, 936), (1520, 1040)),
         caminho('coreto', CENTRO, (1002, 690), (1010, 498), l=66),
     ]
     m['degraus'] = [{'altura': 42, 'pontos': [[690, 430], [752, 552], [856, 624], [1003, 646], [1150, 624], [1252, 552], [1322, 430]],
@@ -398,13 +403,13 @@ def artes():
         {'tipo': 'arco-iris', 'x': 1010, 'y': 392, 'rx': 372, 'ry': 236, 'larg': 21},
         {'tipo': 'trilha', 'pontos': [[950, 1140], [860, 1166], [786, 1200]]},
         {'tipo': 'tapete', 'x': 560, 'y': 980, 'rx': 128, 'ry': 56, 'cores': ['#ff8fb5', '#ffc2d6', '#ffffff']},
-        {'tipo': 'tapete', 'x': 1500, 'y': 960, 'rx': 128, 'ry': 56, 'cores': ['#b275e0', '#d9b8f5', '#ffffff']},
+        {'tipo': 'tapete', 'x': 1668, 'y': 906, 'rx': 78, 'ry': 56, 'cores': ['#b275e0', '#d9b8f5', '#ffffff']},
         {'tipo': 'tapete', 'x': 1330, 'y': 1180, 'rx': 110, 'ry': 48, 'cores': ['#ffd84a', '#ff9a4d', '#ffffff']},
     ]
     m['bancos'] = [[250, 1290, 130, 56], [1770, 1270, 130, 56], [1790, 200, 100, 44]]
     m['bloqueios'] = [[[200, -200], [1800, -200], [1800, 160], [1400, 128], [1010, 66], [620, 128], [200, 160]]]
     ilha_sinais(i, m_texto(i))
-    barraca(i, 'est-musica', 9); barraca(i, 'est-desenho', 10)
+    barraca(i, 'est-musica', 9); barraca(i, 'est-desenho', 10); barraca(i, 'est-virtudes', 13, 1520, 994)
     morros(i, [(560, 146, 0), (1470, 146, 1), (820, 96, 1), (1210, 96, 0)])
     i.por('coreto', 1010, 470); i.proteger(850, 190, 1170, 520)
     i.ponto('brincar-amoras').update(x=800, y=950)

@@ -19,8 +19,9 @@ export const AREAS = {
   desenho: 'Desenho e cores',
   fisica: 'Física',
   astronomia: 'Astronomia',
+  virtudes: 'Coragem e Bondade',
 };
-// Matérias que existiam antes da Física e da Astronomia: servem de base para nivelar matérias novas em perfis antigos.
+// Matérias que existiam antes da Física, da Astronomia e de Coragem e Bondade: servem de base para nivelar matérias novas em perfis antigos.
 const MATERIAS_ORIGINAIS = ['matematica', 'leitura', 'tempo', 'formas', 'espaco', 'geografia', 'bandeiras', 'ciencias', 'financas', 'musica', 'desenho'];
 export const GALERIA_MAX = 20;
 

@@ -740,7 +740,7 @@ const DESENHOS = {
 
 // Barracas (variante = índice): cor do toldo e símbolo da matéria
 export const BARRACAS = [['#e2504a', 'numeros'], ['#3f7fd0', 'letras'], ['#8a5cc4', 'relogio'], ['#f08a2e', 'formas'], ['#2f8a8a', 'setas'], ['#4fa65a', 'globo'],
-  ['#e56a8a', 'bandeira'], ['#5f9e6e', 'lupa'], ['#d9a42a', 'moeda'], ['#4a8fc1', 'nota'], ['#ef8a6f', 'pincel'], ['#3d5a99', 'ima'], ['#4b45a8', 'estrelas']];
+  ['#e56a8a', 'bandeira'], ['#5f9e6e', 'lupa'], ['#d9a42a', 'moeda'], ['#4a8fc1', 'nota'], ['#ef8a6f', 'pincel'], ['#3d5a99', 'ima'], ['#4b45a8', 'estrelas'], ['#a83246', 'escudo']];
 function desenharSimbolo(ctx, s, cor) {
   ctx.fillStyle = cor; ctx.strokeStyle = cor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -758,6 +758,10 @@ function desenharSimbolo(ctx, s, cor) {
     case 'estrelas': { // lua crescente (a do hemisfério Sul) e uma estrela
       ctx.beginPath(); ctx.arc(-1, 0, 12.5, -Math.PI / 2, Math.PI / 2, true); ctx.bezierCurveTo(-8, 8, -8, -8, -1, -12.500); ctx.fill();
       ctx.fillStyle = '#e9a92b'; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 3.4 : 7.6; ctx.lineTo(5.5 + Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); break;
+    }
+    case 'escudo': { // escudo com um coração: proteger com amor
+      ctx.beginPath(); ctx.moveTo(0, -14); ctx.quadraticCurveTo(6, -9, 13, -9.5); ctx.bezierCurveTo(14, 2, 9, 10, 0, 15); ctx.bezierCurveTo(-9, 10, -14, 2, -13, -9.5); ctx.quadraticCurveTo(-6, -9, 0, -14); ctx.fill();
+      ctx.fillStyle = '#fff3d6'; ctx.beginPath(); ctx.moveTo(0, 8); ctx.bezierCurveTo(-12, -1, -6, -9, 0, -3.5); ctx.bezierCurveTo(6, -9, 12, -1, 0, 8); ctx.fill(); break;
     }
     case 'lupa': ctx.beginPath(); ctx.arc(-3, -3, 9, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(4, 4); ctx.lineTo(12, 12); ctx.stroke(); break;
     case 'moeda': ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.stroke(); ctx.font = '700 15px Fredoka, sans-serif'; ctx.fillText('1', 0, 1); break;

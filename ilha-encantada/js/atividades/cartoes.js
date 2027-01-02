@@ -6,7 +6,7 @@
 // explica a figura (dados.ler), o jogo lê todas depois da pergunta. Errou: a resposta certa brilha e é dita em voz alta.
 import { el, esperar } from '../util.js';
 import { tremer, tornarArrastavel, maoDemo, maoPasseia, comSom, falaDe } from './comum.js';
-import { arte, ligarSons, prepararArte, nomeFigura } from './figuras.js';
+import { arte, ligarSons, prepararArte, nomeDaArte } from './figuras.js';
 import { tocarSom, temGravacao } from '../audio.js';
 
 const primeiro = spec => (Array.isArray(spec) ? spec[0] : spec);
@@ -15,7 +15,7 @@ function classeDe(spec) {
   return s ? `tipo-${s.t}${s.c ? ' txt-' + s.c : ''}` : '';
 }
 /** A resposta é uma palavra ou frase? (números, letras, horas e desenhos a criança reconhece sem ler) */
-const temQueLer = spec => { const s = primeiro(spec); return !!s.rotulo || (s.t === 'txt' && ['curta', 'dia', 'palavra', 'frase'].includes(s.c)); };
+const temQueLer = spec => { const s = primeiro(spec); return !!s.rotulo || s.t === 'cena' || (s.t === 'txt' && ['curta', 'dia', 'palavra', 'frase'].includes(s.c)); };
 
 export function montarPalco(ctx, classe) {
   ctx.palcoEl.classList.add('palco-flex', ...classe.split(/\s+/));
@@ -138,7 +138,7 @@ export async function ordenar(ctx) {
   const dica = falas ? ctx.dicaOuvir() : null;
   const r = await ctx.instrucao(n.instrucao, {
     seguir: () => [
-      ...(falas && ctx.lerOpcoes && dados.itens.some(temQueLer) ? ordem.filter(idx => idx >= proximo).map(idx => falaDe(falas[idx], pecas[idx])) : []),
+      ...(falas && ctx.lerOpcoes && !dados.contado && dados.itens.some(temQueLer) ? ordem.filter(idx => idx >= proximo).map(idx => falaDe(falas[idx], pecas[idx])) : []),
       dica ? falaDe(dica, bandeja) : null,
     ],
   });
@@ -198,7 +198,7 @@ export async function classificar(ctx) {
     return aceitou;
   }
   for (const it of dados.itens) {
-    const nome = primeiro(it.s).t === 'fig' ? nomeFigura(primeiro(it.s).k) : null;
+    const nome = nomeDaArte(primeiro(it.s));
     const no = el('div', { class: `cartao peca-classe ${classeDe(it.s)}`, role: 'button', tabindex: 0, 'aria-label': nome || 'cartão para separar' }, [arte(it.s)]);
     ligarSons(no, tocarSom);
     const p = { no, g: it.g, colocada: false };

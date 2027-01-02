@@ -9,11 +9,11 @@ O que faz (pode ser rodado quantas vezes for preciso; o resultado não muda):
                   (ex.: "Toque na bandeira do Brasil");
        'leitura'  exercício de ler: sempre para quem ainda não lê, senão só depois de um erro;
   3. dados.falaAlvo - a fala do quadro, quando ele traz uma frase para ler;
-  4. Física e Astronomia: distribui a resposta certa por todas as posições;
+  4. Física, Astronomia e Coragem e Bondade: distribui a resposta certa por todas as posições;
   5. dados.ler    - a voz explica a figura ("para ter ar e respirar"): o jogo lê todas depois da pergunta;
   6. respostas escritas da Física (5 anos) e da Música viram figura com legenda;
   7. pequenas correções de texto registradas aqui.
-Rode depois de qualquer gerador de atividades (gerar_fisica.py, gerar_astronomia.py).
+Rode depois de qualquer gerador de atividades (gerar_fisica.py, gerar_astronomia.py, gerar_virtudes.py).
 """
 import glob, json, os, re, sys
 
@@ -154,7 +154,7 @@ def completar(materia, a):
         d['som'] = 'leitura'
     # A voz diz algo que a figura sozinha não mostra ("para ter ar e respirar"): o jogo lê todas depois da pergunta
     d.pop('ler', None)
-    if 'som' not in d and any(isinstance(o, dict) and o['t'] == 'fig' and o.get('n', 1) == 1 and not mesma_coisa(fala, NOMES.get(o['k'], '')) for o, fala in zip(d['opcoes'], d['falas'])):
+    if 'som' not in d and any(isinstance(o, dict) and (o['t'] in ('cena', 'gente') or o['t'] == 'fig' and o.get('n', 1) == 1 and not mesma_coisa(fala, NOMES.get(o['k'], ''))) for o, fala in zip(d['opcoes'], d['falas'])):
         d['ler'] = True
 
 def equilibrar(atividades):
@@ -195,7 +195,7 @@ def main():
     for arq in sorted(glob.glob(os.path.join(RAIZ, 'conteudo/atividades/*.json'))):
         d = J(arq)
         for a in d['atividades']: completar(d['materia'], a)
-        if d['materia'] in ('fisica', 'astronomia'): equilibrar(d['atividades']); variar_no_titulo(d['atividades'])
+        if d['materia'] in ('fisica', 'astronomia', 'virtudes'): equilibrar(d['atividades']); variar_no_titulo(d['atividades'])
         gravar_atividades(arq, d)
         com = [a for a in d['atividades'] if a['mecanica'] == 'escolher-cartao']
         soma = lambda f: sum(1 for a in com if f(a['dados']))

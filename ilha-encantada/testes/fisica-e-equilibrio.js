@@ -96,7 +96,7 @@ async function testarEquilibrio(navegador) {
   // B) Todas da Ilha da Escola em dia; mais atrasada em outra ilha: vai de barco
   {
     const perfil = perfilBase({ estacoes: { 'matematica:2': est(3), 'leitura:2': est(2), 'tempo:2': est(2), 'formas:2': est(2) } });
-    perfil.progresso.avancoInicial = { matematica: 0, leitura: 0, tempo: 0, formas: 0, espaco: 0, geografia: 0, bandeiras: 0, ciencias: 0, financas: 0, musica: 0, desenho: 0, fisica: 0, astronomia: 0 };
+    perfil.progresso.avancoInicial = { matematica: 0, leitura: 0, tempo: 0, formas: 0, espaco: 0, geografia: 0, bandeiras: 0, ciencias: 0, financas: 0, musica: 0, desenho: 0, fisica: 0, astronomia: 0, virtudes: 0 };
     const { pagina, erros } = await abrirJogo(navegador, perfil);
     await entrar(pagina, 'escola');
     await pagina.evaluate(() => { const a = window.__app; a.interagir(a.cena.mapa.pontos.find(p => p.estacao === 'matematica')); });
@@ -133,7 +133,7 @@ async function testarEquilibrio(navegador) {
       const e = window.__app.estado; const p = e.criarPerfil({ apelido: 'Nova', idadeInicial: 4, aparencia: {} });
       return [Object.values(p.progresso.avancoInicial).every(v => v === 0), Object.keys(p.progresso.avancoInicial).length];
     });
-    ok(r[0] && r[1] === 13, `perfil novo: 13 matérias começando do zero (${r})`);
+    ok(r[0] && r[1] === 14, `perfil novo: 14 matérias começando do zero (${r})`);
     await pagina.close();
   }
   // E) Rodízio das histórias
@@ -163,6 +163,7 @@ async function testarEquilibrio(navegador) {
     if (parte === 'tudo' || parte === 'equilibrio') await testarEquilibrio(navegador);
     if (parte === 'tudo' || parte === 'fisica') await testarMateria(navegador, 'fisica', 'Física', 'descobertas');
     if (parte === 'tudo' || parte === 'astronomia') await testarMateria(navegador, 'astronomia', 'Astronomia', 'horizontes');
+    if (parte === 'tudo' || parte === 'virtudes') await testarMateria(navegador, 'virtudes', 'Coragem e Bondade', 'artes');
   } catch (e) { console.log('✘ falhou:', e.message); falhas++; }
   await navegador.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.');

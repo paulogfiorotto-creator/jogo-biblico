@@ -17,9 +17,14 @@ import { grade, mapa } from './grade.js';
 import { pagar } from './loja.js';
 import { desenhar, ligarPontos, colorir } from './atelie.js';
 import { ritmo } from './ritmo.js';
+import { missao } from './missoes.js';
 import { porExtenso } from '../util.js';
 import { prepararArte } from './figuras.js';
+import { definirHeroi } from '../arte/missoes-arte.js';
 import { progressoEstacao, concluirGrupo, renovarBrincadeiras, GRUPOS_POR_NIVEL } from '../estado.js';
+
+/** Todas as falas de um passo de missão: fala, falaVento, falas das opções, itens da bandeja… */
+const falasDoPasso = p => [...Object.entries(p).filter(([k]) => k.startsWith('fala') || k === 'dica' || k === 'depois').flatMap(([, v]) => v), ...(p.t === 'usar' ? p.itens.flatMap(i => [i.fala, i.depois]) : [])];
 
 const MECANICAS = {
   'contar-tocando': contarTocando,
@@ -38,6 +43,7 @@ const MECANICAS = {
   'ligar-pontos': ligarPontos,
   colorir,
   ritmo,
+  missao,
 };
 
 // Na tela, os nomes das letras escritos "como se fala" (bê, ême) voltam a ser a letra.
@@ -255,6 +261,7 @@ export class ExecutorMissao {
     const aindaNaoLe = this.perfil.ajustes.lerOpcoes !== false;
     const somNasOpcoes = refeita || (dados.som === 'depois' ? false : dados.som === 'leitura' ? aindaNaoLe : true);
     const inicio = Date.now();
+    definirHeroi(this.perfil.aparencia);   // nos cartões com cena aparece a própria criança
     const palco = new Palco(this.palcoEl);
     const ouvintesResize = [];
     const aoResize = () => { palco.medir(); ouvintesResize.forEach(f => f()); };
@@ -267,11 +274,11 @@ export class ExecutorMissao {
     }) : null;
     if (observador) observador.observe(this.palcoEl);
     // Pré-carrega as falas desta atividade, na ordem em que devem aparecer
-    audio.preCarregar([n.instrucao, ...(somNasOpcoes ? dados.falas || Object.values(def.falasSilabas || {}) : []), n.demo, n.pergunta, n.acerto, n.pronto, n.excesso, n.falta]);
+    audio.preCarregar([n.instrucao, ...(somNasOpcoes ? dados.falas || Object.values(def.falasSilabas || {}) : []), ...(dados.passos || []).flatMap(falasDoPasso), n.demo, n.pergunta, n.acerto, n.pronto, n.excesso, n.falta]);
 
     const ctx = {
       def, n, dados, nivel, palco, palcoEl: this.palcoEl, rodape: this.rodapeEl,
-      primeiraVez, reduzir: this.reduzir,
+      primeiraVez, reduzir: this.reduzir, aparencia: this.perfil.aparencia,
       somNasOpcoes,
       // Lê as respostas em voz alta logo depois da pergunta (em Leitura não: ler é o próprio exercício)
       lerOpcoes: somNasOpcoes && aindaNaoLe && def.materia !== 'leitura',
@@ -442,6 +449,7 @@ export class ExecutorMissao {
       audio.efeito('celebrar');
       const personagem = PERSONAGENS[estacao.personagem];
       const fala = estacao.falas[feito - 1];
+      const paraCasa = (fala.match(/Missão para casa: (.+)$/) || [])[1];   // um convite para fazer de verdade, com a família
       const cel = el('div', { class: 'celebracao' }, [
         festa(30),
         personagem ? el('div', { class: 'retrato-conclusao' }, [retratoAmigo(personagem.aparencia, 120)]) : null,
@@ -449,6 +457,7 @@ export class ExecutorMissao {
           el('h2', { texto: 'Grupo completo!' }),
           el('p', { texto: `Você fez as ${total} atividades do grupo ${feito} de ${GRUPOS_POR_NIVEL} e acertou ${certas}. Na próxima visita: grupo ${proximo}.` }),
           voltam ? el('p', { class: 'aviso-voltam', texto: voltam === 1 ? '1 atividade volta na próxima visita, para tentar de novo.' : `${voltam} atividades voltam na próxima visita, para tentar de novo.` }) : null,
+          paraCasa ? el('p', { class: 'missao-casa' }, [icone('i-coracao'), el('span', {}, [el('b', { texto: 'Missão para casa: ' }), paraCasa])]) : null,
           el('div', { class: 'estrelas-grupo', 'aria-hidden': 'true' }, Array.from({ length: GRUPOS_POR_NIVEL }, (_, k) => el('span', { class: k + 1 <= feito ? 'cheia' : '', texto: '★' }))),
           el('div', { class: 'botoes' }, [el('button', { class: 'btn-grande', onclick: () => { cel.remove(); resolve(); } }, [icone('i-seta-dir'), 'Continuar'])]),
         ]),
