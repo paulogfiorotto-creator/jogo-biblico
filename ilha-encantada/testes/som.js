@@ -44,6 +44,15 @@ function dados() {
     const ruins = [], longe = [];
     for (const [t, ref] of Object.entries(man.falas)) for (let i = 0; i < ref.length; i += 3) { const b = bytes[ref[i]]; if (!b || ref[i + 1] + ref[i + 2] > b.length || !mp3(b, ref[i + 1])) ruins.push(t); }
     for (const [nome, textos] of plano) for (const t of textos) if (!(man.falas[t] || []).some(x => x === nome || x === `${nome}.curtas`)) longe.push(`${nome}: ${t}`);
+    // As falas de cada atividade estão entre os pacotes que o jogo carrega para aquele nível: base, <matéria>-comum e <matéria>-<nível>
+    const fora = [], tam = t => (man.falas[t] || [])[2] || 0; let repetido = 0;
+    for (const a of atividades) for (const t of [a.instrucao, a.demo, a.acerto, ...(a.dados.falas || []), ...(a.dados.passos || []).flatMap(x => [x.fala, x.falaAcao, x.depois])].flat()) {
+      if (typeof t !== 'string' || !t.trim()) continue;
+      const ref = man.falas[t.replace(/\s+/g, ' ').trim()] || [], perto = ['base', `${a.materia}-comum`, `${a.materia}-${a.nivel}`];
+      if (!ref.some(x => typeof x === 'string' && perto.includes(x.replace('.curtas', '')))) fora.push(`${a.id}: ${t}`);
+    }
+    for (const [t, ref] of Object.entries(man.falas)) { const m = ref.filter(x => typeof x === 'string' && /-(\d|comum)$/.test(x)).map(x => x.replace(/-\w+$/, '')); if (new Set(m).size < m.length) repetido += tam(t); }
+    ok(!fora.length && !repetido, `${voz}: a narração de cada atividade desce junto com o nível dela, sem fala repetida na matéria${fora.length ? ` (${fora.length} longe: ${fora.slice(0, 3)})` : ''}${repetido ? ` (${repetido} bytes repetidos)` : ''}`);
     ok(!ruins.length && !longe.length, `${voz}: toda fala começa no ponto certo e está no pacote de quem a usa${ruins.length + longe.length ? ` (${ruins.length} ruins, ${longe.length} longe: ${[...ruins, ...longe].slice(0, 3)})` : ''}`);
   }
 }

@@ -1,5 +1,5 @@
 // Resolve, tocando nas peças certas, a atividade que está na tela. Devolve false quando a mecânica não tem resolvedor.
-// (escolher, ordenar, separar, grade, ligar pontos, montar palavra e missões: 2.523 das 2.940 atividades das matérias)
+// (escolher, ordenar, separar, grade, ligar pontos, montar palavra, repartir e missões: 2.537 das 2.940 atividades das matérias)
 module.exports = async function resolver(p, a, tempo = 6000, aoPasso = null) {
   const d = a.dados || {}, palco = p.locator('#camada-sobreposta .palco').last(), clicar = l => l.click({ timeout: tempo });
   await palco.locator(':scope > *').first().waitFor({ state: 'attached', timeout: 15000 });
@@ -16,6 +16,14 @@ module.exports = async function resolver(p, a, tempo = 6000, aoPasso = null) {
     for (let i = 1; i < n + (d.fechado ? 1 : 0); i++) await clicar(pontos.nth(i % n));
   } else if (a.mecanica === 'montar-palavra') {
     for (let i = 0; i < d.silabas.length; i++) { await clicar(palco.locator(`.linha-pecas .bloco-silaba[data-silaba="${d.silabas[i]}"]`).first()); await clicar(palco.locator('.encaixe').nth(i)); }
+  } else if (a.mecanica === 'repartir') {
+    // uma fruta para cada prato, em rodadas: toca na fruta e depois no prato
+    const frutas = await palco.locator('.fruta').all(), pratos = palco.locator('.prato');
+    for (const [i, f] of frutas.entries()) {
+      await clicar(f); await p.waitForTimeout(90);
+      const r = await pratos.nth(i % d.pratos).boundingBox();       // como o dedo: a fruta que já está no prato também vale como prato
+      await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await p.waitForTimeout(260);
+    }
   } else if (a.mecanica === 'missao') await jogarMissao(p, a, palco, clicar, aoPasso);
   else return false;
   return true;
@@ -40,7 +48,9 @@ async function jogarMissao(p, a, palco, clicar, aoPasso) {
         await p.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await p.mouse.down(); await p.mouse.move(x, y, { steps: 6 }); await p.waitForTimeout(260); await p.mouse.up();
       } else {
         const b = palco.locator('.missao-botao:not([disabled]):not(.esperando), .missao-alvo:not(.discreto):not(.no-escuro)').first();
-        if (await b.count()) await b.click({ timeout: 1500 });
+        // toque de verdade no meio do botão: ele pulsa sem parar, e click() ficaria esperando ele "parar"
+        const r = await b.count() ? await b.boundingBox() : null;
+        if (r) await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
       }
     } catch (x) { /* a peça andou ou o passo mudou: olha de novo */ }
     await p.waitForTimeout(70);

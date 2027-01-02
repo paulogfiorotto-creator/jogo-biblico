@@ -58,7 +58,11 @@ class Missao {
     const dt = Math.min(.05, (agora - (this.antes || agora)) / 1000); this.antes = agora; this.t += dt;
     for (const m of [...this.movimentos]) m(dt);
     const l = this.lanterna;
-    if (l && l.segue) { const k = Math.min(1, dt * 5); l.x += (this.h.x + 30 * (this.h.dir || 1) - l.x) * k; l.y += (this.h.y - 62 - l.y) * k; }
+    if (l && l.segue) {
+      // a luz vai com a criança e alcança também quem ela precisa encontrar agora, mesmo do outro lado da cena
+      const k = Math.min(1, dt * 5), longe = this.foco == null ? 0 : this.foco - this.h.x, d = Math.abs(longe);
+      l.x += (this.h.x + (d > 120 ? longe * .45 : 30 * (this.h.dir || 1)) - l.x) * k; l.y += (this.h.y - 62 - l.y) * k; l.r += (Math.max(l.segue, d * 1.25) - l.r) * k;
+    }
     this.medir();
     const a = this.corteAlvo(), k = 1 - Math.pow(this.ctx.reduzir ? .0001 : .03, dt);
     this.corte.x += (a.x - this.corte.x) * k; this.corte.topo += (a.topo - this.corte.topo) * k;
@@ -315,7 +319,7 @@ const PASSOS = {
     tela.removeEventListener('pointerdown', baixar); tela.removeEventListener('pointermove', mover); window.removeEventListener('pointerup', soltar);
     k.triste = false; h.andando = 0; m.ctx.efeito('encaixe');
     await m.andar(h, meio.x + sinal(h.x - meio.x) * 70); h.dir = sinal(meio.x - h.x);
-    const r0 = m.lanterna.r; await m.passar(700, v => { m.lanterna.r = r0 + 230 * v; m.lanterna.x += (meio.x - m.lanterna.x) * .2; }); m.lanterna.segue = true;
+    const r0 = m.lanterna.r; await m.passar(700, v => { m.lanterna.r = r0 + 230 * v; m.lanterna.x += (meio.x - m.lanterna.x) * .2; }); m.lanterna.segue = r0 + 230;
     if (m.atores.has(p.achar)) Object.assign(k, { humor: 'feliz', lagrima: false, acao: null, coracoes: m.t + 2.5 });
     else if (k.k === 'bicho') m.passar(900, v => { k.pulo = Math.abs(Math.sin(v * Math.PI * 2)) * 16; });
     else { k.some = true; h.item = k.fig; }

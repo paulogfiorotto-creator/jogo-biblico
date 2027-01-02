@@ -48,8 +48,8 @@ def curta(texto):
 
 
 def som_proprio(texto):
-    """A fala tem alguma palavra de PRONUNCIA ou SONS?"""
-    return any(p in PRONUNCIA or p in SONS for p in re.findall(r'\w+', texto))
+    """A fala tem alguma palavra de PRONUNCIA, SONS ou EXPRESSOES?"""
+    return any(p in PRONUNCIA or p in SONS for p in re.findall(r'\w+', texto)) or any(re.search(rf'\b{e}\b', texto) for e in EXPRESSOES)
 
 
 def sons(texto):

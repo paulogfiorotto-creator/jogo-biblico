@@ -9,6 +9,7 @@ Pacotes (nome igual ao que js/principal.js e js/historia.js pedem):
                      porque o jogo só abre depois que o começo deste pacote chega
   pomar              missões da Dona Amora e do Seu Lino
   <matéria>-<nível>  atividades na ordem dos grupos, depois a conclusão e "Vamos praticar"
+  <matéria>-comum    o que é dito em mais de um nível da matéria; desce junto com qualquer nível dela
   <id da história>   uma história da Bíblia (historia.natal, historia.criacao…)
 
 As pistas das atividades não entram: com uma chance só, elas nunca são ditas.
@@ -132,6 +133,18 @@ def pacotes():
         for q in h['perguntas']:
             respostas = [(por_extenso(o) if o > 20 else None) if isinstance(o, int) else o['nome'] for o in q['opcoes']]   # até vinte estão no pacote base
             add(i, q['pergunta'], *respostas, q['acerto'], q['pista'])
+    # Cada fala das matérias fica gravada uma vez só: a que já está em "base" (sempre carregado) não se repete,
+    # e a que serve a mais de um nível vai para <matéria>-comum, na ordem em que aparece
+    for m in materias:
+        niveis = [saida[f'{m}-{n}'] for n in (1, 2, 3)]
+        for lista in niveis:
+            for f in [f for f in lista if f in saida['base']]:
+                del lista[f]
+        comuns = [f for f in dict.fromkeys(f for lista in niveis for f in lista) if sum(f in lista for lista in niveis) > 1]
+        for lista in niveis:
+            for f in comuns:
+                lista.pop(f, None)
+        add(f'{m}-comum', *comuns)
     return [(nome, list(lista)) for nome, lista in saida.items()]
 
 

@@ -94,6 +94,9 @@ async function refazerSaida() {
 const pacotes = new Map();              // "voz/pacote" -> Pacote
 let pacotesDesejados = ['base', 'pomar'];
 const CURTAS = '.curtas';
+/** Tudo o que precisa estar carregado para um pacote tocar: as falas curtas regravadas (pacotinho leve, vem na frente)
+ * e, nas matérias, o pacote com as falas que servem aos três níveis (fisica-2 → fisica-comum). */
+const partesDe = nome => [nome + CURTAS, nome.replace(/-\d$/, '-comum'), nome];
 
 // Os pacotes que já desceram ficam guardados no aparelho: na próxima visita a narração sai na hora e não gasta internet.
 // É a mesma cópia do sw.js; onde ele não é permitido (como no link publicado), a própria página guarda e limpa.
@@ -206,15 +209,15 @@ function pacoteDe(voz, nome) {
 export function prepararPacote(nome) {
   if (!pacotesDesejados.includes(nome)) pacotesDesejados.push(nome);
   if (!vozAtual) return;
-  // As falas curtas regravadas ficam num pacotinho ao lado do principal: é leve e vem na frente
-  for (const n of [nome + CURTAS, nome]) if ((manifesto.pacotes || {})[n]) pacoteDe(vozAtual, n);
+  for (const n of partesDe(nome)) if ((manifesto.pacotes || {})[n]) pacoteDe(vozAtual, n);
   andarFila();
 }
 
 /** Troca de ilha: ficam na memória só as frases gerais e os pacotes desta lista (os outros voltam quando precisar). */
 export function manterPacotes(nomes) {
   pacotesDesejados = [...new Set(['base', ...nomes])];
-  soltarPacotes(chave => pacotesDesejados.includes(chave.slice(chave.indexOf('/') + 1).replace(CURTAS, '')));
+  const ficam = new Set(pacotesDesejados.flatMap(partesDe));
+  soltarPacotes(chave => ficam.has(chave.slice(chave.indexOf('/') + 1)));
   pacotesDesejados.forEach(prepararPacote);
 }
 function soltarPacotes(fica) { for (const [chave, p] of [...pacotes]) if (!fica(chave)) { p.cancelar(); pacotes.delete(chave); } }
