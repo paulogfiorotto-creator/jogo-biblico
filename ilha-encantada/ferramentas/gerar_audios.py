@@ -2,7 +2,7 @@
 """Grava (Kokoro-82M, ONNX int8) as falas do jogo que ainda não têm áudio e refaz os pacotes de narração.
 
 Uso:
-  python3 ferramentas/gerar_audios.py <pasta-do-modelo> [pf_dora pm_alex] [--so-gravar] [--curtas] [--processos 3]
+  python3 ferramentas/gerar_audios.py <pasta-do-modelo> [pf_dora pm_alex] [--so-gravar] [--curtas] [--refazer í,skate] [--processos 3]
 
 <pasta-do-modelo> precisa ter kokoro-v1.0.int8.onnx e voices-v1.0.bin
 (https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
@@ -13,6 +13,8 @@ Dependências: pip install kokoro-onnx soundfile onnx; ffmpeg no sistema.
 - Depois de gravar, ferramentas/empacotar_audios.py junta as falas nos pacotes (sem gravar de novo as antigas).
 - Falas curtas ("Não", "A lua", "Um leão") são gravadas depois de uma frase de apoio e recortadas. Sozinhas, a voz
   soltava um chiado antes do primeiro som, e a criança ouvia "tum leão". --curtas grava de novo todas elas.
+- Palavra que a voz lê errado: ponha o som certo em PRONUNCIA ou SONS e rode com --refazer palavra,outra, que grava
+  de novo todas as falas com ela, mesmo as já publicadas.
 """
 import hashlib, json, os, re, subprocess, sys, tempfile, time
 import numpy as np
@@ -23,8 +25,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from falas_faltando import falas_do_jogo  # noqa: E402
 
 VELOCIDADE = 0.92
-# Palavras que a voz leria com o acento errado: aqui vai a escrita que produz o som certo (o texto da tela não muda)
-PRONUNCIA = {'Dario': 'Darío'}
+# Palavras que a voz leria errado: aqui vai a escrita que produz o som certo (o texto da tela não muda).
+# Sozinhas, "í", "ú", "ê" e "ô" eram lidas com o nome do acento: "i agudo", "e circunflexo".
+PRONUNCIA = {'Dario': 'Darío', 'í': 'i', 'ú': 'u', 'ê': 'êh', 'ô': 'ôh', 'skate': 'isqueite'}
+# Pedacinhos que só dá para escrever pelos sons. "ra", "ru" e "re" têm o r fraco do meio da palavra: pe-ra, pi-ru-li-to, ja-ca-ré
+SONS = {'ra': 'ɾˈa', 'ru': 'ɾˈu', 're': 'ɾˈɛ', 'ês': 'ˈes'}
+NOME_DO_ACENTO = re.compile('aɡˈudʊ|sirkũŋflˈɛks|aɡrˈav')
 CURTA = 15          # letras: até este tamanho a fala é gravada com a frase de apoio
 APOIO = 'Agora escute esta palavra com atenção.'
 VOLUME = {'pf_dora': 0.100, 'pm_alex': 0.108}      # volume médio das falas inteiras de cada voz
@@ -34,6 +40,23 @@ _k = None
 
 def curta(texto):
     return len(texto) <= CURTA
+
+
+def som_proprio(texto):
+    """A fala tem alguma palavra de PRONUNCIA ou SONS?"""
+    return any(p in PRONUNCIA or p in SONS for p in re.findall(r'\w+', texto))
+
+
+def sons(texto):
+    """Os sons que a voz faz para dizer um texto."""
+    dito = re.sub(r'\w+', lambda m: PRONUNCIA.get(m[0], m[0]), texto)
+    saida = ''
+    for i, parte in enumerate(re.split(rf'\b({"|".join(SONS)})\b', dito)):
+        espaco = lambda c: ' ' if c.isspace() else ''
+        saida += SONS[parte] if i % 2 else parte and espaco(parte[0]) + ' '.join(_k.tokenizer.phonemize(parte, 'pt-br').split()) + espaco(parte[-1])
+    if NOME_DO_ACENTO.search(saida) and not re.search('agud|grav|circunflex', texto, re.I):
+        print(f'  ATENÇÃO: "{texto}" seria lida com o nome do acento. Ponha o som certo em PRONUNCIA.', flush=True)
+    return saida.strip()
 
 
 def arquivo_da_fala(pasta, voz, texto):
@@ -74,7 +97,6 @@ def _volume(a, n=120):
 
 def falar_curta(texto, voz, apoio=APOIO, velocidade=VELOCIDADE):
     """Fala curta: grava "frase de apoio. fala." e recorta a fala no silêncio entre as duas."""
-    sons = lambda t: ' '.join(_k.tokenizer.phonemize(t, 'pt-br').split())
     antes, fala = sons(apoio) + ' ', sons(texto)          # os sons da fala são os mesmos de quando ela vem sozinha
     if fala[-1] not in '.!?…':
         fala += '.'
@@ -107,11 +129,10 @@ def _gravar(tarefa):
     texto, voz, destino = tarefa
     if os.path.exists(destino) and os.path.getsize(destino) > 0:
         return destino
-    falado = re.sub(r'\w+', lambda m: PRONUNCIA.get(m[0], m[0]), texto)
     if curta(texto):
-        amostras, taxa, _ = falar_curta(falado, voz)
+        amostras, taxa, _ = falar_curta(texto, voz)
     else:
-        amostras, taxa = _k.create(falado, voice=voz, speed=VELOCIDADE, lang='pt-br')
+        amostras, taxa = _k.create(sons(texto), voice=voz, speed=VELOCIDADE, lang='pt-br', is_phonemes=True)
     salvar(amostras, taxa, destino)
     return destino
 
@@ -121,6 +142,9 @@ def main():
     processos = 4
     if '--processos' in args:
         i = args.index('--processos'); processos = int(args[i + 1]); del args[i:i + 2]
+    refazer = set()
+    if '--refazer' in args:
+        i = args.index('--refazer'); refazer = set(args[i + 1].split(',')); del args[i:i + 2]
     so_gravar, todas_as_curtas = '--so-gravar' in args, '--curtas' in args
     args = [a for a in args if not a.startswith('--')]
     if not args:
@@ -131,7 +155,11 @@ def main():
     for voz in vozes:
         os.makedirs(os.path.join(pasta, f'cache-{voz}'), exist_ok=True)
         man = json.load(open(os.path.join(RAIZ, 'audio', voz, 'manifesto.json'), encoding='utf-8'))
-        faltam = [(t, voz, arquivo_da_fala(pasta, voz, t)) for t in falas if t not in man['falas'] or (todas_as_curtas and curta(t))]
+        de_novo = {t for t in falas if refazer & set(re.findall(r'\w+', t))}
+        for t in de_novo:
+            if os.path.exists(arquivo_da_fala(pasta, voz, t)):
+                os.remove(arquivo_da_fala(pasta, voz, t))
+        faltam = [(t, voz, arquivo_da_fala(pasta, voz, t)) for t in falas if t not in man['falas'] or t in de_novo or (todas_as_curtas and curta(t))]
         faltam = [x for x in faltam if not os.path.exists(x[2])]
         print(f'{voz}: {len(faltam)} falas para gravar', flush=True)
         tarefas += faltam

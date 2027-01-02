@@ -168,8 +168,9 @@ async function historias(b) {
     for (let i = 1; i < n; i++) { await p.locator('button[aria-label="Próximo quadro"]').click({ force: true }); await p.waitForTimeout(120); }
     await p.conferir(`${nome}: a pergunta do final é lida sozinha`, () => p.locator('button[aria-label="Próximo quadro"]').click({ force: true }), 8000);
     await p.waitForSelector('.respostas'); pedidas.push(await p.getAttribute('.respostas', 'data-pergunta'));
-    const sons = await p.locator('.respostas .btn-ouvir-opcao').count(), opcoes = await p.locator('.respostas .resposta').count();
-    for (let i = 0; i < sons; i++) await p.conferir(`${nome}: som da resposta ${i + 1} (${await p.locator('.respostas .resposta').nth(i).getAttribute('aria-label')})`, p.locator('.respostas .btn-ouvir-opcao').nth(i));
+    // "Quantos…?" tem respostas de número (.opcao); as outras, de desenho (.resposta)
+    const respostas = p.locator('.respostas .caixa-opcao > :is(.opcao, .resposta)'), sons = await p.locator('.respostas .btn-ouvir-opcao').count(), opcoes = await respostas.count();
+    for (let i = 0; i < sons; i++) await p.conferir(`${nome}: som da resposta ${i + 1} (${await respostas.nth(i).getAttribute('aria-label')})`, p.locator('.respostas .btn-ouvir-opcao').nth(i));
     ok(sons === opcoes && opcoes > 1, `${nome}: as ${opcoes} respostas têm alto-falante`);
     await fechar(p);
   }

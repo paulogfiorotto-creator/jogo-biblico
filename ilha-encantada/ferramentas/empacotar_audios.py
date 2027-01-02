@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Junta as gravações nos pacotes de narração (audio/<voz>/<pacote>-<hash>.mp3) e refaz o manifesto.
 
-Uso: python3 ferramentas/empacotar_audios.py <pasta-do-modelo> [pf_dora pm_alex]
+Uso: python3 ferramentas/empacotar_audios.py <pasta-do-modelo> [pf_dora pm_alex] [--inteiros]
 
 - Os trechos vêm dos pacotes atuais ou do cache de ferramentas/gerar_audios.py; nada é gravado nem
   convertido de novo, só colado na ordem dos pacotes de ferramentas/falas_faltando.py.
 - Pacote em que só entraram falas curtas continua com o mesmo arquivo, para ninguém baixar tudo de novo: as
   curtas vão num pacotinho ao lado (<pacote>.curtas), que js/audio.js pede junto com o principal.
+- --inteiros: refaz todos os pacotes sem pacotinhos e sem as gravações que já foram trocadas. Libera espaço, mas quem
+  já jogou baixa de novo os pacotes que mudaram.
 - Se alguma fala do jogo ainda não tem gravação, para sem mudar nada.
 - Manifesto: falas[texto] = [pacote, início, tamanho, outro pacote, início, tamanho…]. A mesma fala pode
   estar em vários pacotes, para a criança não precisar baixar o de outra ilha.
@@ -19,8 +21,8 @@ sys.path.insert(0, AQUI)
 from falas_faltando import pacotes  # noqa: E402
 
 
-def empacotar(pasta, voz):
-    from gerar_audios import arquivo_da_fala, curta
+def empacotar(pasta, voz, inteiros=False):
+    from gerar_audios import arquivo_da_fala, curta, som_proprio
     destino = os.path.join(RAIZ, 'audio', voz)
     caminho = os.path.join(destino, 'manifesto.json')
     man = json.load(open(caminho, encoding='utf-8'))
@@ -29,7 +31,7 @@ def empacotar(pasta, voz):
     def trecho(texto):
         """A gravação do cache vale mais do que a antiga; sem ela, serve a que já está num pacote."""
         gravado = arquivo_da_fala(pasta, voz, texto)
-        if (curta(texto) or texto not in man['falas']) and os.path.exists(gravado):
+        if (curta(texto) or som_proprio(texto) or texto not in man['falas']) and os.path.exists(gravado):
             return open(gravado, 'rb').read()
         if texto in man['falas']:
             nome, inicio, tamanho = man['falas'][texto][:3]
@@ -63,7 +65,7 @@ def empacotar(pasta, voz):
                 if n == nome and atuais[n][i:i + k] == clipes[t]:
                     onde[t] = [nome, i, k]
         faltam = [t for t in textos if t not in onde]
-        if nome in atuais and all(curta(t) for t in faltam):
+        if nome in atuais and not inteiros and all(curta(t) for t in faltam):
             lista[nome] = man['pacotes'][nome]
             for t, lugar in onde.items():
                 falas.setdefault(t, []).extend(lugar)
@@ -84,8 +86,8 @@ def empacotar(pasta, voz):
 
 
 if __name__ == '__main__':
-    args = sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != '--inteiros']
     if not args:
         raise SystemExit(__doc__)
     for v in args[1:] or ['pf_dora', 'pm_alex']:
-        empacotar(args[0], v)
+        empacotar(args[0], v, inteiros='--inteiros' in sys.argv)

@@ -2,7 +2,7 @@
 """Ouve as falas gravadas com um transcritor e conserta as que não saíram claras.
 
 Uso:
-  python3 ferramentas/conferir_audios.py <pasta-do-modelo> <pasta-do-transcritor> <voz> [--curtas] [--processos 4] [--relatorio saida.json]
+  python3 ferramentas/conferir_audios.py <pasta-do-modelo> <pasta-do-transcritor> <voz> [--curtas] [--falas lista.txt] [--processos 4] [--relatorio saida.json]
 
 <pasta-do-modelo>       a mesma de ferramentas/gerar_audios.py
 <pasta-do-transcritor>  small-encoder.int8.onnx, small-decoder.int8.onnx e small-tokens.txt, de sherpa-onnx-whisper-small
@@ -11,6 +11,7 @@ Dependências: as de gerar_audios.py e pip install sherpa-onnx. Tudo roda neste 
 
 - Falas novas: ouve a gravação do cache. Se não ficou clara, grava de novo com uma frase de apoio antes e recorta.
 - --curtas: também regrava as falas curtas (até 15 letras) que já estão publicadas.
+- --falas: confere só as falas da lista (uma por linha), mesmo as que já estão no relatório.
 - De cada fala fica a gravação mais clara. A publicada só é trocada por outra que não seja pior.
 - Nome próprio e palavra rara o transcritor erra mesmo com a voz certa: a lista do fim é para conferir de ouvido.
 """
@@ -26,7 +27,11 @@ VELOCIDADES = (G.VELOCIDADE, 0.85)      # se a primeira gravação não fica cla
 CLARA, ACEITA = 0.95, 0.8              # entre as duas notas quase sempre é só grafia ("vê" ouvido como "V")
 FRASE = 60            # letras: acima disto a frase de apoio não ajuda; a gravação fica como está e a nota aparece na lista
 SUJO = 0.006          # volume na emenda: acima disto pode ter sobrado um pedaço da frase de apoio
-CONTEXTO = 'Agora repita comigo.'
+# A fala curta é ouvida depois de uma destas frases: sozinha, o transcritor se perde. Se não entende com uma, tenta a outra.
+CONTEXTOS = (('Agora repita comigo.', r'agora\W+repita\W+comigo'), ('A resposta certa é', r'a\W+resposta\W+certa\W+é'),
+             ('Conte comigo: oito, nove,', r'conte\W+comigo\W+(8|oito)\W+(9|nove)'))
+# O transcritor escreve "K" quando ouve "cá"
+NOME_DA_LETRA = dict(b='bê', c='cê', d='dê', f='éfe', g='gê', h='agá', j='jota', k='cá', l='éle', m='ême', n='êne', p='pê', q='quê', r='érre', s='ésse', t='tê', v='vê', x='xis', z='zê')
 _r, _contexto = None, {}
 
 
@@ -40,8 +45,9 @@ def _iniciar(modelo, transcritor):
 
 
 def letras(t):
-    """Só as letras, sem acento, com os números por extenso: é o que dá para comparar."""
+    """Só as letras, sem acento, com os números e os nomes das letras por extenso: é o que dá para comparar."""
     t = re.sub(r'\d+', lambda m: por_extenso(int(m[0])) if int(m[0]) <= 100 else m[0], t.lower())
+    t = re.sub(r'\b[b-df-hj-np-tvxz]\b', lambda m: NOME_DA_LETRA[m[0]], t).replace('+', ' mais ')
     return re.sub(r'[^a-z0-9]', '', ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn'))
 
 
@@ -59,21 +65,26 @@ def _transcrever(a):
 
 
 def ouvir(texto, a, voz):
-    """(nota, o que foi ouvido). A fala curta é ouvida depois de uma frase de contexto: sozinha, o transcritor se perde."""
-    x = letras(texto)
+    """(nota, o que foi ouvido)"""
+    x, melhor = letras(texto), (0, '')
+    nota = lambda ouvido: round(difflib.SequenceMatcher(None, x, letras(ouvido), autojunk=False).ratio(), 3)
     if len(a) >= 60000:                              # 2,5 s ou mais: já tem contexto
         ouvido = _transcrever(a)
-        return round(difflib.SequenceMatcher(None, x, letras(ouvido), autojunk=False).ratio(), 3), ouvido
-    if voz not in _contexto:
-        _contexto[voz] = np.concatenate([G._k.create(CONTEXTO, voice=voz, speed=G.VELOCIDADE, lang='pt-br')[0], np.zeros(6000)]).astype('float32')
-    tudo = _transcrever(np.concatenate([_contexto[voz], a]))
-    ouvido = re.sub(r'^\W*agora\W+repita\W+comigo\W*', '', tudo, flags=re.I)
-    return (round(difflib.SequenceMatcher(None, x, letras(ouvido), autojunk=False).ratio(), 3), ouvido) if ouvido != tudo else (0, tudo)
+        return nota(ouvido), ouvido
+    for frase, comeco in CONTEXTOS:
+        if (voz, frase) not in _contexto:
+            _contexto[voz, frase] = np.concatenate([G._k.create(frase, voice=voz, speed=G.VELOCIDADE, lang='pt-br')[0], np.zeros(6000)]).astype('float32')
+        tudo = _transcrever(np.concatenate([_contexto[voz, frase], a]))
+        ouvido = re.sub(rf'^\W*{comeco}\W*', '', tudo, flags=re.I)
+        if ouvido != tudo and nota(ouvido) > melhor[0]:
+            melhor = nota(ouvido), ouvido
+        if melhor[0] >= ACEITA:
+            break
+    return melhor
 
 
 def conferir(tarefa):
     texto, voz, destino, publicada = tarefa
-    falado = re.sub(r'\w+', lambda m: G.PRONUNCIA.get(m[0], m[0]), texto)
     atual = abrir(open(destino, 'rb').read() if os.path.exists(destino) else publicada) if publicada or os.path.exists(destino) else None
     opcoes = []                                     # (nota, ouvido, como, amostras)
     if atual is not None and not (publicada and G.curta(texto)):
@@ -81,7 +92,7 @@ def conferir(tarefa):
         if opcoes[0][0] >= CLARA or len(texto) > FRASE:
             return dict(texto=texto, nota=opcoes[0][0], ouvido=opcoes[0][1], como='atual', seg=round(len(atual) / 24000, 2))
     for velocidade in VELOCIDADES:
-        a, _, emenda = G.falar_curta(falado, voz, velocidade=velocidade)
+        a, _, emenda = G.falar_curta(texto, voz, velocidade=velocidade)
         nota, ouvido = ouvir(texto, a, voz)
         opcoes.append((nota - (0.2 if emenda > SUJO else 0), ouvido, f'apoio {velocidade}', a))
         if opcoes[-1][0] >= ACEITA:
@@ -102,7 +113,8 @@ def main():
     args = sys.argv[1:]
     valor = lambda nome, padrao: args[args.index(nome) + 1] if nome in args else padrao
     processos, relatorio, curtas = int(valor('--processos', 4)), valor('--relatorio', None), '--curtas' in args
-    livres = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or args[i - 1] not in ('--processos', '--relatorio'))]
+    so_estas = {l.rstrip('\n') for l in open(valor('--falas', ''), encoding='utf-8')} if '--falas' in args else None
+    livres = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or args[i - 1] not in ('--processos', '--relatorio', '--falas'))]
     if len(livres) < 3:
         raise SystemExit(__doc__)
     modelo, transcritor, voz = livres[:3]
@@ -114,12 +126,14 @@ def main():
     tarefas = []
     for t in falas_do_jogo():
         publicada = None
-        if t in man['falas']:
-            if not (curtas and G.curta(t)):
+        if so_estas is not None and t not in so_estas:
+            continue
+        if t in man['falas'] and not (G.som_proprio(t) and os.path.exists(G.arquivo_da_fala(modelo, voz, t))):
+            if not (so_estas or (curtas and G.curta(t))):
                 continue
             n, i, k = man['falas'][t][:3]
             publicada = pacotes[n][i:i + k]
-        if t not in feitas:
+        if so_estas or t not in feitas:
             tarefas.append((t, voz, G.arquivo_da_fala(modelo, voz, t), publicada))
     tarefas.sort(key=lambda x: x[3] is not None)     # primeiro as novas
     print(f'{voz}: {len(tarefas)} falas para conferir', flush=True)
