@@ -143,14 +143,15 @@ async function testarEquilibrio(navegador) {
       const { ExecutorMissao } = await import('./js/atividades/motor.js');
       const a = window.__app, p = a.estado.obter().perfis[0];
       const ex = new ExecutorMissao({ camada: document.createElement('div'), perfil: p, pacote: a.conteudo.pacote });
-      const um = ex.praticarComRodizio(a.conteudo.estacoes.matematica.praticar).convite;
-      p.progresso.historias['historia.pragas'] = { vezes: 1 };
-      const dois = ex.praticarComRodizio(a.conteudo.estacoes.matematica.praticar).convite;
+      const lista = a.conteudo.estacoes.matematica.praticar.convite.historias, oferta = () => ex.praticarComRodizio(a.conteudo.estacoes.matematica.praticar).convite;
+      const nunca = lista.filter(id => !p.progresso.historias[id]), um = oferta();
+      for (const id of nunca) p.progresso.historias[id] = { vezes: 1 };          // agora todas já foram ouvidas; a dos pães, duas vezes
+      const dois = oferta(), empatadas = lista.filter(id => p.progresso.historias[id].vezes === 1);
       const todas = Object.values(a.conteudo.estacoes).every(e => (e.praticar.convite.historias || []).every(id => a.conteudo.historias[id]));
-      return { um, dois, todas };
+      return { um, dois, todas, primeiraNunca: nunca[0], primeiraEmpate: empatadas[0] };
     });
-    ok(r.um.historia === 'historia.pragas', `rodízio: oferece a nunca ouvida (${r.um.historia}: "${r.um.fala}")`);
-    ok(r.dois.historia === 'historia.noe', `rodízio: empate de vezes fica com a primeira da lista (${r.dois.historia})`);
+    ok(r.um.historia === r.primeiraNunca, `rodízio: oferece a nunca ouvida (${r.um.historia}: "${r.um.fala}")`);
+    ok(r.dois.historia === r.primeiraEmpate && r.dois.historia !== 'historia.jo6', `rodízio: empate de vezes fica com a primeira da lista (${r.dois.historia})`);
     ok(r.todas, 'todas as histórias citadas nas estações existem');
     await pagina.close();
   }

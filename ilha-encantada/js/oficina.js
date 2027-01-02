@@ -8,6 +8,8 @@ import { AREAS, NIVEIS } from './estado.js';
 import { editorPerfil } from './telas.js';
 import { avatarCanvas } from './arte/ilustracoes.js';
 
+const vezes = n => (n === 1 ? '1 vez' : `${n} vezes`);
+
 const $ = id => document.getElementById(id);
 
 // Confirmação dentro do próprio botão (sem caixas do navegador):
@@ -174,12 +176,13 @@ function abrirOficina(app, camada) {
       const av = est.avisos;
       conteudo.append(el('div', { class: av.vozReserva ? 'aviso' : 'aviso info' }, [
         av.vozReserva
-          ? `A voz do aparelho (alternativa de emergência) foi usada ${av.vozReserva} vez(es), a última em ${formatarData(av.ultimaVozReserva)}. Isso acontece quando um áudio pré-gravado falta ou não carrega. A qualidade e a pronúncia dessa voz variam conforme o aparelho.`
+          ? `A voz do aparelho (alternativa de emergência) foi usada ${vezes(av.vozReserva)}, a última em ${formatarData(av.ultimaVozReserva)}. Isso acontece quando um áudio pré-gravado falta ou não carrega. A qualidade e a pronúncia dessa voz variam conforme o aparelho.`
           : 'Todas as falas usadas até agora vieram dos áudios pré-gravados do jogo. A voz do aparelho só é usada em emergência.',
       ]));
       conteudo.append(el('h3', { texto: 'Usar sem internet' }));
-      const situacao = el('p', { class: 'nota', texto: 'O jogo, as imagens e o pacote de narração da voz escolhida ficam guardados neste aparelho na primeira abertura com internet. Use o botão abaixo para conferir ou baixar de novo.' });
-      const baixar = el('button', { class: 'btn primario', texto: 'Conferir pacote de narração para uso sem internet' });
+      const megas = Object.values(audio.infoNarrador().pacotes || {}).reduce((s, p) => s + p.bytes, 0) / 1048576;
+      const situacao = el('p', { class: 'nota', role: 'status', texto: `O jogo e as imagens ficam guardados neste aparelho na primeira abertura com internet. As falas vão sendo guardadas à medida que a criança usa cada parte do jogo. Antes de ficar sem internet, baixe todas pelo botão abaixo${megas ? ` (${Math.round(megas)} MB; prefira o Wi-Fi)` : ''}.` });
+      const baixar = el('button', { class: 'btn primario', texto: 'Baixar todas as falas para uso sem internet' });
       baixar.addEventListener('click', async () => {
         if (!('caches' in window)) { situacao.textContent = 'Este navegador não permite guardar arquivos para uso sem internet.'; return; }
         baixar.disabled = true;
@@ -187,14 +190,20 @@ function abrirOficina(app, camada) {
           const voz = est.preferencias.narrador;
           const manifesto = await (await fetch(`./audio/${voz}/manifesto.json`)).json();
           const cache = await caches.open('ilha-audio-v1');
+          const partes = Object.values(manifesto.pacotes || {});
           let total = 0;
-          for (const info of Object.values(manifesto.pacotes || {})) {
+          for (const [i, info] of partes.entries()) {
             const url = `./audio/${voz}/${info.arquivo}`;
-            if (!(await cache.match(url))) { situacao.textContent = 'Baixando o pacote de narração…'; const r = await fetch(url); if (r.ok) await cache.put(url, r); }
+            if (!(await cache.match(url))) {
+              situacao.textContent = `Baixando as falas: parte ${i + 1} de ${partes.length}…`;
+              const r = await fetch(url);
+              if (!r.ok) throw new Error(`${r.status} em ${url}`);
+              await cache.put(url, r);
+            }
             total += info.bytes;
           }
-          situacao.textContent = `Pronto: ${Object.keys(manifesto.falas).length} falas (${(total / 1048576).toFixed(1)} MB) guardadas neste aparelho para a voz escolhida.`;
-        } catch { situacao.textContent = 'Não foi possível baixar agora. Verifique a conexão e tente de novo.'; }
+          situacao.textContent = `Pronto: ${Object.keys(manifesto.falas).length} falas (${Math.round(total / 1048576)} MB) guardadas neste aparelho para a voz escolhida.`;
+        } catch { situacao.textContent = 'Não foi possível baixar tudo agora. Verifique a conexão e o espaço livre no aparelho e tente de novo: o que já foi baixado continua guardado.'; }
         baixar.disabled = false;
       });
       conteudo.append(situacao, baixar);
@@ -210,9 +219,9 @@ function abrirOficina(app, camada) {
       conteudo.append(el('p', { class: 'nota', texto: 'Registro do que a criança praticou, sem notas ou comparações. “Pistas” indica quantas ajudas foram oferecidas — é parte normal do aprendizado.' }));
       const porArea = {};
       for (const r of reg) porArea[r.area] = (porArea[r.area] || 0) + 1;
-      conteudo.append(el('p', {}, Object.entries(AREAS).map(([a, nome]) => el('span', { class: 'estado aprovado', estilo: { marginRight: '8px' }, texto: `${nome}: ${porArea[a] || 0} atividade(s)` }))));
-      const hist = Object.entries(perfilSel.progresso.historias);
-      if (hist.length) conteudo.append(el('p', { texto: `Histórias da Bíblia ouvidas: ${hist.map(([, v]) => `${v.vezes} vez(es)`).join(', ')} (sem pontuação).` }));
+      conteudo.append(el('p', {}, Object.entries(AREAS).map(([a, nome]) => el('span', { class: 'estado aprovado', estilo: { marginRight: '8px' }, texto: `${nome}: ${porArea[a] || 0} ${porArea[a] === 1 ? 'atividade' : 'atividades'}` }))));
+      const ouvidas = Object.entries(perfilSel.progresso.historias).filter(([id, v]) => v.vezes && app.conteudo.historias[id]).map(([id, v]) => `${app.conteudo.historias[id].titulo} (${vezes(v.vezes)})`);
+      if (ouvidas.length) conteudo.append(el('p', { texto: `Histórias da Bíblia ouvidas, sem pontuação: ${ouvidas.join(', ')}.` }));
       if (!reg.length) { conteudo.append(el('p', { texto: 'Ainda não há atividades registradas.' })); return; }
       const tabela = el('table', {}, [el('tr', {}, ['Quando', 'Atividade', 'Área', 'Nível', 'Pistas', 'Tempo'].map(t => el('th', { texto: t })))]);
       for (const r of reg.slice(0, 80)) {
@@ -261,7 +270,7 @@ function abrirOficina(app, camada) {
 
     function sobre() {
       conteudo.append(el('h3', { texto: 'O que é este jogo' }));
-      conteudo.append(el('p', { texto: 'Cinco ilhas para explorar, 13 matérias em 3 níveis de dificuldade, 14 histórias da Bíblia e narração gravada em duas vozes. Entre uma atividade e outra, a criança pode brincar com o boneco até 3 vezes (pular galho, colher amoras, pescar e outras); depois, o jogo a leva para uma atividade. As 3 brincadeiras voltam quando ela completa um grupo de 10 atividades ou uma missão do Pomar.' }));
+      conteudo.append(el('p', { texto: `Cinco ilhas para explorar, ${Object.keys(AREAS).length} matérias em 3 níveis de dificuldade, ${Object.keys(app.conteudo.historias).length} histórias da Bíblia (com perguntas que mudam a cada vez) e narração gravada em duas vozes. Entre uma atividade e outra, a criança pode brincar com o boneco até 3 vezes (pular galho, colher amoras, pescar e outras); depois, o jogo a leva para uma atividade. As 3 brincadeiras voltam quando ela completa um grupo de 10 atividades ou uma missão do Pomar.` }));
       conteudo.append(el('h3', { texto: 'Privacidade' }));
       conteudo.append(el('p', { texto: 'Sem anúncios, compras, contas ou envio de dados. Não há inteligência artificial conversando com a criança. O progresso fica neste aparelho. A hospedagem do site pode registrar acessos técnicos (como qualquer site).' }));
       conteudo.append(el('h3', { texto: 'Limitações conhecidas' }));
@@ -270,6 +279,7 @@ function abrirOficina(app, camada) {
         'A arte é toda desenhada em código, sem ilustrador profissional.',
         'As vozes atuais são sintéticas neurais gratuitas (Kokoro, licença Apache-2.0); avalie-as no aparelho real.',
         'Os versículos trazem a fonte e a data da conferência na aba “Textos bíblicos” e só aparecem para a criança depois da sua aprovação.',
+        'As histórias da Bíblia são recontadas com palavras simples, com a passagem indicada na tela. Trechos pesados para a idade ficam de fora (por exemplo, o castigo dos acusadores de Daniel e a destruição de Jericó): conte essas partes quando achar que é hora.',
       ].map(t => el('li', { texto: t }))));
       conteudo.append(el('h3', { texto: 'Créditos e licenças' }));
       conteudo.append(el('ul', {}, [
