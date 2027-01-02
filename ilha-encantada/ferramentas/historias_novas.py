@@ -1,8 +1,11 @@
 # Acrescenta as histórias da Entrega 4 a conteudo/historias.json.
 # Cada quadro é uma explicação em palavras simples (não é citação literal) e indica a "base" bíblica.
 # Os fatos foram conferidos com o texto da Almeida Corrigida Fiel (ACF).
+# As perguntas ficam em ferramentas/perguntas_historias.py, aplicado no final.
 # Uso: python3 ferramentas/historias_novas.py   (a partir da pasta ilha-encantada)
 import json, pathlib
+
+from perguntas_historias import aplicar
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ARQ = RAIZ / 'conteudo' / 'historias.json'
@@ -12,21 +15,19 @@ OBS = ("Recontagem em palavras simples, conferida em 16/12/2026 com o texto da A
        "não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. "
        "As perguntas de contar se referem ao desenho; quando o número vem da Bíblia, a base está indicada no quadro.")
 REVISAO = {"estado": "rascunho-tecnico", "teologica": "pendente — revisão do responsável"}
+NOMES_PROPRIOS = {'Noé', 'Davi', 'Deus'}
 
 
-def q(pergunta, opcoes, resposta, acerto, pista, quadro):
-    return {"pergunta": pergunta, "opcoes": opcoes, "resposta": resposta, "acerto": acerto, "pista": pista, "quadro": quadro}
-
-
-def historia(id, titulo, referencia, livro, quadros, perguntas, praticar, final, extra_revisao=None):
+def historia(id, titulo, referencia, livro, quadros, praticar, final, extra_revisao=None):
     rev = dict(REVISAO)
     if extra_revisao: rev.update(extra_revisao)
+    comeco = titulo if titulo.split()[0] in NOMES_PROPRIOS else titulo[0].lower() + titulo[1:]
     return id, {
         "id": id, "versao": 1, "categoria": "biblia", "titulo": titulo, "referencia": referencia,
         "traducaoCitacoes": "ACF", "observacao": OBS, "revisao": rev,
-        "abertura": f"História da Bíblia: {titulo[0].lower() + titulo[1:]}. Esta história está {livro}.",
+        "abertura": f"História da Bíblia: {comeco}. Esta história está {livro}.",
         "quadros": [dict(ilustracao=a, base=b, explicacao=c, **({"minNivel": m} if m else {})) for a, b, c, m in quadros],
-        "perguntas": perguntas, "praticar": praticar, "ilustracaoFinal": final,
+        "perguntas": [], "praticar": praticar, "ilustracaoFinal": final,
     }
 
 
@@ -40,12 +41,6 @@ NOVAS = dict([
         ('gn1-terra', 'Gênesis 1:10, 12, 31', 'Depois de cada coisa que criava, a Bíblia conta que Deus viu que era bom.', 2),
         ('gn2-descanso', 'Gênesis 1:28-29; 2:3', 'Deus abençoou as pessoas e deu a elas as plantas e os frutos como alimento. Ele também abençoou o sétimo dia.', 3),
     ], {
-        "1": [q('Quantos sóis Deus colocou no céu?', [1, 3], 1, 'Isso! Um sol para iluminar o dia.', 'Olhe o desenho do céu e conte os sóis.', 2)],
-        "2": [q('Quantos peixes estão nadando no mar?', [3, 4, 6], 4, 'Isso! São quatro peixes.', 'Olhe a água e conte os peixes.', 3),
-              q('Quantas aves voam no céu?', [2, 3, 5], 3, 'Isso! São três aves.', 'Olhe lá em cima e conte as aves.', 3)],
-        "3": [q('Quantos peixes estão nadando no mar?', [3, 4, 6], 4, 'Isso! São quatro peixes.', 'Olhe a água e conte os peixes.', 3),
-              q('Em que dia Deus descansou?', [1, 6, 7], 7, 'Isso! No sétimo dia Deus descansou.', 'Foram seis dias criando. O descanso veio depois.', 4)],
-    }, {
         "explicacao": "Deus criou o céu, a terra, as plantas, os animais e as pessoas. Tudo o que Deus fez era bom.",
         "conversa": "Converse com sua família: qual parte da criação você mais gosta de ver? Como podemos cuidar dela?",
         "gratidao": "Se quiser, agradeça a Deus com as suas palavras por uma coisa bonita que Ele criou.",
@@ -60,12 +55,6 @@ NOVAS = dict([
         ('gn7-animais', 'Gênesis 7:13', 'Entraram na arca Noé, a sua mulher, os seus três filhos, Sem, Cão e Jafé, e as mulheres dos filhos.', 2),
         ('gn8-pomba', 'Gênesis 8:7, 12', 'Antes da pomba, Noé tinha soltado um corvo. Na terceira vez que soltou a pomba, ela não voltou mais, porque já tinha onde pousar.', 3),
     ], {
-        "1": [q('Quantas girafas estão entrando na arca?', [2, 4], 2, 'Isso! Duas girafas, de dois em dois.', 'Olhe o desenho e conte as girafas.', 1)],
-        "2": [q('Quantas girafas estão entrando na arca?', [1, 2, 3], 2, 'Isso! Duas girafas, de dois em dois.', 'Olhe o desenho e conte as girafas.', 1),
-              q('Quantas folhas a pomba trouxe no bico?', [1, 2, 3], 1, 'Isso! Uma folha de oliveira.', 'Olhe o bico da pomba.', 3)],
-        "3": [q('Quantas folhas a pomba trouxe no bico?', [1, 2, 3], 1, 'Isso! Uma folha de oliveira.', 'Olhe o bico da pomba.', 3),
-              q('Quantos dias choveu sobre a terra?', [7, 40, 100], 40, 'Isso! Quarenta dias e quarenta noites.', 'A história diz: quarenta dias e quarenta noites.', 2)],
-    }, {
         "explicacao": "Noé confiou em Deus e fez o que Deus mandou. Deus cuidou de Noé, da família e dos animais.",
         "conversa": "Converse com sua família: quando você vê um arco-íris, do que pode se lembrar?",
         "gratidao": "Se quiser, agradeça a Deus porque Ele cuida de nós e cumpre o que promete.",
@@ -78,11 +67,6 @@ NOVAS = dict([
         ('gn12-viagem', 'Gênesis 12:4', 'Quando saiu de Harã, Abrão tinha setenta e cinco anos.', 2),
         ('gn21-isaque', 'Gênesis 17:5; 21:5', 'Deus mudou o nome de Abrão para Abraão, que lembra "pai de muitas nações". Quando Isaque nasceu, Abraão tinha cem anos.', 3),
     ], {
-        "1": [q('Quantas ovelhas estão viajando com Abrão?', [2, 4], 4, 'Isso! São quatro ovelhas.', 'Olhe o caminho e conte as ovelhas.', 0)],
-        "2": [q('Quantas ovelhas estão viajando com Abrão?', [3, 4, 5], 4, 'Isso! São quatro ovelhas.', 'Olhe o caminho e conte as ovelhas.', 0)],
-        "3": [q('Quantas ovelhas estão viajando com Abrão?', [3, 4, 5], 4, 'Isso! São quatro ovelhas.', 'Olhe o caminho e conte as ovelhas.', 0),
-              q('Quantos anos Abraão tinha quando Isaque nasceu?', [10, 50, 100], 100, 'Isso! Ele tinha cem anos.', 'Ele era bem velhinho: cem anos.', 2)],
-    }, {
         "explicacao": "Abraão confiou em Deus mesmo sem saber para onde ia. Deus cumpriu o que tinha prometido.",
         "conversa": "Converse com sua família: o que quer dizer confiar em alguém?",
         "gratidao": "Se quiser, agradeça a Deus porque Ele cumpre as suas promessas.",
@@ -95,11 +79,6 @@ NOVAS = dict([
         ('ex12-saida', 'Êxodo 12:31, 37-38', 'Depois da décima praga, o faraó chamou Moisés e Arão de noite e mandou que saíssem. O povo de Israel deixou o Egito, com os seus animais.', 0),
         ('ex12-saida', 'Êxodo 10:23', 'Durante a escuridão, as casas do povo de Israel tinham luz.', 3),
     ], {
-        "1": [q('Quantas pragas aparecem nos quadrinhos?', [5, 10], 10, 'Isso! Foram dez pragas.', 'Conte os quadrinhos: cinco em cima e cinco embaixo.', 1)],
-        "2": [q('Quantas pragas aparecem nos quadrinhos?', [5, 9, 10], 10, 'Isso! Foram dez pragas.', 'Conte os quadrinhos: cinco em cima e cinco embaixo.', 1)],
-        "3": [q('Quantas pragas aparecem nos quadrinhos?', [5, 9, 10], 10, 'Isso! Foram dez pragas.', 'Conte os quadrinhos: cinco em cima e cinco embaixo.', 1),
-              q('Quantos dias durou a escuridão?', [1, 3, 7], 3, 'Isso! Foram três dias de escuridão.', 'A história diz: três dias de escuridão.', 1)],
-    }, {
         "explicacao": "Deus viu o sofrimento do seu povo e o libertou da escravidão no Egito.",
         "conversa": "Converse com sua família: o que é ser livre? Por que é importante tratar todas as pessoas com justiça?",
         "gratidao": "Se quiser, agradeça a Deus porque Ele se importa com quem sofre.",
@@ -112,11 +91,6 @@ NOVAS = dict([
         ('ex14-margem', 'Êxodo 14:13-14', 'Moisés disse ao povo que não tivesse medo, porque o Senhor ia lutar por eles.', 2),
         ('ex15-celebrar', 'Êxodo 14:31', 'O povo viu o que Deus tinha feito e confiou no Senhor e em Moisés.', 3),
     ], {
-        "1": [q('Quantos muros de água aparecem no desenho?', [1, 2], 2, 'Isso! Um à direita e outro à esquerda.', 'Olhe os dois lados do caminho.', 1)],
-        "2": [q('Quantos muros de água aparecem no desenho?', [1, 2, 3], 2, 'Isso! Um à direita e outro à esquerda.', 'Olhe os dois lados do caminho.', 1)],
-        "3": [q('Quantos muros de água aparecem no desenho?', [1, 2, 3], 2, 'Isso! Um à direita e outro à esquerda.', 'Olhe os dois lados do caminho.', 1),
-              q('Quantas mulheres estão de braços para cima no desenho da festa?', [2, 3, 4], 3, 'Isso! Três mulheres agradecendo a Deus.', 'Olhe as pessoas grandes na frente.', 2)],
-    }, {
         "explicacao": "O povo estava com medo, mas Deus abriu um caminho onde parecia não ter caminho.",
         "conversa": "Converse com sua família: o que podemos fazer quando sentimos medo?",
         "gratidao": "Se quiser, cante ou agradeça a Deus, como Miriã fez.",
@@ -129,12 +103,6 @@ NOVAS = dict([
         ('rs17-viuva', '1 Reis 17:12', 'A viúva morava com o seu filho e achava que a comida ia acabar.', 2),
         ('rs17-farinha', '1 Reis 17:14', 'Deus prometeu que a farinha e o azeite durariam até o dia em que Ele mandasse chuva de novo.', 3),
     ], {
-        "1": [q('Quantos corvos estão trazendo comida?', [2, 4], 2, 'Isso! São dois corvos.', 'Olhe o céu e conte os corvos.', 0)],
-        "2": [q('Quantos corvos estão trazendo comida?', [1, 2, 3], 2, 'Isso! São dois corvos.', 'Olhe o céu e conte os corvos.', 0),
-              q('Quantas vasilhas a viúva tinha: a de farinha e a de azeite?', [1, 2, 3], 2, 'Isso! A panela de farinha e a botija de azeite.', 'Olhe a mesa e conte as vasilhas.', 2)],
-        "3": [q('Quantos corvos estão trazendo comida?', [1, 2, 3], 2, 'Isso! São dois corvos.', 'Olhe o céu e conte os corvos.', 0),
-              q('Quantas vasilhas a viúva tinha: a de farinha e a de azeite?', [1, 2, 3], 2, 'Isso! A panela de farinha e a botija de azeite.', 'Olhe a mesa e conte as vasilhas.', 2)],
-    }, {
         "explicacao": "Deus cuidou de Elias e também da viúva e do filho dela. A viúva repartiu o pouco que tinha.",
         "conversa": "Converse com sua família: como podemos repartir o que temos com quem precisa?",
         "gratidao": "Se quiser, agradeça a Deus pela comida de hoje.",
@@ -148,12 +116,6 @@ NOVAS = dict([
         ('sm17-golias', '1 Samuel 17:17-18', 'Davi tinha ido ao acampamento levar comida para os seus irmãos, que eram soldados.', 2),
         ('sm17-vitoria', '1 Samuel 17:47', 'Davi ensinou que a vitória não vem da espada nem da lança, mas do Senhor.', 3),
     ], {
-        "1": [q('Quantas pedras Davi escolheu no ribeiro?', [2, 5], 5, 'Isso! Cinco pedras lisas.', 'Olhe perto da água e conte as pedras.', 2)],
-        "2": [q('Quantas pedras Davi escolheu no ribeiro?', [3, 5, 7], 5, 'Isso! Cinco pedras lisas.', 'Olhe perto da água e conte as pedras.', 2),
-              q('Quantas ovelhas estão com Davi no campo?', [2, 4, 6], 4, 'Isso! São quatro ovelhas.', 'Olhe o campo e conte as ovelhas.', 0)],
-        "3": [q('Quantas pedras Davi escolheu no ribeiro?', [3, 5, 7], 5, 'Isso! Cinco pedras lisas.', 'Olhe perto da água e conte as pedras.', 2),
-              q('Quantas pedras Davi precisou atirar?', [1, 3, 5], 1, 'Isso! Uma pedra só.', 'A história conta que Davi atirou uma pedra.', 3)],
-    }, {
         "explicacao": "Davi era jovem, mas confiou em Deus diante de um problema muito grande.",
         "conversa": "Converse com sua família: qual é um problema que parece grande para você? Quem pode ajudar?",
         "gratidao": "Se quiser, peça a Deus coragem com as suas palavras.",
@@ -166,12 +128,6 @@ NOVAS = dict([
         ('lc2-manjedoura', 'Lucas 2:15-20', 'Os pastores foram depressa a Belém e encontraram Maria, José e o bebê deitado na manjedoura. Eles voltaram louvando a Deus.', 0),
         ('mt2-magos', 'Mateus 2:1-2, 9-11', 'Mais tarde, magos vieram do oriente seguindo uma estrela. Eles encontraram o menino com Maria, o adoraram e deram presentes: ouro, incenso e mirra.', 2),
     ], {
-        "1": [q('Quantos pastores aparecem no desenho?', [3, 5], 3, 'Isso! Três pastores no desenho.', 'Olhe as pessoas no campo e conte.', 2)],
-        "2": [q('Quantos pastores aparecem no desenho?', [2, 3, 4], 3, 'Isso! Três pastores no desenho.', 'Olhe as pessoas no campo e conte.', 2),
-              q('Quantos presentes os magos deram?', [2, 3, 4], 3, 'Isso! Ouro, incenso e mirra.', 'Olhe o desenho dos presentes: ouro, incenso e mirra.', 4)],
-        "3": [q('Quantos pastores aparecem no desenho?', [2, 3, 4], 3, 'Isso! Três pastores no desenho.', 'Olhe as pessoas no campo e conte.', 2),
-              q('Quantos presentes os magos deram?', [2, 3, 4], 3, 'Isso! Ouro, incenso e mirra.', 'Olhe o desenho dos presentes: ouro, incenso e mirra.', 4)],
-    }, {
         "explicacao": "O nascimento de Jesus foi uma notícia de grande alegria. Os pastores contaram a todos o que tinham visto.",
         "conversa": "Converse com sua família: como podemos compartilhar uma alegria com outras pessoas?",
         "gratidao": "Se quiser, agradeça a Deus pelo nascimento de Jesus.",
@@ -185,19 +141,15 @@ NOVAS = dict([
         ('at2-povos', 'Atos 2:14, 41', 'Pedro ficou de pé com os outros onze e falou ao povo sobre Jesus. Naquele dia, quase três mil pessoas foram batizadas.', 2),
         ('at2-reunidos', 'Atos 1:8; 2:4', 'Jesus tinha prometido que os discípulos receberiam o Espírito Santo e falariam dele em muitos lugares.', 3),
     ], {
-        "1": [q('Quantas chamas aparecem no desenho?', [6, 12], 12, 'Isso! Doze chamas, uma sobre cada pessoa.', 'Conte uma chama em cima de cada pessoa.', 1)],
-        "2": [q('Quantas chamas aparecem no desenho?', [10, 12, 14], 12, 'Isso! Doze chamas, uma sobre cada pessoa.', 'Conte uma chama em cima de cada pessoa.', 1)],
-        "3": [q('Quantas chamas aparecem no desenho?', [10, 12, 14], 12, 'Isso! Doze chamas, uma sobre cada pessoa.', 'Conte uma chama em cima de cada pessoa.', 1),
-              q('Quantos amigos estavam com Pedro quando ele ficou de pé?', [3, 11, 20], 11, 'Isso! Pedro estava com os onze.', 'A história diz: Pedro ficou de pé com os outros onze.', 2)],
-    }, {
         "explicacao": "No Pentecostes, pessoas de muitas nações ouviram falar de Deus na sua própria língua.",
         "conversa": "Converse com sua família: você conhece alguém que fala outra língua? Como podemos acolher essa pessoa?",
         "gratidao": "Se quiser, agradeça a Deus porque Ele ama pessoas de todas as nações.",
     }, 'at2-fogo', {"observacaoDesenho": "O desenho mostra doze pessoas (Pedro e os onze, Atos 2:14). Atos 1:15 fala em cerca de cento e vinte pessoas reunidas naqueles dias; a pergunta de contar se refere só ao desenho."}),
 ])
 
-dados = json.loads(ARQ.read_text(encoding='utf-8'))
-dados['historias'].update(NOVAS)
-dados['versao'] = 2
-ARQ.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-print('histórias:', len(dados['historias']))
+if __name__ == '__main__':
+    dados = json.loads(ARQ.read_text(encoding='utf-8'))
+    dados['historias'].update(NOVAS)
+    aplicar(dados)
+    ARQ.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print('histórias:', len(dados['historias']))

@@ -97,6 +97,11 @@
   "recomecarMissao": "Escolha a missão que você quer fazer de novo.",
   "ativ.resposta": "Não foi dessa vez. A resposta certa é:",
   "ativ.volta": "Essa atividade volta na próxima visita.",
-  "ativ.dicaOuvir": "Toque no alto-falante para ouvir cada resposta."
+  "ativ.dicaOuvir": "Toque no alto-falante para ouvir cada resposta.",
+  "historia.deNovo": "Ouça com atenção: no final tem perguntas diferentes!",
+  "historia.primeiro": "Olhe os desenhos. Qual aconteceu primeiro?",
+  "historia.ultimo": "Olhe os desenhos. Qual aconteceu por último?",
+  "historia.ordemAcerto": "Isso! Você lembrou a ordem da história.",
+  "historia.ordemPista": "Lembre a história desde o começo, parte por parte."
  }
 }

@@ -103,7 +103,7 @@ export function voar(palco, no, x, y, l, a, duracao = 450) {
 
 // Numeral grande com bolinhas organizadas em quadro de cinco/dez (não depende de cor)
 export function opcaoNumero(n, aoEscolher) {
-  const total = n <= 5 ? 5 : n <= 10 ? 10 : 20;
+  const total = n <= 5 ? 5 : n <= 10 ? 10 : n <= 20 ? 20 : 0;      // acima de vinte fica só o numeral: bolinhas a menos confundiriam quem conta
   const pontos = el('span', { class: 'pontos', 'aria-hidden': 'true' });
   for (let i = 0; i < total; i++) pontos.append(el('i', { class: i < n ? '' : 'vazio' }));
   const botao = el('button', { class: 'opcao', 'aria-label': String(n), onclick: () => aoEscolher(n, botao) }, [el('span', { texto: String(n) }), pontos]);

@@ -17,7 +17,7 @@ import { abrirMochila } from './mochila.js';
 import { abrirPortaoAdulto } from './oficina.js';
 import { Minimapa } from './minimapa.js';
 
-const VERSAO_APP = '0.6.0';
+const VERSAO_APP = '0.7.0';
 const $ = id => document.getElementById(id);
 
 const app = {
@@ -689,7 +689,7 @@ async function abrirEstacao(materia) {
 }
 
 async function abrirHistoria(id) {
-  const leitor = new LeitorHistoria({ camada: $('camada-sobreposta'), perfil: app.perfil, acervo: app.conteudo.acervo, reduzir: app.cena.reduzirMovimento });
+  const leitor = new LeitorHistoria({ camada: $('camada-sobreposta'), perfil: app.perfil, acervo: app.conteudo.acervo, reduzir: app.cena.reduzirMovimento, falas: app.falasSistema });
   const r = await leitor.abrir(app.conteudo.historias[id]);
   atualizarEstadoMundo();
   if (r === 'concluida') orientar(false);

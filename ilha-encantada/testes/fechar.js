@@ -1,5 +1,5 @@
 // A criança pode tocar no X em qualquer tela sem travar o jogo.
-// Fecha durante "Muito bem!", na resposta errada e em "Grupo completo!", na "Missão cumprida!" e no "Vamos praticar", e confere que o boneco volta a andar e a barraca reabre.
+// Fecha durante "Muito bem!", na resposta errada e em "Grupo completo!", na "Missão cumprida!", no "Vamos praticar" e nas perguntas das histórias, e confere que o boneco volta a andar e a barraca reabre.
 // Uso: node testes/fechar.js   (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -42,7 +42,37 @@ let falhas = 0;
     const ok = livre && reabriu && !erros.length; if (!ok) falhas++;
     console.log(`${ok ? '✔' : '✘'} X em "${nome}": volta para a ilha ${livre ? 'na hora' : 'NÃO'}, reabre a missão: ${reabriu ? 'sim' : 'NÃO'} ${erros.join(' | ')}`); await p.close();
   };
+  // História da Bíblia: o X no meio de uma pergunta (ou da pista) fecha na hora, não conta como ouvida e, ao reabrir, a pergunta é outra
+  const casoHistoria = async (nome, errar, sozinha) => {
+    const p = await b.newPage({ viewport: { width: 844, height: 390 } }); const erros = []; p.on('pageerror', e => erros.push(e.message));
+    const e0 = est(0); e0.perfis[0].progresso.ilha = 'pomar'; Object.assign(e0.perfis[0].ajustes.dificuldade, { leitura: 1, matematica: 1 });
+    await p.addInitScript(e => { window.__testeSemVoz = true; window.__falasTeste = []; localStorage.setItem('ilha-encantada:v1', JSON.stringify(e)); }, e0);
+    await p.goto('http://localhost:8123/index.html'); await p.waitForFunction(() => window.__pronto && window.__app);
+    await p.evaluate(() => { const a = window.__app; a.entrarNoMundo(a.estado.obter().perfis[0]); }); await p.waitForFunction(() => window.__app.ilhaAtual === 'pomar' && !document.querySelector('.cortina-viagem'));
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '../conteudo/historias.json'), 'utf8')).historias['historia.daniel'], quadros = H.quadros.filter(q => (q.minNivel || 1) <= 1).length;
+    const irAsPerguntas = async () => {
+      await p.evaluate(() => { window.__app.abrirHistoria('historia.daniel'); }); await p.waitForSelector('.historia-ilustracao svg');
+      for (let i = 0; i < quadros; i++) { await p.locator('button[aria-label="Próximo quadro"]').click({ force: true }); await p.waitForTimeout(40); }
+      await p.waitForSelector('.respostas'); return p.getAttribute('.respostas', 'data-pergunta');
+    };
+    let primeira = await irAsPerguntas(), pista = true;
+    if (errar) {   // procura uma pergunta que mostra a cena como pista
+      const comPista = q => { const x = H.perguntas.find(y => y.id === q); return x && x.tipo !== 'contar' && !x.semCena; };
+      for (let k = 0; k < 12 && !comPista(primeira); k++) { await p.locator('#camada-sobreposta .fechar').click(); primeira = await irAsPerguntas(); }
+      const certa = H.perguntas.find(y => y.id === primeira).opcoes[0].nome;
+      await p.locator(`.respostas .resposta:not([aria-label="${certa}"])`).first().click(); await p.waitForSelector('.pista-cena');
+      if (sozinha) pista = await p.waitForSelector('.pista-cena', { state: 'detached', timeout: 15000 }).then(() => true).catch(() => false);   // some sozinha depois da voz
+    }
+    await p.waitForTimeout(250); await p.locator('#camada-sobreposta .fechar').click();
+    const livre = await p.waitForFunction(() => !window.__app.emSobreposicao && document.getElementById('camada-sobreposta').hidden, null, { timeout: 2000 }).then(() => true).catch(() => false);
+    const antes = await p.evaluate(() => window.__falasTeste.length); await p.waitForTimeout(5000);
+    const falou = (await p.evaluate(n => window.__falasTeste.slice(n), antes)).filter(f => JSON.stringify(H).includes(f));
+    const contou = await p.evaluate(() => (window.__app.perfil.progresso.historias['historia.daniel'] || {}).vezes || 0), segunda = await irAsPerguntas();
+    const ok = livre && pista && !contou && segunda !== primeira && !falou.length && !erros.length; if (!ok) falhas++;
+    console.log(`${ok ? '✔' : '✘'} X em "${nome}": volta para a ilha ${livre ? 'na hora' : 'NÃO'}, ${contou ? 'CONTOU como ouvida' : 'não conta como ouvida'}, ao reabrir a pergunta é outra: ${segunda !== primeira ? 'sim' : 'NÃO'}${sozinha ? `, a pista some sozinha: ${pista ? 'sim' : 'NÃO'}` : ''}${falou.length ? ', falou com a tela fechada: ' + falou : ''} ${erros.join(' | ')}`); await p.close();
+  };
   await Promise.all([caso('Muito bem!', 0, true, '.celebracao'), caso('resposta errada', 0, false, '.escudo-erro'), caso('Grupo completo!', 9, true, '.estrelas-grupo'),
     casoMissao('Missão cumprida!', false, '.retrato-conclusao'), casoMissao('Vamos praticar', true, '.painel-rolavel')]);
+  await Promise.all([casoHistoria('pergunta da história', false), casoHistoria('pista da história', true), casoHistoria('pergunta depois da pista', true, true)]);
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.'); await b.close(); process.exit(falhas ? 1 : 0);
 })();

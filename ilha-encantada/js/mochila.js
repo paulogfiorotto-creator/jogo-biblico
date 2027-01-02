@@ -6,6 +6,7 @@ import * as estado from './estado.js';
 import { painel } from './atividades/motor.js';
 import { figurinhaSVG, FIGURINHAS } from './arte/ilustracoes.js';
 import { cenaSVG } from './arte/cenas-biblicas.js';
+import './arte/cenas-biblicas-2.js';
 
 const $ = id => document.getElementById(id);
 

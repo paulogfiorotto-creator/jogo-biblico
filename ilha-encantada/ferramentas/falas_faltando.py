@@ -119,12 +119,13 @@ def pacotes():
     for i, h in historias.items():
         add(i, h.get('abertura'))
         for q in h['quadros']:
-            add(i, q.get('explicacao'), q.get('falaVersiculo'), q.get('explicacaoDepois'))
-        for lista in h['perguntas'].values():
-            for q in lista:
-                add(i, q.get('pergunta'), q.get('acerto'), q.get('pista'))
+            add(i, q.get('explicacao'), q.get('falaVersiculo'), q.get('explicacaoDepois'), q.get('explicacaoSemVersiculo'))
         p = h['praticar']
         add(i, p.get('explicacao'), p.get('conversa'), p.get('gratidao'))
+        add(i, *(q.get('legenda') for q in h['quadros']))          # respostas da pergunta de ordem
+        for q in h['perguntas']:
+            respostas = [(por_extenso(o) if o > 20 else None) if isinstance(o, int) else o['nome'] for o in q['opcoes']]   # até vinte estão no pacote base
+            add(i, q['pergunta'], *respostas, q['acerto'], q['pista'])
     return [(nome, list(lista)) for nome, lista in saida.items()]
 
 

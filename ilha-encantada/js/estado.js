@@ -125,6 +125,7 @@ function progressoNormalizado(pr = {}) {
     avancoInicial: pr.avancoInicial || null,   // { materia: grupos } — ponto de partida de matérias criadas depois
     travas: pr.travas || {},                    // { materia: true } — matéria esperando as outras alcançarem
     brincadeiras: { feitas: 0, pesca: [], ...(pr.brincadeiras || {}) },   // brincadeiras do boneco desde a última atividade; fila de resultados da pesca
+    perguntasFeitas: pr.perguntasFeitas || {},   // { historia: [perguntas que já apareceram, a mais recente por último] }
   };
 }
 

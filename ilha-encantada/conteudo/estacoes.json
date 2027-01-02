@@ -33,7 +33,8 @@
      "historias": [
       "historia.jo6",
       "historia.noe",
-      "historia.pragas"
+      "historia.pragas",
+      "historia.jerico"
      ]
     }
    }
@@ -68,7 +69,8 @@
      "historias": [
       "historia.criancas",
       "historia.pentecostes",
-      "historia.abraao"
+      "historia.abraao",
+      "historia.isaias"
      ]
     }
    }
@@ -103,7 +105,9 @@
      "historias": [
       "historia.aves",
       "historia.criacao",
-      "historia.noe"
+      "historia.noe",
+      "historia.daniel",
+      "historia.jerico"
      ]
     }
    }
@@ -138,7 +142,8 @@
      "historias": [
       "historia.casas",
       "historia.noe",
-      "historia.natal"
+      "historia.natal",
+      "historia.fornalha"
      ]
     }
    }
@@ -173,7 +178,9 @@
      "historias": [
       "historia.samaritano",
       "historia.marvermelho",
-      "historia.abraao"
+      "historia.abraao",
+      "historia.espias",
+      "historia.jerico"
      ]
     }
    }
@@ -208,7 +215,9 @@
      "historias": [
       "historia.aves",
       "historia.abraao",
-      "historia.pentecostes"
+      "historia.pentecostes",
+      "historia.espias",
+      "historia.eliseu"
      ]
     }
    }
@@ -243,7 +252,9 @@
      "historias": [
       "historia.samaritano",
       "historia.pentecostes",
-      "historia.pragas"
+      "historia.pragas",
+      "historia.fornalha",
+      "historia.daniel"
      ]
     }
    }
@@ -278,7 +289,8 @@
      "historias": [
       "historia.aves",
       "historia.criacao",
-      "historia.noe"
+      "historia.noe",
+      "historia.cego"
      ]
     }
    }
@@ -313,7 +325,8 @@
      "historias": [
       "historia.jo6",
       "historia.elias",
-      "historia.natal"
+      "historia.natal",
+      "historia.eliseu"
      ]
     }
    }
@@ -348,7 +361,9 @@
      "historias": [
       "historia.criancas",
       "historia.davi",
-      "historia.marvermelho"
+      "historia.marvermelho",
+      "historia.fornalha",
+      "historia.jerico"
      ]
     }
    }
@@ -383,7 +398,9 @@
      "historias": [
       "historia.casas",
       "historia.criacao",
-      "historia.natal"
+      "historia.natal",
+      "historia.isaias",
+      "historia.cego"
      ]
     }
    }
@@ -419,7 +436,9 @@
       "historia.criacao",
       "historia.marvermelho",
       "historia.elias",
-      "historia.davi"
+      "historia.davi",
+      "historia.fornalha",
+      "historia.eliseu"
      ]
     }
    }
@@ -454,7 +473,8 @@
      "historias": [
       "historia.criacao",
       "historia.natal",
-      "historia.abraao"
+      "historia.abraao",
+      "historia.isaias"
      ]
     }
    }

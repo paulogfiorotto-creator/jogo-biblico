@@ -2,17 +2,20 @@
 """Grava (Kokoro-82M, ONNX int8) as falas do jogo que ainda não têm áudio e refaz os pacotes de narração.
 
 Uso:
-  python3 ferramentas/gerar_audios.py <pasta-do-modelo> [pf_dora pm_alex] [--so-gravar] [--processos 3]
+  python3 ferramentas/gerar_audios.py <pasta-do-modelo> [pf_dora pm_alex] [--so-gravar] [--curtas] [--processos 3]
 
 <pasta-do-modelo> precisa ter kokoro-v1.0.int8.onnx e voices-v1.0.bin
 (https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
-Dependências: pip install kokoro-onnx soundfile; ffmpeg no sistema.
+Dependências: pip install kokoro-onnx soundfile onnx; ffmpeg no sistema.
 
 - Cada fala é um MP3 próprio (24 kHz, mono, 48 kb/s), guardado em <pasta-do-modelo>/cache-<voz>/.
   Se a gravação for interrompida, é só rodar de novo: continua de onde parou.
 - Depois de gravar, ferramentas/empacotar_audios.py junta as falas nos pacotes (sem gravar de novo as antigas).
+- Falas curtas ("Não", "A lua", "Um leão") são gravadas depois de uma frase de apoio e recortadas. Sozinhas, a voz
+  soltava um chiado antes do primeiro som, e a criança ouvia "tum leão". --curtas grava de novo todas elas.
 """
-import hashlib, json, os, subprocess, sys, tempfile, time
+import hashlib, json, os, re, subprocess, sys, tempfile, time
+import numpy as np
 from multiprocessing import Pool
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,9 +23,37 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from falas_faltando import falas_do_jogo  # noqa: E402
 
 VELOCIDADE = 0.92
+# Palavras que a voz leria com o acento errado: aqui vai a escrita que produz o som certo (o texto da tela não muda)
+PRONUNCIA = {'Dario': 'Darío'}
+CURTA = 15          # letras: até este tamanho a fala é gravada com a frase de apoio
+APOIO = 'Agora escute esta palavra com atenção.'
+VOLUME = {'pf_dora': 0.100, 'pm_alex': 0.108}      # volume médio das falas inteiras de cada voz
+MODELO, COM_DURACAO = 'kokoro-v1.0.int8.onnx', 'kokoro-v1.0.int8-duracao.onnx'
 _k = None
 
-arquivo_da_fala = lambda pasta, voz, texto: os.path.join(pasta, f'cache-{voz}', hashlib.sha1(texto.encode()).hexdigest()[:16] + '.mp3')
+
+def curta(texto):
+    return len(texto) <= CURTA
+
+
+def arquivo_da_fala(pasta, voz, texto):
+    # As curtas têm outro nome no cache, para não se confundirem com as gravadas do jeito antigo
+    chave = ('curta|' if curta(texto) else '') + texto
+    return os.path.join(pasta, f'cache-{voz}', hashlib.sha1(chave.encode()).hexdigest()[:16] + '.mp3')
+
+
+def preparar_modelo(pasta):
+    """Cópia do modelo que também informa quanto dura cada som: é o que permite recortar no ponto certo."""
+    destino = os.path.join(pasta, COM_DURACAO)
+    if os.path.exists(destino):
+        return
+    import onnx
+    m = onnx.load(os.path.join(pasta, MODELO))
+    arredonda = next(n for n in m.graph.node if n.op_type == 'Round')
+    limita = next(n for n in m.graph.node if arredonda.output[0] in n.input)
+    m.graph.node.append(onnx.helper.make_node('Cast', [limita.output[0]], ['duration'], name='duracao', to=onnx.TensorProto.FLOAT))
+    m.graph.output.append(onnx.helper.make_tensor_value_info('duration', onnx.TensorProto.FLOAT, None))
+    onnx.save(m, destino)
 
 
 def _iniciar(pasta):
@@ -32,21 +63,55 @@ def _iniciar(pasta):
     opcoes = rt.SessionOptions()
     opcoes.intra_op_num_threads = 1       # um núcleo por processo: rende mais do que dividir cada fala
     opcoes.inter_op_num_threads = 1
-    sessao = rt.InferenceSession(os.path.join(pasta, 'kokoro-v1.0.int8.onnx'), opcoes, providers=['CPUExecutionProvider'])
+    sessao = rt.InferenceSession(os.path.join(pasta, COM_DURACAO), opcoes, providers=['CPUExecutionProvider'])
     _k = Kokoro.from_session(sessao, os.path.join(pasta, 'voices-v1.0.bin'))
+
+
+def _volume(a, n=120):
+    """Volume a cada 5 ms."""
+    return np.array([np.sqrt(np.mean(a[i:i + n] ** 2)) for i in range(0, len(a) - n, n)])
+
+
+def falar_curta(texto, voz, apoio=APOIO, velocidade=VELOCIDADE):
+    """Fala curta: grava "frase de apoio. fala." e recorta a fala no silêncio entre as duas."""
+    sons = lambda t: ' '.join(_k.tokenizer.phonemize(t, 'pt-br').split())
+    antes, fala = sons(apoio) + ' ', sons(texto)          # os sons da fala são os mesmos de quando ela vem sozinha
+    if fala[-1] not in '.!?…':
+        fala += '.'
+    a, taxa, tempos = _k.create_timed(antes + fala, voice=voz, speed=velocidade, lang='pt-br', is_phonemes=True, trim=False, sentence_pause=0, clause_pause=0)
+    n, q = len(_k.tokenizer.known(antes)), 120
+    inicio = int(tempos[n - 2].start * taxa)                # do ponto da frase de apoio até o primeiro som da fala
+    v = _volume(a[inicio:int((tempos[n].start + 0.03) * taxa)])
+    corte = inicio + (len(v) - 1 - int(np.argmin(v[::-1]))) * q
+    a = a[corte:int((tempos[-1].end + 0.06) * taxa)]
+    soa = np.flatnonzero(_volume(a) > 0.004)
+    a = a[max(0, soa[0] - 4) * q:(soa[-1] + 7) * q].copy()  # 20 ms antes e 30 ms depois do que se ouve
+    a[:192] *= np.linspace(0, 1, 192) ** 2
+    a[-360:] *= np.linspace(1, 0, 360)
+    # No fim de uma frase a voz baixa: aqui ela volta ao volume das falas inteiras
+    a *= min(VOLUME[voz] / np.sqrt(np.mean(a[abs(a) > 0.01] ** 2)), 0.95 / abs(a).max())
+    return a, taxa, float(v.min())
+
+
+def salvar(amostras, taxa, destino):
+    import soundfile as sf
+    with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as t:
+        sf.write(t.name, amostras, taxa)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', t.name, '-ar', '24000', '-ac', '1', '-b:a', '48k', destino + '.tmp.mp3'], check=True)
+    os.replace(destino + '.tmp.mp3', destino)
+    os.unlink(t.name)
 
 
 def _gravar(tarefa):
     texto, voz, destino = tarefa
     if os.path.exists(destino) and os.path.getsize(destino) > 0:
         return destino
-    import soundfile as sf
-    amostras, taxa = _k.create(texto, voice=voz, speed=VELOCIDADE, lang='pt-br')
-    with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as t:
-        sf.write(t.name, amostras, taxa)
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', t.name, '-ar', '24000', '-ac', '1', '-b:a', '48k', destino + '.tmp.mp3'], check=True)
-    os.replace(destino + '.tmp.mp3', destino)
-    os.unlink(t.name)
+    falado = re.sub(r'\w+', lambda m: PRONUNCIA.get(m[0], m[0]), texto)
+    if curta(texto):
+        amostras, taxa, _ = falar_curta(falado, voz)
+    else:
+        amostras, taxa = _k.create(falado, voice=voz, speed=VELOCIDADE, lang='pt-br')
+    salvar(amostras, taxa, destino)
     return destino
 
 
@@ -55,7 +120,7 @@ def main():
     processos = 4
     if '--processos' in args:
         i = args.index('--processos'); processos = int(args[i + 1]); del args[i:i + 2]
-    so_gravar = '--so-gravar' in args
+    so_gravar, todas_as_curtas = '--so-gravar' in args, '--curtas' in args
     args = [a for a in args if not a.startswith('--')]
     if not args:
         raise SystemExit(__doc__)
@@ -65,12 +130,13 @@ def main():
     for voz in vozes:
         os.makedirs(os.path.join(pasta, f'cache-{voz}'), exist_ok=True)
         man = json.load(open(os.path.join(RAIZ, 'audio', voz, 'manifesto.json'), encoding='utf-8'))
-        faltam = [(t, voz, arquivo_da_fala(pasta, voz, t)) for t in falas if t not in man['falas']]
+        faltam = [(t, voz, arquivo_da_fala(pasta, voz, t)) for t in falas if t not in man['falas'] or (todas_as_curtas and curta(t))]
         faltam = [x for x in faltam if not os.path.exists(x[2])]
         print(f'{voz}: {len(faltam)} falas para gravar', flush=True)
         tarefas += faltam
     inicio = time.time()
     if tarefas:
+        preparar_modelo(pasta)
         with Pool(processos, initializer=_iniciar, initargs=(pasta,)) as pool:
             for n, _ in enumerate(pool.imap_unordered(_gravar, tarefas, chunksize=2), 1):
                 if n % 50 == 0 or n == len(tarefas):

@@ -92,6 +92,7 @@ async function refazerSaida() {
 // agora começa na hora, sem esperar a fila.
 const pacotes = new Map();              // "voz/pacote" -> Pacote
 let pacotesDesejados = ['base', 'pomar'];
+const CURTAS = '.curtas';
 
 class Pacote {
   constructor(url, tamanho) {
@@ -164,13 +165,16 @@ function pacoteDe(voz, nome) {
 /** Pede um pacote de narração: entra na fila e desce em segundo plano. */
 export function prepararPacote(nome) {
   if (!pacotesDesejados.includes(nome)) pacotesDesejados.push(nome);
-  if (vozAtual && (manifesto.pacotes || {})[nome]) { pacoteDe(vozAtual, nome); andarFila(); }
+  if (!vozAtual) return;
+  // As falas curtas regravadas ficam num pacotinho ao lado do principal: é leve e vem na frente
+  for (const n of [nome + CURTAS, nome]) if ((manifesto.pacotes || {})[n]) pacoteDe(vozAtual, n);
+  andarFila();
 }
 
 /** Troca de ilha: ficam na memória só as frases gerais e os pacotes desta lista (os outros voltam quando precisar). */
 export function manterPacotes(nomes) {
   pacotesDesejados = [...new Set(['base', ...nomes])];
-  soltarPacotes(chave => pacotesDesejados.includes(chave.slice(chave.indexOf('/') + 1)));
+  soltarPacotes(chave => pacotesDesejados.includes(chave.slice(chave.indexOf('/') + 1).replace(CURTAS, '')));
   pacotesDesejados.forEach(prepararPacote);
 }
 function soltarPacotes(fica) { for (const [chave, p] of [...pacotes]) if (!fica(chave)) { p.cancelar(); pacotes.delete(chave); } }

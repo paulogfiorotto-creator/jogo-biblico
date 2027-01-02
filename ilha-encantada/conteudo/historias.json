@@ -1,6 +1,6 @@
 {
  "id": "historias-pomar",
- "versao": 2,
+ "versao": 3,
  "historias": {
   "historia.jo6": {
    "id": "historia.jo6",
@@ -20,19 +20,23 @@
     {
      "ilustracao": "jo6-multidao",
      "base": "João 6:1-2",
-     "explicacao": "Uma grande multidão seguia Jesus, porque tinha visto Jesus curar os doentes. Eles foram atrás dele até o outro lado do mar da Galileia."
+     "explicacao": "Uma grande multidão seguia Jesus, porque tinha visto Jesus curar os doentes. Eles foram atrás dele até o outro lado do mar da Galileia.",
+     "legenda": "Muita gente seguia Jesus."
     },
     {
      "ilustracao": "jo6-monte",
      "base": "João 6:3-7",
-     "explicacao": "Jesus subiu a um monte e sentou-se com os seus discípulos. Quando viu tanta gente chegando, perguntou a Filipe onde poderiam comprar pão para todos. Filipe respondeu que nem com muito dinheiro daria para cada um comer um pouquinho."
+     "explicacao": "Jesus subiu a um monte e sentou-se com os seus discípulos. Quando viu tanta gente chegando, perguntou a Filipe onde poderiam comprar pão para todos. Filipe respondeu que nem com muito dinheiro daria para cada um comer um pouquinho.",
+     "legenda": "Jesus subiu ao monte."
     },
     {
      "ilustracao": "jo6-menino",
      "base": "João 6:8-9",
      "explicacao": "Então André, outro discípulo, disse a Jesus:",
      "versiculo": "jo6.9",
-     "falaVersiculo": "Está aqui um rapaz que tem cinco pães de cevada e dois peixinhos; mas que é isto para tantos? João, capítulo seis, versículo nove."
+     "falaVersiculo": "Está aqui um rapaz que tem cinco pães de cevada e dois peixinhos; mas que é isto para tantos? João, capítulo seis, versículo nove.",
+     "explicacaoSemVersiculo": "Então André, outro discípulo, contou a Jesus que um rapaz tinha cinco pães e dois peixinhos. Era muito pouco para tanta gente!",
+     "legenda": "Um rapaz tinha pães e peixinhos."
     },
     {
      "ilustracao": "jo6-gracas",
@@ -40,81 +44,277 @@
      "explicacao": "Jesus mandou que todos se sentassem na grama. Era muita gente: só os homens eram quase cinco mil! A Bíblia conta:",
      "versiculo": "jo6.11",
      "falaVersiculo": "E Jesus tomou os pães e, havendo dado graças, repartiu-os pelos discípulos, e os discípulos pelos que estavam assentados; e igualmente também dos peixes, quanto eles queriam. João, capítulo seis, versículo onze.",
-     "explicacaoDepois": "Dar graças quer dizer agradecer a Deus."
+     "explicacaoDepois": "Dar graças quer dizer agradecer a Deus.",
+     "explicacaoSemVersiculo": "Jesus mandou que todos se sentassem na grama. Era muita gente: só os homens eram quase cinco mil! Jesus agradeceu a Deus pelos pães e repartiu com todos. Cada um comeu quanto quis.",
+     "legenda": "Jesus deu graças pelos pães."
     },
     {
      "ilustracao": "jo6-cestos",
      "base": "João 6:12-13",
-     "explicacao": "Quando todos ficaram satisfeitos, Jesus mandou recolher os pedaços que sobraram, para que nada se perdesse. Os discípulos encheram doze cestos com os pedaços dos cinco pães! Jesus fez um milagre: alimentou uma multidão com cinco pães e dois peixinhos."
+     "explicacao": "Quando todos ficaram satisfeitos, Jesus mandou recolher os pedaços que sobraram, para que nada se perdesse. Os discípulos encheram doze cestos com os pedaços dos cinco pães! Jesus fez um milagre: alimentou uma multidão com cinco pães e dois peixinhos.",
+     "legenda": "Sobraram doze cestos cheios."
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantos peixinhos o rapaz tinha?",
-      "opcoes": [
-       2,
-       5
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Eram dois peixinhos.",
-      "pista": "Olhe o desenho e conte os peixinhos.",
-      "quadro": 2
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantos pães o rapaz tinha?",
-      "opcoes": [
-       2,
-       5,
-       12
-      ],
-      "resposta": 5,
-      "acerto": "Isso! Eram cinco pães.",
-      "pista": "Olhe o desenho e conte os pães.",
-      "quadro": 2
-     },
-     {
-      "pergunta": "Quantos peixinhos o rapaz tinha?",
-      "opcoes": [
-       2,
-       5,
-       12
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Eram dois peixinhos.",
-      "pista": "Olhe o desenho e conte os peixinhos.",
-      "quadro": 2
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantos pães o rapaz tinha?",
-      "opcoes": [
-       2,
-       5,
-       12
-      ],
-      "resposta": 5,
-      "acerto": "Isso! Eram cinco pães.",
-      "pista": "Olhe o desenho e conte os pães.",
-      "quadro": 2
-     },
-     {
-      "pergunta": "Quantos cestos ficaram cheios de pedaços?",
-      "opcoes": [
-       5,
-       10,
-       12
-      ],
-      "resposta": 12,
-      "acerto": "Isso! Foram doze cestos.",
-      "pista": "Olhe o desenho e conte os cestos.",
-      "quadro": 4
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "peixinhos",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantos peixinhos o rapaz tinha?",
+     "opcoes": [
+      2,
+      5,
+      12
+     ],
+     "acerto": "Isso! Eram dois peixinhos.",
+     "pista": "Olhe o desenho e conte os peixinhos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "paes",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantos pães o rapaz tinha?",
+     "opcoes": [
+      5,
+      2,
+      12
+     ],
+     "acerto": "Isso! Eram cinco pães.",
+     "pista": "Olhe o desenho e conte os pães.",
+     "minQuadro": 1
+    },
+    {
+     "id": "cestos",
+     "tipo": "contar",
+     "quadro": 4,
+     "min": 2,
+     "pergunta": "Quantos cestos ficaram cheios de pedaços?",
+     "opcoes": [
+      12,
+      5,
+      10
+     ],
+     "acerto": "Isso! Foram doze cestos.",
+     "pista": "Olhe o desenho e conte os cestos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "rapaz",
+     "tipo": "quem",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quem tinha os pães e os peixinhos?",
+     "opcoes": [
+      {
+       "nome": "Um rapaz",
+       "retrato": "rapaz"
+      },
+      {
+       "nome": "André",
+       "retrato": "andre"
+      },
+      {
+       "nome": "Filipe",
+       "retrato": "filipe"
+      }
+     ],
+     "acerto": "Isso! Eram de um rapaz.",
+     "pista": "Olhe quem está segurando um cesto.",
+     "minQuadro": 1
+    },
+    {
+     "id": "milagre",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quem fez o milagre dos pães?",
+     "opcoes": [
+      {
+       "nome": "Jesus",
+       "retrato": "jesus"
+      },
+      {
+       "nome": "André",
+       "retrato": "andre"
+      },
+      {
+       "nome": "Filipe",
+       "retrato": "filipe"
+      }
+     ],
+     "acerto": "Isso! Jesus alimentou a multidão.",
+     "pista": "Ele está de costas, com a faixa vermelha.",
+     "minQuadro": 1
+    },
+    {
+     "id": "comida",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que o rapaz tinha para comer?",
+     "opcoes": [
+      {
+       "nome": "Pães e peixinhos",
+       "cena": "jo6-menino",
+       "recorte": "262 336 164 164"
+      },
+      {
+       "nome": "Bolo",
+       "fig": "bolo"
+      },
+      {
+       "nome": "Pizza",
+       "fig": "pizza"
+      }
+     ],
+     "acerto": "Isso! Cinco pães e dois peixinhos.",
+     "pista": "Olhe a toalha no chão.",
+     "minQuadro": 1
+    },
+    {
+     "id": "gracas",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "O que Jesus fez antes de repartir os pães?",
+     "opcoes": [
+      {
+       "nome": "Agradeceu a Deus",
+       "cena": "jo6-gracas",
+       "recorte": "290 196 220 220"
+      },
+      {
+       "nome": "Foi dormir",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Foi pescar",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! Jesus agradeceu a Deus.",
+     "pista": "Olhe os braços dele no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "sobras",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "O que Jesus mandou fazer com os pedaços que sobraram?",
+     "opcoes": [
+      {
+       "nome": "Recolher nos cestos",
+       "cena": "jo6-cestos",
+       "recorte": "106 284 206 206"
+      },
+      {
+       "nome": "Jogar no mar",
+       "fig": "onda"
+      },
+      {
+       "nome": "Dar aos passarinhos",
+       "fig": "passarinho"
+      }
+     ],
+     "acerto": "Isso! Para que nada se perdesse.",
+     "pista": "Olhe onde estão os pedaços de pão.",
+     "minQuadro": 1
+    },
+    {
+     "id": "grama",
+     "tipo": "onde",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Onde o povo se sentou?",
+     "opcoes": [
+      {
+       "nome": "Na grama",
+       "cena": "jo6-gracas",
+       "recorte": "20 204 210 200"
+      },
+      {
+       "nome": "Na praia",
+       "fig": "praia"
+      },
+      {
+       "nome": "Em cadeiras",
+       "fig": "cadeira"
+      }
+     ],
+     "acerto": "Isso! Jesus mandou que todos se sentassem na grama.",
+     "pista": "Olhe o chão do desenho: é verde.",
+     "minQuadro": 1
+    },
+    {
+     "id": "monte",
+     "tipo": "onde",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Onde Jesus se sentou com os discípulos?",
+     "opcoes": [
+      {
+       "nome": "Num monte",
+       "cena": "jo6-monte",
+       "recorte": "420 210 360 230"
+      },
+      {
+       "nome": "Num barco",
+       "fig": "barco"
+      },
+      {
+       "nome": "Numa casa",
+       "fig": "casa"
+      }
+     ],
+     "acerto": "Isso! Jesus subiu a um monte.",
+     "pista": "Era um lugar alto.",
+     "minQuadro": 1
+    },
+    {
+     "id": "satisfeitos",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Todo mundo comeu e ficou satisfeito?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Todos ficaram satisfeitos, e ainda sobrou pão.",
+     "pista": "Olhe quanto pão sobrou.",
+     "minQuadro": 1
+    },
+    {
+     "id": "facil",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 2,
+     "pergunta": "Filipe achou fácil comprar pão para toda aquela gente?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Ele disse que nem com muito dinheiro daria.",
+     "pista": "Era gente demais!",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Jesus agradeceu a Deus antes de repartir o alimento. Antes de comer, você também pode agradecer a Deus.",
     "conversa": "Converse com sua família: pelo que vocês querem agradecer a Deus hoje?",
@@ -140,17 +340,20 @@
     {
      "ilustracao": "mc10-chegada",
      "base": "Marcos 10:13",
-     "explicacao": "Algumas pessoas levaram crianças até Jesus. Queriam que ele as tocasse."
+     "explicacao": "Algumas pessoas levaram crianças até Jesus. Queriam que ele as tocasse.",
+     "legenda": "As crianças foram levadas até Jesus."
     },
     {
      "ilustracao": "mc10-discipulos",
      "base": "Marcos 10:13-14",
-     "explicacao": "Os discípulos tentaram impedir que elas chegassem perto. Jesus não concordou e mostrou que as crianças podiam vir até ele."
+     "explicacao": "Os discípulos tentaram impedir que elas chegassem perto. Jesus não concordou e mostrou que as crianças podiam vir até ele.",
+     "legenda": "Os discípulos tentaram impedir."
     },
     {
      "ilustracao": "mc10-bencao",
      "base": "Marcos 10:16",
-     "explicacao": "Jesus tomou as crianças nos braços, colocou as mãos sobre elas e as abençoou."
+     "explicacao": "Jesus tomou as crianças nos braços, colocou as mãos sobre elas e as abençoou.",
+     "legenda": "Jesus abençoou as crianças."
     },
     {
      "ilustracao": "mc10-bencao",
@@ -165,61 +368,246 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas crianças estão perto de Jesus?",
-      "opcoes": [
-       2,
-       4
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro crianças.",
-      "pista": "Olhe o desenho e conte as crianças.",
-      "quadro": 2
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas crianças estão perto de Jesus?",
-      "opcoes": [
-       3,
-       4,
-       5
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro crianças.",
-      "pista": "Olhe o desenho e conte as crianças.",
-      "quadro": 2
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas crianças estão perto de Jesus?",
-      "opcoes": [
-       3,
-       4,
-       6
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro crianças.",
-      "pista": "Olhe o desenho e conte as crianças.",
-      "quadro": 2
-     },
-     {
-      "pergunta": "Quantas crianças a família da primeira página levou?",
-      "opcoes": [
-       2,
-       3,
-       5
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Eram três crianças.",
-      "pista": "Volte ao primeiro desenho e conte as crianças.",
-      "quadro": 0
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "perto",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantas crianças estão perto de Jesus?",
+     "opcoes": [
+      4,
+      2,
+      5
+     ],
+     "acerto": "Isso! São quatro crianças.",
+     "pista": "Olhe o desenho e conte as crianças.",
+     "minQuadro": 1
+    },
+    {
+     "id": "levou",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantas crianças a família está levando no desenho?",
+     "opcoes": [
+      3,
+      1,
+      5
+     ],
+     "acerto": "Isso! São três crianças no desenho.",
+     "pista": "Olhe o desenho e conte as crianças.",
+     "minQuadro": 1
+    },
+    {
+     "id": "abencoou",
+     "tipo": "quem",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quem abençoou as crianças?",
+     "opcoes": [
+      {
+       "nome": "Jesus",
+       "retrato": "jesus"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      }
+     ],
+     "acerto": "Isso! Jesus abençoou as crianças.",
+     "pista": "Olhe quem está no meio delas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "impedir",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem tentou impedir as crianças de chegar perto?",
+     "opcoes": [
+      {
+       "nome": "Os discípulos",
+       "cena": "mc10-discipulos",
+       "recorte": "395 214 240 230"
+      },
+      {
+       "nome": "A mãe das crianças",
+       "retrato": "mae"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! Mas Jesus não concordou com eles.",
+     "pista": "Olhe quem está com o braço esticado.",
+     "minQuadro": 1
+    },
+    {
+     "id": "levados",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem foi levado até Jesus?",
+     "opcoes": [
+      {
+       "nome": "As crianças",
+       "cena": "mc10-chegada",
+       "recorte": "214 318 220 150"
+      },
+      {
+       "nome": "As ovelhas",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "Os camelos",
+       "fig": "camelo"
+      }
+     ],
+     "acerto": "Isso! As crianças foram levadas até Jesus.",
+     "pista": "Elas são pequenas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "como-quem",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "Jesus disse que é preciso receber o reino de Deus como quem?",
+     "opcoes": [
+      {
+       "nome": "Como uma criança",
+       "cena": "mc10-bencao",
+       "recorte": "222 300 96 112"
+      },
+      {
+       "nome": "Como um rei",
+       "retrato": "rei"
+      },
+      {
+       "nome": "Como um soldado",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! Como uma criança.",
+     "pista": "Olhe quem está perto de Jesus.",
+     "minQuadro": 2
+    },
+    {
+     "id": "fez",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que Jesus fez com as crianças?",
+     "opcoes": [
+      {
+       "nome": "Pegou nos braços e abençoou",
+       "cena": "mc10-bencao",
+       "recorte": "230 226 340 250"
+      },
+      {
+       "nome": "Fechou a porta",
+       "fig": "porta"
+      },
+      {
+       "nome": "Deu uma bola",
+       "fig": "bola"
+      }
+     ],
+     "acerto": "Isso! Jesus pegou as crianças nos braços e as abençoou.",
+     "pista": "Olhe as mãos de Jesus.",
+     "minQuadro": 1
+    },
+    {
+     "id": "podiam",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "As crianças podiam chegar perto de Jesus?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Jesus mostrou que as crianças podiam vir até ele.",
+     "pista": "Pense no que Jesus fez com as crianças.",
+     "minQuadro": 1
+    },
+    {
+     "id": "gostou",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Jesus gostou quando tentaram impedir as crianças?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Jesus não concordou.",
+     "pista": "Ele queria as crianças perto dele.",
+     "minQuadro": 1
+    },
+    {
+     "id": "premio",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 3,
+     "pergunta": "As crianças precisavam ganhar um prêmio para chegar perto de Jesus?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Jesus recebeu as crianças sem pedir nada.",
+     "pista": "Pense em como Jesus acolheu todas elas.",
+     "minQuadro": 3
+    },
+    {
+     "id": "alegres",
+     "tipo": "sentir",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Como as crianças estão no desenho?",
+     "opcoes": [
+      {
+       "nome": "Alegres",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Tristes",
+       "rosto": "triste"
+      },
+      {
+       "nome": "Bravas",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Elas estão alegres perto de Jesus.",
+     "pista": "Olhe o rosto das crianças.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Jesus recebeu as crianças com carinho. Você também é importante para Deus.",
     "conversa": "Converse com sua família: como podemos receber bem uma criança nova que chega na turma?",
@@ -270,49 +658,247 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas aves voam no céu?",
-      "opcoes": [
-       3,
-       5
-      ],
-      "resposta": 5,
-      "acerto": "Isso! São cinco aves.",
-      "pista": "Olhe o céu e conte as aves.",
-      "quadro": 0
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas aves voam no céu?",
-      "opcoes": [
-       4,
-       5,
-       6
-      ],
-      "resposta": 5,
-      "acerto": "Isso! São cinco aves.",
-      "pista": "Olhe o céu e conte as aves.",
-      "quadro": 0
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas aves voam no céu?",
-      "opcoes": [
-       4,
-       5,
-       7
-      ],
-      "resposta": 5,
-      "acerto": "Isso! São cinco aves.",
-      "pista": "Olhe o céu e conte as aves.",
-      "quadro": 0
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "aves",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantas aves voam no céu?",
+     "opcoes": [
+      5,
+      3,
+      7
+     ],
+     "acerto": "Isso! São cinco aves.",
+     "pista": "Olhe o céu e conte as aves.",
+     "minQuadro": 1
+    },
+    {
+     "id": "familia",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantas pessoas tem a família do desenho?",
+     "opcoes": [
+      3,
+      1,
+      5
+     ],
+     "acerto": "Isso! São três pessoas.",
+     "pista": "Conte a mãe, o pai e a criança.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ensinou",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem ensinou sobre as aves e os lírios?",
+     "opcoes": [
+      {
+       "nome": "Jesus",
+       "retrato": "jesus"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      },
+      {
+       "nome": "Noé",
+       "retrato": "noe"
+      }
+     ],
+     "acerto": "Isso! Foi Jesus.",
+     "pista": "Ele está de branco, com uma faixa vermelha.",
+     "minQuadro": 1
+    },
+    {
+     "id": "olhar",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O que Jesus mandou olhar no céu?",
+     "opcoes": [
+      {
+       "nome": "As aves",
+       "fig": "passarinho"
+      },
+      {
+       "nome": "Os aviões",
+       "fig": "aviao"
+      },
+      {
+       "nome": "Os balões",
+       "fig": "balao"
+      }
+     ],
+     "acerto": "Isso! Jesus falou das aves do céu.",
+     "pista": "Elas têm asas e cantam.",
+     "minQuadro": 1
+    },
+    {
+     "id": "crescia",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que crescia no campo?",
+     "opcoes": [
+      {
+       "nome": "Lírios",
+       "cena": "mt6-lirios",
+       "recorte": "120 270 190 190"
+      },
+      {
+       "nome": "Cogumelos",
+       "fig": "cogumelo"
+      },
+      {
+       "nome": "Abacaxis",
+       "fig": "abacaxi"
+      }
+     ],
+     "acerto": "Isso! Jesus falou dos lírios do campo.",
+     "pista": "São brancos no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "lirio",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que é um lírio?",
+     "opcoes": [
+      {
+       "nome": "Uma flor",
+       "cena": "mt6-lirios",
+       "recorte": "90 360 120 110"
+      },
+      {
+       "nome": "Um peixe",
+       "fig": "peixe"
+      },
+      {
+       "nome": "Um pão",
+       "fig": "pao"
+      }
+     ],
+     "acerto": "Isso! O lírio é uma flor.",
+     "pista": "Olhe o desenho do campo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "buscar",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "O que Jesus ensinou a buscar primeiro?",
+     "opcoes": [
+      {
+       "nome": "O reino de Deus",
+       "cena": "mt6-aves",
+       "recorte": "560 200 200 200"
+      },
+      {
+       "nome": "Muito dinheiro",
+       "fig": "saco_moedas"
+      },
+      {
+       "nome": "Muitos brinquedos",
+       "fig": "ursinho"
+      }
+     ],
+     "acerto": "Isso! Primeiro, o reino de Deus.",
+     "pista": "Não é uma coisa que se compra.",
+     "semCena": true,
+     "minQuadro": 2
+    },
+    {
+     "id": "voam",
+     "tipo": "onde",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Onde as aves voam?",
+     "opcoes": [
+      {
+       "nome": "No céu",
+       "cena": "mt6-aves",
+       "recorte": "150 20 220 220"
+      },
+      {
+       "nome": "No mar",
+       "fig": "onda"
+      },
+      {
+       "nome": "Debaixo da terra",
+       "fig": "minhoca"
+      }
+     ],
+     "acerto": "Isso! Elas voam no céu.",
+     "pista": "Olhe para o alto do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "cuida",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Deus cuida das aves?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Deus cuida das aves e cuida de você.",
+     "pista": "Pense no que Jesus ensinou sobre as aves.",
+     "minQuadro": 1
+    },
+    {
+     "id": "esquece",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Deus se esquece das pessoas?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! As pessoas têm muito valor para Deus.",
+     "pista": "O Pai conhece as nossas necessidades.",
+     "minQuadro": 1
+    },
+    {
+     "id": "amanha",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 3,
+     "pergunta": "Jesus ensinou a viver preocupado com o amanhã?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Jesus ensinou a não viver preocupado.",
+     "pista": "Pense no cuidado de Deus com as aves.",
+     "minQuadro": 3
+    }
+   ],
    "praticar": {
     "explicacao": "Deus cuida das aves e das flores, e cuida de nós também.",
     "conversa": "Converse com sua família: de que jeitos Deus cuida da nossa família?",
@@ -338,17 +924,20 @@
     {
      "ilustracao": "lc10-estrada",
      "base": "Lucas 10:30-32",
-     "explicacao": "Jesus contou uma história: um homem viajava de Jerusalém para Jericó. Ele foi atacado e ficou ferido no caminho. Um sacerdote e um levita passaram e não ajudaram."
+     "explicacao": "Jesus contou uma história: um homem viajava de Jerusalém para Jericó. Ele foi atacado e ficou ferido no caminho. Um sacerdote e um levita passaram e não ajudaram.",
+     "legenda": "Um homem ficou ferido no caminho."
     },
     {
      "ilustracao": "lc10-samaritano",
      "base": "Lucas 10:33-34",
-     "explicacao": "Um samaritano viu o homem, teve compaixão e cuidou das suas feridas."
+     "explicacao": "Um samaritano viu o homem, teve compaixão e cuidou das suas feridas.",
+     "legenda": "O samaritano cuidou das feridas."
     },
     {
      "ilustracao": "lc10-hospedaria",
      "base": "Lucas 10:34-35",
-     "explicacao": "O samaritano levou o homem para uma hospedaria e pagou para que continuassem cuidando dele. Jesus ensinou a agir com misericórdia."
+     "explicacao": "O samaritano levou o homem para uma hospedaria e pagou para que continuassem cuidando dele. Jesus ensinou a agir com misericórdia.",
+     "legenda": "O samaritano levou o homem para a hospedaria."
     },
     {
      "ilustracao": "lc10-estrada",
@@ -363,61 +952,258 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas pessoas passaram sem ajudar?",
-      "opcoes": [
-       2,
-       4
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas pessoas passaram sem ajudar.",
-      "pista": "Olhe o primeiro desenho: quem vai embora pela estrada?",
-      "quadro": 0
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas pessoas passaram sem ajudar?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas pessoas: um sacerdote e um levita.",
-      "pista": "Olhe o primeiro desenho: quem vai embora pela estrada?",
-      "quadro": 0
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas pessoas passaram sem ajudar?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas pessoas: um sacerdote e um levita.",
-      "pista": "Olhe o primeiro desenho: quem vai embora pela estrada?",
-      "quadro": 0
-     },
-     {
-      "pergunta": "Quantas moedas o samaritano entregou no desenho da hospedaria?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas moedas.",
-      "pista": "Olhe as mãos do samaritano no último desenho.",
-      "quadro": 2
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "passaram",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantas pessoas passaram sem ajudar?",
+     "opcoes": [
+      2,
+      4,
+      1
+     ],
+     "acerto": "Isso! Duas pessoas: um sacerdote e um levita.",
+     "pista": "Olhe quem vai embora pela estrada.",
+     "minQuadro": 1
+    },
+    {
+     "id": "moedas",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantas moedas aparecem no desenho?",
+     "opcoes": [
+      2,
+      5,
+      3
+     ],
+     "acerto": "Isso! Duas moedas.",
+     "pista": "Olhe a mão do samaritano.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ajudou",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem ajudou o homem ferido?",
+     "opcoes": [
+      {
+       "nome": "O samaritano",
+       "retrato": "samaritano"
+      },
+      {
+       "nome": "O sacerdote",
+       "cena": "lc10-estrada",
+       "recorte": "592 228 96 110"
+      },
+      {
+       "nome": "O levita",
+       "cena": "lc10-estrada",
+       "recorte": "684 226 92 104"
+      }
+     ],
+     "acerto": "Isso! O samaritano teve compaixão.",
+     "pista": "Ele parou perto do homem.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ferido",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem precisava de ajuda?",
+     "opcoes": [
+      {
+       "nome": "O homem ferido",
+       "cena": "lc10-estrada",
+       "recorte": "142 322 174 174"
+      },
+      {
+       "nome": "O burrinho",
+       "cena": "lc10-samaritano",
+       "recorte": "550 262 186 186"
+      },
+      {
+       "nome": "O levita",
+       "cena": "lc10-estrada",
+       "recorte": "684 226 92 104"
+      }
+     ],
+     "acerto": "Isso! Ele ficou ferido no caminho.",
+     "pista": "Olhe quem está deitado no chão.",
+     "minQuadro": 1
+    },
+    {
+     "id": "contou",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem contou essa história?",
+     "opcoes": [
+      {
+       "nome": "Jesus",
+       "retrato": "jesus"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      },
+      {
+       "nome": "Moisés",
+       "retrato": "moises"
+      }
+     ],
+     "acerto": "Isso! Jesus contou essa história.",
+     "pista": "Ele nasceu em Belém.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "fez",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que o samaritano fez quando viu o homem ferido?",
+     "opcoes": [
+      {
+       "nome": "Cuidou das feridas",
+       "cena": "lc10-samaritano",
+       "recorte": "178 196 304 304"
+      },
+      {
+       "nome": "Foi embora",
+       "cena": "lc10-estrada",
+       "recorte": "586 214 190 136"
+      },
+      {
+       "nome": "Dormiu",
+       "fig": "dormindo"
+      }
+     ],
+     "acerto": "Isso! Ele chegou perto e cuidou das feridas.",
+     "pista": "Olhe a mão dele no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "animal",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Que animal aparece no desenho com o samaritano?",
+     "opcoes": [
+      {
+       "nome": "Um burrinho",
+       "cena": "lc10-samaritano",
+       "recorte": "550 262 186 186"
+      },
+      {
+       "nome": "Um leão",
+       "fig": "leao"
+      },
+      {
+       "nome": "Uma girafa",
+       "fig": "girafa"
+      }
+     ],
+     "acerto": "Isso! É um burrinho.",
+     "pista": "Ele tem orelhas compridas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ensina",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que essa história ensina?",
+     "opcoes": [
+      {
+       "nome": "Ajudar quem precisa",
+       "cena": "lc10-samaritano",
+       "recorte": "178 196 304 304"
+      },
+      {
+       "nome": "Ir embora",
+       "cena": "lc10-estrada",
+       "recorte": "586 214 190 136"
+      },
+      {
+       "nome": "Dormir",
+       "fig": "dormindo"
+      }
+     ],
+     "acerto": "Isso! Jesus ensinou a ajudar quem precisa.",
+     "pista": "Pense no que o samaritano fez.",
+     "minQuadro": 1
+    },
+    {
+     "id": "hospedaria",
+     "tipo": "onde",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Para onde o samaritano levou o homem?",
+     "opcoes": [
+      {
+       "nome": "Para uma hospedaria",
+       "cena": "lc10-hospedaria",
+       "recorte": "522 128 222 222"
+      },
+      {
+       "nome": "Para um barco",
+       "fig": "barco"
+      },
+      {
+       "nome": "Para a escola",
+       "fig": "escola"
+      }
+     ],
+     "acerto": "Isso! Lá continuaram cuidando dele.",
+     "pista": "É uma casa para quem está viajando.",
+     "minQuadro": 1
+    },
+    {
+     "id": "pararam",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O sacerdote e o levita pararam para ajudar?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Eles passaram e não ajudaram.",
+     "pista": "Olhe para onde eles estão indo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "pagou",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O samaritano pagou para cuidarem do homem?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Ele pagou para continuarem cuidando dele.",
+     "pista": "Olhe as moedas no desenho.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Jesus nos ensina a ajudar quem precisa, mesmo quem não conhecemos bem.",
     "conversa": "Converse com sua família: quem precisa de ajuda perto de nós? O que podemos fazer?",
@@ -468,49 +1254,236 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas casas Jesus comparou nessa história?",
-      "opcoes": [
-       1,
-       2
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas casas: uma na rocha e outra na areia.",
-      "pista": "Uma casa ficou firme e a outra caiu.",
-      "quadro": 0
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas casas Jesus comparou nessa história?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas casas: uma na rocha e outra na areia.",
-      "pista": "Uma casa ficou firme e a outra caiu.",
-      "quadro": 0
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas casas Jesus comparou nessa história?",
-      "opcoes": [
-       1,
-       2,
-       4
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas casas: uma na rocha e outra na areia.",
-      "pista": "Uma casa ficou firme e a outra caiu.",
-      "quadro": 0
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "casas",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantas casas Jesus comparou nessa história?",
+     "opcoes": [
+      2,
+      1,
+      4
+     ],
+     "acerto": "Isso! Duas casas: uma na rocha e outra na areia.",
+     "pista": "Uma casa ficou firme e a outra caiu.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "contou",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem contou sobre as duas casas?",
+     "opcoes": [
+      {
+       "nome": "Jesus",
+       "retrato": "jesus"
+      },
+      {
+       "nome": "Noé",
+       "retrato": "noe"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      }
+     ],
+     "acerto": "Isso! Foi Jesus.",
+     "pista": "Ele nasceu em Belém.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "veio",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que veio contra as casas?",
+     "opcoes": [
+      {
+       "nome": "Chuva e vento",
+       "fig": "nuvem_chuva"
+      },
+      {
+       "nome": "Neve",
+       "fig": "neve"
+      },
+      {
+       "nome": "Um leão",
+       "fig": "leao"
+      }
+     ],
+     "acerto": "Isso! Vieram chuva, rios e ventos.",
+     "pista": "Olhe o céu do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "firme",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que aconteceu com a casa na rocha?",
+     "opcoes": [
+      {
+       "nome": "Ficou firme",
+       "cena": "mt7-rocha",
+       "recorte": "284 186 270 236"
+      },
+      {
+       "nome": "Caiu",
+       "cena": "mt7-areia",
+       "recorte": "290 296 220 130"
+      },
+      {
+       "nome": "Saiu voando",
+       "fig": "vento"
+      }
+     ],
+     "acerto": "Isso! Ela ficou firme.",
+     "pista": "Olhe a casa no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "praticar",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 3,
+     "pergunta": "O que é praticar o que Jesus ensinou?",
+     "opcoes": [
+      {
+       "nome": "Ajudar e perdoar",
+       "cena": "lc10-samaritano",
+       "recorte": "178 196 304 304"
+      },
+      {
+       "nome": "Brigar",
+       "rosto": "bravo"
+      },
+      {
+       "nome": "Dormir o dia todo",
+       "fig": "dormindo"
+      }
+     ],
+     "acerto": "Isso! É amar, perdoar e cuidar dos outros.",
+     "pista": "Pense em coisas boas para o próximo.",
+     "semCena": true,
+     "minQuadro": 3
+    },
+    {
+     "id": "nao-caiu",
+     "tipo": "onde",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Onde ficava a casa que não caiu?",
+     "opcoes": [
+      {
+       "nome": "Em cima da rocha",
+       "cena": "mt7-rocha",
+       "recorte": "284 186 270 236"
+      },
+      {
+       "nome": "Em cima da areia",
+       "fig": "praia"
+      },
+      {
+       "nome": "Em cima de uma árvore",
+       "fig": "arvore"
+      }
+     ],
+     "acerto": "Isso! A rocha é firme.",
+     "pista": "É um lugar duro e forte.",
+     "minQuadro": 1
+    },
+    {
+     "id": "caiu",
+     "tipo": "onde",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Onde ficava a casa que caiu?",
+     "opcoes": [
+      {
+       "nome": "Em cima da areia",
+       "fig": "praia"
+      },
+      {
+       "nome": "Em cima da rocha",
+       "cena": "mt7-rocha",
+       "recorte": "284 186 270 236"
+      },
+      {
+       "nome": "Em cima de uma árvore",
+       "fig": "arvore"
+      }
+     ],
+     "acerto": "Isso! A areia não é firme.",
+     "pista": "É um lugar fofo, como a praia.",
+     "minQuadro": 1
+    },
+    {
+     "id": "rocha",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "A casa na rocha ficou firme na chuva?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Ela estava em cima da rocha.",
+     "pista": "Olhe a casa no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "areia",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "A casa na areia ficou de pé?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Ela caiu na tempestade.",
+     "pista": "Olhe o que sobrou da casa.",
+     "minQuadro": 1
+    },
+    {
+     "id": "basta",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 2,
+     "pergunta": "É só ouvir o que Jesus ensinou?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! É preciso ouvir e praticar.",
+     "pista": "Pense na casa em cima da rocha.",
+     "semCena": true,
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Ouvir os ensinamentos de Jesus e colocá-los em prática é como construir sobre a rocha.",
     "conversa": "Converse com sua família: que ensinamento de Jesus podemos praticar hoje?",
@@ -535,27 +1508,32 @@
     {
      "ilustracao": "gn1-luz",
      "base": "Gênesis 1:1-5",
-     "explicacao": "No princípio, Deus criou o céu e a terra. No primeiro dia, Deus criou a luz e separou a luz das trevas: o dia e a noite."
+     "explicacao": "No princípio, Deus criou o céu e a terra. No primeiro dia, Deus criou a luz e separou a luz das trevas: o dia e a noite.",
+     "legenda": "Deus criou a luz."
     },
     {
      "ilustracao": "gn1-terra",
      "base": "Gênesis 1:6-13",
-     "explicacao": "No segundo dia, Deus fez o céu. No terceiro dia, juntou as águas nos mares, fez aparecer a terra seca e fez nascer as plantas e as árvores com frutos."
+     "explicacao": "No segundo dia, Deus fez o céu. No terceiro dia, juntou as águas nos mares, fez aparecer a terra seca e fez nascer as plantas e as árvores com frutos.",
+     "legenda": "Deus fez a terra, as plantas e as árvores."
     },
     {
      "ilustracao": "gn1-ceu",
      "base": "Gênesis 1:14-19",
-     "explicacao": "No quarto dia, Deus colocou no céu o sol para o dia, a lua para a noite, e também as estrelas."
+     "explicacao": "No quarto dia, Deus colocou no céu o sol para o dia, a lua para a noite, e também as estrelas.",
+     "legenda": "Deus colocou o sol, a lua e as estrelas no céu."
     },
     {
      "ilustracao": "gn1-animais",
      "base": "Gênesis 1:20-25",
-     "explicacao": "No quinto dia, Deus criou os peixes do mar e as aves do céu. No sexto dia, criou os animais da terra."
+     "explicacao": "No quinto dia, Deus criou os peixes do mar e as aves do céu. No sexto dia, criou os animais da terra.",
+     "legenda": "Deus criou os peixes, as aves e os animais."
     },
     {
      "ilustracao": "gn2-descanso",
      "base": "Gênesis 1:26-31; 2:2-3",
-     "explicacao": "Também no sexto dia, Deus criou o homem e a mulher. Deus viu tudo o que tinha feito, e era muito bom. No sétimo dia, Deus descansou."
+     "explicacao": "Também no sexto dia, Deus criou o homem e a mulher. Deus viu tudo o que tinha feito, e era muito bom. No sétimo dia, Deus descansou.",
+     "legenda": "Deus criou o homem e a mulher, e depois descansou."
     },
     {
      "ilustracao": "gn1-terra",
@@ -570,73 +1548,283 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantos sóis Deus colocou no céu?",
-      "opcoes": [
-       1,
-       3
-      ],
-      "resposta": 1,
-      "acerto": "Isso! Um sol para iluminar o dia.",
-      "pista": "Olhe o desenho do céu e conte os sóis.",
-      "quadro": 2
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantos peixes estão nadando no mar?",
-      "opcoes": [
-       3,
-       4,
-       6
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro peixes.",
-      "pista": "Olhe a água e conte os peixes.",
-      "quadro": 3
-     },
-     {
-      "pergunta": "Quantas aves voam no céu?",
-      "opcoes": [
-       2,
-       3,
-       5
-      ],
-      "resposta": 3,
-      "acerto": "Isso! São três aves.",
-      "pista": "Olhe lá em cima e conte as aves.",
-      "quadro": 3
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantos peixes estão nadando no mar?",
-      "opcoes": [
-       3,
-       4,
-       6
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro peixes.",
-      "pista": "Olhe a água e conte os peixes.",
-      "quadro": 3
-     },
-     {
-      "pergunta": "Em que dia Deus descansou?",
-      "opcoes": [
-       1,
-       6,
-       7
-      ],
-      "resposta": 7,
-      "acerto": "Isso! No sétimo dia Deus descansou.",
-      "pista": "Foram seis dias criando. O descanso veio depois.",
-      "quadro": 4
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "sois",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantos sóis Deus colocou no céu?",
+     "opcoes": [
+      1,
+      3,
+      2
+     ],
+     "acerto": "Isso! Um sol para iluminar o dia.",
+     "pista": "Olhe o desenho do céu e conte os sóis.",
+     "minQuadro": 1
+    },
+    {
+     "id": "peixes",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quantos peixes estão nadando no mar?",
+     "opcoes": [
+      4,
+      2,
+      6
+     ],
+     "acerto": "Isso! São quatro peixes.",
+     "pista": "Olhe a água e conte os peixes.",
+     "minQuadro": 1
+    },
+    {
+     "id": "aves",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quantas aves voam no céu?",
+     "opcoes": [
+      3,
+      5,
+      2
+     ],
+     "acerto": "Isso! São três aves.",
+     "pista": "Olhe lá em cima e conte as aves.",
+     "minQuadro": 1
+    },
+    {
+     "id": "descanso",
+     "tipo": "contar",
+     "quadro": 4,
+     "min": 2,
+     "pergunta": "Em que dia Deus descansou?",
+     "opcoes": [
+      7,
+      1,
+      6
+     ],
+     "acerto": "Isso! No sétimo dia Deus descansou.",
+     "pista": "Foram seis dias criando. O descanso veio depois.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "sexto",
+     "tipo": "quem",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Quem Deus criou também no sexto dia?",
+     "opcoes": [
+      {
+       "nome": "O homem e a mulher",
+       "cena": "gn2-descanso",
+       "recorte": "314 284 172 172"
+      },
+      {
+       "nome": "A lua",
+       "fig": "lua"
+      },
+      {
+       "nome": "O sol",
+       "fig": "sol"
+      }
+     ],
+     "acerto": "Isso! Deus criou o homem e a mulher.",
+     "pista": "São duas pessoas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "primeiro-dia",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O que Deus criou no primeiro dia?",
+     "opcoes": [
+      {
+       "nome": "A luz",
+       "cena": "gn1-luz",
+       "recorte": "340 20 420 400"
+      },
+      {
+       "nome": "Os peixes",
+       "fig": "peixe"
+      },
+      {
+       "nome": "As árvores",
+       "fig": "arvore"
+      }
+     ],
+     "acerto": "Isso! Deus criou a luz.",
+     "pista": "Ela brilha no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "noite",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que Deus colocou no céu para a noite?",
+     "opcoes": [
+      {
+       "nome": "A lua e as estrelas",
+       "cena": "gn1-ceu",
+       "recorte": "440 50 330 330"
+      },
+      {
+       "nome": "O sol",
+       "fig": "sol"
+      },
+      {
+       "nome": "Uma nuvem",
+       "fig": "nuvem"
+      }
+     ],
+     "acerto": "Isso! A lua e as estrelas.",
+     "pista": "Olhe o lado escuro do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "plantas",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que nasceu da terra no terceiro dia?",
+     "opcoes": [
+      {
+       "nome": "Plantas e árvores",
+       "cena": "gn1-terra",
+       "recorte": "400 200 370 290"
+      },
+      {
+       "nome": "Carros",
+       "fig": "carro"
+      },
+      {
+       "nome": "Peixes",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! Nasceram plantas e árvores com frutos.",
+     "pista": "Olhe o que está em cima da terra.",
+     "minQuadro": 1
+    },
+    {
+     "id": "voar",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Que bichos Deus criou para voar?",
+     "opcoes": [
+      {
+       "nome": "As aves",
+       "fig": "passarinho"
+      },
+      {
+       "nome": "Os peixes",
+       "fig": "peixe"
+      },
+      {
+       "nome": "As ovelhas",
+       "fig": "ovelha"
+      }
+     ],
+     "acerto": "Isso! As aves voam no céu.",
+     "pista": "Eles têm asas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "alimento",
+     "tipo": "oque",
+     "quadro": 6,
+     "min": 3,
+     "pergunta": "O que Deus deu às pessoas como alimento?",
+     "opcoes": [
+      {
+       "nome": "Plantas e frutos",
+       "cena": "gn1-terra",
+       "recorte": "530 200 150 150"
+      },
+      {
+       "nome": "Pedras",
+       "fig": "rocha"
+      },
+      {
+       "nome": "Brinquedos",
+       "fig": "ursinho"
+      }
+     ],
+     "acerto": "Isso! Plantas e frutos.",
+     "pista": "Nascem da terra.",
+     "minQuadro": 3
+    },
+    {
+     "id": "mar",
+     "tipo": "onde",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Onde Deus colocou os peixes?",
+     "opcoes": [
+      {
+       "nome": "No mar",
+       "cena": "gn1-animais",
+       "recorte": "30 270 340 210"
+      },
+      {
+       "nome": "Nas nuvens",
+       "fig": "nuvem"
+      },
+      {
+       "nome": "Nas árvores",
+       "fig": "arvore"
+      }
+     ],
+     "acerto": "Isso! Os peixes vivem no mar.",
+     "pista": "Olhe onde eles estão nadando.",
+     "minQuadro": 1
+    },
+    {
+     "id": "muito-bom",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Tudo o que Deus fez era muito bom?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Deus viu tudo, e era muito bom.",
+     "pista": "Pense no que Deus viu depois de criar tudo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "setimo",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "No sétimo dia, Deus criou mais animais?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! No sétimo dia, Deus descansou.",
+     "pista": "Pense no que Deus fez no último dia.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Deus criou o céu, a terra, as plantas, os animais e as pessoas. Tudo o que Deus fez era bom.",
     "conversa": "Converse com sua família: qual parte da criação você mais gosta de ver? Como podemos cuidar dela?",
@@ -656,32 +1844,37 @@
     "estado": "rascunho-tecnico",
     "teologica": "pendente — revisão do responsável"
    },
-   "abertura": "História da Bíblia: noé e a arca. Esta história está no livro de Gênesis.",
+   "abertura": "História da Bíblia: Noé e a arca. Esta história está no livro de Gênesis.",
    "quadros": [
     {
      "ilustracao": "gn6-arca",
      "base": "Gênesis 6:9, 14, 22",
-     "explicacao": "Noé era um homem justo, que andava com Deus. Deus mandou Noé construir uma arca, um barco muito grande, e Noé fez tudo como Deus mandou."
+     "explicacao": "Noé era um homem justo, que andava com Deus. Deus mandou Noé construir uma arca, um barco muito grande, e Noé fez tudo como Deus mandou.",
+     "legenda": "Noé construiu a arca."
     },
     {
      "ilustracao": "gn7-animais",
      "base": "Gênesis 7:7-9",
-     "explicacao": "Noé entrou na arca com a sua família. Os animais entraram de dois em dois, macho e fêmea, como Deus tinha ordenado."
+     "explicacao": "Noé entrou na arca com a sua família. Os animais entraram de dois em dois, macho e fêmea, como Deus tinha ordenado.",
+     "legenda": "Os animais entraram na arca."
     },
     {
      "ilustracao": "gn7-chuva",
      "base": "Gênesis 7:12, 17",
-     "explicacao": "Choveu sobre a terra quarenta dias e quarenta noites. As águas subiram, e a arca boiava em cima delas."
+     "explicacao": "Choveu sobre a terra quarenta dias e quarenta noites. As águas subiram, e a arca boiava em cima delas.",
+     "legenda": "Choveu muito."
     },
     {
      "ilustracao": "gn8-pomba",
      "base": "Gênesis 8:8-11",
-     "explicacao": "Depois de muitos dias, Noé soltou uma pomba. Na segunda vez, ela voltou com uma folha de oliveira no bico. Era sinal de que as águas estavam baixando."
+     "explicacao": "Depois de muitos dias, Noé soltou uma pomba. Na segunda vez, ela voltou com uma folha de oliveira no bico. Era sinal de que as águas estavam baixando.",
+     "legenda": "A pomba trouxe uma folha."
     },
     {
      "ilustracao": "gn9-arcoiris",
      "base": "Gênesis 8:18; 9:12-16",
-     "explicacao": "Noé e a família saíram da arca com os animais. Deus pôs o arco-íris nas nuvens como sinal da sua promessa."
+     "explicacao": "Noé e a família saíram da arca com os animais. Deus pôs o arco-íris nas nuvens como sinal da sua promessa.",
+     "legenda": "O arco-íris apareceu no céu."
     },
     {
      "ilustracao": "gn7-animais",
@@ -696,73 +1889,277 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas girafas estão entrando na arca?",
-      "opcoes": [
-       2,
-       4
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas girafas, de dois em dois.",
-      "pista": "Olhe o desenho e conte as girafas.",
-      "quadro": 1
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas girafas estão entrando na arca?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Duas girafas, de dois em dois.",
-      "pista": "Olhe o desenho e conte as girafas.",
-      "quadro": 1
-     },
-     {
-      "pergunta": "Quantas folhas a pomba trouxe no bico?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 1,
-      "acerto": "Isso! Uma folha de oliveira.",
-      "pista": "Olhe o bico da pomba.",
-      "quadro": 3
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas folhas a pomba trouxe no bico?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 1,
-      "acerto": "Isso! Uma folha de oliveira.",
-      "pista": "Olhe o bico da pomba.",
-      "quadro": 3
-     },
-     {
-      "pergunta": "Quantos dias choveu sobre a terra?",
-      "opcoes": [
-       7,
-       40,
-       100
-      ],
-      "resposta": 40,
-      "acerto": "Isso! Quarenta dias e quarenta noites.",
-      "pista": "A história diz: quarenta dias e quarenta noites.",
-      "quadro": 2
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "girafas",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantas girafas estão entrando na arca?",
+     "opcoes": [
+      2,
+      4,
+      1
+     ],
+     "acerto": "Isso! Duas girafas, de dois em dois.",
+     "pista": "Olhe o desenho e conte as girafas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "elefantes",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantos elefantes estão entrando na arca?",
+     "opcoes": [
+      2,
+      3,
+      5
+     ],
+     "acerto": "Isso! Dois elefantes, de dois em dois.",
+     "pista": "Olhe o desenho e conte os elefantes.",
+     "minQuadro": 1
+    },
+    {
+     "id": "folhas",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quantas folhas a pomba trouxe no bico?",
+     "opcoes": [
+      1,
+      3,
+      2
+     ],
+     "acerto": "Isso! Uma folha de oliveira.",
+     "pista": "Olhe o bico da pomba.",
+     "minQuadro": 1
+    },
+    {
+     "id": "dias",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 3,
+     "pergunta": "Quantos dias choveu sobre a terra?",
+     "opcoes": [
+      40,
+      7,
+      100
+     ],
+     "acerto": "Isso! Quarenta dias e quarenta noites.",
+     "pista": "A história diz: quarenta dias e quarenta noites.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "construiu",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem construiu a arca?",
+     "opcoes": [
+      {
+       "nome": "Noé",
+       "retrato": "noe"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      },
+      {
+       "nome": "Moisés",
+       "retrato": "moises"
+      }
+     ],
+     "acerto": "Isso! Noé construiu a arca.",
+     "pista": "O nome dele está no nome da história.",
+     "minQuadro": 1
+    },
+    {
+     "id": "entrou",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem entrou na arca com Noé?",
+     "opcoes": [
+      {
+       "nome": "A família e os animais",
+       "cena": "gn7-animais",
+       "recorte": "380 232 268 268"
+      },
+      {
+       "nome": "O faraó",
+       "retrato": "farao"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! A família de Noé e os animais.",
+     "pista": "Olhe quem está perto da arca.",
+     "minQuadro": 1
+    },
+    {
+     "id": "arca",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O que era a arca de Noé?",
+     "opcoes": [
+      {
+       "nome": "Um barco muito grande",
+       "cena": "gn7-chuva",
+       "recorte": "250 166 300 300"
+      },
+      {
+       "nome": "Um carro",
+       "fig": "carro"
+      },
+      {
+       "nome": "Um avião",
+       "fig": "aviao"
+      }
+     ],
+     "acerto": "Isso! A arca era um barco muito grande.",
+     "pista": "Ela ficava em cima da água.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ave",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Que ave trouxe a folha?",
+     "opcoes": [
+      {
+       "nome": "Uma pomba",
+       "cena": "gn8-pomba",
+       "recorte": "440 36 214 214"
+      },
+      {
+       "nome": "Uma coruja",
+       "fig": "coruja"
+      },
+      {
+       "nome": "Um pinguim",
+       "fig": "pinguim"
+      }
+     ],
+     "acerto": "Isso! Foi a pomba.",
+     "pista": "Ela é branca no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "bico",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "O que a pomba trouxe no bico?",
+     "opcoes": [
+      {
+       "nome": "Uma folha",
+       "fig": "folha"
+      },
+      {
+       "nome": "Um peixe",
+       "fig": "peixe"
+      },
+      {
+       "nome": "Uma flor",
+       "fig": "flor"
+      }
+     ],
+     "acerto": "Isso! Uma folha de oliveira.",
+     "pista": "Olhe o bico da pomba.",
+     "minQuadro": 1
+    },
+    {
+     "id": "sinal",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "O que Deus pôs nas nuvens como sinal da promessa?",
+     "opcoes": [
+      {
+       "nome": "O arco-íris",
+       "fig": "arco_iris"
+      },
+      {
+       "nome": "Uma estrela",
+       "fig": "estrela"
+      },
+      {
+       "nome": "Uma pipa",
+       "fig": "pipa"
+      }
+     ],
+     "acerto": "Isso! O arco-íris.",
+     "pista": "Tem muitas cores.",
+     "minQuadro": 1
+    },
+    {
+     "id": "tudo",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Noé fez tudo como Deus mandou?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Noé obedeceu a Deus.",
+     "pista": "Olhe a arca no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "afundou",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "A arca afundou?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! A arca boiava em cima das águas.",
+     "pista": "Olhe a arca no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "corvo",
+     "tipo": "verdade",
+     "quadro": 6,
+     "min": 3,
+     "pergunta": "Antes da pomba, Noé soltou um corvo?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Primeiro o corvo, depois a pomba.",
+     "pista": "Era uma ave preta.",
+     "semCena": true,
+     "minQuadro": 3
+    }
+   ],
    "praticar": {
     "explicacao": "Noé confiou em Deus e fez o que Deus mandou. Deus cuidou de Noé, da família e dos animais.",
     "conversa": "Converse com sua família: quando você vê um arco-íris, do que pode se lembrar?",
@@ -787,17 +2184,20 @@
     {
      "ilustracao": "gn12-viagem",
      "base": "Gênesis 12:1-5",
-     "explicacao": "Deus chamou Abrão para sair da sua terra e ir para um lugar que Deus ia mostrar. Abrão partiu como Deus tinha dito, com a sua mulher Sarai, o sobrinho Ló e tudo o que tinham."
+     "explicacao": "Deus chamou Abrão para sair da sua terra e ir para um lugar que Deus ia mostrar. Abrão partiu como Deus tinha dito, com a sua mulher Sarai, o sobrinho Ló e tudo o que tinham.",
+     "legenda": "Abrão saiu da sua terra."
     },
     {
      "ilustracao": "gn15-estrelas",
      "base": "Gênesis 15:5-6",
-     "explicacao": "Numa noite, Deus levou Abrão para fora e pediu que ele olhasse o céu e contasse as estrelas, se pudesse. A família dele seria assim, muito grande. Abrão creu em Deus."
+     "explicacao": "Numa noite, Deus levou Abrão para fora e pediu que ele olhasse o céu e contasse as estrelas, se pudesse. A família dele seria assim, muito grande. Abrão creu em Deus.",
+     "legenda": "Abrão olhou as estrelas."
     },
     {
      "ilustracao": "gn21-isaque",
      "base": "Gênesis 21:1-3",
-     "explicacao": "Abraão e Sara já eram bem velhinhos. Deus cumpriu a promessa: nasceu o filho deles, e Abraão deu a ele o nome de Isaque."
+     "explicacao": "Abraão e Sara já eram bem velhinhos. Deus cumpriu a promessa: nasceu o filho deles, e Abraão deu a ele o nome de Isaque.",
+     "legenda": "Nasceu o bebê Isaque."
     },
     {
      "ilustracao": "gn12-viagem",
@@ -812,61 +2212,272 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas ovelhas estão viajando com Abrão?",
-      "opcoes": [
-       2,
-       4
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro ovelhas.",
-      "pista": "Olhe o caminho e conte as ovelhas.",
-      "quadro": 0
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas ovelhas estão viajando com Abrão?",
-      "opcoes": [
-       3,
-       4,
-       5
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro ovelhas.",
-      "pista": "Olhe o caminho e conte as ovelhas.",
-      "quadro": 0
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas ovelhas estão viajando com Abrão?",
-      "opcoes": [
-       3,
-       4,
-       5
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro ovelhas.",
-      "pista": "Olhe o caminho e conte as ovelhas.",
-      "quadro": 0
-     },
-     {
-      "pergunta": "Quantos anos Abraão tinha quando Isaque nasceu?",
-      "opcoes": [
-       10,
-       50,
-       100
-      ],
-      "resposta": 100,
-      "acerto": "Isso! Ele tinha cem anos.",
-      "pista": "Ele era bem velhinho: cem anos.",
-      "quadro": 2
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "ovelhas",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantas ovelhas estão viajando com Abrão?",
+     "opcoes": [
+      4,
+      2,
+      5
+     ],
+     "acerto": "Isso! São quatro ovelhas.",
+     "pista": "Olhe o caminho e conte as ovelhas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "anos",
+     "tipo": "contar",
+     "quadro": 4,
+     "min": 3,
+     "pergunta": "Quantos anos Abraão tinha quando Isaque nasceu?",
+     "opcoes": [
+      100,
+      10,
+      50
+     ],
+     "acerto": "Isso! Ele tinha cem anos.",
+     "pista": "Ele era bem velhinho: cem anos.",
+     "semCena": true,
+     "minQuadro": 3
+    },
+    {
+     "id": "nasceu",
+     "tipo": "quem",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quem nasceu na família de Abraão e Sara?",
+     "opcoes": [
+      {
+       "nome": "O bebê Isaque",
+       "cena": "gn21-isaque",
+       "recorte": "226 236 168 168"
+      },
+      {
+       "nome": "Uma ovelha",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      }
+     ],
+     "acerto": "Isso! Nasceu Isaque.",
+     "pista": "Olhe o que Sara tem nos braços.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mae",
+     "tipo": "quem",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quem era a mãe de Isaque?",
+     "opcoes": [
+      {
+       "nome": "Sara",
+       "retrato": "sara"
+      },
+      {
+       "nome": "Maria",
+       "retrato": "maria"
+      },
+      {
+       "nome": "Raabe",
+       "retrato": "raabe"
+      }
+     ],
+     "acerto": "Isso! Sara era a mãe de Isaque.",
+     "pista": "Ela está com o bebê no colo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "olhou",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que Abrão olhou no céu?",
+     "opcoes": [
+      {
+       "nome": "As estrelas",
+       "cena": "gn15-estrelas",
+       "recorte": "470 20 300 260"
+      },
+      {
+       "nome": "Os aviões",
+       "fig": "aviao"
+      },
+      {
+       "nome": "O arco-íris",
+       "fig": "arco_iris"
+      }
+     ],
+     "acerto": "Isso! Abrão olhou as estrelas.",
+     "pista": "Elas brilham à noite.",
+     "minQuadro": 1
+    },
+    {
+     "id": "animais",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Que animais aparecem no desenho com Abrão?",
+     "opcoes": [
+      {
+       "nome": "Ovelhas",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "Leões",
+       "fig": "leao"
+      },
+      {
+       "nome": "Pinguins",
+       "fig": "pinguim"
+      }
+     ],
+     "acerto": "Isso! São ovelhas.",
+     "pista": "Eles têm lã branquinha.",
+     "minQuadro": 1
+    },
+    {
+     "id": "partiu",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O que Abrão fez quando Deus o chamou?",
+     "opcoes": [
+      {
+       "nome": "Partiu com a família",
+       "cena": "gn12-viagem",
+       "recorte": "480 196 300 220"
+      },
+      {
+       "nome": "Ficou dormindo",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Foi pescar",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! Abrão partiu, como Deus tinha dito.",
+     "pista": "Olhe o caminho no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "grande",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "A família de Abrão ia ser grande como o quê?",
+     "opcoes": [
+      {
+       "nome": "As estrelas do céu",
+       "cena": "gn15-estrelas",
+       "recorte": "470 20 300 260"
+      },
+      {
+       "nome": "Uma casa",
+       "fig": "casa"
+      },
+      {
+       "nome": "Uma bola",
+       "fig": "bola"
+      }
+     ],
+     "acerto": "Isso! Ninguém consegue contar todas as estrelas.",
+     "pista": "Abrão olhou para elas numa noite.",
+     "minQuadro": 1
+    },
+    {
+     "id": "novinhos",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Abraão e Sara eram bem novinhos quando Isaque nasceu?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Eles já eram bem velhinhos.",
+     "pista": "Eles esperaram muitos e muitos anos.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "cumpriu",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Deus cumpriu a promessa que fez a Abraão?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Deus cumpre o que promete.",
+     "pista": "Pense no bebê que nasceu.",
+     "minQuadro": 1
+    },
+    {
+     "id": "creu",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Abrão creu em Deus?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Abrão confiou no que Deus disse.",
+     "pista": "Pense no que Abrão fez quando olhou as estrelas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "alegres",
+     "tipo": "sentir",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Como Abraão e Sara estão no desenho com o bebê?",
+     "opcoes": [
+      {
+       "nome": "Alegres",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Tristes",
+       "rosto": "triste"
+      },
+      {
+       "nome": "Bravos",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Eles estão alegres com o filho.",
+     "pista": "Olhe o rosto deles.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Abraão confiou em Deus mesmo sem saber para onde ia. Deus cumpriu o que tinha prometido.",
     "conversa": "Converse com sua família: o que quer dizer confiar em alguém?",
@@ -892,12 +2503,14 @@
     {
      "ilustracao": "ex7-farao",
      "base": "Êxodo 5:1; 7:10",
-     "explicacao": "O povo de Israel era escravo no Egito. Moisés e o seu irmão Arão foram até o faraó, o rei do Egito, e pediram, em nome de Deus, que deixasse o povo sair. O faraó não quis."
+     "explicacao": "O povo de Israel era escravo no Egito. Moisés e o seu irmão Arão foram até o faraó, o rei do Egito, e pediram, em nome de Deus, que deixasse o povo sair. O faraó não quis.",
+     "legenda": "Moisés e Arão falaram com o faraó."
     },
     {
      "ilustracao": "ex8-pragas",
      "base": "Êxodo 7 – 10",
-     "explicacao": "Então vieram as pragas: a água virou sangue, depois vieram rãs, piolhos, moscas, doença no gado, feridas nas pessoas, saraiva, que é chuva de pedras de gelo, gafanhotos e três dias de escuridão. Mesmo assim, o faraó não deixava o povo ir."
+     "explicacao": "Então vieram as pragas: a água virou sangue, depois vieram rãs, piolhos, moscas, doença no gado, feridas nas pessoas, saraiva, que é chuva de pedras de gelo, gafanhotos e três dias de escuridão. Mesmo assim, o faraó não deixava o povo ir.",
+     "legenda": "Vieram as pragas."
     },
     {
      "ilustracao": "ex8-pragas",
@@ -908,7 +2521,8 @@
     {
      "ilustracao": "ex12-saida",
      "base": "Êxodo 12:31, 37-38",
-     "explicacao": "Depois da décima praga, o faraó chamou Moisés e Arão de noite e mandou que saíssem. O povo de Israel deixou o Egito, com os seus animais."
+     "explicacao": "Depois da décima praga, o faraó chamou Moisés e Arão de noite e mandou que saíssem. O povo de Israel deixou o Egito, com os seus animais.",
+     "legenda": "O povo saiu do Egito."
     },
     {
      "ilustracao": "ex12-saida",
@@ -917,61 +2531,297 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas pragas aparecem nos quadrinhos?",
-      "opcoes": [
-       5,
-       10
-      ],
-      "resposta": 10,
-      "acerto": "Isso! Foram dez pragas.",
-      "pista": "Conte os quadrinhos: cinco em cima e cinco embaixo.",
-      "quadro": 1
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas pragas aparecem nos quadrinhos?",
-      "opcoes": [
-       5,
-       9,
-       10
-      ],
-      "resposta": 10,
-      "acerto": "Isso! Foram dez pragas.",
-      "pista": "Conte os quadrinhos: cinco em cima e cinco embaixo.",
-      "quadro": 1
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas pragas aparecem nos quadrinhos?",
-      "opcoes": [
-       5,
-       9,
-       10
-      ],
-      "resposta": 10,
-      "acerto": "Isso! Foram dez pragas.",
-      "pista": "Conte os quadrinhos: cinco em cima e cinco embaixo.",
-      "quadro": 1
-     },
-     {
-      "pergunta": "Quantos dias durou a escuridão?",
-      "opcoes": [
-       1,
-       3,
-       7
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Foram três dias de escuridão.",
-      "pista": "A história diz: três dias de escuridão.",
-      "quadro": 1
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "pragas",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantas pragas aparecem nos quadrinhos?",
+     "opcoes": [
+      10,
+      5,
+      9
+     ],
+     "acerto": "Isso! Foram dez pragas.",
+     "pista": "Conte os quadrinhos: cinco em cima e cinco embaixo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "escuridao",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 2,
+     "pergunta": "Quantos dias durou a escuridão?",
+     "opcoes": [
+      3,
+      1,
+      7
+     ],
+     "acerto": "Isso! Foram três dias de escuridão.",
+     "pista": "A história diz: três dias de escuridão.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "rei",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem era o rei do Egito?",
+     "opcoes": [
+      {
+       "nome": "O faraó",
+       "retrato": "farao"
+      },
+      {
+       "nome": "Moisés",
+       "retrato": "moises"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      }
+     ],
+     "acerto": "Isso! O faraó era o rei do Egito.",
+     "pista": "Ele está sentado no trono.",
+     "minQuadro": 1
+    },
+    {
+     "id": "pediu",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem pediu para o povo sair do Egito?",
+     "opcoes": [
+      {
+       "nome": "Moisés e Arão",
+       "cena": "ex7-farao",
+       "recorte": "84 220 270 230"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      },
+      {
+       "nome": "Noé",
+       "retrato": "noe"
+      }
+     ],
+     "acerto": "Isso! Moisés e o seu irmão Arão.",
+     "pista": "Eles eram dois irmãos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "frente",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quem está na frente do povo, com um cajado?",
+     "opcoes": [
+      {
+       "nome": "Moisés",
+       "retrato": "moises"
+      },
+      {
+       "nome": "O faraó",
+       "retrato": "farao"
+      },
+      {
+       "nome": "Golias",
+       "retrato": "golias"
+      }
+     ],
+     "acerto": "Isso! É Moisés.",
+     "pista": "Ele pediu ao faraó para o povo sair.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ras",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Que bicho apareceu em muitos lugares do Egito?",
+     "opcoes": [
+      {
+       "nome": "Rãs",
+       "cena": "ex8-pragas",
+       "recorte": "185 73 124 124"
+      },
+      {
+       "nome": "Elefantes",
+       "fig": "elefante"
+      },
+      {
+       "nome": "Coelhos",
+       "fig": "coelho"
+      }
+     ],
+     "acerto": "Isso! Vieram muitas rãs.",
+     "pista": "É verde e pula.",
+     "minQuadro": 1
+    },
+    {
+     "id": "gafanhotos",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Qual destes bichos veio numa das pragas?",
+     "opcoes": [
+      {
+       "nome": "Gafanhotos",
+       "cena": "ex8-pragas",
+       "recorte": "340 303 124 124"
+      },
+      {
+       "nome": "Girafas",
+       "fig": "girafa"
+      },
+      {
+       "nome": "Pinguins",
+       "fig": "pinguim"
+      }
+     ],
+     "acerto": "Isso! Vieram muitos gafanhotos.",
+     "pista": "É pequeno, verde e pula.",
+     "minQuadro": 1
+    },
+    {
+     "id": "saraiva",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que é saraiva?",
+     "opcoes": [
+      {
+       "nome": "Chuva de pedras de gelo",
+       "cena": "ex8-pragas",
+       "recorte": "185 303 124 124"
+      },
+      {
+       "nome": "Um passarinho",
+       "fig": "passarinho"
+      },
+      {
+       "nome": "Um bolo",
+       "fig": "bolo"
+      }
+     ],
+     "acerto": "Isso! São pedrinhas de gelo que caem do céu.",
+     "pista": "Cai do céu e é muito gelada.",
+     "minQuadro": 1
+    },
+    {
+     "id": "cobriu",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que cobriu o Egito durante três dias?",
+     "opcoes": [
+      {
+       "nome": "A escuridão",
+       "cena": "ex8-pragas",
+       "recorte": "495 303 124 124"
+      },
+      {
+       "nome": "A neve",
+       "fig": "neve"
+      },
+      {
+       "nome": "As flores",
+       "fig": "flor"
+      }
+     ],
+     "acerto": "Isso! Ficou tudo escuro.",
+     "pista": "Parecia noite o tempo todo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "luz",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 3,
+     "pergunta": "O que havia nas casas do povo de Israel durante a escuridão?",
+     "opcoes": [
+      {
+       "nome": "Luz",
+       "fig": "vela"
+      },
+      {
+       "nome": "Neve",
+       "fig": "neve"
+      },
+      {
+       "nome": "Flores",
+       "fig": "flor"
+      }
+     ],
+     "acerto": "Isso! As casas do povo de Israel tinham luz.",
+     "pista": "É o contrário de escuridão.",
+     "semCena": true,
+     "minQuadro": 3
+    },
+    {
+     "id": "logo",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O faraó deixou o povo sair logo no começo?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! No começo, o faraó não quis.",
+     "pista": "Pense no que o faraó respondeu a Moisés.",
+     "minQuadro": 1
+    },
+    {
+     "id": "livre",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "No começo, o povo de Israel era livre?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! O povo era escravo no Egito.",
+     "pista": "O povo não podia ir embora.",
+     "minQuadro": 1
+    },
+    {
+     "id": "saiu",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "No fim, o povo de Israel saiu do Egito?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Deus libertou o povo.",
+     "pista": "Olhe o povo andando no desenho.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Deus viu o sofrimento do seu povo e o libertou da escravidão no Egito.",
     "conversa": "Converse com sua família: o que é ser livre? Por que é importante tratar todas as pessoas com justiça?",
@@ -991,22 +2841,25 @@
     "estado": "rascunho-tecnico",
     "teologica": "pendente — revisão do responsável"
    },
-   "abertura": "História da Bíblia: deus abre o mar Vermelho. Esta história está no livro de Êxodo.",
+   "abertura": "História da Bíblia: Deus abre o mar Vermelho. Esta história está no livro de Êxodo.",
    "quadros": [
     {
      "ilustracao": "ex14-margem",
      "base": "Êxodo 14:9-10",
-     "explicacao": "Depois que o povo de Israel saiu do Egito, o faraó mudou de ideia e foi atrás deles com o seu exército. O povo chegou à beira do mar e ficou com muito medo."
+     "explicacao": "Depois que o povo de Israel saiu do Egito, o faraó mudou de ideia e foi atrás deles com o seu exército. O povo chegou à beira do mar e ficou com muito medo.",
+     "legenda": "O povo chegou à beira do mar."
     },
     {
      "ilustracao": "ex14-mar-aberto",
      "base": "Êxodo 14:21-22",
-     "explicacao": "Moisés estendeu a mão sobre o mar, e Deus fez soprar um vento forte a noite inteira. As águas se abriram, e o povo passou pelo meio do mar em chão seco. A água ficou como um muro à direita e outro à esquerda."
+     "explicacao": "Moisés estendeu a mão sobre o mar, e Deus fez soprar um vento forte a noite inteira. As águas se abriram, e o povo passou pelo meio do mar em chão seco. A água ficou como um muro à direita e outro à esquerda.",
+     "legenda": "O povo passou pelo meio do mar."
     },
     {
      "ilustracao": "ex15-celebrar",
      "base": "Êxodo 14:29-31; 15:20",
-     "explicacao": "O povo chegou ao outro lado. Depois, as águas voltaram, e os egípcios não puderam mais alcançá-los. Miriã, irmã de Arão, pegou o tamboril, e as mulheres cantaram e dançaram para agradecer a Deus."
+     "explicacao": "O povo chegou ao outro lado. Depois, as águas voltaram, e os egípcios não puderam mais alcançá-los. Miriã, irmã de Arão, pegou o tamboril, e as mulheres cantaram e dançaram para agradecer a Deus.",
+     "legenda": "O povo cantou para agradecer a Deus."
     },
     {
      "ilustracao": "ex14-margem",
@@ -1021,61 +2874,292 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantos muros de água aparecem no desenho?",
-      "opcoes": [
-       1,
-       2
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Um à direita e outro à esquerda.",
-      "pista": "Olhe os dois lados do caminho.",
-      "quadro": 1
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantos muros de água aparecem no desenho?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Um à direita e outro à esquerda.",
-      "pista": "Olhe os dois lados do caminho.",
-      "quadro": 1
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantos muros de água aparecem no desenho?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! Um à direita e outro à esquerda.",
-      "pista": "Olhe os dois lados do caminho.",
-      "quadro": 1
-     },
-     {
-      "pergunta": "Quantas mulheres estão de braços para cima no desenho da festa?",
-      "opcoes": [
-       2,
-       3,
-       4
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Três mulheres agradecendo a Deus.",
-      "pista": "Olhe as pessoas grandes na frente.",
-      "quadro": 2
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "muros",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantos muros de água aparecem no desenho?",
+     "opcoes": [
+      2,
+      1,
+      3
+     ],
+     "acerto": "Isso! Um à direita e outro à esquerda.",
+     "pista": "Olhe os dois lados do caminho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mulheres",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantas mulheres estão de braços para cima no desenho da festa?",
+     "opcoes": [
+      3,
+      1,
+      5
+     ],
+     "acerto": "Isso! Três mulheres agradecendo a Deus.",
+     "pista": "Olhe as pessoas grandes na frente.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mao",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem estendeu a mão sobre o mar?",
+     "opcoes": [
+      {
+       "nome": "Moisés",
+       "retrato": "moises"
+      },
+      {
+       "nome": "O faraó",
+       "retrato": "farao"
+      },
+      {
+       "nome": "Miriã",
+       "retrato": "miria"
+      }
+     ],
+     "acerto": "Isso! Moisés estendeu a mão, e Deus abriu o mar.",
+     "pista": "Ele está com os braços levantados.",
+     "minQuadro": 1
+    },
+    {
+     "id": "atras",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem foi atrás do povo?",
+     "opcoes": [
+      {
+       "nome": "O faraó e o exército",
+       "retrato": "farao"
+      },
+      {
+       "nome": "Os leões",
+       "fig": "leao"
+      },
+      {
+       "nome": "As ovelhas",
+       "fig": "ovelha"
+      }
+     ],
+     "acerto": "Isso! O faraó tinha mudado de ideia.",
+     "pista": "Ele era o rei do Egito.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "caminho",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que Deus fez com o mar?",
+     "opcoes": [
+      {
+       "nome": "Abriu um caminho",
+       "cena": "ex14-mar-aberto",
+       "recorte": "170 90 460 400"
+      },
+      {
+       "nome": "Fez virar gelo",
+       "fig": "gelo"
+      },
+      {
+       "nome": "Fez virar uma montanha",
+       "fig": "montanha"
+      }
+     ],
+     "acerto": "Isso! Deus abriu um caminho no meio do mar.",
+     "pista": "Olhe o meio do desenho: está seco.",
+     "minQuadro": 1
+    },
+    {
+     "id": "vento",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que Deus fez soprar a noite inteira?",
+     "opcoes": [
+      {
+       "nome": "Um vento forte",
+       "fig": "vento"
+      },
+      {
+       "nome": "Bolhas de sabão",
+       "fig": "bolhas"
+      },
+      {
+       "nome": "Uma flauta",
+       "fig": "flauta"
+      }
+     ],
+     "acerto": "Isso! Um vento forte.",
+     "pista": "A gente sente, mas não vê.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "tamboril",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que Miriã tocou na festa?",
+     "opcoes": [
+      {
+       "nome": "Um tamboril",
+       "cena": "ex15-celebrar",
+       "recorte": "428 228 84 84"
+      },
+      {
+       "nome": "Um teclado",
+       "fig": "teclado"
+      },
+      {
+       "nome": "Um violão",
+       "fig": "violao"
+      }
+     ],
+     "acerto": "Isso! Miriã tocou um tamboril.",
+     "pista": "É redondo, como um pandeiro.",
+     "minQuadro": 1
+    },
+    {
+     "id": "nadando",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O povo passou pelo mar nadando?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Eles passaram a pé, em chão seco.",
+     "pista": "Olhe o chão no meio do mar.",
+     "minQuadro": 1
+    },
+    {
+     "id": "cantaram",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "As mulheres cantaram para agradecer a Deus?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Elas cantaram e dançaram.",
+     "pista": "Olhe a festa no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "sozinho",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "Moisés disse que o povo ia lutar sozinho?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Moisés disse que o Senhor ia lutar por eles.",
+     "pista": "Pense em quem cuidava do povo.",
+     "semCena": true,
+     "minQuadro": 2
+    },
+    {
+     "id": "confiou",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 3,
+     "pergunta": "Depois disso, o povo confiou no Senhor?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! O povo confiou no Senhor e em Moisés.",
+     "pista": "Pense no que eles viram Deus fazer.",
+     "minQuadro": 3
+    },
+    {
+     "id": "medo",
+     "tipo": "sentir",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Como o povo ficou na beira do mar?",
+     "opcoes": [
+      {
+       "nome": "Com medo",
+       "rosto": "medo"
+      },
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Com sono",
+       "rosto": "sono"
+      }
+     ],
+     "acerto": "Isso! O povo ficou com muito medo.",
+     "pista": "O exército do faraó estava chegando.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "alegre",
+     "tipo": "sentir",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Como o povo ficou do outro lado do mar?",
+     "opcoes": [
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Triste",
+       "rosto": "triste"
+      },
+      {
+       "nome": "Bravo",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Eles cantaram e agradeceram a Deus.",
+     "pista": "Olhe o rosto das mulheres.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "O povo estava com medo, mas Deus abriu um caminho onde parecia não ter caminho.",
     "conversa": "Converse com sua família: o que podemos fazer quando sentimos medo?",
@@ -1095,22 +3179,25 @@
     "estado": "rascunho-tecnico",
     "teologica": "pendente — revisão do responsável"
    },
-   "abertura": "História da Bíblia: deus cuida de Elias. Esta história está no primeiro livro dos Reis.",
+   "abertura": "História da Bíblia: Deus cuida de Elias. Esta história está no primeiro livro dos Reis.",
    "quadros": [
     {
      "ilustracao": "rs17-corvos",
      "base": "1 Reis 17:1-6",
-     "explicacao": "Elias era um profeta de Deus. Houve um tempo em que não chovia. Deus mandou Elias ficar perto do ribeiro de Querite. Os corvos traziam pão e carne de manhã e à noite, e Elias bebia água do ribeiro."
+     "explicacao": "Elias era um profeta de Deus. Houve um tempo em que não chovia. Deus mandou Elias ficar perto do ribeiro de Querite. Os corvos traziam pão e carne de manhã e à noite, e Elias bebia água do ribeiro.",
+     "legenda": "Os corvos levaram comida para Elias."
     },
     {
      "ilustracao": "rs17-viuva",
      "base": "1 Reis 17:9-12",
-     "explicacao": "Depois, Deus mandou Elias para a cidade de Sarepta. Lá ele encontrou uma viúva apanhando lenha. Ela só tinha um punhado de farinha numa panela e um pouco de azeite numa botija."
+     "explicacao": "Depois, Deus mandou Elias para a cidade de Sarepta. Lá ele encontrou uma viúva apanhando lenha. Ela só tinha um punhado de farinha numa panela e um pouco de azeite numa botija.",
+     "legenda": "Elias encontrou uma viúva."
     },
     {
      "ilustracao": "rs17-farinha",
      "base": "1 Reis 17:13-16",
-     "explicacao": "A mulher fez como Elias pediu e preparou primeiro um bolo para ele. E, como Deus tinha dito, a farinha da panela não acabou e o azeite da botija não faltou. Ela, o filho e Elias comeram por muitos dias."
+     "explicacao": "A mulher fez como Elias pediu e preparou primeiro um bolo para ele. E, como Deus tinha dito, a farinha da panela não acabou e o azeite da botija não faltou. Ela, o filho e Elias comeram por muitos dias.",
+     "legenda": "A farinha e o azeite não acabaram."
     },
     {
      "ilustracao": "rs17-viuva",
@@ -1125,73 +3212,272 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantos corvos estão trazendo comida?",
-      "opcoes": [
-       2,
-       4
-      ],
-      "resposta": 2,
-      "acerto": "Isso! São dois corvos.",
-      "pista": "Olhe o céu e conte os corvos.",
-      "quadro": 0
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantos corvos estão trazendo comida?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! São dois corvos.",
-      "pista": "Olhe o céu e conte os corvos.",
-      "quadro": 0
-     },
-     {
-      "pergunta": "Quantas vasilhas a viúva tinha: a de farinha e a de azeite?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! A panela de farinha e a botija de azeite.",
-      "pista": "Olhe a mesa e conte as vasilhas.",
-      "quadro": 2
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantos corvos estão trazendo comida?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! São dois corvos.",
-      "pista": "Olhe o céu e conte os corvos.",
-      "quadro": 0
-     },
-     {
-      "pergunta": "Quantas vasilhas a viúva tinha: a de farinha e a de azeite?",
-      "opcoes": [
-       1,
-       2,
-       3
-      ],
-      "resposta": 2,
-      "acerto": "Isso! A panela de farinha e a botija de azeite.",
-      "pista": "Olhe a mesa e conte as vasilhas.",
-      "quadro": 2
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "corvos",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantos corvos estão trazendo comida?",
+     "opcoes": [
+      2,
+      4,
+      1
+     ],
+     "acerto": "Isso! São dois corvos.",
+     "pista": "Olhe o céu e conte os corvos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "vasilhas",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantas vasilhas a viúva tinha: a de farinha e a de azeite?",
+     "opcoes": [
+      2,
+      1,
+      3
+     ],
+     "acerto": "Isso! A panela de farinha e a botija de azeite.",
+     "pista": "Olhe a mesa e conte as vasilhas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "levava",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem levava comida para Elias?",
+     "opcoes": [
+      {
+       "nome": "Os corvos",
+       "cena": "rs17-corvos",
+       "recorte": "146 62 150 150"
+      },
+      {
+       "nome": "Os leões",
+       "fig": "leao"
+      },
+      {
+       "nome": "Os peixes",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! Os corvos levavam pão e carne.",
+     "pista": "São pretos e voam.",
+     "minQuadro": 1
+    },
+    {
+     "id": "viuva",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem Elias encontrou na cidade de Sarepta?",
+     "opcoes": [
+      {
+       "nome": "Uma viúva",
+       "retrato": "viuva"
+      },
+      {
+       "nome": "Um gigante",
+       "retrato": "golias"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      }
+     ],
+     "acerto": "Isso! Uma viúva que apanhava lenha.",
+     "pista": "Ela está com um véu na cabeça.",
+     "minQuadro": 1
+    },
+    {
+     "id": "morava",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "Quem morava com a viúva?",
+     "opcoes": [
+      {
+       "nome": "O filho dela",
+       "cena": "rs17-viuva",
+       "recorte": "440 328 120 124"
+      },
+      {
+       "nome": "Um leão",
+       "fig": "leao"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! Ela morava com o seu filho.",
+     "pista": "Olhe quem está ao lado dela.",
+     "minQuadro": 2
+    },
+    {
+     "id": "traziam",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O que os corvos traziam para Elias?",
+     "opcoes": [
+      {
+       "nome": "Pão e carne",
+       "cena": "rs17-corvos",
+       "recorte": "470 74 90 80"
+      },
+      {
+       "nome": "Brinquedos",
+       "fig": "ursinho"
+      },
+      {
+       "nome": "Flores",
+       "fig": "flor"
+      }
+     ],
+     "acerto": "Isso! Pão e carne, de manhã e à noite.",
+     "pista": "Olhe o bico dos corvos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "lenha",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que a viúva estava apanhando?",
+     "opcoes": [
+      {
+       "nome": "Lenha",
+       "cena": "rs17-viuva",
+       "recorte": "356 352 96 76"
+      },
+      {
+       "nome": "Flores",
+       "fig": "flor"
+      },
+      {
+       "nome": "Peixes",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! Ela apanhava lenha.",
+     "pista": "Serve para fazer fogo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "nao-acabou",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que não acabou na casa da viúva?",
+     "opcoes": [
+      {
+       "nome": "A farinha e o azeite",
+       "cena": "rs17-farinha",
+       "recorte": "246 110 320 320"
+      },
+      {
+       "nome": "Os brinquedos",
+       "fig": "ursinho"
+      },
+      {
+       "nome": "O sorvete",
+       "fig": "sorvete"
+      }
+     ],
+     "acerto": "Isso! Deus cuidou deles por muitos dias.",
+     "pista": "Olhe a panela e a botija.",
+     "minQuadro": 1
+    },
+    {
+     "id": "agua",
+     "tipo": "onde",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "De onde Elias bebia água?",
+     "opcoes": [
+      {
+       "nome": "Do ribeiro",
+       "cena": "rs17-corvos",
+       "recorte": "180 260 300 220"
+      },
+      {
+       "nome": "De uma garrafa",
+       "fig": "garrafa"
+      },
+      {
+       "nome": "Do mar",
+       "fig": "onda"
+      }
+     ],
+     "acerto": "Isso! Elias bebia água do ribeiro.",
+     "pista": "É um rio pequeno. Olhe o desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "chovendo",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Estava chovendo muito naquele tempo?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Era um tempo sem chuva.",
+     "pista": "Olhe o céu do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "muita-comida",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "A viúva tinha muita comida em casa?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Ela só tinha um pouco de farinha e de azeite.",
+     "pista": "Pense no que havia na panela.",
+     "minQuadro": 1
+    },
+    {
+     "id": "cuidou",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Deus cuidou de Elias, da viúva e do filho?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Todos tiveram o que comer.",
+     "pista": "Eles comeram por muitos dias.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Deus cuidou de Elias e também da viúva e do filho dela. A viúva repartiu o pouco que tinha.",
     "conversa": "Converse com sua família: como podemos repartir o que temos com quem precisa?",
@@ -1211,27 +3497,31 @@
     "estado": "rascunho-tecnico",
     "teologica": "pendente — revisão do responsável"
    },
-   "abertura": "História da Bíblia: davi e Golias. Esta história está no primeiro livro de Samuel.",
+   "abertura": "História da Bíblia: Davi e Golias. Esta história está no primeiro livro de Samuel.",
    "quadros": [
     {
      "ilustracao": "sm17-pastor",
      "base": "1 Samuel 17:14-15, 34-35",
-     "explicacao": "Davi era o filho mais novo da sua família. Ele cuidava das ovelhas do pai e protegia o rebanho."
+     "explicacao": "Davi era o filho mais novo da sua família. Ele cuidava das ovelhas do pai e protegia o rebanho.",
+     "legenda": "Davi cuidava das ovelhas."
     },
     {
      "ilustracao": "sm17-golias",
      "base": "1 Samuel 17:4-11",
-     "explicacao": "O exército dos filisteus tinha um guerreiro gigante chamado Golias. Ele desafiava o povo de Israel, e todos tinham medo dele."
+     "explicacao": "O exército dos filisteus tinha um guerreiro gigante chamado Golias. Ele desafiava o povo de Israel, e todos tinham medo dele.",
+     "legenda": "Golias desafiou o povo de Israel."
     },
     {
      "ilustracao": "sm17-pedras",
      "base": "1 Samuel 17:38-40",
-     "explicacao": "O rei Saul deu a sua armadura para Davi, mas Davi não conseguia andar com ela e a tirou. Davi pegou o seu cajado, escolheu cinco pedras lisas do ribeiro e levou a sua funda."
+     "explicacao": "O rei Saul deu a sua armadura para Davi, mas Davi não conseguia andar com ela e a tirou. Davi pegou o seu cajado, escolheu cinco pedras lisas do ribeiro e levou a sua funda.",
+     "legenda": "Davi escolheu cinco pedras."
     },
     {
      "ilustracao": "sm17-vitoria",
      "base": "1 Samuel 17:45, 49-50",
-     "explicacao": "Davi disse que ia em nome do Senhor. Ele atirou uma pedra com a funda, a pedra acertou a testa de Golias, e o gigante caiu no chão. Deus deu a vitória a Davi."
+     "explicacao": "Davi disse que ia em nome do Senhor. Ele atirou uma pedra com a funda, a pedra acertou a testa de Golias, e o gigante caiu no chão. Deus deu a vitória a Davi.",
+     "legenda": "Davi venceu Golias."
     },
     {
      "ilustracao": "sm17-golias",
@@ -1246,73 +3536,286 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas pedras Davi escolheu no ribeiro?",
-      "opcoes": [
-       2,
-       5
-      ],
-      "resposta": 5,
-      "acerto": "Isso! Cinco pedras lisas.",
-      "pista": "Olhe perto da água e conte as pedras.",
-      "quadro": 2
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas pedras Davi escolheu no ribeiro?",
-      "opcoes": [
-       3,
-       5,
-       7
-      ],
-      "resposta": 5,
-      "acerto": "Isso! Cinco pedras lisas.",
-      "pista": "Olhe perto da água e conte as pedras.",
-      "quadro": 2
-     },
-     {
-      "pergunta": "Quantas ovelhas estão com Davi no campo?",
-      "opcoes": [
-       2,
-       4,
-       6
-      ],
-      "resposta": 4,
-      "acerto": "Isso! São quatro ovelhas.",
-      "pista": "Olhe o campo e conte as ovelhas.",
-      "quadro": 0
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas pedras Davi escolheu no ribeiro?",
-      "opcoes": [
-       3,
-       5,
-       7
-      ],
-      "resposta": 5,
-      "acerto": "Isso! Cinco pedras lisas.",
-      "pista": "Olhe perto da água e conte as pedras.",
-      "quadro": 2
-     },
-     {
-      "pergunta": "Quantas pedras Davi precisou atirar?",
-      "opcoes": [
-       1,
-       3,
-       5
-      ],
-      "resposta": 1,
-      "acerto": "Isso! Uma pedra só.",
-      "pista": "A história conta que Davi atirou uma pedra.",
-      "quadro": 3
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "pedras",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantas pedras Davi escolheu no ribeiro?",
+     "opcoes": [
+      5,
+      2,
+      7
+     ],
+     "acerto": "Isso! Cinco pedras lisas.",
+     "pista": "Olhe perto da água e conte as pedras.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ovelhas",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantas ovelhas estão com Davi no campo?",
+     "opcoes": [
+      4,
+      2,
+      6
+     ],
+     "acerto": "Isso! São quatro ovelhas.",
+     "pista": "Olhe o campo e conte as ovelhas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "atirou",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "Quantas pedras Davi precisou atirar?",
+     "opcoes": [
+      1,
+      3,
+      5
+     ],
+     "acerto": "Isso! Uma pedra só.",
+     "pista": "A história conta que Davi atirou uma pedra.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "gigante",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem era o gigante?",
+     "opcoes": [
+      {
+       "nome": "Golias",
+       "retrato": "golias"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      },
+      {
+       "nome": "Noé",
+       "retrato": "noe"
+      }
+     ],
+     "acerto": "Isso! O gigante era Golias.",
+     "pista": "Ele é o maior do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "caiu",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quem caiu no chão?",
+     "opcoes": [
+      {
+       "nome": "Golias",
+       "retrato": "golias"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      },
+      {
+       "nome": "O rei Saul",
+       "retrato": "rei"
+      }
+     ],
+     "acerto": "Isso! O gigante Golias caiu.",
+     "pista": "Ele era muito grande.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "cuidava",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "De que animais Davi cuidava?",
+     "opcoes": [
+      {
+       "nome": "De ovelhas",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "De galinhas",
+       "fig": "galinha"
+      },
+      {
+       "nome": "De cavalos",
+       "fig": "cavalo"
+      }
+     ],
+     "acerto": "Isso! Davi cuidava das ovelhas do pai.",
+     "pista": "Eles têm lã branquinha.",
+     "minQuadro": 1
+    },
+    {
+     "id": "funda",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "O que Davi usou para derrubar Golias?",
+     "opcoes": [
+      {
+       "nome": "Uma funda e uma pedra",
+       "retrato": "funda"
+      },
+      {
+       "nome": "Um martelo",
+       "fig": "martelo"
+      },
+      {
+       "nome": "Uma bola",
+       "fig": "bola"
+      }
+     ],
+     "acerto": "Isso! Ele atirou uma pedra com a funda.",
+     "pista": "Davi pegou no ribeiro o que precisava.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "levar",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 2,
+     "pergunta": "O que Davi foi levar para os irmãos?",
+     "opcoes": [
+      {
+       "nome": "Comida",
+       "fig": "pao"
+      },
+      {
+       "nome": "Flores",
+       "fig": "flor"
+      },
+      {
+       "nome": "Um barco",
+       "fig": "barco"
+      }
+     ],
+     "acerto": "Isso! Davi foi levar comida.",
+     "pista": "Serve para matar a fome.",
+     "semCena": true,
+     "minQuadro": 2
+    },
+    {
+     "id": "ribeiro",
+     "tipo": "onde",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Onde Davi pegou as pedras?",
+     "opcoes": [
+      {
+       "nome": "No ribeiro",
+       "cena": "sm17-pedras",
+       "recorte": "180 290 440 200"
+      },
+      {
+       "nome": "Na montanha",
+       "fig": "montanha"
+      },
+      {
+       "nome": "Numa caixa",
+       "fig": "caixa"
+      }
+     ],
+     "acerto": "Isso! Ele escolheu pedras lisas do ribeiro.",
+     "pista": "É um rio pequeno. Olhe o desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "armadura",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Davi usou a armadura do rei Saul?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Davi não conseguia andar com ela.",
+     "pista": "Olhe a roupa de Davi no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "espada",
+     "tipo": "verdade",
+     "quadro": 5,
+     "min": 3,
+     "pergunta": "Davi ensinou que a vitória vem da espada?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! A vitória vem do Senhor.",
+     "pista": "Davi confiava em Deus.",
+     "minQuadro": 3
+    },
+    {
+     "id": "vitoria",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Deus deu a vitória a Davi?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Davi foi em nome do Senhor.",
+     "pista": "Pense no que Davi disse a Golias.",
+     "minQuadro": 1
+    },
+    {
+     "id": "medo",
+     "tipo": "sentir",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Como o povo ficou quando viu Golias?",
+     "opcoes": [
+      {
+       "nome": "Com medo",
+       "rosto": "medo"
+      },
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Com sono",
+       "rosto": "sono"
+      }
+     ],
+     "acerto": "Isso! Todos tinham medo dele.",
+     "pista": "Golias era muito grande.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "Davi era jovem, mas confiou em Deus diante de um problema muito grande.",
     "conversa": "Converse com sua família: qual é um problema que parece grande para você? Quem pode ajudar?",
@@ -1339,17 +3842,20 @@
     {
      "ilustracao": "lc2-viagem",
      "base": "Lucas 2:1-5",
-     "explicacao": "José e Maria moravam em Nazaré. Eles viajaram até Belém, a cidade de Davi, para se registrar, como o imperador tinha mandado. Maria esperava um bebê."
+     "explicacao": "José e Maria moravam em Nazaré. Eles viajaram até Belém, a cidade de Davi, para se registrar, como o imperador tinha mandado. Maria esperava um bebê.",
+     "legenda": "José e Maria viajaram até Belém."
     },
     {
      "ilustracao": "lc2-manjedoura",
      "base": "Lucas 2:6-7",
-     "explicacao": "Em Belém, nasceu o bebê Jesus. Maria o envolveu em panos e o deitou numa manjedoura, porque não havia lugar para eles na estalagem."
+     "explicacao": "Em Belém, nasceu o bebê Jesus. Maria o envolveu em panos e o deitou numa manjedoura, porque não havia lugar para eles na estalagem.",
+     "legenda": "Nasceu o bebê Jesus."
     },
     {
      "ilustracao": "lc2-pastores",
      "base": "Lucas 2:8-14",
-     "explicacao": "Perto dali, pastores cuidavam das ovelhas à noite. Um anjo do Senhor apareceu e anunciou uma notícia de grande alegria: tinha nascido o Salvador. Depois, muitos anjos louvaram a Deus."
+     "explicacao": "Perto dali, pastores cuidavam das ovelhas à noite. Um anjo do Senhor apareceu e anunciou uma notícia de grande alegria: tinha nascido o Salvador. Depois, muitos anjos louvaram a Deus.",
+     "legenda": "O anjo deu a notícia aos pastores."
     },
     {
      "ilustracao": "lc2-manjedoura",
@@ -1360,76 +3866,300 @@
      "ilustracao": "mt2-magos",
      "base": "Mateus 2:1-2, 9-11",
      "explicacao": "Mais tarde, magos vieram do oriente seguindo uma estrela. Eles encontraram o menino com Maria, o adoraram e deram presentes: ouro, incenso e mirra.",
-     "minNivel": 2
+     "minNivel": 2,
+     "legenda": "Os magos deram presentes."
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantos pastores aparecem no desenho?",
-      "opcoes": [
-       3,
-       5
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Três pastores no desenho.",
-      "pista": "Olhe as pessoas no campo e conte.",
-      "quadro": 2
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantos pastores aparecem no desenho?",
-      "opcoes": [
-       2,
-       3,
-       4
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Três pastores no desenho.",
-      "pista": "Olhe as pessoas no campo e conte.",
-      "quadro": 2
-     },
-     {
-      "pergunta": "Quantos presentes os magos deram?",
-      "opcoes": [
-       2,
-       3,
-       4
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Ouro, incenso e mirra.",
-      "pista": "Olhe o desenho dos presentes: ouro, incenso e mirra.",
-      "quadro": 4
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantos pastores aparecem no desenho?",
-      "opcoes": [
-       2,
-       3,
-       4
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Três pastores no desenho.",
-      "pista": "Olhe as pessoas no campo e conte.",
-      "quadro": 2
-     },
-     {
-      "pergunta": "Quantos presentes os magos deram?",
-      "opcoes": [
-       2,
-       3,
-       4
-      ],
-      "resposta": 3,
-      "acerto": "Isso! Ouro, incenso e mirra.",
-      "pista": "Olhe o desenho dos presentes: ouro, incenso e mirra.",
-      "quadro": 4
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "pastores",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantos pastores aparecem no desenho?",
+     "opcoes": [
+      3,
+      5,
+      4
+     ],
+     "acerto": "Isso! Três pastores no desenho.",
+     "pista": "Olhe as pessoas no campo e conte.",
+     "minQuadro": 1
+    },
+    {
+     "id": "presentes",
+     "tipo": "contar",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Quantos presentes os magos deram?",
+     "opcoes": [
+      3,
+      2,
+      4
+     ],
+     "acerto": "Isso! Ouro, incenso e mirra.",
+     "pista": "Olhe o desenho dos presentes: ouro, incenso e mirra.",
+     "minQuadro": 2
+    },
+    {
+     "id": "mae",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem era a mãe de Jesus?",
+     "opcoes": [
+      {
+       "nome": "Maria",
+       "retrato": "maria"
+      },
+      {
+       "nome": "Sara",
+       "retrato": "sara"
+      },
+      {
+       "nome": "Raabe",
+       "retrato": "raabe"
+      }
+     ],
+     "acerto": "Isso! Maria era a mãe de Jesus.",
+     "pista": "Ela está com um véu azul.",
+     "minQuadro": 1
+    },
+    {
+     "id": "viajou",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem viajou com Maria até Belém?",
+     "opcoes": [
+      {
+       "nome": "José",
+       "retrato": "jose"
+      },
+      {
+       "nome": "Moisés",
+       "retrato": "moises"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      }
+     ],
+     "acerto": "Isso! José foi com Maria.",
+     "pista": "Olhe quem está na frente, no caminho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "noticia",
+     "tipo": "quem",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quem deu a notícia aos pastores?",
+     "opcoes": [
+      {
+       "nome": "Um anjo",
+       "retrato": "anjo"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      },
+      {
+       "nome": "Um burrinho",
+       "cena": "lc10-samaritano",
+       "recorte": "550 262 186 186"
+      }
+     ],
+     "acerto": "Isso! Foi um anjo do Senhor.",
+     "pista": "Olhe a luz no céu.",
+     "minQuadro": 1
+    },
+    {
+     "id": "nasceu",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem nasceu em Belém?",
+     "opcoes": [
+      {
+       "nome": "O bebê Jesus",
+       "cena": "lc2-manjedoura",
+       "recorte": "300 300 200 130"
+      },
+      {
+       "nome": "Uma ovelhinha",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "Um pintinho",
+       "fig": "pintinho"
+      }
+     ],
+     "acerto": "Isso! Nasceu Jesus, o Salvador.",
+     "pista": "O nome dele está no nome da história.",
+     "minQuadro": 1
+    },
+    {
+     "id": "depressa",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quem foi depressa ver o bebê?",
+     "opcoes": [
+      {
+       "nome": "Os pastores",
+       "cena": "lc2-pastores",
+       "recorte": "150 262 236 236"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      },
+      {
+       "nome": "Os leões",
+       "fig": "leao"
+      }
+     ],
+     "acerto": "Isso! Os pastores foram depressa a Belém.",
+     "pista": "Eles ouviram a notícia do anjo.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "seguiram",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 2,
+     "pergunta": "O que os magos seguiram?",
+     "opcoes": [
+      {
+       "nome": "Uma estrela",
+       "cena": "mt2-magos",
+       "recorte": "490 20 140 130"
+      },
+      {
+       "nome": "Um avião",
+       "fig": "aviao"
+      },
+      {
+       "nome": "Um passarinho",
+       "fig": "passarinho"
+      }
+     ],
+     "acerto": "Isso! Eles seguiram uma estrela.",
+     "pista": "Ela brilha no céu.",
+     "minQuadro": 2
+    },
+    {
+     "id": "cuidavam",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Do que os pastores cuidavam?",
+     "opcoes": [
+      {
+       "nome": "Das ovelhas",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "Dos peixes",
+       "fig": "peixe"
+      },
+      {
+       "nome": "Dos cavalos",
+       "fig": "cavalo"
+      }
+     ],
+     "acerto": "Isso! Eles cuidavam das ovelhas à noite.",
+     "pista": "Eles têm lã branquinha.",
+     "minQuadro": 1
+    },
+    {
+     "id": "manjedoura",
+     "tipo": "onde",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Onde Maria deitou o bebê Jesus?",
+     "opcoes": [
+      {
+       "nome": "Numa manjedoura",
+       "cena": "lc2-manjedoura",
+       "recorte": "290 300 220 146"
+      },
+      {
+       "nome": "Numa cama",
+       "fig": "cama"
+      },
+      {
+       "nome": "Num barco",
+       "fig": "barco"
+      }
+     ],
+     "acerto": "Isso! É o lugar onde os animais comem.",
+     "pista": "Olhe onde o bebê está no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "lugar",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Havia lugar para eles na estalagem?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Por isso, o bebê ficou na manjedoura.",
+     "pista": "Pense em onde o bebê foi deitado.",
+     "minQuadro": 1
+    },
+    {
+     "id": "triste",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "A notícia do anjo era triste?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Era uma notícia de grande alegria.",
+     "pista": "Tinha nascido o Salvador.",
+     "minQuadro": 1
+    },
+    {
+     "id": "louvando",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Os pastores voltaram louvando a Deus?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Eles louvaram a Deus pelo que viram e ouviram.",
+     "pista": "Pense em como foi bom ver o bebê.",
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "O nascimento de Jesus foi uma notícia de grande alegria. Os pastores contaram a todos o que tinham visto.",
     "conversa": "Converse com sua família: como podemos compartilhar uma alegria com outras pessoas?",
@@ -1455,17 +4185,20 @@
     {
      "ilustracao": "at2-reunidos",
      "base": "Atos 2:1-2",
-     "explicacao": "Depois que Jesus subiu ao céu, os seus discípulos estavam todos juntos num mesmo lugar. De repente, veio do céu um som, como de um vento forte, que encheu a casa."
+     "explicacao": "Depois que Jesus subiu ao céu, os seus discípulos estavam todos juntos num mesmo lugar. De repente, veio do céu um som, como de um vento forte, que encheu a casa.",
+     "legenda": "Os discípulos estavam juntos."
     },
     {
      "ilustracao": "at2-fogo",
      "base": "Atos 2:3-4",
-     "explicacao": "Eles viram algo como línguas de fogo, que pousaram sobre cada um deles. Todos ficaram cheios do Espírito Santo e começaram a falar outras línguas."
+     "explicacao": "Eles viram algo como línguas de fogo, que pousaram sobre cada um deles. Todos ficaram cheios do Espírito Santo e começaram a falar outras línguas.",
+     "legenda": "Apareceram línguas como de fogo."
     },
     {
      "ilustracao": "at2-povos",
      "base": "Atos 2:5-8",
-     "explicacao": "Em Jerusalém havia pessoas de muitas nações. Elas se ajuntaram e ficaram admiradas, porque cada uma ouvia os discípulos falando na sua própria língua."
+     "explicacao": "Em Jerusalém havia pessoas de muitas nações. Elas se ajuntaram e ficaram admiradas, porque cada uma ouvia os discípulos falando na sua própria língua.",
+     "legenda": "Pessoas de muitas nações ouviram."
     },
     {
      "ilustracao": "at2-povos",
@@ -1480,67 +4213,2798 @@
      "minNivel": 3
     }
    ],
-   "perguntas": {
-    "1": [
-     {
-      "pergunta": "Quantas chamas aparecem no desenho?",
-      "opcoes": [
-       6,
-       12
-      ],
-      "resposta": 12,
-      "acerto": "Isso! Doze chamas, uma sobre cada pessoa.",
-      "pista": "Conte uma chama em cima de cada pessoa.",
-      "quadro": 1
-     }
-    ],
-    "2": [
-     {
-      "pergunta": "Quantas chamas aparecem no desenho?",
-      "opcoes": [
-       10,
-       12,
-       14
-      ],
-      "resposta": 12,
-      "acerto": "Isso! Doze chamas, uma sobre cada pessoa.",
-      "pista": "Conte uma chama em cima de cada pessoa.",
-      "quadro": 1
-     }
-    ],
-    "3": [
-     {
-      "pergunta": "Quantas chamas aparecem no desenho?",
-      "opcoes": [
-       10,
-       12,
-       14
-      ],
-      "resposta": 12,
-      "acerto": "Isso! Doze chamas, uma sobre cada pessoa.",
-      "pista": "Conte uma chama em cima de cada pessoa.",
-      "quadro": 1
-     },
-     {
-      "pergunta": "Quantos amigos estavam com Pedro quando ele ficou de pé?",
-      "opcoes": [
-       3,
-       11,
-       20
-      ],
-      "resposta": 11,
-      "acerto": "Isso! Pedro estava com os onze.",
-      "pista": "A história diz: Pedro ficou de pé com os outros onze.",
-      "quadro": 2
-     }
-    ]
-   },
+   "perguntas": [
+    {
+     "id": "chamas",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantas chamas aparecem no desenho?",
+     "opcoes": [
+      12,
+      6,
+      14
+     ],
+     "acerto": "Isso! Doze chamas, uma sobre cada pessoa.",
+     "pista": "Conte uma chama em cima de cada pessoa.",
+     "minQuadro": 1
+    },
+    {
+     "id": "onze",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 3,
+     "pergunta": "Quantos amigos estavam com Pedro quando ele ficou de pé?",
+     "opcoes": [
+      11,
+      3,
+      20
+     ],
+     "acerto": "Isso! Pedro estava com os onze.",
+     "pista": "A história diz: Pedro ficou de pé com os outros onze.",
+     "semCena": true,
+     "minQuadro": 2
+    },
+    {
+     "id": "juntos",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem estava junto na casa?",
+     "opcoes": [
+      {
+       "nome": "Os discípulos de Jesus",
+       "cena": "at2-reunidos",
+       "recorte": "170 300 320 160"
+      },
+      {
+       "nome": "Os soldados",
+       "retrato": "soldado"
+      },
+      {
+       "nome": "Os leões",
+       "fig": "leao"
+      }
+     ],
+     "acerto": "Isso! Os discípulos estavam todos juntos.",
+     "pista": "Eles eram amigos de Jesus.",
+     "minQuadro": 1
+    },
+    {
+     "id": "pedro",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "Quem ficou de pé e falou ao povo sobre Jesus?",
+     "opcoes": [
+      {
+       "nome": "Pedro",
+       "retrato": "pedro"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      },
+      {
+       "nome": "Noé",
+       "retrato": "noe"
+      }
+     ],
+     "acerto": "Isso! Foi Pedro.",
+     "pista": "Ele era discípulo de Jesus.",
+     "minQuadro": 2
+    },
+    {
+     "id": "som",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O som que encheu a casa parecia com o quê?",
+     "opcoes": [
+      {
+       "nome": "Um vento forte",
+       "fig": "vento"
+      },
+      {
+       "nome": "Um sino",
+       "fig": "sino"
+      },
+      {
+       "nome": "Um trem",
+       "fig": "trem"
+      }
+     ],
+     "acerto": "Isso! Um som como de um vento forte.",
+     "pista": "Ele balança as folhas das árvores.",
+     "minQuadro": 1
+    },
+    {
+     "id": "fogo",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que eles viram sobre cada pessoa?",
+     "opcoes": [
+      {
+       "nome": "Algo como fogo",
+       "cena": "at2-fogo",
+       "recorte": "30 264 190 150"
+      },
+      {
+       "nome": "Bonés",
+       "fig": "bone"
+      },
+      {
+       "nome": "Flores",
+       "fig": "flor"
+      }
+     ],
+     "acerto": "Isso! Algo como línguas de fogo.",
+     "pista": "Olhe em cima da cabeça de cada um.",
+     "minQuadro": 1
+    },
+    {
+     "id": "comecaram",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que os discípulos começaram a fazer?",
+     "opcoes": [
+      {
+       "nome": "Falar outras línguas",
+       "cena": "at2-povos",
+       "recorte": "320 190 170 170"
+      },
+      {
+       "nome": "Dormir",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Pescar",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! Ficaram cheios do Espírito Santo e falaram outras línguas.",
+     "pista": "As pessoas de longe entendiam tudo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "separados",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Os discípulos estavam cada um num lugar?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Estavam todos juntos.",
+     "pista": "Olhe o desenho da casa.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mesmo-lugar",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "As pessoas eram todas do mesmo lugar?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Elas vieram de muitas nações.",
+     "pista": "Cada uma falava uma língua.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "entendiam",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "As pessoas entendiam o que os discípulos falavam?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Cada uma ouvia na sua própria língua.",
+     "pista": "Pense em por que elas ficaram admiradas.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "prometido",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 3,
+     "pergunta": "Jesus tinha prometido que eles receberiam o Espírito Santo?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! E a promessa se cumpriu.",
+     "pista": "Pense no que aconteceu naquele dia.",
+     "semCena": true,
+     "minQuadro": 3
+    },
+    {
+     "id": "admiradas",
+     "tipo": "sentir",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Como as pessoas ficaram quando ouviram?",
+     "opcoes": [
+      {
+       "nome": "Admiradas",
+       "rosto": "admirado"
+      },
+      {
+       "nome": "Com sono",
+       "rosto": "sono"
+      },
+      {
+       "nome": "Bravas",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Elas ficaram admiradas.",
+     "pista": "Elas ouviam a sua própria língua.",
+     "semCena": true,
+     "minQuadro": 1
+    }
+   ],
    "praticar": {
     "explicacao": "No Pentecostes, pessoas de muitas nações ouviram falar de Deus na sua própria língua.",
     "conversa": "Converse com sua família: você conhece alguém que fala outra língua? Como podemos acolher essa pessoa?",
     "gratidao": "Se quiser, agradeça a Deus porque Ele ama pessoas de todas as nações."
    },
    "ilustracaoFinal": "at2-fogo"
+  },
+  "historia.daniel": {
+   "id": "historia.daniel",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Daniel na cova dos leões",
+   "referencia": "Daniel 6:1-27",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 02/01/2027 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As quantidades que só existem no desenho são chamadas assim nas perguntas ('no desenho').",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "suavizadoParaCriancas": "O fim dos acusadores (Daniel 6:24) não é contado.",
+    "observacaoDesenho": "A Bíblia não diz quantos leões nem quantas janelas havia; 4 leões e 3 janelas são do desenho. Daniel aparece idoso por cálculo de tempo entre Daniel 1:1-6 e 5:31."
+   },
+   "abertura": "História da Bíblia: Daniel na cova dos leões. Esta história está no livro de Daniel.",
+   "quadros": [
+    {
+     "ilustracao": "dn6-palacio",
+     "base": "Daniel 6:1-4",
+     "explicacao": "Daniel ajudava o rei Dario a cuidar do reino. Ele era fiel, e ninguém achava erro no seu trabalho. O rei queria que Daniel cuidasse do reino inteiro.",
+     "legenda": "Daniel ajudava o rei."
+    },
+    {
+     "ilustracao": "dn6-lei",
+     "base": "Daniel 6:4-9",
+     "explicacao": "Outros homens importantes queriam prejudicar Daniel. Eles pediram ao rei uma lei: durante trinta dias, ninguém podia pedir nada a nenhum deus nem a nenhuma pessoa, só ao rei. Quem desobedecesse iria para a cova dos leões.",
+     "legenda": "O rei fez uma lei."
+    },
+    {
+     "ilustracao": "dn6-oracao",
+     "base": "Daniel 6:10",
+     "explicacao": "Daniel soube da lei e continuou orando a Deus, como sempre fazia. Três vezes por dia, ele se ajoelhava no seu quarto, com as janelas abertas, e agradecia a Deus.",
+     "legenda": "Daniel orou a Deus."
+    },
+    {
+     "ilustracao": "dn6-cova",
+     "base": "Daniel 6:11-17",
+     "explicacao": "O rei ficou muito triste e tentou salvar Daniel até o sol se pôr, mas a lei não podia ser mudada. Daniel foi colocado na cova dos leões, e fecharam a entrada com uma pedra.",
+     "legenda": "Daniel foi colocado na cova."
+    },
+    {
+     "ilustracao": "dn6-leoes",
+     "base": "Daniel 6:18, 22",
+     "explicacao": "Naquela noite, o rei não comeu nem conseguiu dormir. Mas Deus enviou o seu anjo e fechou a boca dos leões. Nenhum leão machucou Daniel.",
+     "legenda": "O anjo de Deus fechou a boca dos leões."
+    },
+    {
+     "ilustracao": "dn6-manha",
+     "base": "Daniel 6:19-23",
+     "explicacao": "De manhã bem cedo, o rei foi depressa até a cova e chamou Daniel. Daniel respondeu: ele estava bem! O rei ficou muito alegre e mandou tirar Daniel dali. Daniel tinha confiado em Deus.",
+     "legenda": "O rei encontrou Daniel bem."
+    },
+    {
+     "ilustracao": "dn6-palacio",
+     "base": "Daniel 6:25-27",
+     "explicacao": "Depois disso, o rei Dario escreveu a todos os povos que o Deus de Daniel é o Deus vivo, que salva e livra.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "dn6-cova",
+     "base": "Daniel 6:16",
+     "explicacao": "Antes de fecharem a cova, o próprio rei disse a Daniel que o Deus a quem ele servia o livraria.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "leoes",
+     "tipo": "contar",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Quantos leões aparecem no desenho?",
+     "opcoes": [
+      4,
+      2,
+      6
+     ],
+     "acerto": "Isso! São quatro leões no desenho.",
+     "pista": "Olhe o desenho e conte os leões.",
+     "minQuadro": 1
+    },
+    {
+     "id": "janelas",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quantas janelas abertas aparecem no desenho?",
+     "opcoes": [
+      3,
+      1,
+      5
+     ],
+     "acerto": "Isso! São três janelas abertas.",
+     "pista": "Olhe o quarto de Daniel e conte as janelas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "vezes",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 2,
+     "pergunta": "Quantas vezes por dia Daniel orava a Deus?",
+     "opcoes": [
+      3,
+      1,
+      7
+     ],
+     "acerto": "Isso! Daniel orava três vezes por dia.",
+     "pista": "É o mesmo número de janelas do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "cova",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quem foi colocado na cova dos leões?",
+     "opcoes": [
+      {
+       "nome": "Daniel",
+       "retrato": "daniel"
+      },
+      {
+       "nome": "O rei",
+       "retrato": "dario"
+      },
+      {
+       "nome": "O anjo",
+       "retrato": "anjo"
+      }
+     ],
+     "acerto": "Isso! Foi Daniel.",
+     "pista": "Ele orava a Deus três vezes por dia.",
+     "minQuadro": 1
+    },
+    {
+     "id": "boca",
+     "tipo": "quem",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Quem fechou a boca dos leões?",
+     "opcoes": [
+      {
+       "nome": "O anjo de Deus",
+       "retrato": "anjo"
+      },
+      {
+       "nome": "O rei",
+       "retrato": "dario"
+      },
+      {
+       "nome": "Um guarda",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! Deus enviou o seu anjo, e os leões não machucaram Daniel.",
+     "pista": "Olhe a luz no meio do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "depressa",
+     "tipo": "quem",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Quem foi depressa até a cova de manhã?",
+     "opcoes": [
+      {
+       "nome": "O rei",
+       "retrato": "dario"
+      },
+      {
+       "nome": "Um leão",
+       "fig": "leao"
+      },
+      {
+       "nome": "Um guarda",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! O rei foi bem cedo ver se Daniel estava bem.",
+     "pista": "Ele usa uma coroa.",
+     "minQuadro": 1
+    },
+    {
+     "id": "animais",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Que animais estavam na cova?",
+     "opcoes": [
+      {
+       "nome": "Leões",
+       "fig": "leao"
+      },
+      {
+       "nome": "Ovelhas",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "Elefantes",
+       "fig": "elefante"
+      }
+     ],
+     "acerto": "Isso! Eram leões.",
+     "pista": "Esse animal tem uma juba bem grande.",
+     "minQuadro": 1
+    },
+    {
+     "id": "orando",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que Daniel continuou fazendo depois da lei?",
+     "opcoes": [
+      {
+       "nome": "Orando a Deus",
+       "cena": "dn6-oracao",
+       "recorte": "100 262 228 228"
+      },
+      {
+       "nome": "Dormindo",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Andando de barco",
+       "fig": "barco"
+      }
+     ],
+     "acerto": "Isso! Daniel continuou orando a Deus.",
+     "pista": "Olhe o desenho: Daniel está de joelhos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "pedra",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Com o que fecharam a entrada da cova?",
+     "opcoes": [
+      {
+       "nome": "Uma pedra",
+       "cena": "dn6-cova",
+       "recorte": "10 290 152 152"
+      },
+      {
+       "nome": "Uma porta",
+       "fig": "porta"
+      },
+      {
+       "nome": "Uma caixa",
+       "fig": "caixa"
+      }
+     ],
+     "acerto": "Isso! Fecharam com uma pedra.",
+     "pista": "Olhe o que está ao lado da cova.",
+     "minQuadro": 1
+    },
+    {
+     "id": "machucado",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Os leões machucaram Daniel?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Daniel saiu sem nenhum machucado.",
+     "pista": "Pense no que o anjo de Deus fez.",
+     "minQuadro": 1
+    },
+    {
+     "id": "parou",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Daniel parou de orar por causa da lei?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Daniel continuou orando a Deus, como sempre.",
+     "pista": "Olhe o que Daniel está fazendo no quarto.",
+     "minQuadro": 1
+    },
+    {
+     "id": "confiou",
+     "tipo": "verdade",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Daniel confiou em Deus?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Daniel confiou em Deus, e Deus cuidou dele.",
+     "pista": "Pense em como Daniel saiu da cova.",
+     "minQuadro": 1
+    },
+    {
+     "id": "rei-triste",
+     "tipo": "sentir",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Como o rei ficou quando Daniel foi para a cova?",
+     "opcoes": [
+      {
+       "nome": "Triste",
+       "rosto": "triste"
+      },
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Bravo",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! O rei ficou muito triste e tentou salvar Daniel.",
+     "pista": "Olhe o rosto do rei no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "rei-alegre",
+     "tipo": "sentir",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Como o rei ficou quando viu que Daniel estava bem?",
+     "opcoes": [
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Triste",
+       "rosto": "triste"
+      },
+      {
+       "nome": "Bravo",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! O rei ficou muito alegre.",
+     "pista": "Olhe o rosto do rei no desenho.",
+     "minQuadro": 1
+    }
+   ],
+   "praticar": {
+    "explicacao": "Daniel continuou orando a Deus mesmo quando ficou difícil. Deus estava com ele.",
+    "conversa": "Converse com sua família: em que horas do dia vocês podem orar juntos?",
+    "gratidao": "Se quiser, fale com Deus com as suas palavras, como Daniel fazia."
+   },
+   "ilustracaoFinal": "dn6-manha"
+  },
+  "historia.fornalha": {
+   "id": "historia.fornalha",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Os três amigos na fornalha",
+   "referencia": "Daniel 3",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 02/01/2027 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As quantidades que só existem no desenho são chamadas assim nas perguntas ('no desenho').",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "suavizadoParaCriancas": "A morte dos soldados (Daniel 3:22) e a ameaça do rei no decreto (Daniel 3:29) não são contadas.",
+    "observacaoAnjo": "O quarto homem é chamado de 'anjo', como em Daniel 3:28; o versículo 25 traz outra expressão, que fica para a família explicar."
+   },
+   "abertura": "História da Bíblia: os três amigos na fornalha. Esta história está no livro de Daniel.",
+   "quadros": [
+    {
+     "ilustracao": "dn3-estatua",
+     "base": "Daniel 3:1-6",
+     "explicacao": "O rei Nabucodonosor fez uma estátua de ouro muito alta. Ele mandou que, quando a música tocasse, todas as pessoas se ajoelhassem e adorassem a estátua.",
+     "legenda": "O rei fez uma estátua de ouro."
+    },
+    {
+     "ilustracao": "dn3-musica",
+     "base": "Daniel 2:17; 3:7-12",
+     "explicacao": "A música tocou, e as pessoas se ajoelharam. Mas Sadraque, Mesaque e Abednego, amigos de Daniel, não se ajoelharam. Eles só adoravam a Deus.",
+     "legenda": "Os três amigos não se ajoelharam."
+    },
+    {
+     "ilustracao": "dn3-rei",
+     "base": "Daniel 3:13-18",
+     "explicacao": "O rei ficou muito bravo e disse que eles seriam jogados na fornalha, um forno enorme, cheio de fogo. Os três responderam que Deus podia livrá-los e que, mesmo se Deus não livrasse, eles não adorariam a estátua.",
+     "legenda": "O rei ficou bravo."
+    },
+    {
+     "ilustracao": "dn3-fornalha",
+     "base": "Daniel 3:19-23",
+     "explicacao": "O rei mandou esquentar a fornalha sete vezes mais do que o costume. Amarraram os três amigos e os colocaram dentro do fogo.",
+     "legenda": "Os três amigos foram para a fornalha."
+    },
+    {
+     "ilustracao": "dn3-quatro",
+     "base": "Daniel 3:24-25, 28",
+     "explicacao": "De repente, o rei se levantou, espantado. Tinham colocado três homens no fogo, mas ele via quatro! Estavam soltos, andando no meio do fogo, e nada queimava. Deus tinha enviado o seu anjo para cuidar deles.",
+     "legenda": "O rei viu quatro homens no fogo."
+    },
+    {
+     "ilustracao": "dn3-saida",
+     "base": "Daniel 3:26-28",
+     "explicacao": "O rei chamou os três amigos, e eles saíram do fogo. Nem um fio de cabelo estava queimado, e as roupas nem tinham cheiro de fogo. Então o rei louvou o Deus deles.",
+     "legenda": "Os três amigos saíram do fogo."
+    },
+    {
+     "ilustracao": "dn3-saida",
+     "base": "Daniel 3:29",
+     "explicacao": "O rei disse que não há outro Deus que possa livrar como o Deus dos três amigos.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "dn3-rei",
+     "base": "Daniel 1:6-7; 2:49",
+     "explicacao": "Os três amigos tinham vindo de Judá, como Daniel. Eles trabalhavam para o rei na província da Babilônia.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "de-pe",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantos amigos ficaram de pé?",
+     "opcoes": [
+      3,
+      1,
+      6
+     ],
+     "acerto": "Isso! Três amigos: Sadraque, Mesaque e Abednego.",
+     "pista": "Os músicos estão tocando. Conte os outros que estão de pé.",
+     "minQuadro": 1
+    },
+    {
+     "id": "no-fogo",
+     "tipo": "contar",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Quantas pessoas o rei viu no meio do fogo?",
+     "opcoes": [
+      4,
+      2,
+      3
+     ],
+     "acerto": "Isso! Quatro: os três amigos e o anjo que Deus enviou.",
+     "pista": "Olhe o fogo e conte todas as pessoas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "chamas",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quantas chamas aparecem na fornalha?",
+     "opcoes": [
+      7,
+      4,
+      10
+     ],
+     "acerto": "Isso! Sete chamas. O fogo ficou sete vezes mais quente.",
+     "pista": "Conte as chamas de cima e depois as de baixo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "fez",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem mandou fazer a estátua de ouro?",
+     "opcoes": [
+      {
+       "nome": "O rei",
+       "retrato": "nabuco"
+      },
+      {
+       "nome": "Os três amigos",
+       "cena": "dn3-rei",
+       "recorte": "420 232 290 268"
+      },
+      {
+       "nome": "Um anjo",
+       "retrato": "anjo"
+      }
+     ],
+     "acerto": "Isso! Foi o rei Nabucodonosor.",
+     "pista": "Ele usa uma coroa.",
+     "minQuadro": 1
+    },
+    {
+     "id": "enviado",
+     "tipo": "quem",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Quem Deus enviou para cuidar dos três amigos?",
+     "opcoes": [
+      {
+       "nome": "Um anjo",
+       "retrato": "anjo"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      },
+      {
+       "nome": "O rei",
+       "retrato": "nabuco"
+      }
+     ],
+     "acerto": "Isso! Deus enviou o seu anjo.",
+     "pista": "Olhe a pessoa de branco, toda brilhante.",
+     "minQuadro": 1
+    },
+    {
+     "id": "amigos-de",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 2,
+     "pergunta": "Sadraque, Mesaque e Abednego eram amigos de quem?",
+     "opcoes": [
+      {
+       "nome": "De Daniel",
+       "retrato": "daniel"
+      },
+      {
+       "nome": "De Golias",
+       "retrato": "golias"
+      },
+      {
+       "nome": "De Noé",
+       "retrato": "noe"
+      }
+     ],
+     "acerto": "Isso! Eles eram amigos de Daniel.",
+     "pista": "É o mesmo homem que ficou na cova dos leões.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "ouro",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "De que era feita a estátua?",
+     "opcoes": [
+      {
+       "nome": "De ouro",
+       "cena": "dn3-estatua",
+       "recorte": "441 40 250 250"
+      },
+      {
+       "nome": "De madeira",
+       "fig": "madeira"
+      },
+      {
+       "nome": "De gelo",
+       "fig": "gelo"
+      }
+     ],
+     "acerto": "Isso! A estátua era de ouro.",
+     "pista": "Ela é amarela e brilha.",
+     "minQuadro": 1
+    },
+    {
+     "id": "musica",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que tocava para as pessoas se ajoelharem?",
+     "opcoes": [
+      {
+       "nome": "Música",
+       "cena": "dn3-musica",
+       "recorte": "8 252 212 190"
+      },
+      {
+       "nome": "Um sino",
+       "fig": "sino"
+      },
+      {
+       "nome": "Um galo",
+       "fig": "galo"
+      }
+     ],
+     "acerto": "Isso! Quando a música tocava, todos deviam se ajoelhar.",
+     "pista": "Olhe os músicos no canto do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "levados",
+     "tipo": "onde",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Para onde levaram os três amigos?",
+     "opcoes": [
+      {
+       "nome": "Para a fornalha",
+       "cena": "dn3-fornalha",
+       "recorte": "430 170 290 280"
+      },
+      {
+       "nome": "Para um barco",
+       "fig": "barco"
+      },
+      {
+       "nome": "Para uma montanha",
+       "fig": "montanha"
+      }
+     ],
+     "acerto": "Isso! Para a fornalha, um forno cheio de fogo.",
+     "pista": "É um lugar muito, muito quente.",
+     "minQuadro": 1
+    },
+    {
+     "id": "queimaram",
+     "tipo": "verdade",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Os três amigos se queimaram?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Nem um fio de cabelo queimou.",
+     "pista": "Olhe como eles saíram do fogo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "adoraram",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Os três amigos adoraram a estátua?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Eles só adoravam a Deus.",
+     "pista": "Eles ficaram de pé quando a música tocou.",
+     "minQuadro": 1
+    },
+    {
+     "id": "podia",
+     "tipo": "verdade",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Os três amigos disseram que Deus podia livrá-los?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Eles confiavam em Deus.",
+     "pista": "Pense no que eles responderam ao rei.",
+     "minQuadro": 1
+    },
+    {
+     "id": "rei-bravo",
+     "tipo": "sentir",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Como o rei ficou quando os três amigos não se ajoelharam?",
+     "opcoes": [
+      {
+       "nome": "Bravo",
+       "rosto": "bravo"
+      },
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Com medo",
+       "rosto": "medo"
+      }
+     ],
+     "acerto": "Isso! O rei ficou muito bravo.",
+     "pista": "Olhe o rosto do rei no trono.",
+     "minQuadro": 1
+    },
+    {
+     "id": "rei-espantado",
+     "tipo": "sentir",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Como o rei ficou quando viu quatro homens no fogo?",
+     "opcoes": [
+      {
+       "nome": "Espantado",
+       "rosto": "admirado"
+      },
+      {
+       "nome": "Com sono",
+       "rosto": "sono"
+      },
+      {
+       "nome": "Triste",
+       "rosto": "triste"
+      }
+     ],
+     "acerto": "Isso! Ele ficou espantado, porque tinham colocado só três.",
+     "pista": "Olhe o rosto do rei no desenho.",
+     "minQuadro": 1
+    }
+   ],
+   "praticar": {
+    "explicacao": "Sadraque, Mesaque e Abednego confiaram em Deus e fizeram o que era certo, mesmo quando todos faziam diferente.",
+    "conversa": "Converse com sua família: quando é difícil fazer o que é certo? Quem pode ajudar?",
+    "gratidao": "Se quiser, peça a Deus coragem para fazer o que é certo."
+   },
+   "ilustracaoFinal": "dn3-saida"
+  },
+  "historia.espias": {
+   "id": "historia.espias",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Os espias em Jericó",
+   "referencia": "Josué 2",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 02/01/2027 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As quantidades que só existem no desenho são chamadas assim nas perguntas ('no desenho').",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "suavizadoParaCriancas": "A profissão de Raabe (Josué 2:1) e a resposta dela aos homens do rei (Josué 2:4-5) não são contadas; ficam para a família, no tempo certo."
+   },
+   "abertura": "História da Bíblia: os espias em Jericó. Esta história está no livro de Josué.",
+   "quadros": [
+    {
+     "ilustracao": "js2-josue",
+     "base": "Josué 2:1",
+     "explicacao": "Josué era o líder do povo de Israel. Ele mandou dois homens, em segredo, conhecerem a terra e a cidade de Jericó. Eles eram espias: gente que vai ver como é um lugar e depois volta para contar.",
+     "legenda": "Josué mandou dois espias a Jericó."
+    },
+    {
+     "ilustracao": "js2-casa",
+     "base": "Josué 2:1-3, 15",
+     "explicacao": "Em Jericó, os espias entraram na casa de uma mulher chamada Raabe. A casa dela ficava em cima do muro da cidade. O rei de Jericó soube disso e mandou procurar os dois.",
+     "legenda": "Os espias chegaram à casa de Raabe."
+    },
+    {
+     "ilustracao": "js2-telhado",
+     "base": "Josué 2:4-7",
+     "explicacao": "Raabe escondeu os espias no terraço da casa, no meio de feixes de linho, uma planta que serve para fazer tecido. Os homens do rei foram procurar longe dali.",
+     "legenda": "Raabe escondeu os espias."
+    },
+    {
+     "ilustracao": "js2-fe",
+     "base": "Josué 2:8-14",
+     "explicacao": "Raabe contou aos espias que tinha ouvido falar do que Deus fez por Israel: ele abriu o mar Vermelho! Ela sabia que Deus é Deus no céu e na terra. Então pediu proteção para toda a sua família, e os espias prometeram.",
+     "legenda": "Raabe falou sobre Deus."
+    },
+    {
+     "ilustracao": "js2-corda",
+     "base": "Josué 2:15-21",
+     "explicacao": "Raabe ajudou os dois a descer pela janela com uma corda. Eles combinaram um sinal: ela ia amarrar um cordão vermelho na janela e juntar a família dentro de casa. Assim, todos ficariam seguros.",
+     "legenda": "Os espias desceram pela corda."
+    },
+    {
+     "ilustracao": "js2-volta",
+     "base": "Josué 2:16, 22-24",
+     "explicacao": "Os espias ficaram escondidos no monte durante três dias. Depois voltaram e contaram tudo a Josué. Eles tinham certeza de que Deus daria aquela terra ao povo.",
+     "legenda": "Os espias contaram tudo a Josué."
+    },
+    {
+     "ilustracao": "js2-corda",
+     "base": "Josué 2:18, 21",
+     "explicacao": "Raabe fez como combinou: amarrou o cordão vermelho na janela.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "js2-fe",
+     "base": "Hebreus 11:31",
+     "explicacao": "O livro de Hebreus conta que Raabe acolheu os espias em paz, porque tinha fé.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "espias",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantos espias Josué mandou?",
+     "opcoes": [
+      2,
+      5,
+      3
+     ],
+     "acerto": "Isso! Josué mandou dois espias.",
+     "pista": "Olhe o desenho: quem está ouvindo Josué?",
+     "minQuadro": 1
+    },
+    {
+     "id": "dias",
+     "tipo": "contar",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Quantos dias os espias ficaram escondidos no monte?",
+     "opcoes": [
+      3,
+      1,
+      7
+     ],
+     "acerto": "Isso! Eles ficaram escondidos durante três dias.",
+     "pista": "Olhe o céu em cima do monte e conte os sóis.",
+     "minQuadro": 1
+    },
+    {
+     "id": "escondeu",
+     "tipo": "quem",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quem escondeu os espias?",
+     "opcoes": [
+      {
+       "nome": "Raabe",
+       "retrato": "raabe"
+      },
+      {
+       "nome": "Josué",
+       "retrato": "josue"
+      },
+      {
+       "nome": "Um guarda",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! Raabe escondeu os espias.",
+     "pista": "Ela morava em cima do muro da cidade.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mandou",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem mandou os espias para Jericó?",
+     "opcoes": [
+      {
+       "nome": "Josué",
+       "retrato": "josue"
+      },
+      {
+       "nome": "Raabe",
+       "retrato": "raabe"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      }
+     ],
+     "acerto": "Isso! Foi Josué, o líder do povo.",
+     "pista": "Ele está apontando para a cidade.",
+     "minQuadro": 1
+    },
+    {
+     "id": "contaram",
+     "tipo": "quem",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Para quem os espias contaram tudo?",
+     "opcoes": [
+      {
+       "nome": "Para Josué",
+       "retrato": "josue"
+      },
+      {
+       "nome": "Para Raabe",
+       "retrato": "raabe"
+      },
+      {
+       "nome": "Para um guarda",
+       "retrato": "soldado"
+      }
+     ],
+     "acerto": "Isso! Eles voltaram e contaram tudo a Josué.",
+     "pista": "Foi ele quem mandou os espias.",
+     "minQuadro": 1
+    },
+    {
+     "id": "linho",
+     "tipo": "onde",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Onde Raabe escondeu os espias?",
+     "opcoes": [
+      {
+       "nome": "No meio do linho",
+       "cena": "js2-telhado",
+       "recorte": "150 296 290 200"
+      },
+      {
+       "nome": "Debaixo da cama",
+       "fig": "cama"
+      },
+      {
+       "nome": "Dentro de um barco",
+       "fig": "barco"
+      }
+     ],
+     "acerto": "Isso! No terraço, no meio dos feixes de linho.",
+     "pista": "Olhe o terraço: há muitos feixes de uma planta.",
+     "minQuadro": 1
+    },
+    {
+     "id": "casa",
+     "tipo": "onde",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Onde ficava a casa de Raabe?",
+     "opcoes": [
+      {
+       "nome": "Em cima do muro",
+       "cena": "js2-casa",
+       "recorte": "420 36 272 272"
+      },
+      {
+       "nome": "Na praia",
+       "fig": "praia"
+      },
+      {
+       "nome": "Em cima de uma árvore",
+       "fig": "arvore"
+      }
+     ],
+     "acerto": "Isso! A casa ficava em cima do muro da cidade.",
+     "pista": "Olhe para o alto do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "corda",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "O que os espias usaram para descer pela janela?",
+     "opcoes": [
+      {
+       "nome": "Uma corda",
+       "cena": "js2-corda",
+       "recorte": "440 196 200 230"
+      },
+      {
+       "nome": "Uma escada",
+       "fig": "escada"
+      },
+      {
+       "nome": "Um balão",
+       "fig": "balao"
+      }
+     ],
+     "acerto": "Isso! Eles desceram por uma corda.",
+     "pista": "Olhe o que está pendurado na janela.",
+     "minQuadro": 1
+    },
+    {
+     "id": "cordao",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Que sinal Raabe combinou de colocar na janela?",
+     "opcoes": [
+      {
+       "nome": "Um cordão vermelho",
+       "cena": "js2-corda",
+       "recorte": "446 108 170 170"
+      },
+      {
+       "nome": "Um sino",
+       "fig": "sino"
+      },
+      {
+       "nome": "Uma flor",
+       "fig": "flor"
+      }
+     ],
+     "acerto": "Isso! Um cordão vermelho.",
+     "pista": "É comprido e vermelho. Olhe a janela de Raabe.",
+     "minQuadro": 1
+    },
+    {
+     "id": "espia",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 2,
+     "pergunta": "O que faz um espia?",
+     "opcoes": [
+      {
+       "nome": "Vê um lugar e volta para contar",
+       "cena": "js2-josue",
+       "recorte": "392 130 340 340"
+      },
+      {
+       "nome": "Faz bolo",
+       "fig": "bolo"
+      },
+      {
+       "nome": "Dirige um trem",
+       "fig": "trem"
+      }
+     ],
+     "acerto": "Isso! O espia vai ver como é um lugar e volta para contar.",
+     "pista": "Pense no trabalho que Josué deu aos dois homens.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mar",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "O que Raabe sabia que Deus tinha aberto?",
+     "opcoes": [
+      {
+       "nome": "O mar Vermelho",
+       "cena": "ex14-mar-aberto",
+       "recorte": "170 90 460 400"
+      },
+      {
+       "nome": "Uma porta",
+       "fig": "porta"
+      },
+      {
+       "nome": "Um presente",
+       "fig": "presente"
+      }
+     ],
+     "acerto": "Isso! Ela sabia que Deus abriu o mar Vermelho.",
+     "pista": "Tinha muita água, e o povo passou no meio.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "so-ela",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Raabe pediu proteção só para ela?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Ela pediu proteção para toda a família.",
+     "pista": "Pense no pai, na mãe e nos irmãos dela.",
+     "minQuadro": 1
+    },
+    {
+     "id": "prometeram",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Os espias prometeram proteger a família de Raabe?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Eles prometeram e depois cumpriram.",
+     "pista": "Pense no combinado do cordão vermelho.",
+     "minQuadro": 1
+    }
+   ],
+   "praticar": {
+    "explicacao": "Raabe teve coragem e ajudou os espias. Os espias cumpriram o que prometeram a ela.",
+    "conversa": "Converse com sua família: por que é importante cumprir o que prometemos?",
+    "gratidao": "Se quiser, agradeça a Deus pelas pessoas que cuidam de você e protegem a sua família."
+   },
+   "ilustracaoFinal": "js2-volta"
+  },
+  "historia.jerico": {
+   "id": "historia.jerico",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Os muros de Jericó",
+   "referencia": "Josué 6",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 02/01/2027 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As quantidades que só existem no desenho são chamadas assim nas perguntas ('no desenho').",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "suavizadoParaCriancas": "A destruição da cidade (Josué 6:21, 24) não é contada."
+   },
+   "abertura": "História da Bíblia: os muros de Jericó. Esta história está no livro de Josué.",
+   "quadros": [
+    {
+     "ilustracao": "js6-muro",
+     "base": "Josué 6:1-5",
+     "explicacao": "A cidade de Jericó tinha um muro em volta, e as portas estavam bem fechadas. Ninguém entrava e ninguém saía. Deus disse a Josué o que o povo devia fazer.",
+     "legenda": "As portas de Jericó estavam fechadas."
+    },
+    {
+     "ilustracao": "js6-marcha",
+     "base": "Josué 6:6-10; Êxodo 25:10-22",
+     "explicacao": "O povo andou em volta da cidade. Sete sacerdotes tocavam buzinas feitas de chifre de carneiro. Atrás deles ia a arca da aliança, uma caixa especial coberta de ouro, que lembrava que Deus estava com o povo. Ninguém falava nada.",
+     "legenda": "O povo andou em volta da cidade."
+    },
+    {
+     "ilustracao": "js6-seis",
+     "base": "Josué 6:11-14",
+     "explicacao": "Eles deram uma volta e foram descansar no acampamento. No outro dia, deram mais uma volta. Fizeram isso durante seis dias."
+    },
+    {
+     "ilustracao": "js6-setimo",
+     "base": "Josué 6:15-16",
+     "explicacao": "No sétimo dia, eles acordaram bem cedo e deram sete voltas em redor da cidade. Na última volta, as buzinas tocaram, e Josué mandou o povo gritar.",
+     "legenda": "No sétimo dia, o povo gritou."
+    },
+    {
+     "ilustracao": "js6-queda",
+     "base": "Josué 6:16, 20",
+     "explicacao": "O povo gritou bem forte, e o muro caiu! O povo entrou na cidade, porque Deus tinha dado Jericó a eles.",
+     "legenda": "O muro caiu."
+    },
+    {
+     "ilustracao": "js6-raabe",
+     "base": "Josué 6:17, 22-25",
+     "explicacao": "Os dois espias foram buscar Raabe, como tinham prometido. Ela, o pai, a mãe, os irmãos e todos os seus parentes ficaram em segurança e passaram a viver com o povo de Israel.",
+     "legenda": "A família de Raabe ficou em segurança."
+    },
+    {
+     "ilustracao": "js6-queda",
+     "base": "Hebreus 11:30",
+     "explicacao": "O livro de Hebreus conta que os muros de Jericó caíram pela fé, depois de sete dias.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "js6-marcha",
+     "base": "Josué 6:9",
+     "explicacao": "A ordem da marcha era assim: primeiro os homens armados, depois os sacerdotes com as buzinas, depois a arca da aliança e, no fim, a retaguarda, que é o grupo de trás.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "sacerdotes",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantos sacerdotes estão tocando buzina?",
+     "opcoes": [
+      7,
+      3,
+      9
+     ],
+     "acerto": "Isso! São sete sacerdotes.",
+     "pista": "Conte cada pessoa que está com uma buzina.",
+     "minQuadro": 1
+    },
+    {
+     "id": "dias",
+     "tipo": "contar",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Durante quantos dias o povo deu uma volta por dia?",
+     "opcoes": [
+      6,
+      2,
+      4
+     ],
+     "acerto": "Isso! Foram seis dias, uma volta em cada dia.",
+     "pista": "Olhe o céu e conte os sóis.",
+     "minQuadro": 1
+    },
+    {
+     "id": "voltas",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 2,
+     "pergunta": "Quantas voltas o povo deu no sétimo dia?",
+     "opcoes": [
+      7,
+      1,
+      3
+     ],
+     "acerto": "Isso! No sétimo dia, foram sete voltas.",
+     "pista": "O número de voltas é igual ao número do dia: sétimo dia.",
+     "semCena": true,
+     "minQuadro": 1
+    },
+    {
+     "id": "buscar",
+     "tipo": "quem",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Quem os espias foram buscar?",
+     "opcoes": [
+      {
+       "nome": "Raabe e a família",
+       "cena": "js6-raabe",
+       "recorte": "196 246 360 250"
+      },
+      {
+       "nome": "Os leões",
+       "fig": "leao"
+      },
+      {
+       "nome": "Um rei",
+       "retrato": "rei"
+      }
+     ],
+     "acerto": "Isso! Eles cumpriram a promessa.",
+     "pista": "Os espias tinham feito uma promessa a ela.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mandou-gritar",
+     "tipo": "quem",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quem mandou o povo gritar?",
+     "opcoes": [
+      {
+       "nome": "Josué",
+       "retrato": "josue"
+      },
+      {
+       "nome": "Raabe",
+       "retrato": "raabe"
+      },
+      {
+       "nome": "Um sacerdote",
+       "retrato": "sacerdote"
+      }
+     ],
+     "acerto": "Isso! Josué mandou o povo gritar.",
+     "pista": "Ele era o líder do povo de Israel.",
+     "minQuadro": 1
+    },
+    {
+     "id": "caiu",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "O que caiu quando o povo gritou?",
+     "opcoes": [
+      {
+       "nome": "O muro da cidade",
+       "cena": "js6-setimo",
+       "recorte": "516 78 164 164"
+      },
+      {
+       "nome": "Uma árvore",
+       "fig": "arvore"
+      },
+      {
+       "nome": "A chuva",
+       "fig": "nuvem_chuva"
+      }
+     ],
+     "acerto": "Isso! O muro de Jericó caiu.",
+     "pista": "Olhe as pedras no chão.",
+     "minQuadro": 1
+    },
+    {
+     "id": "buzina",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que os sacerdotes tocavam?",
+     "opcoes": [
+      {
+       "nome": "Buzinas de chifre",
+       "cena": "js6-setimo",
+       "recorte": "58 192 160 160"
+      },
+      {
+       "nome": "Um tambor",
+       "fig": "tambor"
+      },
+      {
+       "nome": "Um violão",
+       "fig": "violao"
+      }
+     ],
+     "acerto": "Isso! Buzinas feitas de chifre de carneiro.",
+     "pista": "Olhe o que eles levam na boca.",
+     "minQuadro": 1
+    },
+    {
+     "id": "arca",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 2,
+     "pergunta": "O que era a arca da aliança?",
+     "opcoes": [
+      {
+       "nome": "Uma caixa coberta de ouro",
+       "cena": "js6-marcha",
+       "recorte": "24 272 190 160"
+      },
+      {
+       "nome": "Um barco",
+       "fig": "barco"
+      },
+      {
+       "nome": "Uma casa",
+       "fig": "casa"
+      }
+     ],
+     "acerto": "Isso! Era uma caixa especial, coberta de ouro.",
+     "pista": "Olhe o que os sacerdotes carregam.",
+     "minQuadro": 1
+    },
+    {
+     "id": "gritou",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "O que o povo fez na última volta?",
+     "opcoes": [
+      {
+       "nome": "Gritou bem forte",
+       "cena": "js6-setimo",
+       "recorte": "560 268 234 200"
+      },
+      {
+       "nome": "Dormiu",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Foi pescar",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! O povo gritou bem forte.",
+     "pista": "Olhe a boca das pessoas no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "descanso",
+     "tipo": "onde",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Para onde o povo ia depois de cada volta?",
+     "opcoes": [
+      {
+       "nome": "Para o acampamento",
+       "cena": "js6-seis",
+       "recorte": "6 392 108 108"
+      },
+      {
+       "nome": "Para o mar",
+       "fig": "onda"
+      },
+      {
+       "nome": "Para a escola",
+       "fig": "escola"
+      }
+     ],
+     "acerto": "Isso! Eles iam descansar no acampamento.",
+     "pista": "Era um lugar cheio de tendas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "abertas",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "As portas de Jericó estavam abertas?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Ninguém entrava e ninguém saía.",
+     "pista": "Olhe a porta no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "conversando",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O povo ia conversando enquanto andava?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Todos iam em silêncio.",
+     "pista": "Só dava para ouvir as buzinas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "vitoria",
+     "tipo": "verdade",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Foi Deus quem deu a vitória ao povo?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Deus deu Jericó ao povo.",
+     "pista": "O povo só andou, tocou e gritou, e o muro caiu.",
+     "minQuadro": 1
+    }
+   ],
+   "praticar": {
+    "explicacao": "O povo obedeceu a Deus, um dia depois do outro, sem desistir. Foi Deus quem deu a vitória.",
+    "conversa": "Converse com sua família: que coisas precisam de paciência, um pouquinho por dia?",
+    "gratidao": "Se quiser, agradeça a Deus porque Ele cumpre o que promete."
+   },
+   "ilustracaoFinal": "js6-raabe"
+  },
+  "historia.eliseu": {
+   "id": "historia.eliseu",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Eliseu e o exército de fogo",
+   "referencia": "2 Reis 6:8-23",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 02/01/2027 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As quantidades que só existem no desenho são chamadas assim nas perguntas ('no desenho').",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "observacaoDesenho": "Eliseu aparece calvo por causa de 2 Reis 2:23. O número de soldados, cavalos e pães é do desenho."
+   },
+   "abertura": "História da Bíblia: Eliseu e o exército de fogo. Esta história está no segundo livro dos Reis.",
+   "quadros": [
+    {
+     "ilustracao": "rs6-aviso",
+     "base": "2 Reis 6:8-12",
+     "explicacao": "O rei da Síria fazia guerra contra Israel. Mas o profeta Eliseu sempre avisava o rei de Israel onde os soldados da Síria iam ficar. Profeta é alguém que fala em nome de Deus.",
+     "legenda": "Eliseu avisou o rei de Israel."
+    },
+    {
+     "ilustracao": "rs6-cerco",
+     "base": "2 Reis 6:13-15",
+     "explicacao": "O rei da Síria mandou cavalos, carros e muitos soldados para pegar Eliseu. Eles chegaram de noite e cercaram a cidade. De manhã cedo, o ajudante de Eliseu viu os soldados e ficou com muito medo.",
+     "legenda": "Os soldados cercaram a cidade."
+    },
+    {
+     "ilustracao": "rs6-oracao",
+     "base": "2 Reis 6:16-17",
+     "explicacao": "Eliseu disse ao ajudante que não tivesse medo, porque do lado deles havia muito mais gente. Então Eliseu orou e pediu a Deus que o ajudante pudesse ver.",
+     "legenda": "Eliseu orou a Deus."
+    },
+    {
+     "ilustracao": "rs6-fogo",
+     "base": "2 Reis 6:17",
+     "explicacao": "Deus abriu os olhos do ajudante, e ele viu: o monte estava cheio de cavalos e carros de fogo em volta de Eliseu! Deus estava cuidando deles.",
+     "legenda": "O ajudante viu os carros de fogo."
+    },
+    {
+     "ilustracao": "rs6-caminho",
+     "base": "2 Reis 6:18-20",
+     "explicacao": "Eliseu orou de novo, e os soldados ficaram sem enxergar. Eliseu levou todos eles até a cidade de Samaria. Lá, ele orou, e Deus abriu os olhos dos soldados.",
+     "legenda": "Eliseu levou os soldados até Samaria."
+    },
+    {
+     "ilustracao": "rs6-banquete",
+     "base": "2 Reis 6:21-23",
+     "explicacao": "O rei de Israel perguntou se devia ferir os soldados. Eliseu disse que não: era para dar pão e água a eles. O rei preparou um grande banquete. Os soldados comeram, beberam e voltaram para casa.",
+     "legenda": "Os soldados comeram e voltaram para casa."
+    },
+    {
+     "ilustracao": "rs6-banquete",
+     "base": "2 Reis 6:23",
+     "explicacao": "Depois disso, os soldados da Síria pararam de invadir a terra de Israel.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "rs6-aviso",
+     "base": "2 Reis 6:11-12",
+     "explicacao": "O rei da Síria achou que um dos seus soldados estava contando os segredos. Mas um servo explicou que era Eliseu quem avisava o rei de Israel.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "fila",
+     "tipo": "contar",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Quantos soldados estão andando atrás de Eliseu?",
+     "opcoes": [
+      5,
+      2,
+      3
+     ],
+     "acerto": "Isso! São cinco soldados.",
+     "pista": "Conte os capacetes.",
+     "minQuadro": 1
+    },
+    {
+     "id": "pedra",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantos soldados estão escondidos atrás da pedra?",
+     "opcoes": [
+      4,
+      2,
+      6
+     ],
+     "acerto": "Isso! Quatro soldados. Eliseu avisava o rei onde eles iam ficar.",
+     "pista": "Olhe atrás da pedra e conte os capacetes.",
+     "minQuadro": 1
+    },
+    {
+     "id": "paes",
+     "tipo": "contar",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Quantos pães estão na mesa?",
+     "opcoes": [
+      6,
+      3,
+      8
+     ],
+     "acerto": "Isso! São seis pães.",
+     "pista": "Olhe a mesa e conte os pães.",
+     "minQuadro": 1
+    },
+    {
+     "id": "medo",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem ficou com muito medo?",
+     "opcoes": [
+      {
+       "nome": "O ajudante de Eliseu",
+       "retrato": "ajudante"
+      },
+      {
+       "nome": "Eliseu",
+       "retrato": "eliseu"
+      },
+      {
+       "nome": "O rei",
+       "retrato": "reiIsrael"
+      }
+     ],
+     "acerto": "Isso! O ajudante ficou com medo quando viu os soldados.",
+     "pista": "Ele está com os braços para cima.",
+     "minQuadro": 1
+    },
+    {
+     "id": "orou",
+     "tipo": "quem",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Quem orou a Deus?",
+     "opcoes": [
+      {
+       "nome": "Eliseu",
+       "retrato": "eliseu"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      },
+      {
+       "nome": "O rei",
+       "retrato": "reiIsrael"
+      }
+     ],
+     "acerto": "Isso! Eliseu orou, e Deus respondeu.",
+     "pista": "Ele está de olhos fechados.",
+     "minQuadro": 1
+    },
+    {
+     "id": "viu",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "O que o ajudante viu no monte?",
+     "opcoes": [
+      {
+       "nome": "Cavalos e carros de fogo",
+       "cena": "rs6-fogo",
+       "recorte": "40 60 300 230"
+      },
+      {
+       "nome": "Ovelhas",
+       "fig": "ovelha"
+      },
+      {
+       "nome": "Um arco-íris",
+       "fig": "arco_iris"
+      }
+     ],
+     "acerto": "Isso! Deus estava cuidando deles.",
+     "pista": "Olhe o monte: tudo brilha como fogo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "dar",
+     "tipo": "oque",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "O que Eliseu mandou dar aos soldados?",
+     "opcoes": [
+      {
+       "nome": "Pão e água",
+       "cena": "rs6-banquete",
+       "recorte": "148 294 152 152"
+      },
+      {
+       "nome": "Uma bola",
+       "fig": "bola"
+      },
+      {
+       "nome": "Um presente",
+       "fig": "presente"
+      }
+     ],
+     "acerto": "Isso! Eliseu foi bom até com quem queria fazer mal a ele.",
+     "pista": "Olhe o que está em cima da mesa.",
+     "minQuadro": 1
+    },
+    {
+     "id": "profeta",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 2,
+     "pergunta": "O que faz um profeta?",
+     "opcoes": [
+      {
+       "nome": "Fala em nome de Deus",
+       "cena": "rs6-aviso",
+       "recorte": "30 232 240 240"
+      },
+      {
+       "nome": "Dirige um trem",
+       "fig": "trem"
+      },
+      {
+       "nome": "Faz bolo",
+       "fig": "bolo"
+      }
+     ],
+     "acerto": "Isso! O profeta fala em nome de Deus.",
+     "pista": "Pense no trabalho de Eliseu.",
+     "minQuadro": 1
+    },
+    {
+     "id": "samaria",
+     "tipo": "onde",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "Para onde Eliseu levou os soldados?",
+     "opcoes": [
+      {
+       "nome": "Para uma cidade",
+       "cena": "rs6-caminho",
+       "recorte": "540 40 222 222"
+      },
+      {
+       "nome": "Para o mar",
+       "fig": "onda"
+      },
+      {
+       "nome": "Para um barco",
+       "fig": "barco"
+      }
+     ],
+     "acerto": "Isso! Para a cidade de Samaria.",
+     "pista": "Olhe o lugar no alto do morro.",
+     "minQuadro": 1
+    },
+    {
+     "id": "sozinhos",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Eliseu e o ajudante estavam sozinhos?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Deus estava com eles e cuidava deles.",
+     "pista": "Olhe tudo o que apareceu no monte.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ferir",
+     "tipo": "verdade",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "Eliseu deixou ferir os soldados?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Ele mandou dar comida e água.",
+     "pista": "Olhe o que os soldados estão fazendo na mesa.",
+     "minQuadro": 1
+    },
+    {
+     "id": "voltaram",
+     "tipo": "verdade",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "No fim, os soldados voltaram para casa?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Eles comeram, beberam e voltaram para casa.",
+     "pista": "Pense no que aconteceu depois do banquete.",
+     "minQuadro": 1
+    },
+    {
+     "id": "ajudante-medo",
+     "tipo": "sentir",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Como o ajudante ficou quando viu os soldados?",
+     "opcoes": [
+      {
+       "nome": "Com medo",
+       "rosto": "medo"
+      },
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Bravo",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Ele ficou com muito medo.",
+     "pista": "Olhe o rosto dele no desenho.",
+     "minQuadro": 1
+    }
+   ],
+   "praticar": {
+    "explicacao": "Deus cuidava de Eliseu mesmo quando ninguém via. E Eliseu tratou bem até quem queria fazer mal a ele.",
+    "conversa": "Converse com sua família: como podemos ser bons com quem foi ruim com a gente?",
+    "gratidao": "Se quiser, conte a Deus do que você tem medo e agradeça porque Ele cuida de você."
+   },
+   "ilustracaoFinal": "rs6-fogo"
+  },
+  "historia.isaias": {
+   "id": "historia.isaias",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Isaías vê a glória de Deus",
+   "referencia": "Isaías 6:1-9",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 02/01/2027 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As quantidades que só existem no desenho são chamadas assim nas perguntas ('no desenho').",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "imagemDeDeus": "Deus não é desenhado: o trono aparece vazio, só com luz, e a barra do manto enche o templo (Isaías 6:1).",
+    "segurancaDomestica": "A frase sobre a brasa em casa é um aviso de segurança do jogo, não faz parte do texto bíblico."
+   },
+   "abertura": "História da Bíblia: Isaías vê a glória de Deus. Esta história está no livro de Isaías.",
+   "quadros": [
+    {
+     "ilustracao": "is6-trono",
+     "base": "Isaías 6:1",
+     "explicacao": "No ano em que o rei Uzias morreu, Isaías teve uma visão. Numa visão, Deus mostra algo especial a uma pessoa. Isaías viu o Senhor num trono muito alto, e a barra do seu manto enchia o templo.",
+     "legenda": "Isaías viu o trono no templo."
+    },
+    {
+     "ilustracao": "is6-serafins",
+     "base": "Isaías 6:2-3",
+     "explicacao": "Acima do trono havia serafins. Cada serafim tinha seis asas: com duas cobria o rosto, com duas cobria os pés e com duas voava. Eles diziam uns aos outros que o Senhor é santo e que a terra está cheia da sua glória.",
+     "legenda": "Os serafins diziam que Deus é santo."
+    },
+    {
+     "ilustracao": "is6-fumaca",
+     "base": "Isaías 6:4-5",
+     "explicacao": "As portas tremeram, e a casa se encheu de fumaça. Isaías ficou com medo. Ele percebeu como Deus é santo e lembrou que falava coisas erradas.",
+     "legenda": "A casa se encheu de fumaça."
+    },
+    {
+     "ilustracao": "is6-brasa",
+     "base": "Isaías 6:6-7",
+     "explicacao": "Um serafim voou até Isaías com uma brasa do altar. A brasa tocou os lábios de Isaías: era o sinal de que Deus tinha perdoado os seus pecados. Isso foi numa visão. Em casa, brasa queima, e criança não mexe com fogo.",
+     "legenda": "Um serafim trouxe uma brasa do altar."
+    },
+    {
+     "ilustracao": "is6-envio",
+     "base": "Isaías 6:8",
+     "explicacao": "Depois, Isaías ouviu a voz do Senhor, que perguntava quem ele ia enviar. Isaías respondeu que estava pronto para ir.",
+     "legenda": "Isaías disse que estava pronto para ir."
+    },
+    {
+     "ilustracao": "is6-envio",
+     "base": "Isaías 6:9",
+     "explicacao": "Deus mandou Isaías falar ao povo. Isaías foi um profeta: alguém que fala em nome de Deus.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "is6-serafins",
+     "base": "Isaías 6:3",
+     "explicacao": "Os serafins repetiam três vezes que o Senhor é santo. Santo quer dizer que Deus é diferente de todos, e nele não há nada de errado.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "asas",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantas asas o serafim do meio tem?",
+     "opcoes": [
+      6,
+      2,
+      4
+     ],
+     "acerto": "Isso! São seis asas.",
+     "pista": "Duas em cima, duas do lado e duas embaixo. Conte todas!",
+     "minQuadro": 1
+    },
+    {
+     "id": "serafins",
+     "tipo": "contar",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quantos serafins aparecem no desenho?",
+     "opcoes": [
+      3,
+      1,
+      5
+     ],
+     "acerto": "Isso! São três serafins no desenho.",
+     "pista": "Olhe bem: tem serafim grande e serafim pequeno.",
+     "minQuadro": 1
+    },
+    {
+     "id": "visao",
+     "tipo": "quem",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quem teve essa visão?",
+     "opcoes": [
+      {
+       "nome": "Isaías",
+       "retrato": "isaias"
+      },
+      {
+       "nome": "Davi",
+       "retrato": "davi"
+      },
+      {
+       "nome": "Noé",
+       "retrato": "noe"
+      }
+     ],
+     "acerto": "Isso! Foi Isaías.",
+     "pista": "O nome dele está no nome da história.",
+     "minQuadro": 1
+    },
+    {
+     "id": "trono",
+     "tipo": "oque",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O que Isaías viu no templo?",
+     "opcoes": [
+      {
+       "nome": "Um trono muito alto",
+       "cena": "is6-trono",
+       "recorte": "250 20 300 290"
+      },
+      {
+       "nome": "Um barco",
+       "fig": "barco"
+      },
+      {
+       "nome": "Uma pipa",
+       "fig": "pipa"
+      }
+     ],
+     "acerto": "Isso! Ele viu o Senhor num trono muito alto.",
+     "pista": "Olhe para a luz no alto do desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "fumaca",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que encheu a casa?",
+     "opcoes": [
+      {
+       "nome": "Fumaça",
+       "cena": "is6-fumaca",
+       "recorte": "480 286 180 180"
+      },
+      {
+       "nome": "Água",
+       "fig": "onda"
+      },
+      {
+       "nome": "Balões",
+       "fig": "balao"
+      }
+     ],
+     "acerto": "Isso! A casa se encheu de fumaça.",
+     "pista": "Parece uma nuvem.",
+     "minQuadro": 1
+    },
+    {
+     "id": "brasa",
+     "tipo": "oque",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "O que o serafim trouxe do altar?",
+     "opcoes": [
+      {
+       "nome": "Uma brasa",
+       "cena": "is6-brasa",
+       "recorte": "436 190 146 146"
+      },
+      {
+       "nome": "Uma flor",
+       "fig": "flor"
+      },
+      {
+       "nome": "Um livro",
+       "fig": "livro"
+      }
+     ],
+     "acerto": "Isso! Uma brasa do altar.",
+     "pista": "Ela brilha como fogo.",
+     "minQuadro": 1
+    },
+    {
+     "id": "respondeu",
+     "tipo": "oque",
+     "quadro": 4,
+     "min": 1,
+     "pergunta": "O que Isaías respondeu?",
+     "opcoes": [
+      {
+       "nome": "Que estava pronto para ir",
+       "cena": "is6-envio",
+       "recorte": "142 176 280 280"
+      },
+      {
+       "nome": "Que ia dormir",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Que ia jogar bola",
+       "fig": "bola"
+      }
+     ],
+     "acerto": "Isso! Isaías quis servir a Deus.",
+     "pista": "Olhe o braço dele levantado.",
+     "minQuadro": 1
+    },
+    {
+     "id": "profeta",
+     "tipo": "oque",
+     "quadro": 5,
+     "min": 2,
+     "pergunta": "O que faz um profeta?",
+     "opcoes": [
+      {
+       "nome": "Fala em nome de Deus",
+       "cena": "is6-envio",
+       "recorte": "142 176 280 280"
+      },
+      {
+       "nome": "Dirige um trem",
+       "fig": "trem"
+      },
+      {
+       "nome": "Faz bolo",
+       "fig": "bolo"
+      }
+     ],
+     "acerto": "Isso! O profeta fala em nome de Deus.",
+     "pista": "Pense no trabalho que Deus deu a Isaías.",
+     "minQuadro": 2
+    },
+    {
+     "id": "santo",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Os serafins diziam que Deus é santo?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Santo quer dizer que em Deus não há nada de errado.",
+     "pista": "Pense no que eles diziam uns aos outros.",
+     "minQuadro": 1
+    },
+    {
+     "id": "perdoou",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Deus perdoou Isaías?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Deus perdoou os pecados de Isaías.",
+     "pista": "A brasa era o sinal do perdão.",
+     "minQuadro": 1
+    },
+    {
+     "id": "mexer",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Criança pode mexer com brasa e fogo em casa?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Brasa queima. Quem cuida do fogo é o adulto.",
+     "pista": "Brasa é muito quente.",
+     "minQuadro": 1
+    },
+    {
+     "id": "duas-asas",
+     "tipo": "verdade",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Cada serafim tinha só duas asas?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Cada serafim tinha seis asas.",
+     "pista": "Conte as asas do serafim do meio.",
+     "minQuadro": 1
+    },
+    {
+     "id": "isaias-medo",
+     "tipo": "sentir",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Como Isaías ficou quando a casa se encheu de fumaça?",
+     "opcoes": [
+      {
+       "nome": "Com medo",
+       "rosto": "medo"
+      },
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Bravo",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Ele ficou com medo, porque viu como Deus é santo.",
+     "pista": "Olhe o rosto de Isaías.",
+     "minQuadro": 1
+    }
+   ],
+   "praticar": {
+    "explicacao": "Deus é santo e cheio de glória. Ele perdoou Isaías, e Isaías quis servir a Deus.",
+    "conversa": "Converse com sua família: de que jeito uma criança também pode ajudar e servir a Deus?",
+    "gratidao": "Se quiser, peça perdão a Deus por alguma coisa errada e agradeça porque Ele perdoa."
+   },
+   "ilustracaoFinal": "is6-trono"
+  },
+  "historia.cego": {
+   "id": "historia.cego",
+   "versao": 1,
+   "categoria": "biblia",
+   "titulo": "Jesus cura um homem cego",
+   "referencia": "João 9",
+   "traducaoCitacoes": "ACF",
+   "observacao": "Recontagem em palavras simples, conferida em 02/01/2027 com o texto da ACF numa cópia digital pública (repositório thiagobodruk/biblia no GitHub; a Bíblia Online recusou o acesso automático). Não é citação literal; não há falas inventadas de Deus nem de Jesus. Quadros com 'minNivel' só aparecem a partir daquele nível de leitura. As quantidades que só existem no desenho são chamadas assim nas perguntas ('no desenho').",
+   "revisao": {
+    "estado": "rascunho-tecnico",
+    "teologica": "pendente — revisão do responsável",
+    "suavizadoParaCriancas": "O texto diz como o barro foi feito (João 9:6); a história conta só que Jesus fez um pouco de barro.",
+    "imagemDeJesus": "Jesus aparece de costas ou de lado, sem rosto detalhado (mesma decisão das outras histórias)."
+   },
+   "abertura": "História da Bíblia: Jesus cura um homem cego. Esta história está no livro de João.",
+   "quadros": [
+    {
+     "ilustracao": "jo9-caminho",
+     "base": "João 9:1-3",
+     "explicacao": "Jesus passava por um caminho e viu um homem que era cego desde que nasceu. Os discípulos perguntaram se a culpa era dele ou dos pais. Jesus respondeu que a culpa não era dele nem dos pais, e que as obras de Deus iam aparecer na vida dele.",
+     "legenda": "Jesus viu um homem que não enxergava."
+    },
+    {
+     "ilustracao": "jo9-barro",
+     "base": "João 9:6-7",
+     "explicacao": "Jesus fez um pouco de barro, passou nos olhos do homem e mandou que ele fosse se lavar no tanque de Siloé.",
+     "legenda": "Jesus passou barro nos olhos do homem."
+    },
+    {
+     "ilustracao": "jo9-siloe",
+     "base": "João 9:7",
+     "explicacao": "O homem foi até o tanque e lavou os olhos. Quando voltou, ele estava enxergando! Pela primeira vez, ele viu a luz, as cores e as pessoas.",
+     "legenda": "O homem lavou os olhos no tanque."
+    },
+    {
+     "ilustracao": "jo9-vizinhos",
+     "base": "João 9:8-11",
+     "explicacao": "Os vizinhos ficaram admirados e perguntaram como aquilo tinha acontecido. O homem contou que Jesus passou barro nos seus olhos, que ele se lavou e que agora via.",
+     "legenda": "Os vizinhos ficaram admirados."
+    },
+    {
+     "ilustracao": "jo9-pais",
+     "base": "João 9:13-25",
+     "explicacao": "Algumas pessoas não acreditaram e chamaram até os pais dele. O homem disse que uma coisa ele sabia: antes era cego, e agora via.",
+     "minNivel": 2
+    },
+    {
+     "ilustracao": "jo9-cre",
+     "base": "João 9:35-38",
+     "explicacao": "Depois, Jesus encontrou o homem de novo e se apresentou a ele. O homem creu em Jesus e o adorou.",
+     "legenda": "O homem encontrou Jesus de novo."
+    },
+    {
+     "ilustracao": "jo9-caminho",
+     "base": "João 9:5",
+     "explicacao": "Nesse dia, Jesus ensinou que ele é a luz do mundo.",
+     "minNivel": 3
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "vizinhos",
+     "tipo": "contar",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Quantos vizinhos aparecem no desenho?",
+     "opcoes": [
+      4,
+      2,
+      6
+     ],
+     "acerto": "Isso! São quatro vizinhos.",
+     "pista": "O homem está no meio. Conte as outras pessoas.",
+     "minQuadro": 1
+    },
+    {
+     "id": "discipulos",
+     "tipo": "contar",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Quantos discípulos estão atrás de Jesus?",
+     "opcoes": [
+      3,
+      1,
+      5
+     ],
+     "acerto": "Isso! São três discípulos no desenho.",
+     "pista": "Jesus está de costas, com a faixa vermelha. Conte quem está atrás dele.",
+     "minQuadro": 1
+    },
+    {
+     "id": "curou",
+     "tipo": "quem",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "Quem curou o homem?",
+     "opcoes": [
+      {
+       "nome": "Jesus",
+       "retrato": "jesus"
+      },
+      {
+       "nome": "Um vizinho",
+       "retrato": "vizinho"
+      },
+      {
+       "nome": "Uma médica",
+       "fig": "medica"
+      }
+     ],
+     "acerto": "Isso! Jesus curou o homem.",
+     "pista": "Ele passou barro nos olhos do homem.",
+     "minQuadro": 1
+    },
+    {
+     "id": "pais",
+     "tipo": "quem",
+     "quadro": 4,
+     "min": 2,
+     "pergunta": "Quem foi chamado para falar sobre o homem?",
+     "opcoes": [
+      {
+       "nome": "O pai e a mãe dele",
+       "retrato": "pais"
+      },
+      {
+       "nome": "Um soldado",
+       "retrato": "soldado"
+      },
+      {
+       "nome": "Os leões",
+       "fig": "leao"
+      }
+     ],
+     "acerto": "Isso! Chamaram o pai e a mãe dele.",
+     "pista": "Eles conheciam o homem desde bebê.",
+     "minQuadro": 2
+    },
+    {
+     "id": "barro",
+     "tipo": "oque",
+     "quadro": 1,
+     "min": 1,
+     "pergunta": "O que Jesus passou nos olhos do homem?",
+     "opcoes": [
+      {
+       "nome": "Barro",
+       "cena": "jo9-barro",
+       "recorte": "66 360 190 130"
+      },
+      {
+       "nome": "Mel",
+       "fig": "mel"
+      },
+      {
+       "nome": "Leite",
+       "fig": "leite"
+      }
+     ],
+     "acerto": "Isso! Jesus passou barro.",
+     "pista": "É terra molhada.",
+     "minQuadro": 1
+    },
+    {
+     "id": "depois",
+     "tipo": "oque",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "O que aconteceu depois que o homem se lavou?",
+     "opcoes": [
+      {
+       "nome": "Ele começou a enxergar",
+       "cena": "jo9-siloe",
+       "recorte": "292 200 200 180"
+      },
+      {
+       "nome": "Ele dormiu",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Ele viajou de avião",
+       "fig": "aviao"
+      }
+     ],
+     "acerto": "Isso! Pela primeira vez, ele enxergou.",
+     "pista": "Olhe os olhos dele no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "adorou",
+     "tipo": "oque",
+     "quadro": 5,
+     "min": 1,
+     "pergunta": "O que o homem fez quando encontrou Jesus de novo?",
+     "opcoes": [
+      {
+       "nome": "Adorou Jesus",
+       "cena": "jo9-cre",
+       "recorte": "170 196 420 290"
+      },
+      {
+       "nome": "Foi dormir",
+       "fig": "dormindo"
+      },
+      {
+       "nome": "Foi pescar",
+       "fig": "peixe"
+      }
+     ],
+     "acerto": "Isso! Ele creu em Jesus e o adorou.",
+     "pista": "Olhe o desenho: o homem está de joelhos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "siloe",
+     "tipo": "onde",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Onde o homem lavou os olhos?",
+     "opcoes": [
+      {
+       "nome": "No tanque de Siloé",
+       "cena": "jo9-siloe",
+       "recorte": "200 190 400 300"
+      },
+      {
+       "nome": "Na banheira",
+       "fig": "banheira"
+      },
+      {
+       "nome": "Na chuva",
+       "fig": "nuvem_chuva"
+      }
+     ],
+     "acerto": "Isso! No tanque de Siloé.",
+     "pista": "É um lugar cheio de água.",
+     "minQuadro": 1
+    },
+    {
+     "id": "culpa",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "O homem era cego porque fez alguma coisa errada?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Jesus disse que a culpa não era dele nem dos pais.",
+     "pista": "Pense no que Jesus respondeu aos discípulos.",
+     "minQuadro": 1
+    },
+    {
+     "id": "antes",
+     "tipo": "verdade",
+     "quadro": 0,
+     "min": 1,
+     "pergunta": "Antes de encontrar Jesus, o homem enxergava?",
+     "opcoes": [
+      {
+       "nome": "Não",
+       "fig": "nao"
+      },
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      }
+     ],
+     "acerto": "Isso! Ele era cego desde que nasceu.",
+     "pista": "Olhe os olhos dele no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "agora",
+     "tipo": "verdade",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "No fim da história, o homem enxergava?",
+     "opcoes": [
+      {
+       "nome": "Sim",
+       "fig": "sim"
+      },
+      {
+       "nome": "Não",
+       "fig": "nao"
+      }
+     ],
+     "acerto": "Isso! Antes ele era cego, e agora ele via.",
+     "pista": "Pense no que aconteceu depois do tanque.",
+     "minQuadro": 1
+    },
+    {
+     "id": "homem-alegre",
+     "tipo": "sentir",
+     "quadro": 2,
+     "min": 1,
+     "pergunta": "Como o homem está no desenho?",
+     "opcoes": [
+      {
+       "nome": "Alegre",
+       "rosto": "alegre"
+      },
+      {
+       "nome": "Triste",
+       "rosto": "triste"
+      },
+      {
+       "nome": "Bravo",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Ele está alegre, porque agora enxerga.",
+     "pista": "Olhe o rosto dele no desenho.",
+     "minQuadro": 1
+    },
+    {
+     "id": "vizinhos-admirados",
+     "tipo": "sentir",
+     "quadro": 3,
+     "min": 1,
+     "pergunta": "Como os vizinhos ficaram?",
+     "opcoes": [
+      {
+       "nome": "Admirados",
+       "rosto": "admirado"
+      },
+      {
+       "nome": "Com sono",
+       "rosto": "sono"
+      },
+      {
+       "nome": "Bravos",
+       "rosto": "bravo"
+      }
+     ],
+     "acerto": "Isso! Eles ficaram admirados com o que aconteceu.",
+     "pista": "Olhe o rosto dos vizinhos.",
+     "minQuadro": 1
+    }
+   ],
+   "praticar": {
+    "explicacao": "Jesus viu o homem no caminho, cuidou dele e abriu os seus olhos.",
+    "conversa": "Converse com sua família: como podemos tratar com respeito e ajudar uma pessoa que não enxerga?",
+    "gratidao": "Se quiser, agradeça a Deus por tudo o que você pode ver, ouvir e sentir."
+   },
+   "ilustracaoFinal": "jo9-cre"
   }
  }
 }

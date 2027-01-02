@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Ouve as falas gravadas com um transcritor e conserta as que não saíram claras.
+
+Uso:
+  python3 ferramentas/conferir_audios.py <pasta-do-modelo> <pasta-do-transcritor> <voz> [--curtas] [--processos 4] [--relatorio saida.json]
+
+<pasta-do-modelo>       a mesma de ferramentas/gerar_audios.py
+<pasta-do-transcritor>  small-encoder.int8.onnx, small-decoder.int8.onnx e small-tokens.txt, de sherpa-onnx-whisper-small
+                        (https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models)
+Dependências: as de gerar_audios.py e pip install sherpa-onnx. Tudo roda neste computador; nada é enviado para fora.
+
+- Falas novas: ouve a gravação do cache. Se não ficou clara, grava de novo com uma frase de apoio antes e recorta.
+- --curtas: também regrava as falas curtas (até 15 letras) que já estão publicadas.
+- De cada fala fica a gravação mais clara. A publicada só é trocada por outra que não seja pior.
+- Nome próprio e palavra rara o transcritor erra mesmo com a voz certa: a lista do fim é para conferir de ouvido.
+"""
+import difflib, json, os, re, subprocess, sys, time, unicodedata
+import numpy as np
+from multiprocessing import Pool
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gerar_audios as G  # noqa: E402
+from falas_faltando import falas_do_jogo, por_extenso  # noqa: E402
+
+# Na ordem de preferência: (frase de apoio, velocidade)
+APOIOS = [(G.APOIO, G.VELOCIDADE), ('Preste bastante atenção.', G.VELOCIDADE), ('Vamos ouvir juntos.', G.VELOCIDADE)]
+CLARA = 0.95
+SUJO = 0.006          # volume na emenda: acima disto pode ter sobrado um pedaço da frase de apoio
+_r = None
+
+
+def _iniciar(modelo, transcritor):
+    global _r
+    import sherpa_onnx
+    G._iniciar(modelo)
+    parte = lambda n: os.path.join(transcritor, n)
+    _r = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=parte('small-encoder.int8.onnx'), decoder=parte('small-decoder.int8.onnx'),
+                                                    tokens=parte('small-tokens.txt'), language='pt', task='transcribe', num_threads=1)
+
+
+def letras(t):
+    """Só as letras, sem acento, com os números por extenso: é o que dá para comparar."""
+    t = re.sub(r'\d+', lambda m: por_extenso(int(m[0])) if int(m[0]) <= 100 else m[0], t.lower())
+    return re.sub(r'[^a-z0-9]', '', ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn'))
+
+
+def abrir(mp3):
+    bruto = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', '-', '-f', 's16le', '-ac', '1', '-ar', '24000', '-'], input=mp3, capture_output=True).stdout
+    return np.frombuffer(bruto, dtype=np.int16).astype('float32') / 32768
+
+
+def ouvir(texto, a):
+    """(nota, o que foi ouvido). Fala curta toca três vezes: sozinha, ela não dá contexto ao transcritor."""
+    b = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / 24000)), np.arange(len(a)), a).astype('float32')
+    x, melhor = letras(texto), (0, '')
+    for vezes, pausa in ((3, .45), (2, .7)) if len(b) < 40000 else ((1, 0),):
+        s = _r.create_stream()
+        s.accept_waveform(16000, np.concatenate([np.concatenate([b, np.zeros(int(16000 * pausa), dtype='float32')]) for _ in range(vezes)]))
+        _r.decode_stream(s)
+        ouvido = s.result.text.strip()
+        y = letras(ouvido)
+        # Às vezes ele escreve uma vez só o que ouviu três; um som a mais no começo ("tum leão") abaixa a nota
+        nota = max(difflib.SequenceMatcher(None, x * n, y, autojunk=False).ratio() for n in range(1, vezes + 1))
+        melhor = max(melhor, (round(nota, 3), ouvido))
+        if nota >= CLARA:
+            break
+    return melhor
+
+
+def conferir(tarefa):
+    texto, voz, destino, publicada = tarefa
+    falado = re.sub(r'\w+', lambda m: G.PRONUNCIA.get(m[0], m[0]), texto)
+    atual = abrir(open(destino, 'rb').read() if os.path.exists(destino) else publicada) if publicada or os.path.exists(destino) else None
+    opcoes = []                                     # (nota, ouvido, como, amostras)
+    if atual is not None and not (publicada and G.curta(texto)):
+        opcoes.append((*ouvir(texto, atual), 'atual', atual))
+        if opcoes[0][0] >= CLARA:
+            return dict(texto=texto, nota=opcoes[0][0], ouvido=opcoes[0][1], como='atual', seg=round(len(atual) / 24000, 2))
+    for apoio, velocidade in APOIOS:
+        a, _, emenda = G.falar_curta(falado, voz, apoio, velocidade)
+        nota, ouvido = ouvir(texto, a)
+        opcoes.append((nota - (0.2 if emenda > SUJO else 0), ouvido, apoio, a))
+        if opcoes[-1][0] >= CLARA:
+            break
+    if publicada and G.curta(texto) and max(o[0] for o in opcoes) < CLARA:
+        opcoes.append((*ouvir(texto, abrir(publicada)), 'atual', None))
+        opcoes[-1] = (opcoes[-1][0] - 0.05, *opcoes[-1][1:])     # empate ou diferença mínima: fica a nova
+    nota, ouvido, como, a = max(opcoes, key=lambda o: o[0])
+    if como != 'atual':
+        G.salvar(a, 24000, destino)
+    elif publicada and os.path.exists(destino):
+        os.remove(destino)
+    return dict(texto=texto, nota=round(nota, 3), ouvido=ouvido, como=como, seg=round(len(a) / 24000, 2) if a is not None else None,
+                outras=[(round(o[0], 3), o[1], o[2]) for o in opcoes])
+
+
+def main():
+    args = sys.argv[1:]
+    valor = lambda nome, padrao: args[args.index(nome) + 1] if nome in args else padrao
+    processos, relatorio, curtas = int(valor('--processos', 4)), valor('--relatorio', None), '--curtas' in args
+    livres = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or args[i - 1] not in ('--processos', '--relatorio'))]
+    if len(livres) < 3:
+        raise SystemExit(__doc__)
+    modelo, transcritor, voz = livres[:3]
+    G.preparar_modelo(modelo)
+    pasta = os.path.join(G.RAIZ, 'audio', voz)
+    man = json.load(open(os.path.join(pasta, 'manifesto.json'), encoding='utf-8'))
+    pacotes = {n: open(os.path.join(pasta, p['arquivo']), 'rb').read() for n, p in man['pacotes'].items()}
+    feitas = {r['texto']: r for r in json.load(open(relatorio, encoding='utf-8'))} if relatorio and os.path.exists(relatorio) else {}
+    tarefas = []
+    for t in falas_do_jogo():
+        publicada = None
+        if t in man['falas']:
+            if not (curtas and G.curta(t)):
+                continue
+            n, i, k = man['falas'][t][:3]
+            publicada = pacotes[n][i:i + k]
+        if t not in feitas:
+            tarefas.append((t, voz, G.arquivo_da_fala(modelo, voz, t), publicada))
+    tarefas.sort(key=lambda x: x[3] is not None)     # primeiro as novas
+    print(f'{voz}: {len(tarefas)} falas para conferir', flush=True)
+    inicio = time.time()
+    with Pool(processos, initializer=_iniciar, initargs=(modelo, transcritor)) as pool:
+        for n, r in enumerate(pool.imap(conferir, tarefas, chunksize=2), 1):
+            feitas[r['texto']] = r
+            if n % 50 == 0 or n == len(tarefas):
+                if relatorio:
+                    json.dump(list(feitas.values()), open(relatorio, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+                print(f'  {n}/{len(tarefas)} em {(time.time() - inicio) / 60:.1f} min', flush=True)
+    duvidosas = sorted((r for r in feitas.values() if r['nota'] < 0.9), key=lambda r: r['nota'])
+    print(f'{len(feitas)} conferidas; {len(duvidosas)} para conferir de ouvido:')
+    for r in duvidosas:
+        print(f"  {r['nota']:.2f} {r['texto']} | {r['ouvido']} | {r['como']}")
+
+
+if __name__ == '__main__':
+    main()
