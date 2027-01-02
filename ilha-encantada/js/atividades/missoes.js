@@ -72,13 +72,30 @@ class Missao {
     requestAnimationFrame(this.quadro);
   }
 
+  /** Cenário. Com a câmera parada ele fica guardado numa tela à parte e é refeito 20 vezes por segundo: folhas e nuvens
+   *  continuam se mexendo, os bonecos ficam lisos e um aparelho simples trabalha bem menos. */
+  cenario(c, f, v, e) {
+    const g = this.guardado ||= { tela: document.createElement('canvas'), x: NaN, topo: NaN, em: -1 }, { width, height } = this.tela, { x, topo } = this.corte;
+    const mesmoTamanho = g.tela.width === width && g.tela.height === height;
+    if (!mesmoTamanho || !(Math.abs(g.x - x) + Math.abs(g.topo - topo) < .03)) {      // câmera andando: pinta direto
+      if (!mesmoTamanho) { g.tela.width = width; g.tela.height = height; }
+      Object.assign(g, { x, topo, em: -1 }); A.cenario(c, f, v);
+      return;
+    }
+    if (this.t - g.em > .05) {
+      const q = g.tela.getContext('2d'); q.setTransform(e, 0, 0, e, -g.x * e, -g.topo * e); q.lineJoin = 'round'; q.lineCap = 'round';
+      A.cenario(q, f, v); g.em = this.t;
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(g.tela, 0, 0); c.setTransform(e, 0, 0, e, -x * e, -topo * e);
+  }
+
   pintar() {
     const c = this.c, t = this.t, e = this.s * this.dpr, f = this.d.fundo || { tipo: 'praca' };
     const v = { x0: this.corte.x - 2, x1: this.corte.x + this.vw + 2, topo: this.corte.topo - 2, base: this.corte.topo + this.vh + 2, t };
     c.setTransform(e, 0, 0, e, -this.corte.x * e, -this.corte.topo * e);
     c.lineJoin = 'round'; c.lineCap = 'round';
     const evitar = []; for (const k of this.coisas.values()) { if (k.k === 'arvore') evitar.push([k.x - 210, k.x + 90]); if (k.k === 'porta') evitar.push([k.x - 260, k.x + 200]); if (k.k === 'vao') evitar.push([k.a - 90, k.b + 30]); }
-    A.cenario(c, f, { ...v, evitar });
+    this.cenario(c, f, { ...v, evitar }, e);
     const fim = [];
     for (const k of this.coisas.values()) if (!k.some && !k.naFrente) this.coisa(c, k, v, fim);
     const gente = [...this.atores.values()].filter(a => !a.some).sort((a, b) => (a.plano || 0) - (b.plano || 0) || (a.y < -20 || b.y < -20 ? 0 : a.y - b.y));
