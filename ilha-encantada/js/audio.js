@@ -89,18 +89,29 @@ async function refazerSaida() {
 // Cada pacote junta num arquivo as falas de uma parte do jogo (uma matéria num nível, uma história…),
 // na ordem em que são usadas. Uma fala fica pronta assim que o trecho dela chega: não é preciso
 // esperar o arquivo inteiro. Em segundo plano desce um pacote de cada vez; o que a criança precisa
-// agora começa na hora, sem esperar a fila.
+// agora começa na hora, sem esperar a fila. Se a fala pedida está longe do que já chegou (internet lenta),
+// o jogo pede só o pedaço dela; onde isso não for possível, continua esperando o pacote.
 const pacotes = new Map();              // "voz/pacote" -> Pacote
 let pacotesDesejados = ['base', 'pomar'];
 const CURTAS = '.curtas';
 
+// Os pacotes que já desceram ficam guardados no aparelho: na próxima visita a narração sai na hora e não gasta internet.
+// É a mesma cópia do sw.js; onde ele não é permitido (como no link publicado), a própria página guarda e limpa.
+const COPIA = 'ilha-audio-v1';
+const abrirCopia = async () => { try { return await window.caches.open(COPIA); } catch { return null; } };
+const comPrazo = (promessa, ms) => Promise.race([promessa, new Promise(r => setTimeout(r, ms, null))]);     // a cópia ajuda, mas nunca pode atrasar o som
+const temSW = () => { try { return !!navigator.serviceWorker.controller; } catch { return false; } };
+
 class Pacote {
   constructor(url, tamanho) {
     this.url = url;
-    this.dados = new Uint8Array(tamanho || 0);
+    this.tamanho = tamanho || 0;
+    this.dados = new Uint8Array(this.tamanho);
     this.chegou = 0;
     this.situacao = 'na fila';          // na fila → baixando → completo | falhou
     this.esperando = [];
+    this.apressadas = new Set();        // falas pedidas em pedaço
+    this.soInteiro = false;             // este endereço não entrega pedaços
     this.controle = typeof AbortController !== 'undefined' ? new AbortController() : null;
   }
 
@@ -114,15 +125,26 @@ class Pacote {
   }
 
   async baixar() {
+    const copia = await comPrazo(abrirCopia(), 1000), guardado = copia && await comPrazo(this.lerCopia(copia), 3000);
+    if (guardado) { this.receber(guardado); return; }
     const resp = await fetch(this.url, this.controle ? { signal: this.controle.signal } : {});
     if (!resp.ok) throw new Error(`${resp.status} em ${this.url}`);
     const leitor = resp.body && resp.body.getReader ? resp.body.getReader() : null;
-    if (!leitor) { this.receber(new Uint8Array(await resp.arrayBuffer())); return; }
-    for (;;) {
-      const { done, value } = await leitor.read();
-      if (done) return;
-      this.receber(value);
-    }
+    if (!leitor) this.receber(new Uint8Array(await resp.arrayBuffer()));
+    else for (let parte = await leitor.read(); !parte.done; parte = await leitor.read()) this.receber(parte.value);
+    // Arquivo cortado ou trocado (um aviso do Wi-Fi no lugar do som, por exemplo) não serve: a próxima fala pede de novo
+    if (this.chegou !== this.tamanho) throw new Error(`pacote com ${this.chegou} de ${this.tamanho} bytes: ${this.url}`);
+    if (copia && !temSW()) copia.put(this.url, new Response(this.dados, { headers: { 'Content-Type': 'audio/mpeg' } })).catch(() => { /* sem espaço: fica só na memória */ });
+  }
+
+  /** O pacote guardado no aparelho numa visita anterior. Se não estiver inteiro, é apagado e desce de novo. */
+  async lerCopia(copia) {
+    try {
+      const resp = await copia.match(this.url), bytes = resp && new Uint8Array(await resp.arrayBuffer());
+      if (!bytes || bytes.length === this.tamanho) return bytes;
+      await copia.delete(this.url);
+    } catch { /* desce de novo */ }
+    return null;
   }
 
   receber(parte) {
@@ -130,16 +152,34 @@ class Pacote {
     if (total > this.dados.length) { const maior = new Uint8Array(total); maior.set(this.dados.subarray(0, this.chegou)); this.dados = maior; }
     this.dados.set(parte, this.chegou);
     this.chegou = total;
-    this.esperando = this.esperando.filter(e => { if (e.fim > total) return true; e.pronto(); return false; });
+    this.esperando = this.esperando.filter(e => { if (e.fim > total) return true; e.pronto(this.dados.slice(e.inicio, e.fim).buffer); return false; });
   }
 
   /** Os bytes de uma fala, assim que tiverem chegado. */
   trecho(inicio, tamanho) {
-    const fim = inicio + tamanho, copia = () => this.dados.slice(inicio, fim).buffer;
-    if (this.chegou >= fim) return Promise.resolve(copia());
+    const fim = inicio + tamanho;
+    if (this.chegou >= fim) return Promise.resolve(this.dados.slice(inicio, fim).buffer);
     if (this.situacao === 'completo' || this.situacao === 'falhou') return Promise.reject(new Error('pacote incompleto'));
     this.iniciar();
-    return new Promise((ok, falha) => this.esperando.push({ fim, falha, pronto: () => ok(copia()) }));
+    return new Promise((pronto, falha) => this.esperando.push({ inicio, fim, pronto, falha }));
+  }
+
+  /** A criança está esperando esta fala: se ela ainda não chegou, pede só o pedaço dela, na frente de tudo. */
+  async apressar(inicio, tamanho) {
+    const fim = inicio + tamanho, esperada = e => e.inicio === inicio;
+    if (this.soInteiro || this.apressadas.has(inicio) || !this.esperando.some(esperada)) return;
+    this.apressadas.add(inicio);
+    const controle = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    try {
+      // no-store: com o pacote inteiro descendo do mesmo endereço, o navegador faria este pedido esperar por ele
+      const resp = await fetch(this.url, { headers: { Range: `bytes=${inicio}-${fim - 1}` }, cache: 'no-store', ...(controle && { signal: controle.signal }) });
+      if (resp.status !== 206) { this.soInteiro = true; if (controle) controle.abort(); return; }
+      const pedaco = await resp.arrayBuffer();
+      if (pedaco.byteLength !== tamanho) return;
+      const vez = this.esperando.filter(esperada);
+      this.esperando = this.esperando.filter(e => !esperada(e));
+      for (const e of vez) e.pronto(pedaco.slice(0));
+    } catch { /* continua esperando o pacote */ } finally { this.apressadas.delete(inicio); }
   }
 
   /** Ninguém mais precisa dele: para de baixar e libera a rede. */
@@ -188,11 +228,38 @@ export async function carregarNarrador(voz) {
     manifesto = await resp.json();
     // Só as frases gerais e o Pomar são baixados agora; os das outras ilhas, quando a criança chega lá.
     pacotesDesejados.forEach(prepararPacote);
+    limparCopia(voz, manifesto.pacotes || {});
   } catch (erro) {
     console.warn('Manifesto de narração indisponível; usaremos a voz do aparelho.', erro);
     manifesto = { falas: {} };
   }
 }
+
+/** Pacotes desta voz que são de versões passadas só ocupariam espaço no aparelho. */
+async function limparCopia(voz, atuais) {
+  const copia = await abrirCopia(), nomes = new Set(Object.values(atuais).map(p => p.arquivo));
+  if (!copia || !nomes.size) return;
+  try {
+    for (const pedido of await copia.keys()) if (pedido.url.includes(`/audio/${voz}/`) && !nomes.has(pedido.url.split('/').pop())) await copia.delete(pedido);
+  } catch { /* fica para a próxima visita */ }
+}
+
+/** Guarda no aparelho todos os pacotes da voz. `aoAndar(feitos, total)` acompanha. Devolve { falas, bytes }. */
+export async function guardarTudo(voz, aoAndar = () => {}) {
+  const resposta = await fetch(`${BASE_AUDIO}/${voz}/manifesto.json`, { cache: 'no-cache' }), m = await resposta.json(), partes = Object.values(m.pacotes || {});
+  const copia = await window.caches.open(COPIA);
+  for (const [i, info] of partes.entries()) {
+    aoAndar(i, partes.length);
+    const url = `${BASE_AUDIO}/${voz}/${info.arquivo}`;
+    if (await copia.match(url)) continue;
+    const resp = await fetch(url), dados = resp.ok ? await resp.arrayBuffer() : null;
+    if (!dados || dados.byteLength !== info.bytes) throw new Error(`não desceu inteiro: ${url}`);
+    await copia.put(url, new Response(dados, { headers: { 'Content-Type': 'audio/mpeg' } }));
+  }
+  return { falas: Object.keys(m.falas).length, bytes: partes.reduce((s, p) => s + p.bytes, 0) };
+}
+/** O jogo abre sem internet neste endereço? E as falas podem ficar guardadas no aparelho? */
+export const usoSemInternet = async () => ({ abre: temSW(), guarda: !!await abrirCopia() });
 
 /** Espera (com limite de tempo) chegarem as primeiras frases gerais: o começo do pacote traz as saudações. */
 export function aguardarPrimeirasFalas(limiteMs = 6000) {
@@ -290,13 +357,14 @@ export function falar(texto, { legenda = texto, quem = null, guardar = true, bal
 
 // Nenhuma fala pode prender o jogo nem ficar muda: se a gravação demora a chegar, entra a voz do
 // aparelho (quando ele tem uma em português); se o som para no meio, a fala termina pelo relógio.
-const PACIENCIA = 4000, PACIENCIA_SEM_RESERVA = 15000;
+const PACIENCIA = 4000, PACIENCIA_SEM_RESERVA = 15000, PRESSA = 150;
 async function emitir(fala) {
   const ref = ctx ? urlDe(fala.texto) : null;
   if (ref) {
     // Apertar várias vezes não recomeça a contagem: a espera é medida desde o primeiro pedido
     if (espera.texto !== fala.texto) espera = { texto: fala.texto, desde: Date.now() };
     const resta = Math.max(200, (temReserva() ? PACIENCIA : PACIENCIA_SEM_RESERVA) - (Date.now() - espera.desde));
+    const pressa = setTimeout(() => { if (atual === fala) pacoteDe(ref.voz, ref.pacote).apressar(ref.inicio, ref.tamanho); }, PRESSA);
     try {
       const buf = await Promise.race([buffer(ref), new Promise((_, falha) => setTimeout(() => falha(new Error('a gravação demorou')), resta))]);
       if (atual !== fala) return;
@@ -304,7 +372,7 @@ async function emitir(fala) {
       usandoReserva = false;
       tocarBuffer(fala, buf);
       return;
-    } catch { if (atual !== fala) return; }
+    } catch { if (atual !== fala) return; } finally { clearTimeout(pressa); }
   }
   falarReserva(fala);
 }

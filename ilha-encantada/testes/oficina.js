@@ -37,7 +37,9 @@ const ok = (certo, texto) => { if (!certo) falhas++; console.log(`${certo ? '✔
     const pratica = await p.locator('.oficina-conteudo').innerText();
     ok(pratica.includes('Daniel na cova dos leões (2 vezes)') && /\(1 vez\)/.test(pratica), `${nome}: mostra pelo nome as histórias ouvidas`);
     if (nome === 'celular') {
-      for (const aba of abas) { await p.locator(`.oficina-abas button[data-aba="${aba}"]`).click(); if (await p.getByText('Baixar todas as falas').count()) break; }
+      await p.locator('.oficina-abas button[data-aba="audio"]').click(); await p.getByText('Baixar todas as falas').waitFor();
+      const promessa = await p.locator('.nota[role="status"]').innerText();
+      ok(/só abre com internet/.test(promessa) && !/sem internet/i.test(promessa), 'onde o jogo não abre sem internet (como no link publicado), a Oficina não promete isso');
       await p.getByText('Baixar todas as falas').click();
       await p.waitForFunction(() => /Pronto|Não foi possível/.test(document.querySelector('.oficina-conteudo').innerText), null, { timeout: 120000 });
       const fim = await p.locator('.nota[role="status"]').innerText(), guardados = await p.evaluate(async () => (await (await caches.open('ilha-audio-v1')).keys()).map(r => new URL(r.url).pathname.split('/').pop()));
@@ -47,6 +49,14 @@ const ok = (certo, texto) => { if (!certo) falhas++; console.log(`${certo ? '✔
       await p.waitForFunction(() => /Não foi possível/.test(document.querySelector('.oficina-conteudo').innerText), null, { timeout: 15000 }).then(() => ok(true, 'sem conexão, avisa que não deu para baixar'), () => ok(false, 'sem conexão, NÃO avisou'));
     }
     await ctx.close();
+  }
+  // Endereço próprio, com o sw.js ativo: aí sim dá para prometer
+  {
+    const ctx = await b.newContext({ viewport: { width: 844, height: 390 } }), p = await ctx.newPage();
+    await p.addInitScript(e => { window.__testeSemVoz = true; if (!localStorage.getItem('ilha-encantada:v1')) localStorage.setItem('ilha-encantada:v1', JSON.stringify(e)); }, perfil);
+    await p.goto('http://localhost:8123/index.html'); await p.waitForFunction(() => window.__pronto && window.__app && navigator.serviceWorker.controller, null, { timeout: 60000 });
+    const r = await p.evaluate(async () => (await import('./js/audio.js')).usoSemInternet());
+    ok(r.abre && r.guarda, `com o sw.js ativo: abre sem internet e guarda as falas (${JSON.stringify(r)})`); await ctx.close();
   }
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.'); await b.close(); process.exit(falhas ? 1 : 0);
 })();

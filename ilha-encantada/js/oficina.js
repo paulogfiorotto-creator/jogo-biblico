@@ -179,34 +179,26 @@ function abrirOficina(app, camada) {
           ? `A voz do aparelho (alternativa de emergência) foi usada ${vezes(av.vozReserva)}, a última em ${formatarData(av.ultimaVozReserva)}. Isso acontece quando um áudio pré-gravado falta ou não carrega. A qualidade e a pronúncia dessa voz variam conforme o aparelho.`
           : 'Todas as falas usadas até agora vieram dos áudios pré-gravados do jogo. A voz do aparelho só é usada em emergência.',
       ]));
-      conteudo.append(el('h3', { texto: 'Usar sem internet' }));
-      const megas = Object.values(audio.infoNarrador().pacotes || {}).reduce((s, p) => s + p.bytes, 0) / 1048576;
-      const situacao = el('p', { class: 'nota', role: 'status', texto: `O jogo e as imagens ficam guardados neste aparelho na primeira abertura com internet. As falas vão sendo guardadas à medida que a criança usa cada parte do jogo. Antes de ficar sem internet, baixe todas pelo botão abaixo${megas ? ` (${Math.round(megas)} MB; prefira o Wi-Fi)` : ''}.` });
-      const baixar = el('button', { class: 'btn primario', texto: 'Baixar todas as falas para uso sem internet' });
+      // O que dá para prometer depende do endereço: só um site próprio consegue abrir o jogo sem internet
+      const megas = Object.values(audio.infoNarrador().pacotes || {}).reduce((s, p) => s + p.bytes, 0) / 1048576, tamanho = megas ? ` (${Math.round(megas)} MB; prefira o Wi-Fi)` : '';
+      const titulo = el('h3', { texto: 'Falas guardadas neste aparelho' }), situacao = el('p', { class: 'nota', role: 'status' });
+      const baixar = el('button', { class: 'btn primario', hidden: true, texto: 'Baixar todas as falas' });
+      audio.usoSemInternet().then(({ abre, guarda }) => {
+        if (abre) titulo.textContent = 'Usar sem internet';
+        situacao.textContent = abre ? `O jogo e as imagens ficam guardados neste aparelho na primeira abertura com internet. As falas vão sendo guardadas à medida que a criança usa cada parte do jogo. Antes de ficar sem internet, baixe todas pelo botão abaixo${tamanho}.`
+          : guarda ? `Neste endereço, o jogo só abre com internet. As falas que a criança já ouviu ficam guardadas no aparelho, para sair mais rápido e gastar menos internet. Se quiser, baixe todas de uma vez pelo botão abaixo${tamanho}.`
+            : 'Neste endereço, o jogo só abre com internet, e este navegador não deixa guardar as falas no aparelho.';
+        baixar.hidden = !guarda;
+      });
       baixar.addEventListener('click', async () => {
-        if (!('caches' in window)) { situacao.textContent = 'Este navegador não permite guardar arquivos para uso sem internet.'; return; }
         baixar.disabled = true;
         try {
-          const voz = est.preferencias.narrador;
-          const manifesto = await (await fetch(`./audio/${voz}/manifesto.json`)).json();
-          const cache = await caches.open('ilha-audio-v1');
-          const partes = Object.values(manifesto.pacotes || {});
-          let total = 0;
-          for (const [i, info] of partes.entries()) {
-            const url = `./audio/${voz}/${info.arquivo}`;
-            if (!(await cache.match(url))) {
-              situacao.textContent = `Baixando as falas: parte ${i + 1} de ${partes.length}…`;
-              const r = await fetch(url);
-              if (!r.ok) throw new Error(`${r.status} em ${url}`);
-              await cache.put(url, r);
-            }
-            total += info.bytes;
-          }
-          situacao.textContent = `Pronto: ${Object.keys(manifesto.falas).length} falas (${Math.round(total / 1048576)} MB) guardadas neste aparelho para a voz escolhida.`;
+          const { falas, bytes } = await audio.guardarTudo(est.preferencias.narrador, (feitas, total) => { situacao.textContent = `Baixando as falas: parte ${feitas + 1} de ${total}…`; });
+          situacao.textContent = `Pronto: ${falas} falas (${Math.round(bytes / 1048576)} MB) guardadas neste aparelho para a voz escolhida.`;
         } catch { situacao.textContent = 'Não foi possível baixar tudo agora. Verifique a conexão e o espaço livre no aparelho e tente de novo: o que já foi baixado continua guardado.'; }
         baixar.disabled = false;
       });
-      conteudo.append(situacao, baixar);
+      conteudo.append(titulo, situacao, baixar);
       conteudo.append(el('p', { class: 'nota', texto: 'No iPhone, se não houver som, confira o volume e a chave de silencioso.' }));
     }
 

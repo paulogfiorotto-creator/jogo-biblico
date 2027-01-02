@@ -17,7 +17,7 @@ import { abrirMochila } from './mochila.js';
 import { abrirPortaoAdulto } from './oficina.js';
 import { Minimapa } from './minimapa.js';
 
-const VERSAO_APP = '0.7.0';
+const VERSAO_APP = '0.7.1';
 const $ = id => document.getElementById(id);
 
 const app = {

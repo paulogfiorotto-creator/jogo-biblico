@@ -1,13 +1,14 @@
 // Botões de som com a voz DE VERDADE ligada: mede o que sai no alto-falante depois de cada toque.
 // (Os outros testes rodam sem voz; foi por isso que o botão mudo passou despercebido por eles.)
 // Uso: servidor em ilha-encantada (python3 -m http.server 8123) e
-//      node testes/som.js [dados|telas|outras|musica|historias|lenta|tudo]
+//      node testes/som.js [dados|telas|outras|musica|historias|copia|lenta|tudo]
 //   dados   toda resposta tem fala, e toda fala do jogo tem gravação nas duas vozes
 //   telas   botão de ouvir no mundo e nas atividades, e o som de cada resposta
 //   outras  botão de ouvir na mochila, nas histórias e em "Vamos praticar"
 //   musica  sons de instrumento e nota nos cartões
 //   historias  história inteira: quadro narrado, pergunta do final lida e som em cada resposta; na segunda escuta, outra pergunta
-//   lenta   internet de 3 Mb/s e sem cópia guardada no aparelho (como no link publicado)
+//   copia   na segunda visita as falas saem do aparelho, mesmo onde o sw.js não é permitido
+//   lenta   internet de 3 Mb/s e de 1,5 Mb/s, sem cópia guardada no aparelho (como no link publicado)
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
@@ -47,9 +48,10 @@ function dados() {
   }
 }
 
-async function abrir(navegador, { ilha = 'escola', mbps = 0 } = {}) {
+async function abrir(navegador, { ilha = 'escola', mbps = 0, url = URL_JOGO, antes = null } = {}) {
   const ctx = await navegador.newContext({ viewport: { width: 1180, height: 740 }, hasTouch: true, serviceWorkers: 'block' });
   const p = await ctx.newPage(); p.erros = []; p.on('pageerror', e => p.erros.push(e.message)); p.setDefaultTimeout(20000);
+  if (antes) await p.addInitScript(antes);
   await p.addInitScript(ilha => {
     window.__testeSemVoz = true;      // só para o jogo abrir window.__app; desligado antes do primeiro toque
     // medidor ligado à saída de som, e registro do que foi tocado
@@ -68,7 +70,7 @@ async function abrir(navegador, { ilha = 'escola', mbps = 0 } = {}) {
     localStorage.setItem('ilha-encantada:v1', JSON.stringify({ versao: 1, perfis: [perfil], perfilAtivoId: 'p1', preferencias: { narrador: 'pf_dora', musicaLigada: false } }));
   }, ilha);
   if (mbps) { const cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: mbps * 125000, uploadThroughput: 125000 }); }
-  await p.goto(URL_JOGO, { timeout: 90000 }); await p.waitForFunction(() => window.__pronto && window.__app, null, { timeout: 180000 });
+  await p.goto(url, { timeout: 90000 }); await p.waitForFunction(() => window.__pronto && window.__app, null, { timeout: 180000 });
   await p.evaluate(() => { window.__testeSemVoz = false; });
   p.dedo = async alvo => { const l = typeof alvo === 'string' ? p.locator(alvo).first() : alvo; await l.waitFor(); const q = await l.boundingBox(); await p.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); };
   await p.waitForSelector('#carregando', { state: 'detached' });
@@ -175,20 +177,55 @@ async function historias(b) {
   ok(!p.erros.length, `histórias sem erro ${p.erros}`); await p.context().close();
 }
 
+// Segunda visita sem sw.js (como no link publicado): as falas que já desceram saem do aparelho, sem gastar internet
+async function copia(b) {
+  const servidor = await require('./servidor-pedacos.js')(), man = JSON.parse(fs.readFileSync(path.join(RAIZ, 'audio/pf_dora/manifesto.json'), 'utf8')).pacotes;
+  const p = await abrir(b, { url: servidor.url });
+  const guardados = () => p.evaluate(async () => (await (await caches.open('ilha-audio-v1')).keys()).map(r => r.url.split('/').pop()));
+  const desceram = () => servidor.inteiros.filter(a => a.endsWith('.mp3'));
+  for (let i = 0; i < 60 && (await guardados()).length < 4; i++) await p.waitForTimeout(500);
+  const antes = await guardados(); ok(antes.includes(man.base.arquivo) && antes.length >= 4 && new Set(desceram()).size === desceram().length, `primeira visita: ${antes.length} pacotes guardados no aparelho, cada um baixado uma vez só`);
+  // Um pacote de versão passada tem de sair; um cortado no meio tem de descer de novo
+  await p.evaluate(async cortado => { const c = await caches.open('ilha-audio-v1'); await c.put('./audio/pf_dora/velho-00000000.mp3', new Response('x')); await c.put(`./audio/pf_dora/${cortado}`, new Response('cortado')); }, man.pomar.arquivo);
+  servidor.inteiros.length = 0;
+  await p.reload(); await p.waitForFunction(() => window.__pronto && window.__app); await p.evaluate(() => { window.__testeSemVoz = false; }); await p.waitForSelector('#carregando', { state: 'detached' });
+  await p.dedo('#tela-inicio .perfil-cartao'); await p.waitForFunction(() => window.ilha.ilhaAtual === 'escola' && !document.querySelector('.cortina-viagem')); await p.waitForTimeout(1500);
+  await p.conferir('segunda visita: botão de ouvir', '#btn-ouvir');
+  const agora = await guardados(), repetidos = desceram().filter(a => antes.includes(a) && a !== man.pomar.arquivo);
+  ok(!repetidos.length, `segunda visita: nenhum pacote guardado desceu de novo ${repetidos}`);
+  ok(!agora.includes('velho-00000000.mp3'), 'pacote de versão passada foi apagado do aparelho');
+  for (let i = 0; i < 20 && !desceram().includes(man.pomar.arquivo); i++) await p.waitForTimeout(500);
+  ok(desceram().includes(man.pomar.arquivo), 'pacote cortado no meio desceu de novo');
+  ok(!p.erros.length, `cópia no aparelho: sem erro ${p.erros}`); await p.context().close(); servidor.fechar();
+  // Aparelho em que a cópia não funciona (proibida, ou que nunca responde): o som tem de sair do mesmo jeito
+  for (const [caso, defeito] of [['proibida', () => { Object.defineProperty(window, 'caches', { get() { throw new DOMException('proibido', 'SecurityError'); } }); }], ['que nunca responde', () => { CacheStorage.prototype.open = () => new Promise(() => {}); }]]) {
+    const q = await abrir(b, { antes: defeito });
+    await q.conferir(`cópia ${caso}: botão de ouvir`, '#btn-ouvir', 6000);
+    await q.conferir(`cópia ${caso}: a pergunta é lida sozinha`, () => q.atividade(achar('mat.1.01')), 6000);
+    ok(!q.erros.length, `cópia ${caso}: sem erro ${q.erros}`); await q.context().close();
+  }
+}
+
 async function lenta(b) {
-  const p = await abrir(b, { ilha: 'descobertas', mbps: 3 });
-  // Chega e já abre a Física: a narração dela ainda está descendo
-  await p.conferir('internet lenta: a pergunta é lida sozinha', () => p.atividade(achar('fis.2.22')), 9000);
-  await p.conferir('internet lenta: botão de cima', '.btn-topo.ouvir', 6000);
-  await p.conferir('internet lenta: som da resposta 1', p.locator('.btn-ouvir-opcao').first(), 6000);
-  await p.conferir('internet lenta: som da resposta 2', p.locator('.btn-ouvir-opcao').nth(1), 6000);
-  ok(!p.erros.length, `internet lenta sem erro ${p.erros}`); await p.context().close();
+  const servidor = await require('./servidor-pedacos.js')();
+  // Hospedagem que só entrega o arquivo inteiro (a fala espera a vez dela) e hospedagem que entrega só o pedaço da fala pedida
+  for (const [onde, url, mbps, limite] of [['internet lenta', URL_JOGO, 3, 6000], ['internet muito lenta, com pedaços', servidor.url, 1.5, 2500]]) {
+    const p = await abrir(b, { ilha: 'descobertas', mbps, url });
+    // Chega e já abre a Física: a narração dela ainda está descendo
+    await p.conferir(`${onde}: a pergunta é lida sozinha`, () => p.atividade(achar('fis.2.22')), 9000);
+    await p.conferir(`${onde}: botão de cima`, '.btn-topo.ouvir', limite);
+    await p.conferir(`${onde}: som da resposta 1`, p.locator('.btn-ouvir-opcao').first(), limite);
+    await p.conferir(`${onde}: som da resposta 2`, p.locator('.btn-ouvir-opcao').nth(1), limite);
+    ok(!p.erros.length, `${onde}: sem erro ${p.erros}`); await p.context().close();
+  }
+  ok(servidor.pedacos.length > 0, `falas pedidas em pedaço: ${servidor.pedacos.length} (${Math.round(servidor.pedacos.reduce((s, x) => s + x.tamanho, 0) / 1024)} KB)`);
+  servidor.fechar();
 }
 
 (async () => {
   if (['dados', 'tudo'].includes(parte)) dados();
   if (parte !== 'dados') {
-    const b = await chromium.launch(), quais = { telas: [telas], outras: [outras], musica: [musica], lenta: [lenta], historias: [historias], tudo: [telas, outras, musica, historias, lenta] }[parte];
+    const b = await chromium.launch(), quais = { telas: [telas], outras: [outras], musica: [musica], lenta: [lenta], historias: [historias], copia: [copia], tudo: [telas, outras, musica, historias, copia, lenta] }[parte];
     await Promise.all(quais.map(f => f(b).catch(e => ok(false, `${f.name}: ${e.message.split('\n')[0]}`))));
     await b.close();
   }

@@ -1,6 +1,6 @@
 // Service worker da Ilha Encantada: funcionamento offline e atualizações seguras.
 // O progresso fica no localStorage e NÃO é afetado por atualizações do aplicativo.
-const VERSAO = 'v0.7.0';
+const VERSAO = 'v0.7.1';
 const CACHE_APP = `ilha-app-${VERSAO}`;
 const CACHE_AUDIO = 'ilha-audio-v1';        // áudios: guardados ao ouvir ou ao baixar o pacote
 
@@ -56,6 +56,7 @@ self.addEventListener('fetch', evento => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (req.headers.has('range')) return;        // pedaço de um arquivo (uma fala só): vai direto, sem passar pela cópia guardada
   // Áudios e fontes: primeiro o que já está guardado (rápido e funciona sem internet)
   if (/\.(mp3|woff2|png|webp)$/.test(url.pathname)) {
     evento.respondWith(caches.match(req).then(salvo => salvo || fetch(req).then(resp => {
