@@ -3,6 +3,7 @@
 // O limite (3 vezes, somando todas, até a próxima atividade) é controlado por principal.js.
 import { desenharSprite, desenharBola, desenharAmora, desenharPeixe } from './arte/objetos.js';
 import { limitar } from './util.js';
+import { PEIXES_POR_LUGAR } from './estado.js';
 
 export const BRINCADEIRAS = {
   galho: { titulo: 'Tronco caído', botao: 'Pular!', raio: 92, alto: 84 },
@@ -26,7 +27,8 @@ export class Brincadeiras {
     this.aneis = [];                         // ondas redondas na água
     for (const p of this.pontos) {
       if (p.brincadeira === 'bola') this.bola = { poi: p, casa: p.x, x: p.x, y: p.y, z: 0, vx: 0, vy: 0, vz: 0, giro: 0.3 };
-      if (p.brincadeira === 'pescar') p.peixes = Array.from({ length: 4 }, (_, i) => ({ a: i * 1.6 + p.x, r: 34 + (i % 3) * 17, v: 0.5 + (i % 2) * 0.22, tipo: (Math.round(p.x / 10) + i) % 5 }));
+      // quantos peixes o lugar ainda tem hoje: principal.js preenche `restam` (ver js/estado.js)
+      if (p.brincadeira === 'pescar') p.restam = PEIXES_POR_LUGAR, p.peixes = Array.from({ length: PEIXES_POR_LUGAR }, (_, i) => ({ a: i * 1.6 + p.x, r: 34 + (i % 3) * 17, v: 0.5 + (i % 2) * 0.22, tipo: (Math.round(p.x / 10) + i) % 5 }));
     }
   }
 
@@ -57,7 +59,7 @@ export class Brincadeiras {
       const preferido = Math.abs(b.x - b.casa) > 130 ? Math.sign(b.casa - b.x) : j.x <= b.x ? 1 : -1;
       a.lado = livre(preferido) > 120 ? preferido : (livre(1) >= livre(-1) ? 1 : -1);
       a.inicio = [b.x - 22 * a.lado, b.y - 1];
-    } else if (a.tipo === 'pescar') { a.lado = poi.x >= j.x ? 1 : -1; a.fase = 'lancar'; a.boia = [j.x + a.lado * 118, j.y + 16]; a.peixe = Math.floor(Math.random() * 5); a.espera = 1.6 + Math.random() * 1.6; this.cena.proaEsquerda = a.lado < 0; this.emitir('som', 'carretilha'); }
+    } else if (a.tipo === 'pescar') { a.lado = poi.x >= j.x ? 1 : -1; a.fase = 'lancar'; a.boia = [j.x + a.lado * 118, j.y + 16]; a.peixe = poi.peixes[Math.max(0, poi.restam - 1)].tipo; a.espera = 1.6 + Math.random() * 1.6; this.cena.proaEsquerda = a.lado < 0; this.emitir('som', 'carretilha'); }
     if (a.inicio) a.tempoIr = limitar(Math.hypot(a.inicio[0] - j.x, a.inicio[1] - j.y) / 170, 0.05, 1);
     this.atual = a;
   }
@@ -271,12 +273,14 @@ export class Brincadeiras {
   }
 
   desenharCardume(ctx, p, t) {
-    const a = this.atual, sumidos = a && a.poi === p && a.fase !== 'lancar';
+    if (!p.restam && !(this.atual && this.atual.poi === p)) return this.desenharSemPeixes(ctx, p, t);
+    // o último da fila é o que está no anzol; se for pego, `restam` já diminuiu e ele não volta a aparecer
+    const a = this.atual, noAnzol = a && a.poi === p && !['lancar', 'pegou'].includes(a.fase) && !(a.fase === 'escapou' && a.voltou) ? p.restam - 1 : -1;
     // roda clara chamando a atenção
     ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2.4;
     for (const k of [0, 0.5]) { const f = ((t * 0.32 + k) % 1); ctx.globalAlpha = 1 - f; ctx.beginPath(); ctx.ellipse(p.x, p.y, 24 + f * 60, (24 + f * 60) * 0.45, 0, 0, 7); ctx.stroke(); }
-    p.peixes.forEach((x, i) => {
-      if (sumidos && i === 0) return;
+    p.peixes.slice(0, p.restam).forEach((x, i) => {
+      if (i === noAnzol) return;
       const an = x.a + t * x.v, px = p.x + Math.cos(an) * x.r * 1.3, py = p.y + Math.sin(an) * x.r * 0.55, dir = -Math.sin(an) >= 0 ? 1 : -1;
       const b = this.cena.jogador, perto = Math.abs(px - b.x) < 100 && py > b.y - 62 && py < b.y + 22;
       x.some = Math.max(0, Math.min(1, (x.some ?? 1) + (perto ? -0.08 : 0.05)));   // mergulha ao passar pelo barco
@@ -287,7 +291,28 @@ export class Brincadeiras {
     ctx.globalAlpha = 1;
     // de vez em quando um peixinho pula
     const c = (t + p.x * 0.01) % 5.5;
-    if (c < 0.9 && !this.atual) { const k = c / 0.9; ctx.save(); ctx.translate(p.x - 34 + k * 68, p.y - Math.sin(k * Math.PI) * 44); ctx.rotate(-1 + k * 2); desenharPeixe(ctx, p.peixes[0].tipo, 0.78, Math.sin(t * 22)); ctx.restore(); }
+    if (c < 0.9 && !this.atual && p.restam) { const k = c / 0.9; ctx.save(); ctx.translate(p.x - 34 + k * 68, p.y - Math.sin(k * Math.PI) * 44); ctx.rotate(-1 + k * 2); desenharPeixe(ctx, p.peixes[0].tipo, 0.78, Math.sin(t * 22)); ctx.restore(); }
+  }
+
+  /** Os peixes do lugar acabaram por hoje: água calma e uma boia com a lua ("amanhã eles voltam"). */
+  desenharSemPeixes(ctx, p, t) {
+    const sobe = Math.sin(t * 1.5 + p.x) * 2.4, y = p.y + sobe, giro = Math.sin(t * 1.1 + p.x) * 0.05;
+    ctx.fillStyle = 'rgba(12, 70, 110, .28)'; ctx.beginPath(); ctx.ellipse(p.x + 2, p.y + 9, 26, 8, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, .7)'; ctx.lineWidth = 2; const f = (t * 0.3) % 1;
+    ctx.globalAlpha = 1 - f; ctx.beginPath(); ctx.ellipse(p.x, p.y + 7, 20 + f * 22, (20 + f * 22) * 0.4, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.save(); ctx.translate(p.x, y); ctx.rotate(giro);
+    // boia
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, 2, 20, 9, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ee4f45'; for (const a of [-1, 1]) { ctx.beginPath(); ctx.ellipse(a * 13, 2, 6, 7.4, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#d9e8ef'; ctx.beginPath(); ctx.ellipse(0, 0, 11, 4.4, 0, 0, 7); ctx.fill();
+    // plaquinha de noite: lua e estrelas
+    ctx.strokeStyle = '#8f5a30'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 1); ctx.lineTo(0, -26); ctx.stroke();
+    ctx.fillStyle = '#8f5a30'; ctx.beginPath(); ctx.roundRect(-29, -68, 58, 44, 11); ctx.fill();
+    ctx.fillStyle = '#2b4a8f'; ctx.beginPath(); ctx.roundRect(-25, -64, 50, 36, 8); ctx.fill();
+    ctx.fillStyle = '#ffe08a'; ctx.beginPath(); ctx.arc(-6, -46, 11, 0, 7); ctx.fill();
+    ctx.fillStyle = '#2b4a8f'; ctx.beginPath(); ctx.arc(-1, -49, 9.4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff6cf'; for (const [x, yy, r] of [[12, -54, 2.6], [17, -42, 1.9], [8, -38, 1.7]]) { ctx.beginPath(); ctx.arc(x, yy, r * (1 + Math.sin(t * 3 + x) * 0.18), 0, 7); ctx.fill(); }
+    ctx.restore();
   }
 
   /** Entram na ordenação por profundidade junto com os personagens. */

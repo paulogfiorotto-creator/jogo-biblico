@@ -129,6 +129,7 @@ async function outras(b) {
   await p.conferir('lista de histórias: botão de ouvir', '#camada-sobreposta .btn-topo.ouvir');
   await p.conferir('história: narração começa sozinha', '.cartao-historia', 8000);
   for (const vez of [1, 2]) await p.conferir(`história: botão de ouvir, toque ${vez}`, '#camada-sobreposta .btn-topo.ouvir');
+  await p.waitForSelector('.historia-nav button[aria-label="Próximo quadro"]:not(.ouvindo)', { timeout: 40000 });
   await p.dedo('.historia-nav button[aria-label="Próximo quadro"]');
   await p.conferir('história, quadro 2: botão de ouvir', '#camada-sobreposta .btn-topo.ouvir');
   await fechar(p);
@@ -160,12 +161,16 @@ async function musica(b) {
 
 // História inteira com a voz ligada: o quadro é narrado, a pergunta do final é lida e cada resposta tem som. Duas escutas: a segunda avisa que as perguntas mudaram
 async function historias(b) {
-  const p = await abrir(b), H = JSON.parse(fs.readFileSync(path.join(RAIZ, 'conteudo/historias.json'), 'utf8')).historias, pedidas = [];
+  // a história só avança quando a fala termina (testes/trava-historia.js): aqui a voz anda 5 vezes mais depressa
+  const depressa = () => { const comecar = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer && this.buffer.duration > 1.5) this.playbackRate.value = 5; return comecar.apply(this, a); }; };
+  const p = await abrir(b, { antes: depressa }), H = JSON.parse(fs.readFileSync(path.join(RAIZ, 'conteudo/historias.json'), 'utf8')).historias, pedidas = [];
   for (const id of ['historia.daniel', 'historia.jerico', 'historia.daniel']) {
     const nome = H[id].titulo;
     await p.conferir(`${nome}: narração começa sozinha`, () => p.evaluate(i => { window.__app.abrirHistoria(i); }, id), 8000);
     await p.waitForTimeout(600); const n = await p.locator('.pontos-pagina i').count();
-    for (let i = 1; i < n; i++) { await p.locator('button[aria-label="Próximo quadro"]').click({ force: true }); await p.waitForTimeout(120); }
+    const livre = () => p.waitForFunction(() => !document.querySelector('button[aria-label="Próximo quadro"]').classList.contains('ouvindo'), null, { timeout: 20000, polling: 40 });
+    for (let i = 1; i < n; i++) { await livre(); await p.locator('button[aria-label="Próximo quadro"]').click({ force: true }); await p.waitForTimeout(120); }
+    await livre();
     await p.conferir(`${nome}: a pergunta do final é lida sozinha`, () => p.locator('button[aria-label="Próximo quadro"]').click({ force: true }), 8000);
     await p.waitForSelector('.respostas'); pedidas.push(await p.getAttribute('.respostas', 'data-pergunta'));
     // "Quantos…?" tem respostas de número (.opcao); as outras, de desenho (.resposta)

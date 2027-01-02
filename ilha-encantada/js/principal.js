@@ -350,6 +350,7 @@ async function demonstrarControle() {
 
 function atualizarEstadoMundo() {
   const p = app.perfil, pr = p.progresso, est = app.cena.estadoMundo;
+  atualizarPeixes();
   if (app.ilhaAtual !== 'pomar') {
     est.partilhaFeita = true;   // crianças brincando na praça
     est.pendencias = {};
@@ -437,14 +438,24 @@ function tituloDoPonto(poi) {
   return poi.titulo;
 }
 
+/** Quantos peixes cada lugar do mar ainda tem hoje: o desenho do mar e o minimapa mostram a mesma conta. */
+function atualizarPeixes() {
+  const lugares = app.mapas.mar.pontos.filter(p => p.brincadeira === 'pescar').map(p => ({ ...p, restam: estado.peixesRestantes(app.perfil, p.id) }));
+  for (const p of app.cena.brincadeiras.pontos) if (p.brincadeira === 'pescar') p.restam = lugares.find(l => l.id === p.id).restam;
+  if (app.minimapa) app.minimapa.definirPeixes(lugares.filter(l => l.restam));
+  return lugares;
+}
+const semPeixes = poi => poi.brincadeira === 'pescar' && !poi.restam;
+
 function aoAproximar(poi) {
   const rotulos = $('rotulos-mundo');
   rotulos.querySelectorAll('.rotulo-lugar').forEach(r => r.remove());
+  if (poi && poi.brincadeira === 'pescar') atualizarPeixes();      // o dia pode ter virado com o jogo aberto
   atualizarBotaoAcao();
   if (!poi) { app.rotuloAtual = null; return; }
   const brinca = poi.tipo === 'brincar';
   const icn = poi.selo === 'biblia' ? 'i-livro' : brinca ? 'i-brincar' : 'i-ilha';
-  const rotulo = el('div', { class: `rotulo-lugar ${poi.selo}` }, [icone(icn), tituloDoPonto(poi)]);
+  const rotulo = el('div', { class: `rotulo-lugar ${poi.selo}` }, poi.brincadeira === 'pescar' ? placaDosPeixes(poi) : [icone(icn), tituloDoPonto(poi)]);
   rotulos.append(rotulo);
   app.rotuloAtual = { no: rotulo, poi };
   if (app.viagemPara) return;   // na viagem automática ninguém interrompe com convites
@@ -462,12 +473,19 @@ function aoAproximar(poi) {
     }
   }
   // Convite para brincar (uma vez por tipo em cada visita)
-  if (brinca && !audio.estaFalando() && estado.brincadeirasRestantes(app.perfil) && !app.convitesBrincar.has(poi.brincadeira)) {
-    app.convitesBrincar.add(poi.brincadeira); falarSistema(`brincar.${poi.brincadeira}`);
+  const convite = brinca && semPeixes(poi) ? 'pescar.vazio' : poi.brincadeira;
+  if (brinca && !audio.estaFalando() && estado.brincadeirasRestantes(app.perfil) && !app.convitesBrincar.has(convite)) {
+    app.convitesBrincar.add(convite); falarSistema(`brincar.${convite}`);
   }
   if (poi.tipo === 'porto' && !audio.estaFalando()) audio.falar(app.falasSistema[`porto.${poi.ilha}`] || '', { guardar: false });
   // Tocar para andar: ao chegar ao destino escolhido, abre direto a atividade
   if (app.interagirAoChegar === poi.id) { app.interagirAoChegar = null; interagir(poi); }
+}
+
+/** Placa do lugar de pescar: um peixinho para cada peixe; os que já foram pegos hoje ficam apagados. */
+function placaDosPeixes(poi) {
+  if (!poi.restam) return [icone('i-lua'), 'Os peixes voltam amanhã'];
+  return [el('span', { class: 'peixes-do-lugar', role: 'img', 'aria-label': `${poi.restam} ${poi.restam === 1 ? 'peixe' : 'peixes'}` }, Array.from({ length: estado.PEIXES_POR_LUGAR }, (_, i) => icone('i-peixe', i < poi.restam ? '' : 'foi')))];
 }
 
 /** O botão grande acompanha o lugar mais próximo. Só aparece quando apertar funciona. */
@@ -476,9 +494,10 @@ function atualizarBotaoAcao() {
   if (cena.brincadeiras.ocupado()) return;            // na pescaria, a própria brincadeira usa o botão
   if (!poi || app.viagemPara || cena.roteiro) { botao.hidden = true; return; }
   if (poi.tipo === 'brincar') {
-    if (estado.brincadeirasRestantes(app.perfil)) definirBotaoAcao(BRINCADEIRAS[poi.brincadeira].botao, 'i-brincar', 'brincar');
+    const restam = estado.brincadeirasRestantes(app.perfil);
+    if (restam) definirBotaoAcao(BRINCADEIRAS[poi.brincadeira].botao, 'i-brincar', 'brincar');
     else definirBotaoAcao('Ir para a atividade', 'i-estrela');
-    botao.hidden = false;
+    botao.hidden = !!restam && semPeixes(poi);
     return;
   }
   let texto = 'Olhar';
@@ -519,6 +538,7 @@ app.convitesBrincar = new Set();
 function brincar(poi) {
   if (app.cena.brincadeiras.ocupado() || app.viagemPara || app.emSobreposicao || app.trocando) return;
   if (!estado.brincadeirasRestantes(app.perfil)) { falarNoBalao(app.falasSistema['brincar.bloqueado'], null); irParaAtividade(); return; }
+  if (semPeixes(poi)) { falarSistema('brincar.pescar.vazio'); return; }      // tocou na plaquinha da lua
   audio.parar();
   app.convitesBrincar.add(poi.brincadeira);
   $('btn-acao').hidden = true;
@@ -536,9 +556,13 @@ function aoBrincar(tipo, valor, atual) {
   if (tipo === 'fisgou') { definirBotaoAcao('Puxar!', 'i-peixe', 'puxar'); $('btn-acao').hidden = false; audio.parar(); return falarSistema('brincar.pescar.fisgou'); }
   if (tipo === 'pegou' || tipo === 'escapou') {
     $('btn-acao').hidden = true; audio.parar();
-    if (tipo === 'pegou') setTimeout(() => audio.efeito('acerto'), 650);
-    const cena = app.cena;
-    return setTimeout(() => { if (app.cena === cena && cena.brincadeiras.ocupado()) falarSistema(`brincar.pescar.${tipo}`); }, 700);
+    const cena = app.cena, falas = [`brincar.pescar.${tipo}`];
+    if (tipo === 'pegou') {
+      setTimeout(() => audio.efeito('acerto'), 650);
+      falas.push(`brincar.pescar.restam.${estado.registrarPeixe(app.perfil, atual.poi.id)}`);    // um peixe a menos neste lugar, até amanhã
+      atualizarPeixes();
+    }
+    return setTimeout(() => { if (app.cena === cena && cena.brincadeiras.ocupado()) audio.falarEmSequencia(falas.map(f => app.falasSistema[f])); }, 700);
   }
   if (tipo === 'fim') return terminarBrincadeira();
 }
@@ -546,6 +570,7 @@ function aoBrincar(tipo, valor, atual) {
 async function terminarBrincadeira() {
   const restam = estado.registrarBrincadeira(app.perfil);
   $('rotulos-mundo').classList.remove('escondido');
+  if (app.rotuloAtual && app.rotuloAtual.poi.brincadeira === 'pescar') app.rotuloAtual.no.replaceChildren(...placaDosPeixes(app.rotuloAtual.poi));
   if (restam) { ajustarEntrada(); atualizarBotaoAcao(); return; }
   // Acabaram as 3: fala e vai para a atividade
   const vale = comecarViagem('atividade');

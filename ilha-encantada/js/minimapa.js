@@ -3,7 +3,7 @@
 // dentro dessa ilha, na mesma posição relativa. Toque: amplia e mostra os nomes.
 import { caminhoMulti, caminho2D } from './mundo.js';
 import { PALETA as P } from './arte/paleta.js';
-import { CAIXAS } from './arte/objetos.js';
+import { CAIXAS, desenharPeixe } from './arte/objetos.js';
 import { el } from './util.js';
 
 const LARGURA_PEQUENO = 132;
@@ -12,6 +12,7 @@ export class Minimapa {
     this.mar = mar;
     this.ilhaAtual = null;
     this.visitadas = new Set(['pomar']);
+    this.peixes = [];
     this.proximaAtualizacao = 0;
     this.canvas = el('canvas', { 'aria-hidden': 'true' });
     this.ponto = el('span', { class: 'mm-ponto', 'aria-hidden': 'true' });
@@ -65,6 +66,8 @@ export class Minimapa {
     c.fillStyle = P.grama; c.fill(grama);
     c.imageSmoothingQuality = 'high';
     for (const i of m.ilhas) if (comFigura[i.id]) { const [ex, ey, l, a] = CAIXAS[`mini-${i.id}`]; c.drawImage(comFigura[i.id], i.x + ex, i.y + i.ry + ey, l, a); }
+    // Um peixinho em cada lugar que ainda tem peixes hoje
+    this.peixes.forEach((p, i) => { c.save(); c.translate(p.x, p.y); const e = largura > LARGURA_PEQUENO ? 3.6 : 5; c.scale(e, e); desenharPeixe(c, i, 1); c.restore(); });
     // Ilhas ainda não visitadas ficam "na neblina", com um ponto de interrogação
     m.ilhas.forEach((ilha, i) => {
       if (this.visitadas.has(ilha.id)) return;
@@ -89,6 +92,13 @@ export class Minimapa {
     });
     const total = this.mar.ilhas.length;
     this.no.setAttribute('aria-label', `Mapa das ilhas: ${novo.size} de ${total} visitadas. Toque para ampliar.`);
+    this.desenhar();
+  }
+
+  /** Lugares do mar que ainda têm peixes hoje. */
+  definirPeixes(lugares) {
+    if (lugares.map(l => l.id).join() === this.peixes.map(l => l.id).join()) return;
+    this.peixes = lugares;
     this.desenhar();
   }
 

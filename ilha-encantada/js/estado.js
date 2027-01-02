@@ -124,7 +124,7 @@ function progressoNormalizado(pr = {}) {
     posicoes: pr.posicoes || {},
     avancoInicial: pr.avancoInicial || null,   // { materia: grupos } — ponto de partida de matérias criadas depois
     travas: pr.travas || {},                    // { materia: true } — matéria esperando as outras alcançarem
-    brincadeiras: { feitas: 0, pesca: [], ...(pr.brincadeiras || {}) },   // brincadeiras do boneco desde a última atividade; fila de resultados da pesca
+    brincadeiras: { feitas: 0, pesca: [], peixes: null, ...(pr.brincadeiras || {}) },   // brincadeiras do boneco desde a última atividade; fila de resultados da pesca; peixes pegos no dia, por lugar
     perguntasFeitas: pr.perguntasFeitas || {},   // { historia: [perguntas que já apareceram, a mais recente por último] }
   };
 }
@@ -156,6 +156,24 @@ export function proximaPesca(perfil) {
   const pegou = b.pesca.shift();
   salvar();
   return pegou;
+}
+
+// ---------- Peixes de cada lugar do mar ----------
+// Cada peixe pego vai nadar longe, e o lugar fica com um a menos, até esvaziar. Todos voltam no dia seguinte
+// (pela data do aparelho). O peixe que escapa do anzol continua ali. Cada criança tem a sua contagem.
+export const PEIXES_POR_LUGAR = 4;
+const hoje = () => { const d = new Date(), n = v => String(v).padStart(2, '0'); return `${d.getFullYear()}-${n(d.getMonth() + 1)}-${n(d.getDate())}`; };
+function pescadosHoje(perfil) {
+  const b = perfil.progresso.brincadeiras;
+  if (!b.peixes || b.peixes.dia !== hoje()) b.peixes = { dia: hoje(), pegos: {} };
+  return b.peixes.pegos;
+}
+export const peixesRestantes = (perfil, lugar) => Math.max(0, PEIXES_POR_LUGAR - (pescadosHoje(perfil)[lugar] || 0));
+export function registrarPeixe(perfil, lugar) {
+  const pegos = pescadosHoje(perfil);
+  pegos[lugar] = (pegos[lugar] || 0) + 1;
+  salvar(true);
+  return peixesRestantes(perfil, lugar);
 }
 
 // ---------- Equilíbrio entre as matérias ----------

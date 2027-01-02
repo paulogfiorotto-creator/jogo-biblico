@@ -100,6 +100,9 @@ body { font-size: 16px; line-height: normal; }
 body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-top)); }
 #tela-mundo:has(.faixa-regiao) .rotulo-lugar { visibility: hidden; }
 .rotulo-lugar { background: #fff; font-size: 1.12rem; padding: 7px 16px; border-radius: 22px; }
+.peixes-do-lugar { display: flex; gap: 5px; }
+.peixes-do-lugar svg { width: 34px; height: 30px; }
+.peixes-do-lugar .foi { filter: grayscale(1); opacity: .28; }
 .legenda { background: rgba(28, 58, 78, .88); border-radius: 22px; }
 
 /* ---------- Painéis ---------- */
@@ -194,6 +197,19 @@ body:has(#balao-fala:not([hidden])) .faixa-regiao { top: calc(124px + var(--seg-
 .texto-biblico { font-size: calc(clamp(1.05rem, min(1.9vw, 3.4vh), 1.5rem) * var(--letra, 1)); }
 .historia-nav { padding: 6px 20px 14px; }
 .historia-nav .btn-grande { min-width: 104px; }
+/* Enquanto a fala não termina, o botão de seguir espera: fica claro e mostra ondinhas de som (js/historia.js) */
+.ondas-fala { display: none; align-items: center; justify-content: center; gap: 6px; height: 34px; }
+.ondas-fala i { width: 7px; height: 100%; border-radius: 4px; background: currentColor; transform: scaleY(.3); animation: ondas-fala .95s ease-in-out infinite; }
+.ondas-fala i:nth-child(2) { animation-delay: -.35s; }
+.ondas-fala i:nth-child(3) { animation-delay: -.65s; }
+@keyframes ondas-fala { 50% { transform: scaleY(1); } }
+.btn-grande.ouvindo { background: #f3dfc2; color: #a5764c; box-shadow: 0 6px 0 #dcbf96, 0 10px 20px rgba(0, 0, 0, .08); cursor: default; }
+.btn-grande.ouvindo:active { transform: none; box-shadow: 0 6px 0 #dcbf96, 0 10px 20px rgba(0, 0, 0, .08); }
+.btn-grande.ouvindo > svg { display: none; }
+.btn-grande.ouvindo > .ondas-fala { display: inline-flex; order: -1; }
+.reduzir-movimento .ondas-fala i { animation: none; transform: scaleY(.7); }
+.respostas .caixa-opcao { transition: opacity .25s; }
+.respostas.ouvindo .caixa-opcao { opacity: .62; }
 .historia-nav .pontos-pagina i { background: #ecd0a0; }
 .historia-nav .pontos-pagina i.atual { background: var(--biblia); transform: scale(1.35); }
 
