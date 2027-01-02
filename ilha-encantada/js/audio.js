@@ -96,7 +96,7 @@ let pacotesDesejados = ['base', 'pomar'];
 const CURTAS = '.curtas';
 /** Tudo o que precisa estar carregado para um pacote tocar: as falas curtas regravadas (pacotinho leve, vem na frente)
  * e, nas matérias, o pacote com as falas que servem aos três níveis (fisica-2 → fisica-comum). */
-const partesDe = nome => [nome + CURTAS, nome.replace(/-\d$/, '-comum'), nome];
+const partesDe = nome => [nome + CURTAS, nome, nome.replace(/-\d$/, '-comum')];
 
 // Os pacotes que já desceram ficam guardados no aparelho: na próxima visita a narração sai na hora e não gasta internet.
 // É a mesma cópia do sw.js; onde ele não é permitido (como no link publicado), a própria página guarda e limpa.
@@ -163,7 +163,6 @@ class Pacote {
     const fim = inicio + tamanho;
     if (this.chegou >= fim) return Promise.resolve(this.dados.slice(inicio, fim).buffer);
     if (this.situacao === 'completo' || this.situacao === 'falhou') return Promise.reject(new Error('pacote incompleto'));
-    this.iniciar();
     return new Promise((pronto, falha) => this.esperando.push({ inicio, fim, pronto, falha }));
   }
 
@@ -186,14 +185,21 @@ class Pacote {
   }
 
   /** Ninguém mais precisa dele: para de baixar e libera a rede. */
-  cancelar() { if (this.situacao === 'baixando' && this.controle) this.controle.abort(); }
+  cancelar() {
+    if (this.situacao === 'baixando' && this.controle) this.controle.abort();
+    if (this.situacao === 'na fila') { this.situacao = 'falhou'; for (const e of this.esperando.splice(0)) e.falha(new Error('pacote dispensado')); }
+  }
 }
 
+let daVez = [];                         // pacotes da matéria ou história que a criança abriu por último
+/** Desce um pacote por vez. O que já tem fala da atividade esperando passa na frente e não aguarda o que vinha descendo;
+ *  só não divide a internet com a fala que a criança está esperando naquele instante. Depois vem o resto da matéria aberta. */
 function andarFila() {
-  const lista = [...pacotes.values()];
-  if (lista.some(p => p.situacao === 'baixando')) return;
-  const proximo = lista.find(p => p.situacao === 'na fila');
-  if (proximo) proximo.iniciar();
+  const nomeDe = chave => chave.slice(chave.indexOf('/') + 1), lista = [...pacotes], descendo = lista.filter(([, p]) => p.situacao === 'baixando').map(([, p]) => p);
+  const fila = lista.filter(([, p]) => p.situacao === 'na fila'), pedido = fila.find(([, p]) => p.esperando.length);
+  if (pedido ? carregando && descendo.includes(atual && atual.pacote) : descendo.length) return;
+  const proximo = pedido || fila.find(([chave]) => daVez.includes(nomeDe(chave))) || fila[0];
+  if (proximo) proximo[1].iniciar();
 }
 
 function pacoteDe(voz, nome) {
@@ -205,11 +211,13 @@ function pacoteDe(voz, nome) {
   return p;
 }
 
-/** Pede um pacote de narração: entra na fila e desce em segundo plano. */
-export function prepararPacote(nome) {
+/** Pede um pacote de narração: entra na fila e desce em segundo plano. `ja`: começa agora, porque a criança vai precisar dele. */
+export function prepararPacote(nome, { ja = false } = {}) {
   if (!pacotesDesejados.includes(nome)) pacotesDesejados.push(nome);
   if (!vozAtual) return;
-  for (const n of partesDe(nome)) if ((manifesto.pacotes || {})[n]) pacoteDe(vozAtual, n);
+  const tem = n => (manifesto.pacotes || {})[n];
+  for (const n of partesDe(nome)) if (tem(n)) pacoteDe(vozAtual, n);
+  if (ja) { daVez = partesDe(nome); if (tem(nome)) pacoteDe(vozAtual, nome).iniciar(); }
   andarFila();
 }
 
@@ -218,7 +226,7 @@ export function manterPacotes(nomes) {
   pacotesDesejados = [...new Set(['base', ...nomes])];
   const ficam = new Set(pacotesDesejados.flatMap(partesDe));
   soltarPacotes(chave => ficam.has(chave.slice(chave.indexOf('/') + 1)));
-  pacotesDesejados.forEach(prepararPacote);
+  pacotesDesejados.forEach(n => prepararPacote(n));
 }
 function soltarPacotes(fica) { for (const [chave, p] of [...pacotes]) if (!fica(chave)) { p.cancelar(); pacotes.delete(chave); } }
 
@@ -230,7 +238,7 @@ export async function carregarNarrador(voz) {
     if (!resp.ok) throw new Error(resp.status);
     manifesto = await resp.json();
     // Só as frases gerais e o Pomar são baixados agora; os das outras ilhas, quando a criança chega lá.
-    pacotesDesejados.forEach(prepararPacote);
+    pacotesDesejados.forEach(n => prepararPacote(n));
     limparCopia(voz, manifesto.pacotes || {});
   } catch (erro) {
     console.warn('Manifesto de narração indisponível; usaremos a voz do aparelho.', erro);
@@ -269,6 +277,7 @@ export function aguardarPrimeirasFalas(limiteMs = 6000) {
   const base = pacotes.get(`${vozAtual}/base`);
   if (!base) return Promise.resolve();
   const pedaco = Math.min(base.dados.length, 160 * 1024);
+  base.iniciar();
   return Promise.race([base.trecho(0, pedaco).catch(() => {}), new Promise(r => setTimeout(r, limiteMs))]);
 }
 
@@ -296,12 +305,14 @@ const decodificar = dados => new Promise((ok, falha) => ctx.decodeAudioData(dado
 
 // Falas prontas para tocar. Uma fala aberta ocupa perto de 1 MB de memória: só as últimas ficam guardadas.
 const LIMITE_BUFFERS = 32;
-function buffer(ref) {
-  const chave = `${ref.voz}/${ref.pacote}@${ref.inicio}`;
+/** `ja`: a fala é para tocar agora, e o pacote dela começa a descer na hora; sem isso, ele espera a vez na fila. */
+function buffer(ref, ja = true) {
+  const chave = `${ref.voz}/${ref.pacote}@${ref.inicio}`, pacote = pacoteDe(ref.voz, ref.pacote);
   let p = cacheBuffers.get(chave);
+  if (ja) pacote.iniciar();
   if (p) cacheBuffers.delete(chave);          // volta para o fim da fila (usada há pouco)
   else {
-    p = pacoteDe(ref.voz, ref.pacote).trecho(ref.inicio, ref.tamanho).then(decodificar);
+    p = pacote.trecho(ref.inicio, ref.tamanho).then(decodificar);
     p.catch(() => { if (cacheBuffers.get(chave) === p) cacheBuffers.delete(chave); });
   }
   cacheBuffers.set(chave, p);
@@ -314,8 +325,9 @@ export function preCarregar(textos) {
   if (!ctx) return;
   for (const t of textos) {
     const url = t && urlDe(t);
-    if (url) buffer(url).catch(() => {});
+    if (url) buffer(url, false).catch(() => {});
   }
+  setTimeout(andarFila, 300);                 // a pergunta, que é falada em seguida, sai na frente
 }
 
 /** Avisa quando uma fala começa ou termina: fn(falando, carregando). */
@@ -366,8 +378,9 @@ async function emitir(fala) {
   if (ref) {
     // Apertar várias vezes não recomeça a contagem: a espera é medida desde o primeiro pedido
     if (espera.texto !== fala.texto) espera = { texto: fala.texto, desde: Date.now() };
-    const resta = Math.max(200, (temReserva() ? PACIENCIA : PACIENCIA_SEM_RESERVA) - (Date.now() - espera.desde));
-    const pressa = setTimeout(() => { if (atual === fala) pacoteDe(ref.voz, ref.pacote).apressar(ref.inicio, ref.tamanho); }, PRESSA);
+    const resta = Math.max(200, (temReserva() ? PACIENCIA : PACIENCIA_SEM_RESERVA) - (Date.now() - espera.desde)), pacote = pacoteDe(ref.voz, ref.pacote);
+    const pressa = setTimeout(() => { if (atual === fala) pacote.apressar(ref.inicio, ref.tamanho); }, PRESSA);
+    fala.pacote = pacote;
     try {
       const buf = await Promise.race([buffer(ref), new Promise((_, falha) => setTimeout(() => falha(new Error('a gravação demorou')), resta))]);
       if (atual !== fala) return;
@@ -375,7 +388,7 @@ async function emitir(fala) {
       usandoReserva = false;
       tocarBuffer(fala, buf);
       return;
-    } catch { if (atual !== fala) return; } finally { clearTimeout(pressa); }
+    } catch { if (atual !== fala) return; } finally { clearTimeout(pressa); andarFila(); }
   }
   falarReserva(fala);
 }

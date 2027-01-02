@@ -80,7 +80,7 @@ async function iniciar() {
   await app.cena.preparar(progresso);
   $('tela-mundo').hidden = true;
   ligarMundo();
-  $('carregando').style.opacity = '0';
+  Object.assign($('carregando').style, { opacity: '0', pointerEvents: 'none' });     // enquanto some, não segura o toque da criança
   setTimeout(() => $('carregando').remove(), 500);
   if (window.__testeSemVoz) window.__app = Object.assign(app, { estado, entrarNoMundo, interagir, abrirHistoria, brincar, irParaAtividade });   // só nos testes automáticos
   window.__pronto = true;

@@ -6,7 +6,7 @@
 // Uso: node testes/telas-atividades.js [celular|empe|computador|tablet] [pasta-das-fotos-com-defeito] [quantas por grupo] [parte/partes, ex.: 1/3]
 // FILTRO='expressão' testa só as atividades cujo conteúdo combina com ela (ex.: FILTRO='"id":"fin.3.52"')
 // RESOLVER=todas resolve cada atividade até o fim, e não só a maior de cada grupo
-// (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
+// (precisa do servidor: python3 testes/servidor.py, dentro de ilha-encantada/)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const semGravacao = require('./gravadas.js'), resolverNaTela = require('./resolver.js');

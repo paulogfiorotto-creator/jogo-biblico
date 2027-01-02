@@ -1,6 +1,6 @@
 // Missões de "Coragem e Bondade" nas mãos de uma criança de verdade: toques em qualquer lugar, rápidos e com dois dedos,
 // fechar no X no meio de um passo e abrir de novo. A missão não pode travar: depois da bagunça, tem de chegar ao fim.
-// Uso: servidor em ilha-encantada (python3 -m http.server 8123) e   node testes/missoes.js [parte/partes]   (ex.: 1/3)
+// Uso: servidor em ilha-encantada (python3 testes/servidor.py) e   node testes/missoes.js [parte/partes]   (ex.: 1/3)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), resolver = require('./resolver.js');
 const RAIZ = path.join(__dirname, '..'), URL_JOGO = process.env.URL_JOGO || 'http://localhost:8123/index.html';

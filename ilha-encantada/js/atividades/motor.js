@@ -390,6 +390,7 @@ export class ExecutorMissao {
     this.instrucaoEl.textContent = '';
     const selo = this.painelEl.querySelector('.linha-selo > span:not(.selo)');
     if (selo) selo.textContent = `${estacao.nome} · grupo ${prog.grupo} de ${GRUPOS_POR_NIVEL}`;
+    audio.prepararPacote(`${estacao.materia}-${nivel}`, { ja: true });     // a narração da matéria já vem durante a saudação
     await this.telaChegada(estacao, retomando ? [] : [estacao.saudacao, extras ? FALA_REFAZER : null]);
     if (this.fechado) return 'fechado';
     for (let i = prog.indice; i < lista.length; i++) {

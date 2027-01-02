@@ -38,7 +38,7 @@ export class LeitorHistoria {
   }
 
   abrir(historia) {
-    audio.prepararPacote(historia.id);
+    audio.prepararPacote(historia.id, { ja: true });
     // Detalhes extras aparecem conforme o nível de leitura (4 anos: só o essencial)
     const nivelLeitura = this.perfil.ajustes.dificuldade.leitura || 1;
     this.completa = historia;               // as perguntas apontam para a posição na lista completa de quadros
@@ -181,7 +181,7 @@ export class LeitorHistoria {
     this.vezDaFala++;
     audio.parar();
     this.btnAntes.hidden = true; this.btnDepois.hidden = true;     // antes da espera: dois toques seguidos não começam as perguntas em dobro
-    await prepararArte();
+    await Promise.race([prepararArte(), esperar(8000)]);      // internet ruim: as perguntas vêm mesmo assim, e as figuras entram quando chegarem
     if (this.fechado) return;
     const pr = this.perfil.progresso, id = this.h.id;
     const feitas = pr.perguntasFeitas[id] = pr.perguntasFeitas[id] || [];

@@ -1,6 +1,6 @@
 // As sílabas têm som próprio em cada palavra ("zá" em CASA, "ra" com r fraco em PERA, "bô" em BOLO).
 // Confere que, na tela, esse som aparece sempre como a sílaba escrita (SA, RA, BO) e que toda peça tem som.
-// Uso: node testes/silabas.js   (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
+// Uso: node testes/silabas.js   (precisa do servidor: python3 testes/servidor.py, dentro de ilha-encantada/)
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();

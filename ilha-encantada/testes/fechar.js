@@ -1,6 +1,6 @@
 // A criança pode tocar no X em qualquer tela sem travar o jogo.
 // Fecha durante "Muito bem!", na resposta errada e em "Grupo completo!", na "Missão cumprida!", no "Vamos praticar" e nas perguntas das histórias, e confere que o boneco volta a andar e a barraca reabre.
-// Uso: node testes/fechar.js   (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
+// Uso: node testes/fechar.js   (precisa do servidor: python3 testes/servidor.py, dentro de ilha-encantada/)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ATIV = JSON.parse(fs.readFileSync(path.join(__dirname, '../conteudo/atividades/bandeiras.json'), 'utf8')).atividades.filter(a => a.nivel === 1 && a.mecanica === 'escolher-cartao');
@@ -52,7 +52,10 @@ let falhas = 0;
     const H = JSON.parse(fs.readFileSync(path.join(__dirname, '../conteudo/historias.json'), 'utf8')).historias['historia.daniel'], quadros = H.quadros.filter(q => (q.minNivel || 1) <= 1).length;
     const irAsPerguntas = async () => {
       await p.evaluate(() => { window.__app.abrirHistoria('historia.daniel'); }); await p.waitForSelector('.historia-ilustracao svg');
-      for (let i = 0; i < quadros; i++) { await p.locator('button[aria-label="Próximo quadro"]').click({ force: true }); await p.waitForTimeout(40); }
+      for (let i = 0; i < quadros; i++) {   // o botão só abre quando a fala termina
+        await p.waitForSelector('button[aria-label="Próximo quadro"]:not(.ouvindo)');
+        await p.locator('button[aria-label="Próximo quadro"]').click({ force: true }); await p.waitForTimeout(40);
+      }
       await p.waitForSelector('.respostas'); return p.getAttribute('.respostas', 'data-pergunta');
     };
     let primeira = await irAsPerguntas(), pista = true;
@@ -84,7 +87,8 @@ let falhas = 0;
     await p.evaluate(() => { window.__app.abrirHistoria('historia.daniel'); }); await p.waitForSelector('.historia-ilustracao svg');
     await p.waitForTimeout(700);                        // a tela termina de abrir
     const proximo = p.locator('button[aria-label="Próximo quadro"]'), total = await p.locator('.pontos-pagina i').count();
-    for (let i = 1; i < total; i++) { await proximo.click({ force: true }); await p.waitForTimeout(60); }
+    for (let i = 1; i < total; i++) { await p.waitForSelector('button[aria-label="Próximo quadro"]:not(.ouvindo)'); await proximo.click({ force: true }); await p.waitForTimeout(60); }
+    await p.waitForSelector('button[aria-label="Próximo quadro"]:not(.ouvindo)');
     const q = await proximo.boundingBox();
     for (let i = 0; i < 2; i++) { await p.mouse.click(q.x + q.width / 2, q.y + q.height / 2); await p.waitForTimeout(40); }
     const esperou = await p.evaluate(() => !document.querySelector('.respostas'));
@@ -93,6 +97,19 @@ let falhas = 0;
     const ok = esperou && feitas === 1 && !erros.length; if (!ok) falhas++;
     console.log(`${ok ? '✔' : '✘'} dois toques em "próximo" com internet lenta: ${feitas === 1 ? 'as perguntas começam uma vez só' : `as perguntas começaram ${feitas} vezes`}${esperou ? '' : ' (as figuras chegaram antes do toque: o teste não valeu)'} ${erros.join(' | ')}`); await p.close();
   };
+  // O jogo acabou de abrir: a tela de "carregando" ainda está sumindo, e o primeiro toque já vale
+  const casoPrimeiroToque = async () => {
+    const p = await b.newPage({ viewport: { width: 844, height: 390 } }); const erros = []; p.on('pageerror', e => erros.push(e.message));
+    await p.addInitScript(e => {
+      window.__testeSemVoz = true; window.__falasTeste = []; localStorage.setItem('ilha-encantada:v1', JSON.stringify(e));
+      window.__toque = null; document.addEventListener('pointerdown', ev => { window.__toque = window.__toque || { sumindo: !!document.getElementById('carregando'), barrado: !!ev.target.closest('#carregando') }; }, true);
+    }, est(0));
+    await p.goto('http://localhost:8123/index.html'); await p.waitForFunction(() => window.__pronto);
+    await p.mouse.click(420, 240);
+    const t = await p.evaluate(() => window.__toque), ok = t && !t.barrado && !erros.length; if (!ok) falhas++;
+    console.log(`${ok ? '✔' : '✘'} primeiro toque assim que o jogo abre${t && t.sumindo ? ', com a tela de "carregando" ainda sumindo' : ' (a tela de "carregando" já tinha saído)'}: ${ok ? 'chega ao jogo' : 'PERDIDO'} ${erros.join(' | ')}`); await p.close();
+  };
+  await casoPrimeiroToque();
   await Promise.all([casoHistoria('pergunta da história', false), casoHistoria('pista da história', true), casoHistoria('pergunta depois da pista', true, true), casoDoisToques()]);
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.'); await b.close(); process.exit(falhas ? 1 : 0);
 })();

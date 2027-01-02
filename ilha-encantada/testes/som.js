@@ -1,6 +1,6 @@
 // Botões de som com a voz DE VERDADE ligada: mede o que sai no alto-falante depois de cada toque.
 // (Os outros testes rodam sem voz; foi por isso que o botão mudo passou despercebido por eles.)
-// Uso: servidor em ilha-encantada (python3 -m http.server 8123) e
+// Uso: servidor em ilha-encantada (python3 testes/servidor.py) e
 //      node testes/som.js [dados|telas|outras|musica|historias|copia|lenta|tudo]
 //   dados   toda resposta tem fala, e toda fala do jogo tem gravação nas duas vozes
 //   telas   botão de ouvir no mundo e nas atividades, e o som de cada resposta
@@ -46,7 +46,7 @@ function dados() {
     for (const [nome, textos] of plano) for (const t of textos) if (!(man.falas[t] || []).some(x => x === nome || x === `${nome}.curtas`)) longe.push(`${nome}: ${t}`);
     // As falas de cada atividade estão entre os pacotes que o jogo carrega para aquele nível: base, <matéria>-comum e <matéria>-<nível>
     const fora = [], tam = t => (man.falas[t] || [])[2] || 0; let repetido = 0;
-    for (const a of atividades) for (const t of [a.instrucao, a.demo, a.acerto, ...(a.dados.falas || []), ...(a.dados.passos || []).flatMap(x => [x.fala, x.falaAcao, x.depois])].flat()) {
+    for (const a of atividades) for (const t of [a.instrucao, a.demo, a.acerto, ...(a.dados?.falas || []), ...(a.dados?.passos || []).flatMap(x => [x.fala, x.falaAcao, x.depois])].flat()) {
       if (typeof t !== 'string' || !t.trim()) continue;
       const ref = man.falas[t.replace(/\s+/g, ' ').trim()] || [], perto = ['base', `${a.materia}-comum`, `${a.materia}-${a.nivel}`];
       if (!ref.some(x => typeof x === 'string' && perto.includes(x.replace('.curtas', '')))) fora.push(`${a.id}: ${t}`);
@@ -226,11 +226,13 @@ async function lenta(b) {
   // Hospedagem que só entrega o arquivo inteiro (a fala espera a vez dela) e hospedagem que entrega só o pedaço da fala pedida
   for (const [onde, url, mbps, limite] of [['internet lenta', URL_JOGO, 3, 6000], ['internet muito lenta, com pedaços', servidor.url, 1.5, 2500]]) {
     const p = await abrir(b, { ilha: 'descobertas', mbps, url });
-    // Chega e já abre a Física: a narração dela ainda está descendo
+    // Chega e já abre a Física: a narração dela passa na frente das outras matérias da ilha e desce durante a saudação
+    const pedidos = []; p.on('request', r => { const m = /\/(\w[\w.-]*)-\w{8}\.mp3$/.exec(r.url()); if (m) pedidos.push(m[1]); });
     await p.conferir(`${onde}: a pergunta é lida sozinha`, () => p.atividade(achar('fis.2.22')), 9000);
     await p.conferir(`${onde}: botão de cima`, '.btn-topo.ouvir', limite);
     await p.conferir(`${onde}: som da resposta 1`, p.locator('.btn-ouvir-opcao').first(), limite);
     await p.conferir(`${onde}: som da resposta 2`, p.locator('.btn-ouvir-opcao').nth(1), limite);
+    ok(pedidos[0] === 'fisica-2', `${onde}: o primeiro pacote pedido ao abrir a matéria é o dela (${pedidos.slice(0, 3)})`);
     ok(!p.erros.length, `${onde}: sem erro ${p.erros}`); await p.context().close();
   }
   ok(servidor.pedacos.length > 0, `falas pedidas em pedaço: ${servidor.pedacos.length} (${Math.round(servidor.pedacos.reduce((s, x) => s + x.tamanho, 0) / 1024)} KB)`);

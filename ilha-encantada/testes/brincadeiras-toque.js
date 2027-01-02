@@ -1,7 +1,7 @@
 // Brincadeiras jogadas como uma criança joga: dedos de verdade na tela do celular (um no direcional, outro no botão),
 // voz ligada, mochila aberta no meio, som interrompido pelo aparelho, sair da ilha antes de a fala terminar.
 // Em todos os casos o botão tem de responder e o jogo não pode ficar parado.
-// Uso: [PARTE=1/3] node testes/brincadeiras-toque.js [parte do nome do caso]   (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
+// Uso: [PARTE=1/3] node testes/brincadeiras-toque.js [parte do nome do caso]   (precisa do servidor: python3 testes/servidor.py, dentro de ilha-encantada/)
 const { chromium } = require('playwright');
 const URL = process.env.URL_JOGO || 'http://localhost:8123/index.html';
 const ILHAS = ['pomar', 'escola', 'horizontes', 'descobertas', 'artes'];

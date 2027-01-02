@@ -2,7 +2,7 @@
 //  1. dá para chegar andando a cada barraca, brincadeira e morador; no mar, a cada porto e ponto de pesca;
 //  2. os moradores conseguem fazer a caminhada deles;
 //  3. nenhuma árvore ou enfeite fica na frente de personagem, barraca ou brincadeira.
-// Uso: servidor em ilha-encantada (python3 -m http.server 8123) e  node testes/ilhas.js [porta]
+// Uso: servidor em ilha-encantada (python3 testes/servidor.py) e  node testes/ilhas.js [porta]
 const { chromium } = require('playwright');
 const porta = process.argv[2] || 8123;
 

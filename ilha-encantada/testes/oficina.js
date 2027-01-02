@@ -1,6 +1,6 @@
 // Oficina (área dos responsáveis): o portão só abre com a conta certa, toda aba abre sem erro nem texto quebrado,
 // as histórias ouvidas aparecem pelo nome e "baixar todas as falas" guarda mesmo todos os pacotes no aparelho.
-// Uso: node testes/oficina.js [pasta-das-fotos]   (precisa do servidor: python3 -m http.server 8123 dentro de ilha-encantada/)
+// Uso: node testes/oficina.js [pasta-das-fotos]   (precisa do servidor: python3 testes/servidor.py, dentro de ilha-encantada/)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const FOTOS = process.argv[2], VOZ = 'pf_dora';

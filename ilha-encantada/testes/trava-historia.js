@@ -4,10 +4,10 @@
 //  5. a tela do aparelho apaga no meio da fala: ao voltar, a fala recomeça e o botão abre no fim;
 //  6. as respostas esperam a pergunta; 7. os botões do "Vamos praticar" e o "Terminei" esperam a fala;
 //  8. sem nenhum som possível (áudio bloqueado), o botão abre pelo relógio. O X funciona sempre.
-// Uso: node testes/trava-historia.js   (servidor em localhost:8123)
+// Uso: node testes/trava-historia.js [historia.daniel]   (servidor em localhost:8123; o nome da história é opcional)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const H = JSON.parse(fs.readFileSync(path.join(__dirname, '../conteudo/historias.json'), 'utf8')).historias['historia.daniel'];
+const ID = process.argv[2] || 'historia.daniel', H = JSON.parse(fs.readFileSync(path.join(__dirname, '../conteudo/historias.json'), 'utf8')).historias[ID];
 const RAPIDEZ = 6;
 let falhas = 0;
 const ok = (c, m) => { console.log(`${c ? '✔' : '✘'} ${m}`); if (!c) falhas++; };
@@ -29,7 +29,7 @@ async function abrir(b, { semSom = false } = {}) {
   await p.mouse.click(500, 300);
   await p.evaluate(() => { const a = window.__app; return a.entrarNoMundo(a.estado.obter().perfis[0]); });
   await p.waitForFunction(() => window.__app.ilhaAtual === 'pomar' && !document.querySelector('.cortina-viagem')); await p.waitForTimeout(600);
-  await p.evaluate(() => { window.__testeSemVoz = false; window.__app.abrirHistoria('historia.daniel'); });
+  await p.evaluate(id => { window.__testeSemVoz = false; window.__app.abrirHistoria(id); }, ID);
   await p.waitForSelector('.historia-ilustracao svg');
   p.proximo = p.locator('button[aria-label="Próximo quadro"]');
   p.pagina = () => p.evaluate(() => [...document.querySelectorAll('.pontos-pagina i')].findIndex(x => x.classList.contains('atual')) + 1);
@@ -100,7 +100,7 @@ async function final(b) {
   await p.locator(gratidao).click({ force: true }); const terminei = '.historia-nav.final .btn-grande';
   await p.waitForFunction(() => /Terminei/.test(document.querySelector('.historia-nav.final').textContent)); ok(await p.travado(terminei), '"Terminei" espera a fala'); ok(await p.abriu(terminei), 'e abre no fim');
   await p.locator(terminei).click({ force: true }); ok(await p.waitForFunction(() => document.getElementById('camada-sobreposta').hidden, null, { timeout: 3000 }).then(() => true).catch(() => false), 'volta para a ilha');
-  ok(await p.evaluate(() => window.__app.perfil.progresso.historias['historia.daniel'].vezes) === 1, 'a história contou como ouvida');
+  ok(await p.evaluate(id => window.__app.perfil.progresso.historias[id].vezes, ID) === 1, 'a história contou como ouvida');
   ok(!p.erros.length, `perguntas e fim sem erros ${p.erros.join(' | ')}`); await p.context().close();
 }
 

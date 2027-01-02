@@ -4,7 +4,7 @@
 //     (na mesma ilha e, de barco, em outra ilha).
 //  3. Física nivelada: perfil antigo recebe a Física no ponto da matéria mais atrasada.
 //  4. Rodízio de histórias: o convite oferece a história menos ouvida da estação.
-// Uso: servidor em ilha-encantada (python3 -m http.server 8123) e
+// Uso: servidor em ilha-encantada (python3 testes/servidor.py) e
 //      node testes/fisica-e-equilibrio.js [fisica|astronomia|equilibrio|tudo] [nível da matéria, para dividir]
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -55,13 +55,23 @@ async function testarMateria(navegador, materia, nome, ilha) {
     perfil.progresso.estacoes[`${materia}:${nivel}`] = { ...est(1), sessao: lista.map(a => a.id) };
     const { pagina, erros } = await abrirJogo(navegador, perfil);
     await entrar(pagina, ilha);
+    await pagina.evaluate(() => {
+      window.__muitoBem = 0;
+      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList?.contains('celebracao') && n.querySelector('.barra-tempo')) window.__muitoBem++; }))).observe(document.body, { childList: true, subtree: true });
+    });
     await pagina.evaluate(m => { const a = window.__app; a.interagir(a.cena.mapa.pontos.find(p => p.estacao === m)); }, materia);
     let certas = 0;
     for (let i = 0; i < lista.length; i++) {
       if (!await resolver(pagina, lista[i])) throw new Error(`sem resolvedor para ${lista[i].id} (${lista[i].mecanica})`);
       if (i === 0 || i === 35) await pagina.screenshot({ path: path.join(process.env.SAIDA || '/tmp', `${materia}-${nivel}-${i}.png`) });
       if (i < lista.length - 1) {
-        await pagina.locator('.celebracao button.btn-grande:not(.secundario)').click({ timeout: 15000 });
+        // O "Muito bem!" segue sozinho depois de 5 s: num computador ocupado, o robô pode chegar tarde ao botão. Conta-se que ele apareceu.
+        await pagina.waitForFunction(n => window.__muitoBem >= n, i + 1, { timeout: 15000 }).catch(async e => {
+          const foto = path.join(process.env.SAIDA || '/tmp', `parou-${lista[i].id}.png`); await pagina.screenshot({ path: foto });
+          throw new Error(`${lista[i].id} (${lista[i].titulo || lista[i].mecanica}) não chegou ao fim; foto em ${foto}; ${erros.join(' | ') || e.message.split('\n')[0]}`);
+        });
+        await pagina.locator('.celebracao button.btn-grande:not(.secundario)').click({ timeout: 5500 }).catch(() => {});
+        await pagina.locator('.celebracao').waitFor({ state: 'detached', timeout: 15000 });
       }
       certas++;
     }

@@ -1,7 +1,7 @@
 // Teste automático (Playwright): abre todas as histórias da Bíblia em várias combinações de nível
 // (leitura × matemática), passa todos os quadros, responde as perguntas do final (errando uma vez em cada)
 // e volta à ilha. Na primeira combinação, nenhum versículo foi aprovado pela família.
-// Uso: servidor em ilha-encantada (python3 -m http.server 8123) e  node testes/historias.js [0 a 3]
+// Uso: servidor em ilha-encantada (python3 testes/servidor.py) e  node testes/historias.js [0 a 3]
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
