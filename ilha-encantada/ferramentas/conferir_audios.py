@@ -26,7 +26,8 @@ VELOCIDADES = (G.VELOCIDADE, 0.85)      # se a primeira gravação não fica cla
 CLARA, ACEITA = 0.95, 0.8              # entre as duas notas quase sempre é só grafia ("vê" ouvido como "V")
 FRASE = 60            # letras: acima disto a frase de apoio não ajuda; a gravação fica como está e a nota aparece na lista
 SUJO = 0.006          # volume na emenda: acima disto pode ter sobrado um pedaço da frase de apoio
-_r = None
+CONTEXTO = 'Agora repita comigo.'
+_r, _contexto = None, {}
 
 
 def _iniciar(modelo, transcritor):
@@ -49,22 +50,25 @@ def abrir(mp3):
     return np.frombuffer(bruto, dtype=np.int16).astype('float32') / 32768
 
 
-def ouvir(texto, a):
-    """(nota, o que foi ouvido). Fala curta toca três vezes: sozinha, ela não dá contexto ao transcritor."""
+def _transcrever(a):
     b = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / 24000)), np.arange(len(a)), a).astype('float32')
-    x, melhor = letras(texto), (0, '')
-    for vezes, pausa in ((3, .45), (2, .7)) if len(b) < 40000 else ((1, 0),):
-        s = _r.create_stream()
-        s.accept_waveform(16000, np.concatenate([np.concatenate([b, np.zeros(int(16000 * pausa), dtype='float32')]) for _ in range(vezes)]))
-        _r.decode_stream(s)
-        ouvido = s.result.text.strip()
-        y = letras(ouvido)
-        # Às vezes ele escreve uma vez só o que ouviu três; um som a mais no começo ("tum leão") abaixa a nota
-        nota = max(difflib.SequenceMatcher(None, x * n, y, autojunk=False).ratio() for n in range(1, vezes + 1))
-        melhor = max(melhor, (round(nota, 3), ouvido))
-        if nota >= CLARA:
-            break
-    return melhor
+    s = _r.create_stream()
+    s.accept_waveform(16000, np.concatenate([b, np.zeros(4000, dtype='float32')]))
+    _r.decode_stream(s)
+    return s.result.text.strip()
+
+
+def ouvir(texto, a, voz):
+    """(nota, o que foi ouvido). A fala curta é ouvida depois de uma frase de contexto: sozinha, o transcritor se perde."""
+    x = letras(texto)
+    if len(a) >= 60000:                              # 2,5 s ou mais: já tem contexto
+        ouvido = _transcrever(a)
+        return round(difflib.SequenceMatcher(None, x, letras(ouvido), autojunk=False).ratio(), 3), ouvido
+    if voz not in _contexto:
+        _contexto[voz] = np.concatenate([G._k.create(CONTEXTO, voice=voz, speed=G.VELOCIDADE, lang='pt-br')[0], np.zeros(6000)]).astype('float32')
+    tudo = _transcrever(np.concatenate([_contexto[voz], a]))
+    ouvido = re.sub(r'^\W*agora\W+repita\W+comigo\W*', '', tudo, flags=re.I)
+    return (round(difflib.SequenceMatcher(None, x, letras(ouvido), autojunk=False).ratio(), 3), ouvido) if ouvido != tudo else (0, tudo)
 
 
 def conferir(tarefa):
@@ -73,17 +77,17 @@ def conferir(tarefa):
     atual = abrir(open(destino, 'rb').read() if os.path.exists(destino) else publicada) if publicada or os.path.exists(destino) else None
     opcoes = []                                     # (nota, ouvido, como, amostras)
     if atual is not None and not (publicada and G.curta(texto)):
-        opcoes.append((*ouvir(texto, atual), 'atual', atual))
+        opcoes.append((*ouvir(texto, atual, voz), 'atual', atual))
         if opcoes[0][0] >= CLARA or len(texto) > FRASE:
             return dict(texto=texto, nota=opcoes[0][0], ouvido=opcoes[0][1], como='atual', seg=round(len(atual) / 24000, 2))
     for velocidade in VELOCIDADES:
         a, _, emenda = G.falar_curta(falado, voz, velocidade=velocidade)
-        nota, ouvido = ouvir(texto, a)
+        nota, ouvido = ouvir(texto, a, voz)
         opcoes.append((nota - (0.2 if emenda > SUJO else 0), ouvido, f'apoio {velocidade}', a))
         if opcoes[-1][0] >= ACEITA:
             break
     if publicada and G.curta(texto) and max(o[0] for o in opcoes) < ACEITA:
-        opcoes.append((*ouvir(texto, abrir(publicada)), 'atual', None))
+        opcoes.append((*ouvir(texto, abrir(publicada), voz), 'atual', None))
         opcoes[-1] = (opcoes[-1][0] - 0.05, *opcoes[-1][1:])     # empate ou diferença mínima: fica a nova
     nota, ouvido, como, a = max(opcoes, key=lambda o: o[0])
     if como != 'atual':

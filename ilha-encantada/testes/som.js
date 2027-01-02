@@ -1,11 +1,12 @@
 // Botões de som com a voz DE VERDADE ligada: mede o que sai no alto-falante depois de cada toque.
 // (Os outros testes rodam sem voz; foi por isso que o botão mudo passou despercebido por eles.)
 // Uso: servidor em ilha-encantada (python3 -m http.server 8123) e
-//      node testes/som.js [dados|telas|outras|musica|lenta|tudo]
+//      node testes/som.js [dados|telas|outras|musica|historias|lenta|tudo]
 //   dados   toda resposta tem fala, e toda fala do jogo tem gravação nas duas vozes
 //   telas   botão de ouvir no mundo e nas atividades, e o som de cada resposta
 //   outras  botão de ouvir na mochila, nas histórias e em "Vamos praticar"
 //   musica  sons de instrumento e nota nos cartões
+//   historias  história inteira: quadro narrado, pergunta do final lida e som em cada resposta; na segunda escuta, outra pergunta
 //   lenta   internet de 3 Mb/s e sem cópia guardada no aparelho (como no link publicado)
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -155,6 +156,25 @@ async function musica(b) {
   ok(!p.erros.length, `Música sem erro ${p.erros}`); await p.context().close();
 }
 
+// História inteira com a voz ligada: o quadro é narrado, a pergunta do final é lida e cada resposta tem som. Duas escutas: a segunda avisa que as perguntas mudaram
+async function historias(b) {
+  const p = await abrir(b), H = JSON.parse(fs.readFileSync(path.join(RAIZ, 'conteudo/historias.json'), 'utf8')).historias, pedidas = [];
+  for (const id of ['historia.daniel', 'historia.jerico', 'historia.daniel']) {
+    const nome = H[id].titulo;
+    await p.conferir(`${nome}: narração começa sozinha`, () => p.evaluate(i => { window.__app.abrirHistoria(i); }, id), 8000);
+    await p.waitForTimeout(600); const n = await p.locator('.pontos-pagina i').count();
+    for (let i = 1; i < n; i++) { await p.locator('button[aria-label="Próximo quadro"]').click({ force: true }); await p.waitForTimeout(120); }
+    await p.conferir(`${nome}: a pergunta do final é lida sozinha`, () => p.locator('button[aria-label="Próximo quadro"]').click({ force: true }), 8000);
+    await p.waitForSelector('.respostas'); pedidas.push(await p.getAttribute('.respostas', 'data-pergunta'));
+    const sons = await p.locator('.respostas .btn-ouvir-opcao').count(), opcoes = await p.locator('.respostas .resposta').count();
+    for (let i = 0; i < sons; i++) await p.conferir(`${nome}: som da resposta ${i + 1} (${await p.locator('.respostas .resposta').nth(i).getAttribute('aria-label')})`, p.locator('.respostas .btn-ouvir-opcao').nth(i));
+    ok(sons === opcoes && opcoes > 1, `${nome}: as ${opcoes} respostas têm alto-falante`);
+    await fechar(p);
+  }
+  ok(pedidas[0] !== pedidas[2], `a mesma história, ouvida de novo, começa com outra pergunta (${pedidas[0]} → ${pedidas[2]})`);
+  ok(!p.erros.length, `histórias sem erro ${p.erros}`); await p.context().close();
+}
+
 async function lenta(b) {
   const p = await abrir(b, { ilha: 'descobertas', mbps: 3 });
   // Chega e já abre a Física: a narração dela ainda está descendo
@@ -168,7 +188,7 @@ async function lenta(b) {
 (async () => {
   if (['dados', 'tudo'].includes(parte)) dados();
   if (parte !== 'dados') {
-    const b = await chromium.launch(), quais = { telas: [telas], outras: [outras], musica: [musica], lenta: [lenta], tudo: [telas, outras, musica, lenta] }[parte];
+    const b = await chromium.launch(), quais = { telas: [telas], outras: [outras], musica: [musica], lenta: [lenta], historias: [historias], tudo: [telas, outras, musica, historias, lenta] }[parte];
     await Promise.all(quais.map(f => f(b).catch(e => ok(false, `${f.name}: ${e.message.split('\n')[0]}`))));
     await b.close();
   }
